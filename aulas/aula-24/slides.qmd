@@ -4,6 +4,7 @@ subtitle: "Visualização de Dados · Aula 24"
 format:
   revealjs:
     slide-number: true
+    history: false
     footer: "[← Página da aula](index.html) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
 ---
