@@ -1,7 +1,9 @@
 ---
 title: "Exercício 2 · Mapa coroplético de dados brasileiros"
 subtitle: "Lançamento: aula 18 · Entrega: aula 21"
-author: "Prof. Rodrigo Martins Pagliares"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
 ---
 
 ::: {.callout-warning}

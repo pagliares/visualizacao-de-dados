@@ -118,3 +118,7 @@ Pendente: perguntar à professora de Fundamentos em que semana o Python começa,
 - enunciados dos exercícios e do projeto final;
 - primeira célula dos notebooks;
 - README e LICENSE do repositório.
+
+## 2026-12-18 · Vínculo institucional
+
+**Decidido.** O nome do professor vem acompanhado do vínculo com o Instituto de Ciências Sociais Aplicadas (ICSA) da UNIFAL-MG, que oferece o bacharelado em Ciência de Dados. O vínculo aparece no rodapé e na página inicial do site, no slide de título das aulas, nos enunciados, nos notebooks, no README e no modelo de cabeçalho dos slides. A LICENSE continua só com o nome, porque o titular dos direitos é a pessoa.
