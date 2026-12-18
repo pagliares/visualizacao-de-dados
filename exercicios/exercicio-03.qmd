@@ -1,7 +1,9 @@
 ---
 title: "Exercício 3 · Dashboard com visões coordenadas"
-subtitle: "Lançamento: aula 23 (26/05) · Entrega: aula 26 (09/06)"
-author: "Prof. Rodrigo Martins Pagliares"
+subtitle: "Lançamento: aula 23 · Entrega: aula 26"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
 ---
 
 ::: {.callout-warning}

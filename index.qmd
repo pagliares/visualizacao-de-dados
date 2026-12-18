@@ -1,6 +1,6 @@
 ---
 title: "Visualização de Dados"
-subtitle: "Bacharelado em Ciência de Dados · UNIFAL-MG, campus Varginha · 2027/01"
+subtitle: "Bacharelado em Ciência de Dados · Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG, campus Varginha · 2027/01"
 toc: false
 ---
 
@@ -14,10 +14,9 @@ Definição e importância da visualização. Abstração dos tipos de dados, ma
 
 | | |
 |---|---|
-| Professor | Rodrigo Martins Pagliares |
-| Carga horária | 60 h (30 aulas de 2 h, duas por semana) |
-| Horário | Quartas às 21h e sextas às 19h · Laboratório do Bloco B |
-| Semestre | 2027/01 (aulas de 3 de março a 23 de junho de 2027) |
+| Professor | Rodrigo Martins Pagliares, Instituto de Ciências Sociais Aplicadas (ICSA) |
+| Carga horária | 60 h (30 aulas de 2 h, duas por semana, 15 semanas) |
+| Semestre | 2027/01 (fevereiro a julho) |
 | Linguagem | Python: pandas, seaborn, Plotly e Dash |
 | Avaliação | Duas provas, três exercícios práticos e um projeto final em grupo ([detalhes](avaliacao.qmd)) |
 

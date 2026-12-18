@@ -1,8 +1,8 @@
 # Visualização de Dados
 
-Repositório da disciplina Visualização de Dados do Bacharelado em Ciência de Dados da UNIFAL-MG, campus Varginha (2027/01).
+Repositório da disciplina Visualização de Dados do Bacharelado em Ciência de Dados do Instituto de Ciências Sociais Aplicadas (ICSA) da UNIFAL-MG, campus Varginha (2027/01).
 
-**Professor:** Rodrigo Martins Pagliares
+**Professor:** Rodrigo Martins Pagliares (ICSA/UNIFAL-MG)
 
 **Site da disciplina:** <https://pagliares.github.io/visualizacao-de-dados/>
 
@@ -49,13 +49,15 @@ Para ver só os slides de uma aula: `quarto preview aulas/aula-05/slides.qmd`.
 
 ### Criar os slides de uma aula
 
-Crie `aulas/aula-NN/slides.qmd` com este cabeçalho. O campo `author` põe o nome do professor no slide de título:
+Crie `aulas/aula-NN/slides.qmd` com este cabeçalho. O campo `author` põe o nome do professor e o instituto no slide de título:
 
 ```yaml
 ---
 title: "Título da aula"
 subtitle: "Visualização de Dados · Aula NN"
-author: "Prof. Rodrigo Martins Pagliares"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
 format:
   revealjs:
     slide-number: true
