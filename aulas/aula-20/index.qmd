@@ -1,15 +1,15 @@
 ---
-title: "Aula 20 · Lançamento do projeto final"
-subtitle: "Sex 14/05/2027 · 19h · Projeto final"
+title: "Aula 20 · Dados espaciais: mapas"
+subtitle: "Sex 14/05/2027 · 19h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo
 
-Formação de grupos, escolha dos dados, abstração de dados e de tarefas, público e contexto do projeto.
+Mapas geográficos, coropléticos, projeções; mapas no Plotly.
 
 ## Leituras
 
-Munzner cap. 4 (revisão); Knaflic cap. 1.
+Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15.
 
 ## Materiais
 
@@ -17,4 +17,4 @@ Munzner cap. 4 (revisão); Knaflic cap. 1.
 
 ## Entregas
 
-[Enunciado do projeto](../../projeto/index.qmd)
+Lançamento do [exercício 2](../../exercicios/exercicio-02.qmd) (mapa coroplético de dados brasileiros)

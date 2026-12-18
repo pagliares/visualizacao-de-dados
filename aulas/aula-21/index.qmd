@@ -1,15 +1,15 @@
 ---
-title: "Aula 21 · Redes e árvores"
+title: "Aula 21 · Campos espaciais"
 subtitle: "Qua 19/05/2027 · 21h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo
 
-Nó-aresta, matriz de adjacência, treemaps e sunburst; NetworkX com Plotly.
+Campos escalares e vetoriais: isolinhas, mapas de calor, glifos e linhas de fluxo; quando os dados vêm de simulações e sensores.
 
 ## Leituras
 
-Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.
+Munzner cap. 8; Telea (visualização escalar e vetorial).
 
 ## Materiais
 
@@ -17,4 +17,4 @@ Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.
 
 ## Entregas
 
-Entrega do [exercício 2](../../exercicios/exercicio-02.qmd); proposta do projeto
+—

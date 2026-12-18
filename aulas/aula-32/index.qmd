@@ -1,0 +1,20 @@
+---
+title: "Aula 32 · Storytelling II: estrutura narrativa"
+subtitle: "Qua 30/06/2027 · 21h · Unidade 6 · Storytelling e fechamento"
+---
+
+## Conteúdo
+
+Pensar como designer, arco narrativo, gêneros de visualização narrativa, estudos de caso; oficina de reformulação de um gráfico.
+
+## Leituras
+
+Knaflic caps. 5, 7–9; Duarte; Ware cap. 9; Wilke cap. 29; Segel e Heer (2010).
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-32-slides.pdf"}
+
+## Entregas
+
+—

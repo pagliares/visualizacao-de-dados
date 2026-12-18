@@ -1,5 +1,5 @@
 ---
-title: "Cor II"
+title: "Regras de design e integridade gráfica"
 subtitle: "Visualização de Dados · Aula 17"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,24 +14,44 @@ format:
 
 ## Roteiro da aula
 
-- Daltonismo e acessibilidade
-- Cor com propósito
-- Paletas no Plotly e no seaborn
+- Evitar 3D injustificado
+- Olhos acima da memória
+- Lie factor
+- Razão dados-tinta
+- Tinta proporcional
+- Eixos truncados
+- Crítica de gráficos reais
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Daltonismo e acessibilidade
+## Evitar 3D injustificado
 
 *Em construção.*
 
-## Cor com propósito
+## Olhos acima da memória
 
 *Em construção.*
 
-## Paletas no Plotly e no seaborn
+## Lie factor
+
+*Em construção.*
+
+## Razão dados-tinta
+
+*Em construção.*
+
+## Tinta proporcional
+
+*Em construção.*
+
+## Eixos truncados
+
+*Em construção.*
+
+## Crítica de gráficos reais
 
 *Em construção.*
 
 ## Leituras
 
-Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0)).
+Munzner cap. 6 ([vídeo](https://youtu.be/GTTWM8SzCnw)); Ware cap. 7; Wilke caps. 17 e 26; Knaflic cap. 3; Cairo.

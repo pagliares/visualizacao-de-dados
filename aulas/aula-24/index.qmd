@@ -1,15 +1,15 @@
 ---
-title: "Aula 24 · Redução de dados"
-subtitle: "Qua 02/06/2027 · 21h · Unidade 5 · Interação"
+title: "Aula 24 · Lançamento do projeto final"
+subtitle: "Qua 02/06/2027 · 21h · Projeto final"
 ---
 
 ## Conteúdo
 
-Filtragem e agregação de itens e atributos; filtros dinâmicos no Dash (dropdowns, sliders).
+Formação de grupos, escolha dos dados, abstração de dados e de tarefas, público e contexto do projeto.
 
 ## Leituras
 
-Munzner cap. 13 ([vídeo](https://youtu.be/3KjGpVo6JDU)).
+Munzner cap. 4 (revisão); Knaflic cap. 1.
 
 ## Materiais
 
@@ -17,4 +17,4 @@ Munzner cap. 13 ([vídeo](https://youtu.be/3KjGpVo6JDU)).
 
 ## Entregas
 
-—
+[Enunciado do projeto](../../projeto/index.qmd)

@@ -1,5 +1,5 @@
 ---
-title: "Foco+contexto"
+title: "Redes e árvores"
 subtitle: "Visualização de Dados · Aula 25"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,34 +14,29 @@ format:
 
 ## Roteiro da aula
 
-- Fisheye
-- Distorção
-- Zoom semântico
-- Range slider e zoom no Plotly
-- Demonstração de D3
+- Nó-aresta
+- Matriz de adjacência
+- Treemaps e sunburst
+- NetworkX com Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Fisheye
+## Nó-aresta
 
 *Em construção.*
 
-## Distorção
+## Matriz de adjacência
 
 *Em construção.*
 
-## Zoom semântico
+## Treemaps e sunburst
 
 *Em construção.*
 
-## Range slider e zoom no Plotly
-
-*Em construção.*
-
-## Demonstração de D3
+## NetworkX com Plotly
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcional).
+Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.

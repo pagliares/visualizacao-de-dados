@@ -1,15 +1,15 @@
 ---
-title: "Aula 27 · Storytelling II: estrutura narrativa"
-subtitle: "Sex 11/06/2027 · 19h · Unidade 6 · Storytelling e fechamento"
+title: "Aula 27 · Múltiplas visões"
+subtitle: "Sex 11/06/2027 · 19h · Unidade 5 · Interação"
 ---
 
 ## Conteúdo
 
-Pensar como designer, arco narrativo, gêneros de visualização narrativa, estudos de caso; oficina de reformulação de um gráfico.
+Justaposição, small multiples, brushing e linking; callbacks encadeados e crossfilter no Dash.
 
 ## Leituras
 
-Knaflic caps. 5, 7–9; Duarte; Ware cap. 9; Wilke cap. 29; Segel e Heer (2010).
+Munzner cap. 12 ([vídeo](https://youtu.be/hxBRDRf_rTM)).
 
 ## Materiais
 
@@ -17,4 +17,4 @@ Knaflic caps. 5, 7–9; Duarte; Ware cap. 9; Wilke cap. 29; Segel e Heer (2010).
 
 ## Entregas
 
-—
+Lançamento do [exercício 3](../../exercicios/exercicio-03.qmd) (dashboard com visões coordenadas)

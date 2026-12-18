@@ -1,5 +1,5 @@
 ---
-title: "Dados espaciais"
+title: "Cor I"
 subtitle: "Visualização de Dados · Aula 18"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,39 +14,29 @@ format:
 
 ## Roteiro da aula
 
-- Mapas geográficos
-- Coropléticos
-- Projeções
-- Mapas no Plotly
-- Visão geral de campos espaciais (isolinhas
-- Campos vetoriais)
+- Luminância
+- Saturação e matiz
+- Mapas de cor categóricos
+- Sequenciais e divergentes
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Mapas geográficos
+## Luminância
 
 *Em construção.*
 
-## Coropléticos
+## Saturação e matiz
 
 *Em construção.*
 
-## Projeções
+## Mapas de cor categóricos
 
 *Em construção.*
 
-## Mapas no Plotly
-
-*Em construção.*
-
-## Visão geral de campos espaciais (isolinhas
-
-*Em construção.*
-
-## Campos vetoriais)
+## Sequenciais e divergentes
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15; Telea.
+Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilke cap. 4.

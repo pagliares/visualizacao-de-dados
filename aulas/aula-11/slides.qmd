@@ -1,5 +1,5 @@
 ---
-title: "EDA II: relações"
+title: "EDA I: distribuições"
 subtitle: "Visualização de Dados · Aula 11"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,34 +14,39 @@ format:
 
 ## Roteiro da aula
 
-- Dispersão
-- Correlação
-- Matriz de dispersão
-- Séries temporais
-- Paradoxo de Simpson
+- Estatísticas-resumo
+- Histograma
+- Densidade
+- Boxplot
+- Violino
+- A abordagem de Tukey
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Dispersão
+## Estatísticas-resumo
 
 *Em construção.*
 
-## Correlação
+## Histograma
 
 *Em construção.*
 
-## Matriz de dispersão
+## Densidade
 
 *Em construção.*
 
-## Séries temporais
+## Boxplot
 
 *Em construção.*
 
-## Paradoxo de Simpson
+## Violino
+
+*Em construção.*
+
+## A abordagem de Tukey
 
 *Em construção.*
 
 ## Leituras
 
-Wilke caps. 12–14.
+Wilke caps. 7–9.

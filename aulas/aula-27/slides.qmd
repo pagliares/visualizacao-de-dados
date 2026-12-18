@@ -1,5 +1,5 @@
 ---
-title: "Storytelling II: estrutura narrativa"
+title: "Múltiplas visões"
 subtitle: "Visualização de Dados · Aula 27"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,34 +14,29 @@ format:
 
 ## Roteiro da aula
 
-- Pensar como designer
-- Arco narrativo
-- Gêneros de visualização narrativa
-- Estudos de caso
-- Oficina de reformulação de um gráfico
+- Justaposição
+- Small multiples
+- Brushing e linking
+- Callbacks encadeados e crossfilter no Dash
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Pensar como designer
+## Justaposição
 
 *Em construção.*
 
-## Arco narrativo
+## Small multiples
 
 *Em construção.*
 
-## Gêneros de visualização narrativa
+## Brushing e linking
 
 *Em construção.*
 
-## Estudos de caso
-
-*Em construção.*
-
-## Oficina de reformulação de um gráfico
+## Callbacks encadeados e crossfilter no Dash
 
 *Em construção.*
 
 ## Leituras
 
-Knaflic caps. 5, 7–9; Duarte; Ware cap. 9; Wilke cap. 29; Segel e Heer (2010).
+Munzner cap. 12 ([vídeo](https://youtu.be/hxBRDRf_rTM)).

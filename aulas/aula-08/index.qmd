@@ -1,20 +1,19 @@
 ---
-title: "Aula 08 · Python e pandas"
+title: "Aula 08 · Python II: estruturas, funções e bibliotecas"
 subtitle: "Qua 31/03/2027 · 21h · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
 
-DataFrame, leitura de CSV, seleção e filtragem.
+Dicionários, funções, decisões e repetição; importar bibliotecas; funções que pertencem a um valor.
 
 ## Leituras
 
-Documentação do pandas: 10 minutos para o pandas.
+Tutorial oficial do Python (em português), seções 4 e 5.
 
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-08-slides.pdf"}
-- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-08/notebook.ipynb)
 
 ## Entregas
 
