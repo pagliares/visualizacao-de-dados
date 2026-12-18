@@ -1,15 +1,15 @@
 ---
-title: "Aula 18 · Dados espaciais"
+title: "Aula 18 · Cor I"
 subtitle: "Sex 07/05/2027 · 19h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo
 
-Mapas geográficos, coropléticos, projeções; mapas no Plotly; visão geral de campos espaciais (isolinhas, campos vetoriais).
+Luminância, saturação e matiz; mapas de cor categóricos, sequenciais e divergentes.
 
 ## Leituras
 
-Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15; Telea.
+Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilke cap. 4.
 
 ## Materiais
 
@@ -17,4 +17,4 @@ Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15; Telea.
 
 ## Entregas
 
-Lançamento do [exercício 2](../../exercicios/exercicio-02.qmd) (mapa coroplético de dados brasileiros)
+—

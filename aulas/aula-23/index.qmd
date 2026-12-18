@@ -1,20 +1,20 @@
 ---
-title: "Aula 23 · Múltiplas visões"
-subtitle: "Qua 26/05/2027 · 21h · Unidade 5 · Interação"
+title: "Aula 23 · Prova 1"
+subtitle: "Qua 26/05/2027 · 21h · Avaliação"
 ---
 
 ## Conteúdo
 
-Justaposição, small multiples, brushing e linking; callbacks encadeados e crossfilter no Dash.
+Conteúdo das aulas 2 a 21.
 
 ## Leituras
 
-Munzner cap. 12 ([vídeo](https://youtu.be/hxBRDRf_rTM)).
+—
 
 ## Materiais
 
-- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-23-slides.pdf"}
+- —
 
 ## Entregas
 
-Lançamento do [exercício 3](../../exercicios/exercicio-03.qmd) (dashboard com visões coordenadas)
+Prova 1

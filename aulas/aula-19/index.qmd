@@ -1,20 +1,20 @@
 ---
-title: "Aula 19 · Prova 1"
-subtitle: "Qua 12/05/2027 · 21h · Avaliação"
+title: "Aula 19 · Cor II"
+subtitle: "Qua 12/05/2027 · 21h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo
 
-Conteúdo das aulas 2 a 18.
+Daltonismo e acessibilidade, cor com propósito, paletas no Plotly e no seaborn.
 
 ## Leituras
 
-—
+Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0)).
 
 ## Materiais
 
-- —
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-19-slides.pdf"}
 
 ## Entregas
 
-Prova 1
+—

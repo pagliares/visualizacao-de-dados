@@ -1,19 +1,19 @@
 ---
-title: "Aula 22 · Interação I: manipular a visão"
-subtitle: "Sex 21/05/2027 · 19h · Unidade 5 · Interação"
+title: "Aula 22 · Revisão para a Prova 1"
+subtitle: "Sex 21/05/2027 · 19h · Avaliação"
 ---
 
 ## Conteúdo
 
-Mudar, selecionar, navegar; primeiro app em Dash: layout, componentes e callbacks.
+Resolução de questões e dúvidas sobre as aulas 2 a 21.
 
 ## Leituras
 
-Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; documentação do Dash.
+—
 
 ## Materiais
 
-- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-22-slides.pdf"}
+- —
 
 ## Entregas
 

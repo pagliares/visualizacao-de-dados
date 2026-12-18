@@ -1,6 +1,6 @@
 ---
 title: "Exercício 3 · Dashboard com visões coordenadas"
-subtitle: "Lançamento: aula 23 · Entrega: aula 26"
+subtitle: "Lançamento: aula 27 (11/06) · Entrega: aula 31 (25/06)"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
@@ -12,7 +12,7 @@ Rascunho do enunciado.
 
 ## Objetivo
 
-Construir um pequeno app em Dash com duas ou mais visões coordenadas, aplicando as técnicas de interação das aulas 22 a 24. Este exercício prepara o projeto final.
+Construir um pequeno app em Dash com duas ou mais visões coordenadas, aplicando as técnicas de interação das aulas 26 a 28. Este exercício prepara o projeto final.
 
 ## Tarefas
 

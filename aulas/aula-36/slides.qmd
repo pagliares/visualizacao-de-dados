@@ -1,0 +1,32 @@
+---
+title: "Retrospectiva do semestre"
+subtitle: "Visualização de Dados · Aula 36"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+## Roteiro da aula
+
+- Revisão dos conceitos
+- Avaliação da disciplina pelos alunos
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Revisão dos conceitos
+
+*Em construção.*
+
+## Avaliação da disciplina pelos alunos
+
+*Em construção.*
+
+## Leituras
+
+—

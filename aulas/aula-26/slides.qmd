@@ -1,5 +1,5 @@
 ---
-title: "Storytelling I: do gráfico à mensagem"
+title: "Interação I: manipular a visão"
 subtitle: "Visualização de Dados · Aula 26"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,34 +14,34 @@ format:
 
 ## Roteiro da aula
 
-- Contexto e público
-- Escolha do visual
-- Eliminação de entulho
-- Foco da atenção
-- Títulos e anotações
+- Mudar
+- Selecionar
+- Navegar
+- Primeiro app em Dash: layout
+- Componentes e callbacks
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Contexto e público
+## Mudar
 
 *Em construção.*
 
-## Escolha do visual
+## Selecionar
 
 *Em construção.*
 
-## Eliminação de entulho
+## Navegar
 
 *Em construção.*
 
-## Foco da atenção
+## Primeiro app em Dash: layout
 
 *Em construção.*
 
-## Títulos e anotações
+## Componentes e callbacks
 
 *Em construção.*
 
 ## Leituras
 
-Knaflic caps. 1–4; Wilke cap. 22.
+Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; documentação do Dash.

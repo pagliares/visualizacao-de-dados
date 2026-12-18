@@ -15,8 +15,9 @@ Definição e importância da visualização. Abstração dos tipos de dados, ma
 | | |
 |---|---|
 | Professor | Rodrigo Martins Pagliares, Instituto de Ciências Sociais Aplicadas (ICSA) |
-| Carga horária | 60 h (30 aulas de 2 h, duas por semana, 15 semanas) |
-| Semestre | 2027/01 (fevereiro a julho) |
+| Carga horária | 60 h (36 aulas, duas por semana, 18 semanas) |
+| Horário | Quartas às 21h e sextas às 19h · Laboratório do Bloco B |
+| Semestre | 2027/01 (aulas de 3 de março a 9 de julho de 2027) |
 | Linguagem | Python: pandas, seaborn, Plotly e Dash |
 | Avaliação | Duas provas, três exercícios práticos e um projeto final em grupo ([detalhes](avaliacao.qmd)) |
 
@@ -34,7 +35,7 @@ A disciplina se divide em seis unidades:
 |---|:-:|---|
 | 1. Abertura | 1–2 | Definição e importância da visualização |
 | 2. Abstrações | 3–6 | Abstração de dados, marcas visuais e tarefas |
-| 3. Ferramental e EDA | 7–13 | Análise exploratória de dados |
-| 4. Encoding e design | 14–18, 21 | Visual encoding e design |
-| 5. Interação | 22–25 | Técnicas de interação |
-| 6. Storytelling e fechamento | 26–30 | Narrativas (data storytelling) |
+| 3. Ferramental e EDA | 7–14 | Análise exploratória de dados |
+| 4. Encoding e design | 15–21, 25 | Visual encoding e design |
+| 5. Interação | 26–29 | Técnicas de interação |
+| 6. Storytelling e fechamento | 30–36 | Narrativas (data storytelling) |

@@ -1,15 +1,15 @@
 ---
-title: "Aula 07 · Primeiros passos em Python"
+title: "Aula 07 · Python I: primeiros passos"
 subtitle: "Qua 24/03/2027 · 21h · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
 
-Jupyter e Colab; variáveis, tipos, listas, dicionários e funções; importar bibliotecas.
+Jupyter e Colab; Python como calculadora; variáveis, tipos e listas; mostrar resultados com texto.
 
 ## Leituras
 
-Tutorial oficial do Python (em português), seções 3 a 5.
+Tutorial oficial do Python (em português), seção 3.
 
 ## Materiais
 

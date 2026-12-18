@@ -1,5 +1,5 @@
 ---
-title: "Plotly Express"
+title: "EDA III: qualidade e transformação"
 subtitle: "Visualização de Dados · Aula 13"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,29 +14,34 @@ format:
 
 ## Roteiro da aula
 
-- Gráficos interativos em uma linha: barras
-- Dispersão
-- Linhas
-- Hover e zoom nativos
+- Dados faltantes
+- Outliers
+- Escala logarítmica
+- Groupby e agregação
+- Viés de seleção
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Gráficos interativos em uma linha: barras
+## Dados faltantes
 
 *Em construção.*
 
-## Dispersão
+## Outliers
 
 *Em construção.*
 
-## Linhas
+## Escala logarítmica
 
 *Em construção.*
 
-## Hover e zoom nativos
+## Groupby e agregação
+
+*Em construção.*
+
+## Viés de seleção
 
 *Em construção.*
 
 ## Leituras
 
-Documentação do Plotly Express.
+Wilke cap. 18; Munzner cap. 13 (introdução).

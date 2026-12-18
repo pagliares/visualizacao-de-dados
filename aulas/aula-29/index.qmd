@@ -1,20 +1,20 @@
 ---
-title: "Aula 29 · Apresentação dos projetos"
-subtitle: "Sex 18/06/2027 · 19h · Projeto final"
+title: "Aula 29 · Foco+contexto"
+subtitle: "Sex 18/06/2027 · 19h · Unidade 5 · Interação"
 ---
 
 ## Conteúdo
 
-Demonstração dos dashboards e crítica coletiva.
+Fisheye, distorção, zoom semântico; range slider e zoom no Plotly; demonstração de D3.
 
 ## Leituras
 
-—
+Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcional).
 
 ## Materiais
 
-- —
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-29-slides.pdf"}
 
 ## Entregas
 
-Projeto final
+Protótipo do projeto

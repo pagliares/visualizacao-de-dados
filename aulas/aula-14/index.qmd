@@ -1,19 +1,20 @@
 ---
-title: "Aula 14 · Arranjo de tabelas"
-subtitle: "Sex 23/04/2027 · 19h · Unidade 4 · Encoding e design"
+title: "Aula 14 · Plotly Express"
+subtitle: "Sex 23/04/2027 · 19h · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
 
-Barras, pontos, heatmap, barras empilhadas, proporções; coordenadas paralelas e layouts radiais; prática em Plotly.
+Gráficos interativos em uma linha: barras, dispersão, linhas; hover e zoom nativos.
 
 ## Leituras
 
-Munzner cap. 7 ([vídeo](https://youtu.be/YLuojf_ov78), [vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke caps. 6, 10–11 e 21.
+Documentação do Plotly Express.
 
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-14-slides.pdf"}
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-14/notebook.ipynb)
 
 ## Entregas
 

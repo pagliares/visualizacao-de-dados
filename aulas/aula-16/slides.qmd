@@ -1,5 +1,5 @@
 ---
-title: "Cor I"
+title: "Arranjo de tabelas II"
 subtitle: "Visualização de Dados · Aula 16"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,29 +14,29 @@ format:
 
 ## Roteiro da aula
 
-- Luminância
-- Saturação e matiz
-- Mapas de cor categóricos
-- Sequenciais e divergentes
+- Proporções
+- Coordenadas paralelas
+- Layouts radiais
+- Prática em Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Luminância
+## Proporções
 
 *Em construção.*
 
-## Saturação e matiz
+## Coordenadas paralelas
 
 *Em construção.*
 
-## Mapas de cor categóricos
+## Layouts radiais
 
 *Em construção.*
 
-## Sequenciais e divergentes
+## Prática em Plotly
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilke cap. 4.
+Munzner cap. 7 ([vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke caps. 10–11.

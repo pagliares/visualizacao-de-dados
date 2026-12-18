@@ -1,0 +1,20 @@
+---
+title: "Aula 31 · Storytelling I: do gráfico à mensagem"
+subtitle: "Sex 25/06/2027 · 19h · Unidade 6 · Storytelling e fechamento"
+---
+
+## Conteúdo
+
+Contexto e público, escolha do visual, eliminação de entulho, foco da atenção; títulos e anotações.
+
+## Leituras
+
+Knaflic caps. 1–4; Wilke cap. 22.
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-31-slides.pdf"}
+
+## Entregas
+
+Entrega do [exercício 3](../../exercicios/exercicio-03.qmd)

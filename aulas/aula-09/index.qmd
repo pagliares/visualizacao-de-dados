@@ -1,15 +1,15 @@
 ---
-title: "Aula 09 · Gráficos com seaborn"
+title: "Aula 09 · Python e pandas"
 subtitle: "Sex 02/04/2027 · 19h · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
 
-Mapear colunas para marcas e canais (x, y, cor, tamanho, facetas); eixos e sistemas de coordenadas.
+DataFrame, leitura de CSV, seleção e filtragem.
 
 ## Leituras
 
-Wilke caps. 2–3; documentação do seaborn.
+Documentação do pandas: 10 minutos para o pandas.
 
 ## Materiais
 

@@ -1,5 +1,5 @@
 ---
-title: "EDA I: distribuições"
+title: "Gráficos com seaborn"
 subtitle: "Visualização de Dados · Aula 10"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,39 +14,39 @@ format:
 
 ## Roteiro da aula
 
-- Estatísticas-resumo
-- Histograma
-- Densidade
-- Boxplot
-- Violino
-- A abordagem de Tukey
+- Mapear colunas para marcas e canais (x
+- Y
+- Cor
+- Tamanho
+- Facetas)
+- Eixos e sistemas de coordenadas
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Estatísticas-resumo
+## Mapear colunas para marcas e canais (x
 
 *Em construção.*
 
-## Histograma
+## Y
 
 *Em construção.*
 
-## Densidade
+## Cor
 
 *Em construção.*
 
-## Boxplot
+## Tamanho
 
 *Em construção.*
 
-## Violino
+## Facetas)
 
 *Em construção.*
 
-## A abordagem de Tukey
+## Eixos e sistemas de coordenadas
 
 *Em construção.*
 
 ## Leituras
 
-Wilke caps. 7–9.
+Wilke caps. 2–3; documentação do seaborn.

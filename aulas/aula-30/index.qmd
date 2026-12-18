@@ -1,11 +1,11 @@
 ---
-title: "Aula 30 · Retrospectiva do semestre"
-subtitle: "Qua 23/06/2027 · 21h · Unidade 6 · Storytelling e fechamento"
+title: "Aula 30 · Oficina do projeto"
+subtitle: "Qua 23/06/2027 · 21h · Projeto final"
 ---
 
 ## Conteúdo
 
-Revisão dos conceitos, avaliação da disciplina pelos alunos.
+Acompanhamento dos grupos e retorno sobre os protótipos.
 
 ## Leituras
 
@@ -13,8 +13,8 @@ Revisão dos conceitos, avaliação da disciplina pelos alunos.
 
 ## Materiais
 
-- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-30-slides.pdf"}
+- —
 
 ## Entregas
 
-—
+Ajustes do projeto a partir do retorno

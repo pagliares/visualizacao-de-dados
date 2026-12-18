@@ -1,15 +1,15 @@
 ---
-title: "Aula 17 · Cor II"
+title: "Aula 17 · Regras de design e integridade gráfica"
 subtitle: "Qua 05/05/2027 · 21h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo
 
-Daltonismo e acessibilidade, cor com propósito, paletas no Plotly e no seaborn.
+Evitar 3D injustificado, olhos acima da memória; lie factor, razão dados-tinta, tinta proporcional, eixos truncados; crítica de gráficos reais.
 
 ## Leituras
 
-Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0)).
+Munzner cap. 6 ([vídeo](https://youtu.be/GTTWM8SzCnw)); Ware cap. 7; Wilke caps. 17 e 26; Knaflic cap. 3; Cairo.
 
 ## Materiais
 
@@ -17,4 +17,4 @@ Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0))
 
 ## Entregas
 
-—
+Entrega do [exercício 1](../../exercicios/exercicio-01.qmd)

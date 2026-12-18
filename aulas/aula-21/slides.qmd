@@ -1,5 +1,5 @@
 ---
-title: "Redes e árvores"
+title: "Campos espaciais"
 subtitle: "Visualização de Dados · Aula 21"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,29 +14,29 @@ format:
 
 ## Roteiro da aula
 
-- Nó-aresta
-- Matriz de adjacência
-- Treemaps e sunburst
-- NetworkX com Plotly
+- Campos escalares e vetoriais
+- Isolinhas e mapas de calor
+- Glifos e linhas de fluxo
+- De onde vêm esses dados: simulações e sensores
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Nó-aresta
+## Campos escalares e vetoriais
 
 *Em construção.*
 
-## Matriz de adjacência
+## Isolinhas e mapas de calor
 
 *Em construção.*
 
-## Treemaps e sunburst
+## Glifos e linhas de fluxo
 
 *Em construção.*
 
-## NetworkX com Plotly
+## De onde vêm esses dados: simulações e sensores
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.
+Munzner cap. 8; Telea (visualização escalar e vetorial).

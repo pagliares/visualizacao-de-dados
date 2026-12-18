@@ -1,15 +1,15 @@
 ---
-title: "Aula 16 · Cor I"
+title: "Aula 16 · Arranjo de tabelas II"
 subtitle: "Sex 30/04/2027 · 19h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo
 
-Luminância, saturação e matiz; mapas de cor categóricos, sequenciais e divergentes.
+Proporções, coordenadas paralelas e layouts radiais; prática em Plotly.
 
 ## Leituras
 
-Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilke cap. 4.
+Munzner cap. 7 ([vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke caps. 10–11.
 
 ## Materiais
 
