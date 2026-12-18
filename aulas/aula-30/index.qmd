@@ -1,6 +1,6 @@
 ---
 title: "Aula 30 · Retrospectiva do semestre"
-subtitle: "Semana 15 · Unidade 5 · Storytelling e fechamento"
+subtitle: "Semana 15 · Unidade 6 · Storytelling e fechamento"
 ---
 
 ## Conteúdo

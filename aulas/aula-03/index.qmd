@@ -1,6 +1,6 @@
 ---
 title: "Aula 03 · Abstração de dados"
-subtitle: "Semana 2 · Unidade 1 · Abstrações"
+subtitle: "Semana 2 · Unidade 2 · Abstrações"
 ---
 
 ## Conteúdo
