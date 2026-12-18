@@ -4,7 +4,7 @@ subtitle: "Visualização de Dados · Aula 15"
 format:
   revealjs:
     slide-number: true
-    footer: "Visualização de Dados · 2027/01"
+    footer: "[← Página da aula](index.html) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
 ---
 
