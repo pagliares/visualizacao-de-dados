@@ -1,6 +1,7 @@
 ---
 title: "Cor II"
 subtitle: "Visualização de Dados · Aula 17"
+author: "Prof. Rodrigo Martins Pagliares"
 format:
   revealjs:
     slide-number: true

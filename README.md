@@ -2,6 +2,8 @@
 
 Repositório da disciplina Visualização de Dados do Bacharelado em Ciência de Dados da UNIFAL-MG, campus Varginha (2027/01).
 
+**Professor:** Rodrigo Martins Pagliares
+
 **Site da disciplina:** <https://pagliares.github.io/visualizacao-de-dados/>
 
 Todo o material (cronograma, slides, notebooks, exercícios e projeto) fica neste repositório e é publicado como site pelo GitHub Pages a cada push na branch `main`.

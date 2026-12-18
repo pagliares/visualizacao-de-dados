@@ -1,6 +1,7 @@
 ---
 title: "Plotly Express"
 subtitle: "Visualização de Dados · Aula 13"
+author: "Prof. Rodrigo Martins Pagliares"
 format:
   revealjs:
     slide-number: true

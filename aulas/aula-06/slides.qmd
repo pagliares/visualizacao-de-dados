@@ -1,6 +1,7 @@
 ---
 title: "Percepção visual"
 subtitle: "Visualização de Dados · Aula 06"
+author: "Prof. Rodrigo Martins Pagliares"
 format:
   revealjs:
     slide-number: true
