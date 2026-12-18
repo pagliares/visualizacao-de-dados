@@ -12,3 +12,20 @@ title: "Avaliação"
 ::: {.callout-note}
 Os critérios detalhados de cada exercício e do projeto estão nas respectivas páginas.
 :::
+
+## Estudo em casa
+
+Para cada semana de aulas (3h20 em sala), reserve no mínimo **3h20 de estudo em casa**. Nas semanas com trabalho avaliado, esse tempo vai inteiro para o trabalho, e cada exercício e cada etapa do projeto foram dimensionados para caber nele. Nas semanas de prova, ele vai para a revisão.
+
+| Semana | Período | Para onde vão as 3h20 |
+|:-:|---|---|
+| 9 | 28/04 a 04/05 | Exercício 1 |
+| 12 | 19/05 a 25/05 | Revisão para a Prova 1 |
+| 13 | 26/05 a 01/06 | Exercício 2 |
+| 14 | 02/06 a 08/06 | Proposta do projeto |
+| 15 | 09/06 a 15/06 | Protótipo do projeto |
+| 16 | 16/06 a 22/06 | Exercício 3 |
+| 17 | 23/06 a 29/06 | Revisão para a Prova 2 |
+| 18 | 30/06 a 06/07 | Versão final do projeto |
+
+Nas outras semanas, o tempo vai para leituras, exercícios de programação e escrita. Veja o plano completo em [Estudo em casa](estudo.qmd).

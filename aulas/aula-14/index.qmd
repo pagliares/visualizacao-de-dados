@@ -19,3 +19,19 @@ Documentação do Plotly Express.
 ## Entregas
 
 —
+
+## Estudo da semana
+
+**Semana 8** · Qua 21/04 a Ter 27/04 · aula 14 (Tiradentes sem aula) · total: **3h20**
+
+Esta semana tem uma aula só. Use a folga para pôr em dia o que ficou para trás antes da semana do exercício 1.
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler a página inicial da documentação do Plotly Express | 30 min |
+| Refazer o notebook da aula 14 | 50 min |
+| Prática: refazer em Plotly Express três gráficos que você fez em seaborn nas semanas 6 e 7 | 1h10 |
+| Pôr em dia: refazer o que ficou pendente das semanas 4 a 7 | 50 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

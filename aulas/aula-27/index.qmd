@@ -18,3 +18,21 @@ Munzner cap. 12 ([vídeo](https://youtu.be/hxBRDRf_rTM)).
 ## Entregas
 
 Lançamento do [exercício 3](../../exercicios/exercicio-03.qmd) (dashboard com visões coordenadas)
+
+## Estudo da semana
+
+**Semana 15** · Qua 09/06 a Ter 15/06 · aulas 26 e 27 · total: **3h20**
+
+Semana de trabalho avaliado: as 3h20 vão para o protótipo do [projeto final](../../projeto/index.qmd), que vence na sexta, 18/06, às 19h.
+
+| Atividade | Tempo |
+|---|:-:|
+| Preparar os dados do grupo (limpeza e agregação) | 1h |
+| Fazer duas visões em Plotly | 1h |
+| Colocar as visões num app Dash, partindo do exemplo da aula 26 | 1h |
+| Testar e listar o que falta | 20 min |
+| **Total** | **3h20** |
+
+O [exercício 3](../../exercicios/exercicio-03.qmd) é lançado nesta sexta, e a semana dele é a 16.
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

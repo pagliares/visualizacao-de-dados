@@ -18,3 +18,21 @@ Conteúdo das aulas 24 a 32.
 ## Entregas
 
 Prova 2
+
+## Estudo da semana
+
+**Semana 18** · Qua 30/06 a Ter 06/07 · aulas 32, 33 e 34 · total: **3h20**
+
+Semana de trabalho avaliado: depois da prova, as 3h20 vão para a versão final do [projeto](../../projeto/index.qmd), apresentada na terça, 06/07, ou na quarta, 07/07.
+
+| Atividade | Tempo |
+|---|:-:|
+| Ajustes a partir do retorno da oficina | 1h10 |
+| Narrativa: título, anotações e ordem de leitura | 1h |
+| README de execução e teste do app do zero | 30 min |
+| Ensaiar a apresentação com o grupo | 40 min |
+| **Total** | **3h20** |
+
+Depois desta semana vêm só as apresentações e a retrospectiva, sem estudo novo em casa.
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

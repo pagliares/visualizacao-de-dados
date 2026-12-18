@@ -1,0 +1,43 @@
+---
+title: "Estudo em casa"
+---
+
+## A regra
+
+Cada semana tem duas aulas de 1h40, ou 3h20 em sala. Fora da sala, reserve **no mínimo o mesmo tempo: 3h20 por semana**. Esse estudo pode ser leitura, exercício de programação, escrita ou desenho à mão. A página da aula de cada semana traz um bloco **Estudo da semana** com as atividades e o tempo estimado de cada uma.
+
+Há duas exceções:
+
+1. **Semanas com trabalho avaliado.** As 3h20 vão inteiras para o trabalho (exercício ou etapa do projeto). Cada trabalho foi dimensionado para caber nesse tempo.
+2. **Semanas de prova.** As 3h20 vão para a revisão.
+
+Os tempos são estimativas para quem está começando. Se uma atividade levar muito mais do que o previsto, anote onde travou e leve a dúvida para a aula. Isso ajuda a ajustar o planejamento.
+
+## Como contar as semanas
+
+A semana de estudo começa na quarta, com a primeira aula, e vai até a terça seguinte. Assim, o estudo de casa acontece depois das aulas e antes da semana seguinte, e as entregas de quarta fecham uma semana. São 18 semanas de estudo, de 3/3 a 6/7, ou 60 h em casa, o mesmo tempo das aulas. As aulas 35 e 36 (7/7 e 9/7) encerram o semestre sem estudo novo.
+
+## As 18 semanas
+
+| Semana | Período | Aulas | Foco das 3h20 | Onde está o bloco |
+|:-:|---|:-:|---|---|
+| 1 | 03/03 a 09/03 | 1–2 | Estudo: o que é visualização (Munzner cap. 1) | [Aula 02](aulas/aula-02/index.qmd#estudo-da-semana) |
+| 2 | 10/03 a 16/03 | 3–4 | Estudo: abstração de dados e de tarefas (Munzner caps. 2 a 4) | [Aula 04](aulas/aula-04/index.qmd#estudo-da-semana) |
+| 3 | 17/03 a 23/03 | 5–6 | Estudo: marcas, canais e percepção (Munzner cap. 5) | [Aula 06](aulas/aula-06/index.qmd#estudo-da-semana) |
+| 4 | 24/03 a 30/03 | 7 | Estudo: prática de Python | [Aula 07](aulas/aula-07/index.qmd#estudo-da-semana) |
+| 5 | 31/03 a 06/04 | 8–9 | Estudo: Python e pandas | [Aula 09](aulas/aula-09/index.qmd#estudo-da-semana) |
+| 6 | 07/04 a 13/04 | 10–11 | Estudo: seaborn e distribuições | [Aula 11](aulas/aula-11/index.qmd#estudo-da-semana) |
+| 7 | 14/04 a 20/04 | 12–13 | Estudo: relações e qualidade dos dados | [Aula 13](aulas/aula-13/index.qmd#estudo-da-semana) |
+| 8 | 21/04 a 27/04 | 14 | Estudo: Plotly Express e pôr em dia | [Aula 14](aulas/aula-14/index.qmd#estudo-da-semana) |
+| 9 | 28/04 a 04/05 | 15–16 | **Trabalho:** [exercício 1](exercicios/exercicio-01.qmd) (entrega 05/05) | [Aula 16](aulas/aula-16/index.qmd#estudo-da-semana) |
+| 10 | 05/05 a 11/05 | 17–18 | Estudo: regras de design e cor (Munzner caps. 6 e 10) | [Aula 18](aulas/aula-18/index.qmd#estudo-da-semana) |
+| 11 | 12/05 a 18/05 | 19–20 | Estudo: cor acessível e mapas (Munzner cap. 8) | [Aula 20](aulas/aula-20/index.qmd#estudo-da-semana) |
+| 12 | 19/05 a 25/05 | 21–22 | **Revisão:** Prova 1 (26/05) | [Aula 22](aulas/aula-22/index.qmd#estudo-da-semana) |
+| 13 | 26/05 a 01/06 | 23 | **Trabalho:** [exercício 2](exercicios/exercicio-02.qmd) (entrega 04/06) | [Aula 23](aulas/aula-23/index.qmd#estudo-da-semana) |
+| 14 | 02/06 a 08/06 | 24–25 | **Trabalho:** proposta do [projeto](projeto/index.qmd) (entrega 09/06) | [Aula 25](aulas/aula-25/index.qmd#estudo-da-semana) |
+| 15 | 09/06 a 15/06 | 26–27 | **Trabalho:** protótipo do projeto (entrega 18/06) | [Aula 27](aulas/aula-27/index.qmd#estudo-da-semana) |
+| 16 | 16/06 a 22/06 | 28–29 | **Trabalho:** [exercício 3](exercicios/exercicio-03.qmd) (entrega 25/06) | [Aula 29](aulas/aula-29/index.qmd#estudo-da-semana) |
+| 17 | 23/06 a 29/06 | 30–31 | **Revisão:** Prova 2 (02/07) | [Aula 31](aulas/aula-31/index.qmd#estudo-da-semana) |
+| 18 | 30/06 a 06/07 | 32–34 | **Trabalho:** versão final do projeto (apresentação 06/07 ou 07/07) | [Aula 33](aulas/aula-33/index.qmd#estudo-da-semana) |
+
+Da semana 12 em diante não há estudo livre, porque os trabalhos e as provas ocupam todo o tempo de casa. Por isso, as semanas 1 a 11 são a base do semestre: quem as cumpre chega aos trabalhos com o ferramental pronto.

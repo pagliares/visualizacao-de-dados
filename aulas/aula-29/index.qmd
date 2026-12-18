@@ -18,3 +18,21 @@ Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcion
 ## Entregas
 
 Protótipo do projeto
+
+## Estudo da semana
+
+**Semana 16** · Qua 16/06 a Ter 22/06 · aulas 28 e 29 · total: **3h20**
+
+Semana de trabalho avaliado: as 3h20 vão para o [exercício 3](../../exercicios/exercicio-03.qmd), que vence na sexta, 25/06, às 19h.
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler e rodar o app modelo | 20 min |
+| Definir duas tarefas do usuário | 15 min |
+| Criar a segunda visão | 45 min |
+| Um filtro ligado às duas visões | 45 min |
+| Ligar as visões: uma seleção numa atualiza a outra | 50 min |
+| Escrever o README curto | 25 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

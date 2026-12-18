@@ -18,3 +18,19 @@ Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.
 ## Entregas
 
 Entrega do [exercício 2](../../exercicios/exercicio-02.qmd)
+
+## Estudo da semana
+
+**Semana 14** · Qua 02/06 a Ter 08/06 · aulas 24 e 25 · total: **3h20**
+
+Semana de trabalho avaliado: as 3h20 vão para a proposta do [projeto final](../../projeto/index.qmd), que vence na quarta, 09/06, às 21h. O tempo é de cada pessoa do grupo.
+
+| Atividade | Tempo |
+|---|:-:|
+| Reunião do grupo: escolher os dados e o público | 1h |
+| Abstração de dados e de tarefas (Munzner caps. 2 a 4) | 50 min |
+| Esboços à mão de três visões | 50 min |
+| Escrever a proposta (uma a duas páginas) | 40 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

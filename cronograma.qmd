@@ -9,6 +9,8 @@ As aulas são às **quartas, das 21h às 22h40**, e às **sextas, das 19h às 20
 
 São 36 aulas de 1h40 (2 horas-aula de 50 min), que somam 60 h, ao longo das 18 semanas letivas de Varginha. Na tabela, o horário indica o início da aula. A aula 34 cai numa terça-feira (6/7), que o calendário define como reposição das aulas de sexta.
 
+Além das aulas, cada semana pede no mínimo 3h20 de estudo em casa. O que fazer em cada semana está na página [Estudo em casa](estudo.qmd).
+
 Clique no tema para abrir a página da aula. Os vídeos indicados são da série gratuita de Tamara Munzner (2021, em inglês), para estudo opcional. Wilke refere-se ao livro *Fundamentals of Data Visualization*, gratuito em [clauswilke.com/dataviz](https://clauswilke.com/dataviz/).
 
 {{< include _cronograma_tabela.md >}}

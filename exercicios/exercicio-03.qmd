@@ -14,13 +14,23 @@ Rascunho do enunciado.
 
 Construir um pequeno app em Dash com duas ou mais visões coordenadas, aplicando as técnicas de interação das aulas 26 a 28. Este exercício prepara o projeto final.
 
+## Tempo previsto
+
+O exercício foi dimensionado para **3h20 de trabalho em casa**, o tempo de estudo da [semana 16](../estudo.qmd) (16/06 a 22/06). Os tempos abaixo são uma referência.
+
+O professor fornece um `app.py` modelo que já carrega um dataset, monta o layout e mostra uma visão. Você pode trocar o dataset pelo do projeto do seu grupo: assim, o que fizer aqui serve também para o projeto.
+
 ## Tarefas
 
-1. Escolha um dataset tabular e defina as tarefas que o usuário deve realizar.
-2. Crie pelo menos duas visões diferentes dos mesmos dados.
-3. Implemente pelo menos um filtro (dropdown, slider ou checklist).
-4. Implemente brushing e linking: uma seleção em uma visão atualiza a outra.
-5. Explique, em um README curto, as escolhas de encoding e de interação.
+| Tarefa | Tempo |
+|---|:-:|
+| 1. Leia o app modelo e rode-o. | 20 min |
+| 2. Defina duas tarefas que o usuário deve realizar. | 15 min |
+| 3. Crie uma segunda visão, diferente da primeira, dos mesmos dados. | 45 min |
+| 4. Implemente um filtro (dropdown, slider ou checklist) que atualize as duas visões. | 45 min |
+| 5. Implemente brushing e linking: uma seleção em uma visão atualiza a outra. | 50 min |
+| 6. Explique, num README de até dez linhas, as escolhas de encoding e de interação. | 25 min |
+| **Total** | **3h20** |
 
 ## Entregável
 

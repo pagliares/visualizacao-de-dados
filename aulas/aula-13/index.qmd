@@ -18,3 +18,19 @@ Wilke cap. 18; Munzner cap. 13 (introdução).
 ## Entregas
 
 Lançamento do [exercício 1](../../exercicios/exercicio-01.qmd) (EDA de um dataset real)
+
+## Estudo da semana
+
+**Semana 7** · Qua 14/04 a Ter 20/04 · aulas 12 e 13 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler Wilke caps. 12 a 14 | 50 min |
+| Ler Wilke cap. 18 | 20 min |
+| Ler a introdução do Munzner cap. 13 (§13.1 e 13.2) | 20 min |
+| Prática: um gráfico de dispersão, o cálculo de uma correlação e um `groupby` com agregação no dataset das semanas anteriores | 1h |
+| Escrita: descrever uma relação que você encontrou e um viés que poderia enganar quem lê o gráfico | 30 min |
+| Ler o enunciado do [exercício 1](../../exercicios/exercicio-01.qmd) e anotar as dúvidas | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

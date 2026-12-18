@@ -20,10 +20,23 @@ Em grupo, escolher um conjunto de dados real, definir um público e um conjunto 
 |---|:-:|:-:|---|
 | Lançamento | 24 | Qua 02/06 · 21h | Formação dos grupos |
 | Proposta | 26 | Qua 09/06 · 21h | Dados escolhidos, público, abstração de dados e de tarefas, esboços |
-| Protótipo | 29 | Sex 18/06 · 19h | Versão funcional com as visões principais |
+| Protótipo | 29 | Sex 18/06 · 19h | App Dash com duas visões funcionando, ainda sem coordenação entre elas |
 | Oficina | 30 | Qua 23/06 · 21h | Acompanhamento dos grupos e retorno sobre o protótipo |
 | Apresentação | 34 | Ter 06/07 · 19h | Dashboard final, apresentação e crítica coletiva (primeira metade dos grupos) |
 | Apresentação | 35 | Qua 07/07 · 21h | Dashboard final, apresentação e crítica coletiva (segunda metade dos grupos) |
+
+## Tempo previsto
+
+O projeto ocupa três semanas de estudo em casa, com **3h20 por pessoa** em cada uma (ver [Estudo em casa](../estudo.qmd)). Num grupo de três ou quatro pessoas, isso dá de 30 a 40 horas de trabalho, além das aulas de oficina e de apresentação.
+
+| Semana | Período | Etapa | O que cabe nas 3h20 de cada pessoa |
+|:-:|---|---|---|
+| 14 | 02/06 a 08/06 | Proposta | Reunião para escolher os dados e o público (1h), abstração de dados e de tarefas (50 min), esboços à mão de três visões (50 min), texto da proposta, de uma a duas páginas (40 min) |
+| 15 | 09/06 a 15/06 | Protótipo | Preparação dos dados (1h), duas visões em Plotly (1h), as duas visões num app Dash, ainda sem coordenação (1h), teste e lista de pendências (20 min) |
+| 18 | 30/06 a 06/07 | Versão final | Ajustes pedidos na oficina (1h10), narrativa com título, anotações e ordem de leitura (1h), README e teste do app do zero (30 min), ensaio da apresentação (40 min) |
+
+Nas semanas 16 e 17, o tempo de casa vai para o exercício 3 e para a revisão da Prova 2. O exercício 3 pode usar os dados do projeto, e o que for feito nele (filtro e visões coordenadas) entra na versão final.
+
 ## Requisitos mínimos
 
 - Abstração de dados e de tarefas documentada (Munzner caps. 2 a 4).
