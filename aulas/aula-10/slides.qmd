@@ -1,7 +1,9 @@
 ---
 title: "EDA I: distribuições"
 subtitle: "Visualização de Dados · Aula 10"
-author: "Prof. Rodrigo Martins Pagliares"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
 format:
   revealjs:
     slide-number: true

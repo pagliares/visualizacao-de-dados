@@ -1,7 +1,9 @@
 ---
 title: "Percepção visual"
 subtitle: "Visualização de Dados · Aula 06"
-author: "Prof. Rodrigo Martins Pagliares"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
 format:
   revealjs:
     slide-number: true
