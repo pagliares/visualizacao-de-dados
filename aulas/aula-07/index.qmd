@@ -5,7 +5,7 @@ subtitle: "Semana 4 · Unidade 3 · Ferramental e EDA"
 
 ## Conteúdo
 
-Jupyter, tipos e estruturas do Python para quem vem de Java; DataFrame, leitura de CSV, seleção e filtragem.
+Jupyter e Colab; primeiros passos em Python (variáveis, tipos, listas, dicionários, funções); DataFrame, leitura de CSV, seleção e filtragem.
 
 ## Leituras
 

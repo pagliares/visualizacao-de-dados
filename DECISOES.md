@@ -80,3 +80,10 @@ No curso de data storytelling, a preferência é pela versão em inglês, porque
 | 4. Encoding e design | 13–18, 21 | Visual encoding e design |
 | 5. Interação | 22–25 | Técnicas de interação |
 | 6. Storytelling e fechamento | 26–30 | Narrativas (data storytelling) |
+
+## 2026-12-18 · Público-alvo
+
+**Decidido.** A disciplina é para alunos do **primeiro período** do bacharelado em Ciência de Dados. O material não supõe experiência prévia com programação.
+
+- Nenhum material compara Python com outra linguagem (por exemplo, Java).
+- A aula 7 apresenta Python do zero: variáveis, tipos, listas, dicionários e funções, antes do pandas.
