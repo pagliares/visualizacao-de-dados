@@ -131,3 +131,10 @@ Pendente: perguntar à professora de Fundamentos em que semana o Python começa,
 - Provas: Prova 1 em 12/5 (aula 19) e Prova 2 em 16/6 (aula 28). Apresentação dos projetos em 18/6 (aula 29).
 
 Pendente: confirmar com a coordenação se encerrar as aulas em 23/6 atende à carga horária, dado que o semestre de Varginha vai até 10/7.
+
+## 2026-12-18 · Estilo: itens numerados sem marcador
+
+**Decidido.** Em slides, páginas e documentos da disciplina, um item que já traz número próprio (por exemplo, "1.1 O panorama geral" ou "Seção 2.3") não leva marcador de lista. Lista numerada e lista com marcadores não se misturam no mesmo item.
+
+- Para listar itens que já têm número, use linhas simples. No Quarto, use um bloco de linhas: cada linha começa com `| `.
+- Se os itens não têm número próprio, escolha só uma forma: lista numerada (`1.`) ou lista com marcadores (`-`).

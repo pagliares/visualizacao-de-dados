@@ -26,23 +26,23 @@ format:
 
 :::: {.columns}
 ::: {.column width="50%"}
-- 1.1 O panorama geral
-- 1.2 Por que um humano no laço?
-- 1.3 Por que um computador no laço?
-- 1.4 Por que uma representação externa?
-- 1.5 Por que depender da visão?
-- 1.6 Por que mostrar os dados em detalhe?
-- 1.7 Por que usar interatividade?
-- 1.8 Por que o espaço de idiomas é enorme?
+| 1.1 O panorama geral
+| 1.2 Por que um humano no laço?
+| 1.3 Por que um computador no laço?
+| 1.4 Por que uma representação externa?
+| 1.5 Por que depender da visão?
+| 1.6 Por que mostrar os dados em detalhe?
+| 1.7 Por que usar interatividade?
+| 1.8 Por que o espaço de idiomas é enorme?
 :::
 ::: {.column width="50%"}
-- 1.9 Por que focar em tarefas?
-- 1.10 Por que focar em eficácia?
-- 1.11 Por que a maioria dos projetos é ineficaz?
-- 1.12 Por que a validação é difícil?
-- 1.13 Por que há limitações de recursos?
-- 1.14 Por que analisar?
-- 1.15 Leituras complementares
+| 1.9 Por que focar em tarefas?
+| 1.10 Por que focar em eficácia?
+| 1.11 Por que a maioria dos projetos é ineficaz?
+| 1.12 Por que a validação é difícil?
+| 1.13 Por que há limitações de recursos?
+| 1.14 Por que analisar?
+| 1.15 Leituras complementares
 :::
 ::::
 
