@@ -26,29 +26,37 @@ format:
 
 :::: {.columns}
 ::: {.column width="50%"}
-| 1.1 O panorama geral
-| 1.2 Por que um humano no laço?
-| 1.3 Por que um computador no laço?
-| 1.4 Por que uma representação externa?
-| 1.5 Por que depender da visão?
-| 1.6 Por que mostrar os dados em detalhe?
-| 1.7 Por que usar interatividade?
-| 1.8 Por que o espaço de idiomas é enorme?
+| O panorama geral [§1.1]{.secao-inline}
+| Por que um humano no laço? [§1.2]{.secao-inline}
+| Por que um computador no laço? [§1.3]{.secao-inline}
+| Por que uma representação externa? [§1.4]{.secao-inline}
+| Por que depender da visão? [§1.5]{.secao-inline}
+| Por que mostrar os dados em detalhe? [§1.6]{.secao-inline}
+| Por que usar interatividade? [§1.7]{.secao-inline}
+| Por que o espaço de idiomas é enorme? [§1.8]{.secao-inline}
 :::
 ::: {.column width="50%"}
-| 1.9 Por que focar em tarefas?
-| 1.10 Por que focar em eficácia?
-| 1.11 Por que a maioria dos projetos é ineficaz?
-| 1.12 Por que a validação é difícil?
-| 1.13 Por que há limitações de recursos?
-| 1.14 Por que analisar?
-| 1.15 Leituras complementares
+| Por que focar em tarefas? [§1.9]{.secao-inline}
+| Por que focar em eficácia? [§1.10]{.secao-inline}
+| Por que a maioria dos projetos é ineficaz? [§1.11]{.secao-inline}
+| Por que a validação é difícil? [§1.12]{.secao-inline}
+| Por que há limitações de recursos? [§1.13]{.secao-inline}
+| Por que analisar? [§1.14]{.secao-inline}
+| Leituras complementares [§1.15]{.secao-inline}
 :::
 ::::
 
-# 1.1 O panorama geral
+# O panorama geral
 
-## 1.1 A definição de visualização
+::: {.secao-livro}
+Munzner §1.1
+:::
+
+## A definição de visualização
+
+::: {.secao-livro}
+Munzner §1.1
+:::
 
 > "Sistemas de visualização baseados em computador fornecem representações visuais de conjuntos de dados projetadas para ajudar pessoas a realizar tarefas de forma mais eficaz."
 >
@@ -65,7 +73,11 @@ Cada parte da frase abre uma pergunta que o capítulo discute:
 | tarefas | Por que focar em tarefas? (1.9) |
 | de forma mais eficaz | Por que focar em eficácia? (1.10) |
 
-## 1.1 A definição estendida
+## A definição estendida
+
+::: {.secao-livro}
+Munzner §1.1
+:::
 
 Logo depois da definição curta, a autora acrescenta cinco ideias, que organizam o restante do capítulo:
 
@@ -75,9 +87,17 @@ Logo depois da definição curta, a autora acrescenta cinco ideias, que organiza
 4. Há três tipos de **limitação de recursos**: dos computadores, das pessoas e das telas.
 5. O uso pode ser **analisado** com três perguntas: por que o usuário precisa, que dados são mostrados e como o idioma é construído.
 
-# 1.2 Por que um humano no laço?
+# Por que um humano no laço?
 
-## 1.2 Quando a visualização faz sentido
+::: {.secao-livro}
+Munzner §1.2
+:::
+
+## Quando a visualização faz sentido
+
+::: {.secao-livro}
+Munzner §1.2
+:::
 
 - Se a pergunta está **bem definida**, métodos puramente computacionais (estatística, aprendizado de máquina) podem resolver.
 - Se uma solução **totalmente automática** é aceitável, não há razão para criar uma ferramenta visual. Exemplo do livro: robôs de negociação de alta frequência na bolsa, que decidem milhões de operações sem consultar ninguém.
@@ -89,7 +109,11 @@ Logo depois da definição curta, a autora acrescenta cinco ideias, que organiza
 Visualização é indicada quando o objetivo é **ampliar** a capacidade humana, e não eliminar o humano do processo.
 :::
 
-## 1.2 Usos transitórios e de longo prazo
+## Usos transitórios e de longo prazo
+
+::: {.secao-livro}
+Munzner §1.2
+:::
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -107,9 +131,17 @@ Visualização é indicada quando o objetivo é **ampliar** a capacidade humana,
 :::
 ::::
 
-# 1.3 Por que um computador no laço?
+# Por que um computador no laço?
 
-## 1.3 O limite do desenho à mão
+::: {.secao-livro}
+Munzner §1.3
+:::
+
+## O limite do desenho à mão
+
+::: {.secao-livro}
+Munzner §1.3
+:::
 
 - Dá para desenhar dados à mão ou arrumando cada item numa ferramenta de desenho. Mas a **paciência humana** limita isso a conjuntos pequenos e estáticos.
 - Conjuntos reais vão de milhares a milhões de itens, e muitos **mudam com o tempo**.
@@ -121,9 +153,17 @@ Visualização é indicada quando o objetivo é **ampliar** a capacidade humana,
 A ferramenta Cerebral desenha redes de interação entre genes no estilo dos livros de biologia, em camadas que correspondem a regiões da célula. Uma rede com 57 nós até poderia ser feita à mão. Uma com 760 nós, não, e o layout automático ainda permite interação.
 :::
 
-# 1.4 Por que uma representação externa?
+# Por que uma representação externa?
 
-## 1.4 Trocar memória e raciocínio por percepção
+::: {.secao-livro}
+Munzner §1.4
+:::
+
+## Trocar memória e raciocínio por percepção
+
+::: {.secao-livro}
+Munzner §1.4
+:::
 
 - Representações externas ajudam a superar os limites da nossa **memória** e do **raciocínio interno**. Também são chamadas de **memória externa**.
 - Podem ser objetos físicos (um ábaco, um cordão com nós). O livro trata das que aparecem numa tela bidimensional.
@@ -134,9 +174,17 @@ A ferramenta Cerebral desenha redes de interação entre genes no estilo dos liv
 
 *Base da discussão: Larkin e Simon (1987), "Why a diagram is (sometimes) worth ten thousand words".*
 
-# 1.5 Por que depender da visão?
+# Por que depender da visão?
 
-## 1.5 A visão é um canal de alta largura de banda
+::: {.secao-livro}
+Munzner §1.5
+:::
+
+## A visão é um canal de alta largura de banda
+
+::: {.secao-livro}
+Munzner §1.5
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -154,7 +202,11 @@ A ferramenta Cerebral desenha redes de interação entre genes no estilo dos liv
 :::
 ::::
 
-## 1.5 E os outros sentidos?
+## E os outros sentidos?
+
+::: {.secao-livro}
+Munzner §1.5
+:::
 
 | Sentido | Por que não serve tão bem |
 |---|---|
@@ -164,9 +216,17 @@ A ferramenta Cerebral desenha redes de interação entre genes no estilo dos liv
 
 O capítulo 5 aprofunda as implicações da percepção visual para o projeto.
 
-# 1.6 Por que mostrar os dados em detalhe?
+# Por que mostrar os dados em detalhe?
 
-## 1.6 Resumos perdem informação
+::: {.secao-livro}
+Munzner §1.6
+:::
+
+## Resumos perdem informação
+
+::: {.secao-livro}
+Munzner §1.6
+:::
 
 Ver a estrutura dos dados em detalhe é melhor do que ver só um resumo em duas situações:
 
@@ -175,7 +235,11 @@ Ver a estrutura dos dados em detalhe é melhor do que ver só um resumo em duas 
 
 A estatística descritiva é poderosa, mas todo resumo **descarta informação**. O exemplo clássico é o quarteto de Anscombe (1973).
 
-## 1.6 O quarteto de Anscombe
+## O quarteto de Anscombe
+
+::: {.secao-livro}
+Munzner §1.6
+:::
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -197,7 +261,11 @@ Fig. 1.3 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pres
 :::
 ::::
 
-## 1.6 Na prática, com Python
+## Na prática, com Python
+
+::: {.secao-livro}
+Munzner §1.6
+:::
 
 ```python
 import seaborn as sns
@@ -217,9 +285,17 @@ sns.lmplot(data=df, x="x", y="y", col="dataset", col_wrap=2, ci=None)
 A Fig. 1.3 mostra variância 10,0 para x e 3,75 para y (divisor *n*). O pandas usa divisor *n − 1* por padrão e mostra 11,0 e cerca de 4,12. As duas formas estão certas. O que importa é que os valores são iguais nos quatro conjuntos.
 :::
 
-# 1.7 Por que usar interatividade?
+# Por que usar interatividade?
 
-## 1.7 Interação para lidar com a complexidade
+::: {.secao-livro}
+Munzner §1.7
+:::
+
+## Interação para lidar com a complexidade
+
+::: {.secao-livro}
+Munzner §1.7
+:::
 
 - Com dados grandes, os limites das **pessoas** e das **telas** impedem mostrar tudo de uma vez. A saída é deixar que ações do usuário mudem a vista.
 - Uma vista estática mostra **um aspecto** dos dados. Uma vista que muda responde a **muitas perguntas**.
@@ -230,9 +306,17 @@ A Fig. 1.3 mostra variância 10,0 para x e 3,75 para y (divisor *n*). O pandas u
 
 *Na disciplina: técnicas de interação com Plotly e Dash.*
 
-# 1.8 Por que o espaço de idiomas é enorme?
+# Por que o espaço de idiomas é enorme?
 
-## 1.8 Idiomas visuais
+::: {.secao-livro}
+Munzner §1.8
+:::
+
+## Idiomas visuais
+
+::: {.secao-livro}
+Munzner §1.8
+:::
 
 > Um idioma visual é "uma abordagem distinta para criar e manipular representações visuais".
 >
@@ -243,9 +327,17 @@ A Fig. 1.3 mostra variância 10,0 para x e 3,75 para y (divisor *n*). O pandas u
 - Idiomas complexos combinam codificação e interação. Exemplo do livro (Fig. 1.4): o Grouse, que abre aos poucos uma rede hierárquica de atores conforme o usuário navega.
 - O livro propõe pensar esse espaço de forma **sistemática**, por escolhas de projeto: como codificar com posição espacial, como **facetar** em várias vistas e como **reduzir** os dados com filtro e agregação.
 
-# 1.9 Por que focar em tarefas?
+# Por que focar em tarefas?
 
-## 1.9 Mesmos dados, tarefas diferentes
+::: {.secao-livro}
+Munzner §1.9
+:::
+
+## Mesmos dados, tarefas diferentes
+
+::: {.secao-livro}
+Munzner §1.9
+:::
 
 - Uma ferramenta boa para uma tarefa pode ser ruim para outra, **com exatamente os mesmos dados**.
 - A tarefa do usuário é uma restrição tão importante quanto o tipo de dado.
@@ -255,9 +347,17 @@ A Fig. 1.3 mostra variância 10,0 para x e 3,75 para y (divisor *n*). O pandas u
 
 *O capítulo 3 detalha a abstração de tarefas.*
 
-# 1.10 Por que focar em eficácia?
+# Por que focar em eficácia?
 
-## 1.10 Correção, precisão e verdade
+::: {.secao-livro}
+Munzner §1.10
+:::
+
+## Correção, precisão e verdade
+
+::: {.secao-livro}
+Munzner §1.10
+:::
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -275,9 +375,17 @@ Toda representação de dados é uma **abstração**: alguém escolheu o que enf
 :::
 ::::
 
-# 1.11 Por que a maioria dos projetos é ineficaz?
+# Por que a maioria dos projetos é ineficaz?
 
-## 1.11 Quase todas as opções são ruins
+::: {.secao-livro}
+Munzner §1.11
+:::
+
+## Quase todas as opções são ruins
+
+::: {.secao-livro}
+Munzner §1.11
+:::
 
 - A maior parte das possibilidades é ineficaz para um contexto de uso específico, por dois motivos:
   - não combina com a **percepção e a cognição** humanas; ou
@@ -286,7 +394,11 @@ Toda representação de dados é uma **abstração**: alguém escolheu o que enf
 - A meta realista não é **otimizar** (achar a melhor de todas), e sim **satisfazer**: achar uma das muitas soluções boas em vez de uma das muitíssimas ruins.
 - Projetar é cheio de **compromissos**: o que é bom por um critério costuma ser ruim por outro.
 
-## 1.11 Design como busca
+## Design como busca
+
+::: {.secao-livro}
+Munzner §1.11
+:::
 
 :::: {.columns}
 ::: {.column width="58%"}
@@ -311,9 +423,17 @@ Com espaços pequenos, aumenta a chance de perder a boa solução. Gere **vária
 :::
 ::::
 
-# 1.12 Por que a validação é difícil?
+# Por que a validação é difícil?
 
-## 1.12 Muitas perguntas possíveis
+::: {.secao-livro}
+Munzner §1.12
+:::
+
+## Muitas perguntas possíveis
+
+::: {.secao-livro}
+Munzner §1.12
+:::
 
 Como saber se uma visualização funciona? A dificuldade vem da quantidade de perguntas legítimas:
 
@@ -332,9 +452,17 @@ Como saber se uma visualização funciona? A dificuldade vem da quantidade de pe
 
 *O capítulo 4 apresenta um arcabouço que diz quais métodos de validação usar em cada caso.*
 
-# 1.13 Por que há limitações de recursos?
+# Por que há limitações de recursos?
 
-## 1.13 Três tipos de limitação
+::: {.secao-livro}
+Munzner §1.13
+:::
+
+## Três tipos de limitação
+
+::: {.secao-livro}
+Munzner §1.13
+:::
 
 :::: {.columns}
 ::: {.column width="33%"}
@@ -359,7 +487,11 @@ Como saber se uma visualização funciona? A dificuldade vem da quantidade de pe
 :::
 ::::
 
-## 1.13 Densidade de informação
+## Densidade de informação
+
+::: {.secao-livro}
+Munzner §1.13
+:::
 
 > A densidade de informação de uma imagem é "uma medida da quantidade de informação codificada em relação à quantidade de espaço não utilizado".
 >
@@ -369,16 +501,28 @@ Como saber se uma visualização funciona? A dificuldade vem da quantidade de pe
 - No livro, a Fig. 1.6 mostra a mesma árvore em três layouts: um esparso, que codifica a profundidade pela posição vertical; um compacto, que perde essa leitura; e um que consegue as duas coisas.
 - O compromisso: mostrar muito de uma vez reduz a navegação, mas mostrar demais gera **poluição visual**. O projeto busca o equilíbrio entre os dois extremos.
 
-# 1.14 Por que analisar?
+# Por que analisar?
 
-## 1.14 Analisar o existente para projetar o novo
+::: {.secao-livro}
+Munzner §1.14
+:::
+
+## Analisar o existente para projetar o novo
+
+::: {.secao-livro}
+Munzner §1.14
+:::
 
 - Premissa do livro: **analisar sistemas existentes** é um bom degrau para projetar novos.
 - Já existem muitos idiomas e ferramentas, e as combinações de dados, tarefas e idiomas são tantas que dificilmente um artigo terá exatamente o que você precisa.
 - O livro oferece um **arcabouço de análise** que estrutura esse espaço enorme.
 - Ele é um andaime para pensar as escolhas com método, e não uma camisa de força: há outras formas válidas de pensar o problema.
 
-## 1.14 O quê, por quê e como
+## O quê, por quê e como
+
+::: {.secao-livro}
+Munzner §1.14
+:::
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -399,7 +543,11 @@ Figs. 1.7 e 1.8 de T. Munzner, *Visualization Analysis and Design* (A K Peters/C
 :::
 ::::
 
-## 1.14 Instâncias encadeadas: meios e fins
+## Instâncias encadeadas: meios e fins
+
+::: {.secao-livro}
+Munzner §1.14
+:::
 
 - Ferramentas simples cabem numa única instância. Usos complexos viram uma **sequência encadeada**, em que a saída de uma instância é a entrada da seguinte (Fig. 1.8).
 - Toda instância recebe dados como entrada. Algumas também **produzem dados** como saída.
@@ -411,9 +559,17 @@ Figs. 1.7 e 1.8 de T. Munzner, *Visualization Analysis and Design* (A K Peters/C
 - **Meio para outro fim:** ordenar é só um passo para encontrar outliers que fogem da tendência.
 :::
 
-# 1.15 Leituras complementares
+# Leituras complementares
 
-## 1.15 Para ir além
+::: {.secao-livro}
+Munzner §1.15
+:::
+
+## Para ir além
+
+::: {.secao-livro}
+Munzner §1.15
+:::
 
 ::: {style="font-size: 0.8em;"}
 | Tema | Leituras indicadas no capítulo |

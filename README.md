@@ -76,6 +76,16 @@ Um item que já tem número próprio, como "1.1 O panorama geral", não leva mar
 | 1.2 Por que um humano no laço?
 ```
 
+Para indicar a seção do livro correspondente a um slide sem pôr o número no título, coloque logo abaixo do título:
+
+```markdown
+::: {.secao-livro}
+Munzner §1.1
+:::
+```
+
+Nos slides de conteúdo, a indicação aparece pequena e cinza no canto superior direito. Nos slides de abertura de seção (título com `#`), ela aparece logo abaixo do título. Dentro do texto, use `[§1.1]{.secao-inline}`.
+
 Nos outros casos, use lista numerada (`1.`) ou lista com marcadores (`-`), sem misturar as duas no mesmo item. A regra está registrada em [DECISOES.md](DECISOES.md).
 
 ### Slides em PDF
