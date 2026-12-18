@@ -15,8 +15,8 @@ Definição e importância da visualização. Abstração dos tipos de dados, ma
 | | |
 |---|---|
 | Professor | Rodrigo Martins Pagliares, Instituto de Ciências Sociais Aplicadas (ICSA) |
-| Carga horária | 60 h (36 aulas, duas por semana, 18 semanas) |
-| Horário | Quartas às 21h e sextas às 19h · Laboratório do Bloco B |
+| Carga horária | 60 h (36 aulas de 1h40, ou 2 horas-aula de 50 min, duas por semana, 18 semanas) |
+| Horário | Quartas das 21h às 22h40 e sextas das 19h às 20h40 · Laboratório do Bloco B |
 | Semestre | 2027/01 (aulas de 3 de março a 9 de julho de 2027) |
 | Linguagem | Python: pandas, seaborn, Plotly e Dash |
 | Avaliação | Duas provas, três exercícios práticos e um projeto final em grupo ([detalhes](avaliacao.qmd)) |
