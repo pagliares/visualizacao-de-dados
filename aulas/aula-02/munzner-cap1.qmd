@@ -16,11 +16,22 @@ format:
 
 ## Sobre estes slides
 
+:::: {.columns}
+::: {.column width="72%"}
 - Roteiro de estudo do **capítulo 1** de *Visualization Analysis and Design*, de Tamara Munzner (CRC Press, 2015), nosso livro-texto.
-- Seguem a **ordem das seções** do capítulo (1.1 a 1.15). O número da seção aparece em cada título.
+- Seguem a **ordem das seções** do capítulo (1.1 a 1.15). A seção correspondente aparece discretamente no canto de cada slide.
 - O texto é um resumo com palavras próprias. As definições centrais aparecem como citações curtas, traduzidas, com a página.
 - As figuras 1.3, 1.7 e 1.8 são do livro, sob licença CC BY 4.0 (créditos no fim).
 - Leia o capítulo antes ou depois da aula. Este material não o substitui.
+:::
+::: {.column width="28%"}
+[![](https://www.cs.ubc.ca/~tmm/vadbook/vadcover.med.png){.capa-livro fig-alt="Capa do livro Visualization Analysis and Design, de Tamara Munzner"}](https://www.routledge.com/Visualization-Analysis-and-Design/Munzner/p/book/9781466508910)
+
+::: {.credito-capa}
+Capa: © CRC Press / Taylor & Francis. Imagem exibida a partir da [página do livro](https://www.cs.ubc.ca/~tmm/vadbook/).
+:::
+:::
+::::
 
 ## Roteiro
 
@@ -590,7 +601,16 @@ Munzner §1.15
 
 ## Referência e créditos
 
+:::: {.columns}
+::: {.column width="78%"}
+
 - MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Capítulo 1: What's Vis, and Why Do It?
 - Figuras 1.3, 1.7 e 1.8: Tamara Munzner, *Visualization Analysis and Design*, A K Peters Visualization Series, CRC Press. Ilustrações de Eamonn Maguire. Licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Reproduzidas sem alterações, convertidas de PDF para SVG. Fonte: [cs.ubc.ca/~tmm/vadbook](https://www.cs.ubc.ca/~tmm/vadbook/).
 - Os esquemas do efeito de destaque (1.5) e da busca no espaço de projeto (1.11) foram feitos para esta disciplina.
 - O texto destes slides é um resumo próprio do capítulo. As citações curtas foram traduzidas livremente e indicam a página do original.
+- Capa do livro: © CRC Press / Taylor & Francis, usada apenas para identificar a obra. A imagem não fica no repositório: é carregada da [página do livro mantida pela autora](https://www.cs.ubc.ca/~tmm/vadbook/). Livro na [editora](https://www.routledge.com/Visualization-Analysis-and-Design/Munzner/p/book/9781466508910).
+:::
+::: {.column width="22%"}
+[![](https://www.cs.ubc.ca/~tmm/vadbook/vadcover.med.png){.capa-livro fig-alt="Capa do livro Visualization Analysis and Design, de Tamara Munzner"}](https://www.routledge.com/Visualization-Analysis-and-Design/Munzner/p/book/9781466508910)
+:::
+::::

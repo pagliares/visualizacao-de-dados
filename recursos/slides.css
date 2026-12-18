@@ -23,3 +23,7 @@
 .reveal .slides section.level1 .secao-livro p { font-size: 26px; }
 /* Mesma indicação dentro do texto, como no roteiro: [§1.1]{.secao-inline} */
 .reveal .secao-inline { color: #8a8f98; font-size: 0.7em; }
+
+/* Capa de livro-texto em miniatura (imagem carregada da página oficial, não guardada no repositório). */
+.reveal img.capa-livro { max-height: 320px; width: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.18); border-radius: 2px; }
+.reveal .credito-capa p { font-size: 14px !important; color: #8a8f98; margin-top: 0.6em; line-height: 1.3; }
