@@ -27,9 +27,9 @@ Definição e importância da visualização. Abstração dos tipos de dados, ma
 
 ## Organização
 
-A disciplina se divide em seis blocos:
+A disciplina se divide em seis unidades:
 
-| Bloco | Aulas | Tópico da ementa |
+| Unidade | Aulas | Tópico da ementa |
 |---|:-:|---|
 | 0. Abertura | 1–2 | Definição e importância da visualização |
 | 1. Abstrações | 3–6 | Abstração de dados, marcas visuais e tarefas |

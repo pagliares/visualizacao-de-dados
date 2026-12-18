@@ -39,7 +39,7 @@ D3 aparece só como demonstração (aula 25), e o livro de Murray vira leitura o
 
 **Decidido.** Além da ementa, entram como complemento:
 
-- Knaflic (*Storytelling com dados*), no bloco de storytelling;
+- Knaflic (*Storytelling com dados*), na unidade de storytelling;
 - Ware (*Information visualization: perception for design*), em percepção e cor;
 - Wilke (*Fundamentals of Data Visualization*), gratuito em <https://clauswilke.com/dataviz/>, como referência prática de tipos de gráfico.
 
@@ -63,3 +63,7 @@ No curso de data storytelling, a preferência é pela versão em inglês, porque
 - O site é feito em Quarto e publicado pelo GitHub Pages a cada push na `main`.
 - Os slides são escritos em Quarto (reveal.js), versionáveis como o resto do material.
 - Cada notebook tem um botão "Abrir no Colab", para os alunos rodarem sem instalar nada.
+
+## 2026-12-18 · Terminologia: unidades em vez de blocos
+
+**Decidido.** As partes da disciplina passam a se chamar **unidades** (por exemplo, "a disciplina se divide em seis unidades"), e não mais blocos. A numeração (Unidade 0 a Unidade 5) e os nomes de cada uma continuam os mesmos.

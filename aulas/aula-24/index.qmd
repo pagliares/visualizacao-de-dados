@@ -1,6 +1,6 @@
 ---
 title: "Aula 24 · Redução de dados"
-subtitle: "Semana 12 · Bloco 4 · Interação"
+subtitle: "Semana 12 · Unidade 4 · Interação"
 ---
 
 ## Conteúdo

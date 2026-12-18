@@ -1,6 +1,6 @@
 ---
 title: "Aula 12 · Plotly Express"
-subtitle: "Semana 6 · Bloco 2 · Ferramental e EDA"
+subtitle: "Semana 6 · Unidade 2 · Ferramental e EDA"
 ---
 
 ## Conteúdo
