@@ -1,5 +1,5 @@
 ---
-title: "Arranjo de tabelas I"
+title: "Plotly Express"
 subtitle: "Visualização de Dados · Aula 13"
 format:
   revealjs:
@@ -11,21 +11,14 @@ format:
 
 ## Roteiro da aula
 
-- Barras
-- Pontos
+- Gráficos interativos em uma linha: barras
 - Dispersão
-- Heatmap
-- Barras empilhadas
-- Proporções
-- Prática em Plotly
+- Linhas
+- Hover e zoom nativos
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Barras
-
-*Em construção.*
-
-## Pontos
+## Gráficos interativos em uma linha: barras
 
 *Em construção.*
 
@@ -33,22 +26,14 @@ format:
 
 *Em construção.*
 
-## Heatmap
+## Linhas
 
 *Em construção.*
 
-## Barras empilhadas
-
-*Em construção.*
-
-## Proporções
-
-*Em construção.*
-
-## Prática em Plotly
+## Hover e zoom nativos
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 7 ([vídeo](https://youtu.be/YLuojf_ov78)); Wilke caps. 6, 10–11.
+Documentação do Plotly Express.

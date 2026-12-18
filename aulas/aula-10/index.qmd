@@ -1,15 +1,15 @@
 ---
-title: "Aula 10 · EDA II: relações"
+title: "Aula 10 · EDA I: distribuições"
 subtitle: "Semana 5 · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
 
-Dispersão, correlação, matriz de dispersão, séries temporais; paradoxo de Simpson.
+Estatísticas-resumo, histograma, densidade, boxplot, violino, a abordagem de Tukey.
 
 ## Leituras
 
-Wilke caps. 12–14.
+Wilke caps. 7–9.
 
 ## Materiais
 

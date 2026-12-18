@@ -1,15 +1,15 @@
 ---
-title: "Aula 07 · Python e pandas"
+title: "Aula 07 · Primeiros passos em Python"
 subtitle: "Semana 4 · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
 
-Jupyter e Colab; primeiros passos em Python (variáveis, tipos, listas, dicionários, funções); DataFrame, leitura de CSV, seleção e filtragem.
+Jupyter e Colab; variáveis, tipos, listas, dicionários e funções; importar bibliotecas.
 
 ## Leituras
 
-Documentação do pandas.
+Tutorial oficial do Python (em português), seções 3 a 5.
 
 ## Materiais
 

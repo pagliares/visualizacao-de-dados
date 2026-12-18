@@ -1,5 +1,5 @@
 ---
-title: "Python e pandas"
+title: "Primeiros passos em Python"
 subtitle: "Visualização de Dados · Aula 07"
 format:
   revealjs:
@@ -8,7 +8,6 @@ format:
     footer: "[← Página da aula](index.html) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
     code-line-numbers: false
-    smaller: false
     scrollable: true
 ---
 
@@ -17,13 +16,11 @@ format:
 1. Por que programar para analisar dados
 2. Jupyter e Google Colab
 3. Primeiros passos em Python
-4. O DataFrame do pandas
-5. Leitura de CSV
-6. Seleção e filtragem
-7. Mão na massa: notebook da aula
+4. Bibliotecas
+5. Mão na massa: notebook da aula
 
 ::: {.notes}
-Aula de transição: até aqui foi teoria (abstração, marcas e canais, percepção). A partir de hoje cada conceito vira código. Turma de primeiro período: não supor experiência prévia com programação.
+Aula de transição: até aqui foi teoria (abstração, marcas e canais, percepção). A partir de hoje cada conceito vira código. Turma de primeiro período: não supor experiência prévia com programação. Em paralelo, os alunos cursam Fundamentos de Programação; aqui o foco é só o mínimo para trabalhar com dados.
 :::
 
 # Por que Python? {background-color="#2c3e50"}
@@ -44,9 +41,9 @@ Em Python, isso é feito por um ecossistema de bibliotecas:
 
 | Biblioteca | Papel na disciplina | Aulas |
 |---|---|:-:|
-| pandas | manipular tabelas | 7 a 11 |
-| seaborn | gráficos estatísticos (EDA) | 8 a 11 |
-| Plotly | gráficos interativos | 12 em diante |
+| pandas | manipular tabelas | 8 a 12 |
+| seaborn | gráficos estatísticos (EDA) | 9 a 12 |
+| Plotly | gráficos interativos | 13 em diante |
 | Dash | dashboards | 22 em diante |
 
 ## Por que programar, e não só usar planilha?
@@ -61,7 +58,7 @@ df = pd.read_csv("vendas.csv")
 df.groupby("regiao")["valor"].sum().plot(kind="bar")
 ```
 
-Três linhas: ler, somar por região e desenhar.
+Três linhas: ler, somar por região e desenhar. Ao fim da unidade, você vai entender cada uma.
 
 # Jupyter e Colab {background-color="#2c3e50"}
 
@@ -212,182 +209,43 @@ print(f"{nome} tirou {nota:.2f}")    # Ana tirou 8.25
 
 Um texto com `f` antes das aspas pode receber valores entre `{ }`. O `:.2f` pede duas casas decimais.
 
-# O DataFrame {background-color="#2c3e50"}
+# Bibliotecas {background-color="#2c3e50"}
 
-## Uma tabela com rótulos
+## O que é uma biblioteca
 
-Um `DataFrame` é a tabela da aula 3: **cada linha é um item, cada coluna é um atributo**.
-
-```python
-import pandas as pd
-import plotly.express as px
-
-df = px.data.gapminder()   # dataset que vem com o Plotly
-df.head(3)
-```
-
-| | country | continent | year | lifeExp | pop | gdpPercap |
-|---|---|---|--:|--:|--:|--:|
-| 0 | Afghanistan | Asia | 1952 | 28.801 | 8425333 | 779.45 |
-| 1 | Afghanistan | Asia | 1957 | 30.332 | 9240934 | 820.85 |
-| 2 | Afghanistan | Asia | 1962 | 31.997 | 10267083 | 853.10 |
-
-Cada coluna é uma `Series`; à esquerda fica o **índice** (rótulo de cada linha).
-
-## Conhecendo os dados
+Uma **biblioteca** é um conjunto de funções prontas, escritas por outras pessoas. Em vez de programar tudo do zero, importamos o que precisamos:
 
 ```python
-df.shape        # (1704, 8): 1704 linhas, 8 colunas
-df.columns      # nomes das colunas
-df.dtypes       # tipo de cada coluna
-df.info()       # tipos + contagem de valores não nulos
-df.describe()   # estatísticas-resumo das colunas numéricas
+import math
+math.sqrt(16)        # 4.0
 ```
 
 . . .
 
-Ligando com a abstração de dados:
-
-| Coluna | Tipo no pandas | Tipo de atributo |
-|---|---|---|
-| `continent` | texto | categórico |
-| `year` | inteiro | ordenado (quantitativo, intervalo) |
-| `lifeExp`, `pop`, `gdpPercap` | numérico | quantitativo |
-
-::: {.notes}
-Chamar atenção: o tipo no pandas não define sozinho o tipo de atributo. `year` é inteiro, mas o que importa é a semântica.
-:::
-
-## Operações vetorizadas
-
-Operações em colunas se aplicam a todas as linhas, sem laço:
+Nesta disciplina, quase todo notebook começa assim:
 
 ```python
-df["pop_milhoes"] = df["pop"] / 1_000_000
-df["pib_total"] = df["pop"] * df["gdpPercap"]
-
-df["lifeExp"].mean()        # média de uma coluna
-df["country"].nunique()     # 142 países distintos
-df["continent"].value_counts()
+import pandas as pd              # tabelas
+import seaborn as sns            # gráficos estatísticos
+import plotly.express as px      # gráficos interativos
 ```
 
-# Leitura de CSV {background-color="#2c3e50"}
+`as pd` dá um **apelido** curto à biblioteca: em vez de `pandas.read_csv`, escrevemos `pd.read_csv`.
 
-## `pd.read_csv`
+## Funções que pertencem a um valor
 
-O formato mais comum para dados tabulares. Aceita caminho local ou URL:
+Alguns valores trazem funções próprias, chamadas com um **ponto**:
 
 ```python
-df = pd.read_csv("dados/meu_arquivo.csv")
-df = pd.read_csv("https://exemplo.org/dados.csv")
+nome = "visualização de dados"
+nome.upper()          # "VISUALIZAÇÃO DE DADOS"
+nome.split()          # ["visualização", "de", "dados"]
+
+notas = [7.0, 8.5]
+notas.append(9.0)     # notas agora é [7.0, 8.5, 9.0]
 ```
 
-Dados brasileiros costumam exigir parâmetros extras:
-
-```python
-df = pd.read_csv(
-    "arquivo.csv",
-    sep=";",              # separador de colunas
-    decimal=",",          # 8,5 em vez de 8.5
-    encoding="latin-1",   # acentos em arquivos antigos
-)
-```
-
-::: {.callout-warning}
-Depois de ler, **sempre** confira com `df.head()` e `df.info()`. Um separador errado vira uma tabela de uma coluna só.
-:::
-
-# Seleção e filtragem {background-color="#2c3e50"}
-
-## Selecionar colunas
-
-```python
-df["country"]                          # uma coluna → Series
-df[["country", "year", "lifeExp"]]     # várias colunas → DataFrame
-```
-
-Repare nos **colchetes duplos**: dentro vai uma lista de nomes.
-
-## Filtrar linhas por condição
-
-```python
-brasil = df[df["country"] == "Brazil"]
-```
-
-Por trás: `df["country"] == "Brazil"` gera uma coluna de `True`/`False`, e o DataFrame fica só com as linhas `True`.
-
-. . .
-
-Condições combinadas usam `&` (e), `|` (ou) e `~` (não), **sempre com parênteses**:
-
-```python
-americas_2007 = df[(df["year"] == 2007) & (df["continent"] == "Americas")]
-```
-
-::: {.callout-important}
-`and` e `or` do Python **não** funcionam aqui. Use `&` e `|`.
-:::
-
-## `loc` e `iloc`
-
-```python
-# loc: por rótulo (linhas por condição, colunas por nome)
-df.loc[df["country"] == "Brazil", ["year", "lifeExp", "pop"]]
-
-# iloc: por posição (contando a partir de 0)
-df.iloc[0:2, 0:3]      # 2 primeiras linhas, 3 primeiras colunas
-```
-
-| | year | lifeExp | pop |
-|---|--:|--:|--:|
-| 177 | 1997 | 69.388 | 168546719 |
-| 178 | 2002 | 71.006 | 179914212 |
-| 179 | 2007 | 72.390 | 190010647 |
-
-*(últimas três linhas do resultado do `loc`)*
-
-## Outras formas úteis
-
-```python
-# pertence a uma lista
-df[df["country"].isin(["Brazil", "Argentina", "Chile"])]
-
-# condição escrita como texto
-df.query("year == 2007 and lifeExp > 75")
-```
-
-Ordenar e pegar os primeiros:
-
-```python
-(df[(df["year"] == 2007) & (df["continent"] == "Americas")]
-   .sort_values("lifeExp", ascending=False)
-   [["country", "lifeExp"]]
-   .head(3))
-```
-
-| country | lifeExp |
-|---|--:|
-| Canada | 80.653 |
-| Costa Rica | 78.782 |
-| Puerto Rico | 78.746 |
-
-## Uma prévia: agrupar
-
-Pergunta: qual a expectativa de vida média por continente em 2007?
-
-```python
-df.query("year == 2007").groupby("continent")["lifeExp"].mean().round(1)
-```
-
-| continent | lifeExp |
-|---|--:|
-| Africa | 54.8 |
-| Americas | 73.6 |
-| Asia | 70.7 |
-| Europe | 77.6 |
-| Oceania | 80.7 |
-
-`groupby` e agregação voltam com detalhe na aula 11.
+Com o pandas, vamos usar esse padrão o tempo todo: `df.head()`, `df.describe()`, `df.sort_values(...)`.
 
 # Mão na massa {background-color="#2c3e50"}
 
@@ -395,26 +253,21 @@ df.query("year == 2007").groupby("continent")["lifeExp"].mean().round(1)
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-07/notebook.ipynb)
 
-Com o dataset gapminder, responda:
-
-1. Quantos países de cada continente há no conjunto em 2007?
-2. Qual país teve a maior expectativa de vida em 1952? E em 2007?
-3. Mostre a população dos países da América do Sul em 2007, em ordem decrescente.
-
-**Desafio:** em quais países a expectativa de vida **caiu** entre 1987 e 2007?
+1. Crie variáveis com seu nome, sua idade e sua altura, e mostre uma frase com as três usando uma f-string.
+2. Crie uma lista com as notas de 5 provas e calcule a média com `sum` e `len`.
+3. Crie um dicionário com os dados de uma cidade (nome, estado, população) e mostre a população.
+4. Escreva uma função `aprovado(nota)` que devolve `True` se a nota for 6 ou mais.
 
 ## Resumo
 
-- Python: variáveis, tipos (`int`, `float`, `str`, `bool`), listas, dicionários e funções.
 - Notebook: código, texto e resultado juntos; a ordem de execução importa.
-- `DataFrame`: linhas são itens, colunas são atributos.
-- `read_csv` + `head()` + `info()` para carregar e conferir.
-- Seleção: `df[col]`, `df[[cols]]`, `df[condição]`, `loc`, `iloc`, `query`.
+- Variáveis guardam valores; todo valor tem um tipo (`int`, `float`, `str`, `bool`).
+- Listas guardam valores em ordem; dicionários guardam pares chave → valor.
+- Funções recebem valores e devolvem resultados; bibliotecas trazem funções prontas.
 
-**Próxima aula:** gráficos com seaborn, mapeando colunas para marcas e canais.
+**Próxima aula:** o pandas e a primeira tabela de dados de verdade.
 
 ## Para saber mais
 
-- [Documentação do pandas: 10 minutos para o pandas](https://pandas.pydata.org/docs/user_guide/10min.html) (em inglês)
-- [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/) (em português)
+- [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/) (em português), seções 3 a 5
 - [Guia de introdução do Google Colab](https://colab.research.google.com/notebooks/intro.ipynb)

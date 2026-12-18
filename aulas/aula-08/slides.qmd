@@ -1,5 +1,5 @@
 ---
-title: "Gráficos com seaborn"
+title: "Python e pandas"
 subtitle: "Visualização de Dados · Aula 08"
 format:
   revealjs:
@@ -7,43 +7,220 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+    scrollable: true
 ---
 
 ## Roteiro da aula
 
-- Mapear colunas para marcas e canais (x
-- Y
-- Cor
-- Tamanho
-- Facetas)
-- Eixos e sistemas de coordenadas
+1. O DataFrame do pandas
+2. Leitura de CSV
+3. Seleção e filtragem
+4. Mão na massa: notebook da aula
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+::: {.notes}
+Retomar rapidamente da aula 7: variáveis, listas, dicionários, `import` e o padrão `valor.funcao()`. O DataFrame aparece como "uma coleção de fichas".
+:::
 
-## Mapear colunas para marcas e canais (x
+# O DataFrame {background-color="#2c3e50"}
 
-*Em construção.*
+## Uma tabela com rótulos
 
-## Y
+Um `DataFrame` é a tabela da aula 3: **cada linha é um item, cada coluna é um atributo**.
 
-*Em construção.*
+```python
+import pandas as pd
+import plotly.express as px
 
-## Cor
+df = px.data.gapminder()   # dataset que vem com o Plotly
+df.head(3)
+```
 
-*Em construção.*
+| | country | continent | year | lifeExp | pop | gdpPercap |
+|---|---|---|--:|--:|--:|--:|
+| 0 | Afghanistan | Asia | 1952 | 28.801 | 8425333 | 779.45 |
+| 1 | Afghanistan | Asia | 1957 | 30.332 | 9240934 | 820.85 |
+| 2 | Afghanistan | Asia | 1962 | 31.997 | 10267083 | 853.10 |
 
-## Tamanho
+Cada coluna é uma `Series`; à esquerda fica o **índice** (rótulo de cada linha).
 
-*Em construção.*
+## Conhecendo os dados
 
-## Facetas)
+```python
+df.shape        # (1704, 8): 1704 linhas, 8 colunas
+df.columns      # nomes das colunas
+df.dtypes       # tipo de cada coluna
+df.info()       # tipos + contagem de valores não nulos
+df.describe()   # estatísticas-resumo das colunas numéricas
+```
 
-*Em construção.*
+. . .
 
-## Eixos e sistemas de coordenadas
+Ligando com a abstração de dados:
 
-*Em construção.*
+| Coluna | Tipo no pandas | Tipo de atributo |
+|---|---|---|
+| `continent` | texto | categórico |
+| `year` | inteiro | ordenado (quantitativo, intervalo) |
+| `lifeExp`, `pop`, `gdpPercap` | numérico | quantitativo |
 
-## Leituras
+::: {.notes}
+Chamar atenção: o tipo no pandas não define sozinho o tipo de atributo. `year` é inteiro, mas o que importa é a semântica.
+:::
 
-Wilke caps. 2–3; documentação do seaborn.
+## Operações vetorizadas
+
+Operações em colunas se aplicam a todas as linhas, sem laço:
+
+```python
+df["pop_milhoes"] = df["pop"] / 1_000_000
+df["pib_total"] = df["pop"] * df["gdpPercap"]
+
+df["lifeExp"].mean()        # média de uma coluna
+df["country"].nunique()     # 142 países distintos
+df["continent"].value_counts()
+```
+
+# Leitura de CSV {background-color="#2c3e50"}
+
+## `pd.read_csv`
+
+O formato mais comum para dados tabulares. Aceita caminho local ou URL:
+
+```python
+df = pd.read_csv("dados/meu_arquivo.csv")
+df = pd.read_csv("https://exemplo.org/dados.csv")
+```
+
+Dados brasileiros costumam exigir parâmetros extras:
+
+```python
+df = pd.read_csv(
+    "arquivo.csv",
+    sep=";",              # separador de colunas
+    decimal=",",          # 8,5 em vez de 8.5
+    encoding="latin-1",   # acentos em arquivos antigos
+)
+```
+
+::: {.callout-warning}
+Depois de ler, **sempre** confira com `df.head()` e `df.info()`. Um separador errado vira uma tabela de uma coluna só.
+:::
+
+# Seleção e filtragem {background-color="#2c3e50"}
+
+## Selecionar colunas
+
+```python
+df["country"]                          # uma coluna → Series
+df[["country", "year", "lifeExp"]]     # várias colunas → DataFrame
+```
+
+Repare nos **colchetes duplos**: dentro vai uma lista de nomes.
+
+## Filtrar linhas por condição
+
+```python
+brasil = df[df["country"] == "Brazil"]
+```
+
+Por trás: `df["country"] == "Brazil"` gera uma coluna de `True`/`False`, e o DataFrame fica só com as linhas `True`.
+
+. . .
+
+Condições combinadas usam `&` (e), `|` (ou) e `~` (não), **sempre com parênteses**:
+
+```python
+americas_2007 = df[(df["year"] == 2007) & (df["continent"] == "Americas")]
+```
+
+::: {.callout-important}
+`and` e `or` do Python **não** funcionam aqui. Use `&` e `|`.
+:::
+
+## `loc` e `iloc`
+
+```python
+# loc: por rótulo (linhas por condição, colunas por nome)
+df.loc[df["country"] == "Brazil", ["year", "lifeExp", "pop"]]
+
+# iloc: por posição (contando a partir de 0)
+df.iloc[0:2, 0:3]      # 2 primeiras linhas, 3 primeiras colunas
+```
+
+| | year | lifeExp | pop |
+|---|--:|--:|--:|
+| 177 | 1997 | 69.388 | 168546719 |
+| 178 | 2002 | 71.006 | 179914212 |
+| 179 | 2007 | 72.390 | 190010647 |
+
+*(últimas três linhas do resultado do `loc`)*
+
+## Outras formas úteis
+
+```python
+# pertence a uma lista
+df[df["country"].isin(["Brazil", "Argentina", "Chile"])]
+
+# condição escrita como texto
+df.query("year == 2007 and lifeExp > 75")
+```
+
+Ordenar e pegar os primeiros:
+
+```python
+(df[(df["year"] == 2007) & (df["continent"] == "Americas")]
+   .sort_values("lifeExp", ascending=False)
+   [["country", "lifeExp"]]
+   .head(3))
+```
+
+| country | lifeExp |
+|---|--:|
+| Canada | 80.653 |
+| Costa Rica | 78.782 |
+| Puerto Rico | 78.746 |
+
+## Uma prévia: agrupar
+
+Pergunta: qual a expectativa de vida média por continente em 2007?
+
+```python
+df.query("year == 2007").groupby("continent")["lifeExp"].mean().round(1)
+```
+
+| continent | lifeExp |
+|---|--:|
+| Africa | 54.8 |
+| Americas | 73.6 |
+| Asia | 70.7 |
+| Europe | 77.6 |
+| Oceania | 80.7 |
+
+`groupby` e agregação voltam com detalhe na aula 12.
+
+# Mão na massa {background-color="#2c3e50"}
+
+## Notebook da aula
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-08/notebook.ipynb)
+
+Com o dataset gapminder, responda:
+
+1. Quantos países de cada continente há no conjunto em 2007?
+2. Qual país teve a maior expectativa de vida em 1952? E em 2007?
+3. Mostre a população dos países da América do Sul em 2007, em ordem decrescente.
+
+**Desafio:** em quais países a expectativa de vida **caiu** entre 1987 e 2007?
+
+## Resumo
+
+- `DataFrame`: linhas são itens, colunas são atributos.
+- `read_csv` + `head()` + `info()` para carregar e conferir.
+- Seleção: `df[col]`, `df[[cols]]`, `df[condição]`, `loc`, `iloc`, `query`.
+
+**Próxima aula:** gráficos com seaborn, mapeando colunas para marcas e canais.
+
+## Para saber mais
+
+- [Documentação do pandas: 10 minutos para o pandas](https://pandas.pydata.org/docs/user_guide/10min.html) (em inglês)

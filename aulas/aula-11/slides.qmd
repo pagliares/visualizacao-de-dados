@@ -1,5 +1,5 @@
 ---
-title: "EDA III: qualidade e transformação"
+title: "EDA II: relações"
 subtitle: "Visualização de Dados · Aula 11"
 format:
   revealjs:
@@ -11,34 +11,34 @@ format:
 
 ## Roteiro da aula
 
-- Dados faltantes
-- Outliers
-- Escala logarítmica
-- Groupby e agregação
-- Viés de seleção
+- Dispersão
+- Correlação
+- Matriz de dispersão
+- Séries temporais
+- Paradoxo de Simpson
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Dados faltantes
+## Dispersão
 
 *Em construção.*
 
-## Outliers
+## Correlação
 
 *Em construção.*
 
-## Escala logarítmica
+## Matriz de dispersão
 
 *Em construção.*
 
-## Groupby e agregação
+## Séries temporais
 
 *Em construção.*
 
-## Viés de seleção
+## Paradoxo de Simpson
 
 *Em construção.*
 
 ## Leituras
 
-Wilke cap. 18; Munzner cap. 13 (introdução).
+Wilke caps. 12–14.

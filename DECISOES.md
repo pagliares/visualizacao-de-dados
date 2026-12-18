@@ -87,3 +87,24 @@ No curso de data storytelling, a preferência é pela versão em inglês, porque
 
 - Nenhum material compara Python com outra linguagem (por exemplo, Java).
 - A aula 7 apresenta Python do zero: variáveis, tipos, listas, dicionários e funções, antes do pandas.
+
+## 2026-12-18 · Aula de introdução ao Python
+
+**Decidido.** Foi criada a aula 7, "Primeiros passos em Python", antes do pandas. Ela cobre só o mínimo para trabalhar com dados: Colab, variáveis, tipos, listas, dicionários, funções e bibliotecas. A lógica de programação fica com a disciplina de Fundamentos de Programação, que os alunos cursam ao mesmo tempo.
+
+Para abrir espaço, as duas aulas de arranjo de tabelas viraram uma só (aula 14), porque parte do conteúdo delas já aparece em outras aulas (matriz de dispersão em EDA II, small multiples no seaborn e na aula 23). As aulas 8 a 13 andaram uma posição:
+
+| Aula | Antes | Agora |
+|:-:|---|---|
+| 7 | Python e pandas | Primeiros passos em Python |
+| 8 | Gráficos com seaborn | Python e pandas |
+| 9 | EDA I: distribuições | Gráficos com seaborn |
+| 10 | EDA II: relações | EDA I: distribuições |
+| 11 | EDA III: qualidade e transformação | EDA II: relações |
+| 12 | Plotly Express | EDA III: qualidade e transformação |
+| 13 | Arranjo de tabelas I | Plotly Express |
+| 14 | Arranjo de tabelas II | Arranjo de tabelas (I e II fundidas) |
+
+As aulas 1 e 30, as provas (19 e 28) e as aulas de 15 em diante não mudaram. O exercício 1 continua com lançamento na aula 12 e entrega na aula 15. A unidade 3 passa a ir da aula 7 à 13, e a unidade 4, da 14 à 18, mais a 21.
+
+Pendente: perguntar à professora de Fundamentos em que semana o Python começa, para alinhar o ritmo.
