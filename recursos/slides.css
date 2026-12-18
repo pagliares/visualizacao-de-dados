@@ -3,3 +3,7 @@
 .reveal pre code { font-size: 0.85em; line-height: 1.35; }
 .reveal .slide p, .reveal .slide li { font-size: 0.9em; }
 .reveal .callout { font-size: 0.85em; }
+
+/* Links de navegação no rodapé */
+.reveal .footer a { color: #2780e3; text-decoration: none; pointer-events: auto; }
+.reveal .footer a:hover { text-decoration: underline; }
