@@ -1,5 +1,5 @@
 ---
-title: "Lançamento do projeto final"
+title: "Dados espaciais: mapas"
 subtitle: "Visualização de Dados · Aula 20"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,29 +14,29 @@ format:
 
 ## Roteiro da aula
 
-- Formação de grupos
-- Escolha dos dados
-- Abstração de dados e de tarefas
-- Público e contexto do projeto
+- Mapas geográficos
+- Coropléticos
+- Projeções
+- Mapas no Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Formação de grupos
+## Mapas geográficos
 
 *Em construção.*
 
-## Escolha dos dados
+## Coropléticos
 
 *Em construção.*
 
-## Abstração de dados e de tarefas
+## Projeções
 
 *Em construção.*
 
-## Público e contexto do projeto
+## Mapas no Plotly
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 4 (revisão); Knaflic cap. 1.
+Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15.

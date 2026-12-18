@@ -1,6 +1,6 @@
 ---
-title: "Interação I: manipular a visão"
-subtitle: "Visualização de Dados · Aula 22"
+title: "Cor II"
+subtitle: "Visualização de Dados · Aula 19"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
@@ -14,34 +14,24 @@ format:
 
 ## Roteiro da aula
 
-- Mudar
-- Selecionar
-- Navegar
-- Primeiro app em Dash: layout
-- Componentes e callbacks
+- Daltonismo e acessibilidade
+- Cor com propósito
+- Paletas no Plotly e no seaborn
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Mudar
+## Daltonismo e acessibilidade
 
 *Em construção.*
 
-## Selecionar
+## Cor com propósito
 
 *Em construção.*
 
-## Navegar
-
-*Em construção.*
-
-## Primeiro app em Dash: layout
-
-*Em construção.*
-
-## Componentes e callbacks
+## Paletas no Plotly e no seaborn
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; documentação do Dash.
+Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0)).

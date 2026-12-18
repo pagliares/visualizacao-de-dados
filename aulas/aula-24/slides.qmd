@@ -1,5 +1,5 @@
 ---
-title: "Redução de dados"
+title: "Lançamento do projeto final"
 subtitle: "Visualização de Dados · Aula 24"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,24 +14,29 @@ format:
 
 ## Roteiro da aula
 
-- Filtragem e agregação de itens e atributos
-- Filtros dinâmicos no Dash (dropdowns
-- Sliders)
+- Formação de grupos
+- Escolha dos dados
+- Abstração de dados e de tarefas
+- Público e contexto do projeto
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Filtragem e agregação de itens e atributos
+## Formação de grupos
 
 *Em construção.*
 
-## Filtros dinâmicos no Dash (dropdowns
+## Escolha dos dados
 
 *Em construção.*
 
-## Sliders)
+## Abstração de dados e de tarefas
+
+*Em construção.*
+
+## Público e contexto do projeto
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 13 ([vídeo](https://youtu.be/3KjGpVo6JDU)).
+Munzner cap. 4 (revisão); Knaflic cap. 1.

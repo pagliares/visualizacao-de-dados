@@ -1,15 +1,15 @@
 ---
-title: "Aula 25 · Foco+contexto"
-subtitle: "Sex 04/06/2027 · 19h · Unidade 5 · Interação"
+title: "Aula 25 · Redes e árvores"
+subtitle: "Sex 04/06/2027 · 19h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo
 
-Fisheye, distorção, zoom semântico; range slider e zoom no Plotly; demonstração de D3.
+Nó-aresta, matriz de adjacência, treemaps e sunburst; NetworkX com Plotly.
 
 ## Leituras
 
-Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcional).
+Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.
 
 ## Materiais
 
@@ -17,4 +17,4 @@ Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcion
 
 ## Entregas
 
-Protótipo do projeto
+Entrega do [exercício 2](../../exercicios/exercicio-02.qmd)

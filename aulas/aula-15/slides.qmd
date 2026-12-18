@@ -1,5 +1,5 @@
 ---
-title: "Regras de design e integridade gráfica"
+title: "Arranjo de tabelas I"
 subtitle: "Visualização de Dados · Aula 15"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -14,44 +14,34 @@ format:
 
 ## Roteiro da aula
 
-- Evitar 3D injustificado
-- Olhos acima da memória
-- Lie factor
-- Razão dados-tinta
-- Tinta proporcional
-- Eixos truncados
-- Crítica de gráficos reais
+- Barras
+- Pontos
+- Heatmap
+- Barras empilhadas
+- Prática em Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Evitar 3D injustificado
+## Barras
 
 *Em construção.*
 
-## Olhos acima da memória
+## Pontos
 
 *Em construção.*
 
-## Lie factor
+## Heatmap
 
 *Em construção.*
 
-## Razão dados-tinta
+## Barras empilhadas
 
 *Em construção.*
 
-## Tinta proporcional
-
-*Em construção.*
-
-## Eixos truncados
-
-*Em construção.*
-
-## Crítica de gráficos reais
+## Prática em Plotly
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 6 ([vídeo](https://youtu.be/GTTWM8SzCnw)); Ware cap. 7; Wilke caps. 17 e 26; Knaflic cap. 3; Cairo.
+Munzner cap. 7 ([vídeo](https://youtu.be/YLuojf_ov78)); Wilke caps. 6 e 21.

@@ -1,20 +1,20 @@
 ---
-title: "Aula 28 · Prova 2"
-subtitle: "Qua 16/06/2027 · 21h · Avaliação"
+title: "Aula 28 · Redução de dados"
+subtitle: "Qua 16/06/2027 · 21h · Unidade 5 · Interação"
 ---
 
 ## Conteúdo
 
-Conteúdo das aulas 20 a 27.
+Filtragem e agregação de itens e atributos; filtros dinâmicos no Dash (dropdowns, sliders).
 
 ## Leituras
 
-—
+Munzner cap. 13 ([vídeo](https://youtu.be/3KjGpVo6JDU)).
 
 ## Materiais
 
-- —
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-28-slides.pdf"}
 
 ## Entregas
 
-Prova 2
+—

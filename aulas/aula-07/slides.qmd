@@ -1,5 +1,5 @@
 ---
-title: "Primeiros passos em Python"
+title: "Python I: primeiros passos"
 subtitle: "Visualização de Dados · Aula 07"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -18,12 +18,11 @@ format:
 
 1. Por que programar para analisar dados
 2. Jupyter e Google Colab
-3. Primeiros passos em Python
-4. Bibliotecas
-5. Mão na massa: notebook da aula
+3. Primeiros passos em Python: calculadora, variáveis, tipos e listas
+4. Mão na massa: notebook da aula
 
 ::: {.notes}
-Aula de transição: até aqui foi teoria (abstração, marcas e canais, percepção). A partir de hoje cada conceito vira código. Turma de primeiro período: não supor experiência prévia com programação. Em paralelo, os alunos cursam Fundamentos de Programação; aqui o foco é só o mínimo para trabalhar com dados.
+Aula de transição: até aqui foi teoria (abstração, marcas e canais, percepção). A partir de hoje cada conceito vira código. Turma de primeiro período: não supor experiência prévia com programação. Em paralelo, os alunos cursam Fundamentos de Programação; aqui o foco é só o mínimo para trabalhar com dados. Esta aula e a próxima formam um par: hoje o básico, na aula 8 dicionários, funções e bibliotecas.
 :::
 
 # Por que Python? {background-color="#2c3e50"}
@@ -44,10 +43,10 @@ Em Python, isso é feito por um ecossistema de bibliotecas:
 
 | Biblioteca | Papel na disciplina | Aulas |
 |---|---|:-:|
-| pandas | manipular tabelas | 8 a 12 |
-| seaborn | gráficos estatísticos (EDA) | 9 a 12 |
-| Plotly | gráficos interativos | 13 em diante |
-| Dash | dashboards | 22 em diante |
+| pandas | manipular tabelas | 9 a 13 |
+| seaborn | gráficos estatísticos (EDA) | 10 a 13 |
+| Plotly | gráficos interativos | 14 em diante |
+| Dash | dashboards | 26 em diante |
 
 ## Por que programar, e não só usar planilha?
 
@@ -152,56 +151,6 @@ sum(notas)        # 24.5
 notas.append(6.0) # acrescenta ao final
 ```
 
-## Dicionários
-
-Um **dicionário** guarda pares **chave → valor**, como uma ficha:
-
-```python
-aluno = {"nome": "Ana", "curso": "Ciência de Dados", "nota": 8.5}
-
-aluno["nome"]     # "Ana"
-aluno["nota"]     # 8.5
-```
-
-. . .
-
-Uma tabela de dados é, no fundo, uma coleção de fichas assim: cada ficha é uma linha, cada chave é uma coluna. É exatamente isso que o pandas organiza para nós.
-
-## Funções
-
-Uma **função** recebe valores, faz algo e devolve um resultado. Você já usou várias: `print`, `len`, `sum`, `type`.
-
-Também dá para criar as suas:
-
-```python
-def media(valores):
-    return sum(valores) / len(valores)
-
-media([7.0, 8.5, 9.0])    # 8.1666...
-```
-
-- `def` cria a função; `return` diz o que ela devolve.
-- As linhas de dentro ficam **recuadas** (4 espaços). No Python, o recuo faz parte da regra, não é só estética.
-
-## Decisões e repetição
-
-```python
-nota = 6.5
-if nota >= 6:
-    print("Aprovado")
-else:
-    print("Reprovado")
-```
-
-```python
-for n in [7.0, 4.5, 9.0]:
-    print(n * 2)
-```
-
-. . .
-
-Com pandas, quase nunca escrevemos `for`: as operações valem para a coluna inteira de uma vez. Mas é bom reconhecer quando aparecer.
-
 ## Mostrando resultados com texto
 
 ```python
@@ -212,44 +161,6 @@ print(f"{nome} tirou {nota:.2f}")    # Ana tirou 8.25
 
 Um texto com `f` antes das aspas pode receber valores entre `{ }`. O `:.2f` pede duas casas decimais.
 
-# Bibliotecas {background-color="#2c3e50"}
-
-## O que é uma biblioteca
-
-Uma **biblioteca** é um conjunto de funções prontas, escritas por outras pessoas. Em vez de programar tudo do zero, importamos o que precisamos:
-
-```python
-import math
-math.sqrt(16)        # 4.0
-```
-
-. . .
-
-Nesta disciplina, quase todo notebook começa assim:
-
-```python
-import pandas as pd              # tabelas
-import seaborn as sns            # gráficos estatísticos
-import plotly.express as px      # gráficos interativos
-```
-
-`as pd` dá um **apelido** curto à biblioteca: em vez de `pandas.read_csv`, escrevemos `pd.read_csv`.
-
-## Funções que pertencem a um valor
-
-Alguns valores trazem funções próprias, chamadas com um **ponto**:
-
-```python
-nome = "visualização de dados"
-nome.upper()          # "VISUALIZAÇÃO DE DADOS"
-nome.split()          # ["visualização", "de", "dados"]
-
-notas = [7.0, 8.5]
-notas.append(9.0)     # notas agora é [7.0, 8.5, 9.0]
-```
-
-Com o pandas, vamos usar esse padrão o tempo todo: `df.head()`, `df.describe()`, `df.sort_values(...)`.
-
 # Mão na massa {background-color="#2c3e50"}
 
 ## Notebook da aula
@@ -258,19 +169,17 @@ Com o pandas, vamos usar esse padrão o tempo todo: `df.head()`, `df.describe()`
 
 1. Crie variáveis com seu nome, sua idade e sua altura, e mostre uma frase com as três usando uma f-string.
 2. Crie uma lista com as notas de 5 provas e calcule a média com `sum` e `len`.
-3. Crie um dicionário com os dados de uma cidade (nome, estado, população) e mostre a população.
-4. Escreva uma função `aprovado(nota)` que devolve `True` se a nota for 6 ou mais.
 
 ## Resumo
 
 - Notebook: código, texto e resultado juntos; a ordem de execução importa.
 - Variáveis guardam valores; todo valor tem um tipo (`int`, `float`, `str`, `bool`).
-- Listas guardam valores em ordem; dicionários guardam pares chave → valor.
-- Funções recebem valores e devolvem resultados; bibliotecas trazem funções prontas.
+- Listas guardam valores em ordem.
+- f-strings montam frases com valores.
 
-**Próxima aula:** o pandas e a primeira tabela de dados de verdade.
+**Próxima aula:** dicionários, funções e bibliotecas.
 
 ## Para saber mais
 
-- [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/) (em português), seções 3 a 5
+- [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/) (em português), seção 3
 - [Guia de introdução do Google Colab](https://colab.research.google.com/notebooks/intro.ipynb)

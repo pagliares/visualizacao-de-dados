@@ -1,15 +1,15 @@
 ---
-title: "Aula 12 · EDA III: qualidade e transformação"
+title: "Aula 12 · EDA II: relações"
 subtitle: "Qua 14/04/2027 · 21h · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
 
-Dados faltantes, outliers, escala logarítmica, groupby e agregação; viés de seleção.
+Dispersão, correlação, matriz de dispersão, séries temporais; paradoxo de Simpson.
 
 ## Leituras
 
-Wilke cap. 18; Munzner cap. 13 (introdução).
+Wilke caps. 12–14.
 
 ## Materiais
 
@@ -17,4 +17,4 @@ Wilke cap. 18; Munzner cap. 13 (introdução).
 
 ## Entregas
 
-Lançamento do [exercício 1](../../exercicios/exercicio-01.qmd) (EDA de um dataset real)
+—

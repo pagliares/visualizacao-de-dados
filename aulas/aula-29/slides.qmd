@@ -1,6 +1,6 @@
 ---
-title: "Retrospectiva do semestre"
-subtitle: "Visualização de Dados · Aula 30"
+title: "Foco+contexto"
+subtitle: "Visualização de Dados · Aula 29"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
@@ -14,19 +14,34 @@ format:
 
 ## Roteiro da aula
 
-- Revisão dos conceitos
-- Avaliação da disciplina pelos alunos
+- Fisheye
+- Distorção
+- Zoom semântico
+- Range slider e zoom no Plotly
+- Demonstração de D3
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Revisão dos conceitos
+## Fisheye
 
 *Em construção.*
 
-## Avaliação da disciplina pelos alunos
+## Distorção
+
+*Em construção.*
+
+## Zoom semântico
+
+*Em construção.*
+
+## Range slider e zoom no Plotly
+
+*Em construção.*
+
+## Demonstração de D3
 
 *Em construção.*
 
 ## Leituras
 
-—
+Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcional).

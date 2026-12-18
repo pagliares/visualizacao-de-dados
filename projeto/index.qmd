@@ -18,11 +18,12 @@ Em grupo, escolher um conjunto de dados real, definir um público e um conjunto 
 
 | Etapa | Aula | Data | O que entregar |
 |---|:-:|:-:|---|
-| Lançamento | 20 | Sex 14/05 · 19h | Formação dos grupos |
-| Proposta | 21 | Qua 19/05 · 21h | Dados escolhidos, público, abstração de dados e de tarefas, esboços |
-| Protótipo | 25 | Sex 04/06 · 19h | Versão funcional com as visões principais |
-| Apresentação | 29 | Sex 18/06 · 19h | Dashboard final, apresentação e crítica coletiva |
-
+| Lançamento | 24 | Qua 02/06 · 21h | Formação dos grupos |
+| Proposta | 26 | Qua 09/06 · 21h | Dados escolhidos, público, abstração de dados e de tarefas, esboços |
+| Protótipo | 29 | Sex 18/06 · 19h | Versão funcional com as visões principais |
+| Oficina | 30 | Qua 23/06 · 21h | Acompanhamento dos grupos e retorno sobre o protótipo |
+| Apresentação | 34 | Ter 06/07 · 19h | Dashboard final, apresentação e crítica coletiva (primeira metade dos grupos) |
+| Apresentação | 35 | Qua 07/07 · 21h | Dashboard final, apresentação e crítica coletiva (segunda metade dos grupos) |
 ## Requisitos mínimos
 
 - Abstração de dados e de tarefas documentada (Munzner caps. 2 a 4).

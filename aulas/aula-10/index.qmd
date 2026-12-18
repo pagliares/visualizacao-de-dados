@@ -1,19 +1,20 @@
 ---
-title: "Aula 10 · EDA I: distribuições"
+title: "Aula 10 · Gráficos com seaborn"
 subtitle: "Qua 07/04/2027 · 21h · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
 
-Estatísticas-resumo, histograma, densidade, boxplot, violino, a abordagem de Tukey.
+Mapear colunas para marcas e canais (x, y, cor, tamanho, facetas); eixos e sistemas de coordenadas.
 
 ## Leituras
 
-Wilke caps. 7–9.
+Wilke caps. 2–3; documentação do seaborn.
 
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-10-slides.pdf"}
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-10/notebook.ipynb)
 
 ## Entregas
 

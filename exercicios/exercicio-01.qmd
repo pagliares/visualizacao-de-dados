@@ -1,6 +1,6 @@
 ---
 title: "Exercício 1 · Análise exploratória de dados"
-subtitle: "Lançamento: aula 12 (14/04) · Entrega: aula 15 (28/04)"
+subtitle: "Lançamento: aula 13 (16/04) · Entrega: aula 17 (05/05)"
 author: "Prof. Rodrigo Martins Pagliares"
 ---
 
@@ -10,7 +10,7 @@ Rascunho do enunciado.
 
 ## Objetivo
 
-Aplicar a análise exploratória (aulas 8 a 12) a um conjunto de dados real, documentando perguntas, gráficos e conclusões em um notebook.
+Aplicar a análise exploratória (aulas 9 a 13) a um conjunto de dados real, documentando perguntas, gráficos e conclusões em um notebook.
 
 ## Tarefas
 

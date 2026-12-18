@@ -1,15 +1,15 @@
 ---
-title: "Aula 26 · Storytelling I: do gráfico à mensagem"
-subtitle: "Qua 09/06/2027 · 21h · Unidade 6 · Storytelling e fechamento"
+title: "Aula 26 · Interação I: manipular a visão"
+subtitle: "Qua 09/06/2027 · 21h · Unidade 5 · Interação"
 ---
 
 ## Conteúdo
 
-Contexto e público, escolha do visual, eliminação de entulho, foco da atenção; títulos e anotações.
+Mudar, selecionar, navegar; primeiro app em Dash: layout, componentes e callbacks.
 
 ## Leituras
 
-Knaflic caps. 1–4; Wilke cap. 22.
+Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; documentação do Dash.
 
 ## Materiais
 
@@ -17,4 +17,4 @@ Knaflic caps. 1–4; Wilke cap. 22.
 
 ## Entregas
 
-Entrega do [exercício 3](../../exercicios/exercicio-03.qmd)
+Proposta do projeto

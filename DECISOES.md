@@ -127,8 +127,7 @@ Pendente: perguntar à professora de Fundamentos em que semana o Python começa,
 - Primeira aula em 3/3 e última em 9/7. O calendário fecha o semestre em 16/7, com notas até 15/7.
 - Sem aula em 26/3 (Sexta-feira Santa), 21/4 (Tiradentes) e 28/5 (recesso didático após Corpus Christi). O feriado de São José (19/3) é só de Alfenas, e o de São Benedito (13/5) é só de Poços de Caldas, então não afetam Varginha.
 - O calendário prevê, em Varginha, a terça 6/7 como reposição de sexta (e a segunda 5/7 como reposição de quinta).
-- Com isso há 18 quartas e 18 sextas, ou 36 encontros. Esta entrada substitui as "15 semanas" da entrada de carga horária. As 30 aulas ocupam os 30 primeiros encontros, de 3/3 a 23/6, e os seis restantes (25/6, 30/6, 2/7, 6/7, 7/7 e 9/7) ficam sem atividade programada.
-- Provas: Prova 1 em 12/5 (aula 19) e Prova 2 em 16/6 (aula 28). Apresentação dos projetos em 18/6 (aula 29).
+- Com isso há 18 quartas e 18 sextas, ou 36 encontros, todos usados como aula (ver a entrada seguinte).
 
 Pendente: confirmar com a coordenação se encerrar as aulas em 23/6 atende à carga horária, dado que o semestre de Varginha vai até 10/7.
 
@@ -138,3 +137,35 @@ Pendente: confirmar com a coordenação se encerrar as aulas em 23/6 atende à c
 
 - Para listar itens que já têm número, use linhas simples. No Quarto, use um bloco de linhas: cada linha começa com `| `.
 - Se os itens não têm número próprio, escolha só uma forma: lista numerada (`1.`) ou lista com marcadores (`-`).
+## 2026-12-18 · 18 semanas e 36 aulas
+
+**Decidido.** Em Varginha o semestre tem 18 semanas letivas, e não 15. Esta entrada substitui a de carga horária (30 aulas em 15 semanas): são **36 aulas**, de 3/3 a 9/7.
+
+As 30 aulas anteriores continuam, na mesma ordem, e entram seis novas (as entradas anteriores citam a numeração antiga, de 30 aulas):
+
+| Aula | Nova aula | Por quê |
+|:-:|---|---|
+| 8 | Python II: estruturas, funções e bibliotecas | A antiga aula 7 foi dividida em duas: a turma está começando a programar |
+| 16 | Arranjo de tabelas II | As duas aulas de arranjo de tabelas, fundidas para caber em 15 semanas, voltam a ser duas |
+| 21 | Campos espaciais | Isolinhas e campos vetoriais deixam de ser só uma visão geral dentro da aula de mapas |
+| 22 | Revisão para a Prova 1 | Aula de exercícios antes da prova |
+| 30 | Oficina do projeto | Acompanhamento dos grupos depois do protótipo |
+| 35 | Apresentação dos projetos II | As apresentações passam a ocupar duas aulas |
+
+Datas principais:
+
+- Prova 1 na aula 23 (26/5), sobre as aulas 2 a 21. Prova 2 na aula 33 (2/7), sobre as aulas 24 a 32.
+- Exercício 1: aulas 13 a 17 (16/4 a 5/5). Exercício 2: aulas 20 a 25 (14/5 a 4/6). Exercício 3: aulas 27 a 31 (11/6 a 25/6).
+- Projeto: lançamento na aula 24 (2/6), proposta na 26 (9/6), protótipo na 29 (18/6), oficina na 30 (23/6) e apresentações nas aulas 34 e 35 (6/7 e 7/7).
+- A aula 34 cai na terça 6/7, reposição de sexta prevista no calendário.
+
+| Unidade | Aulas |
+|---|:-:|
+| 1. Abertura | 1–2 |
+| 2. Abstrações | 3–6 |
+| 3. Ferramental e EDA | 7–14 |
+| 4. Encoding e design | 15–21, 25 |
+| 5. Interação | 26–29 |
+| 6. Storytelling e fechamento | 30–36 |
+
+Pendente: confirmar se o Laboratório do Bloco B está livre na terça 6/7 às 19h.
