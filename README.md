@@ -24,6 +24,7 @@ aulas/
 exercicios/               enunciados dos exercícios
 projeto/                  enunciado do projeto final
 dados/                    conjuntos de dados pequenos usados nas aulas
+DECISOES.md               registro das decisões de planejamento da disciplina
 requirements.txt          dependências Python
 .github/workflows/        publicação automática do site
 ```
