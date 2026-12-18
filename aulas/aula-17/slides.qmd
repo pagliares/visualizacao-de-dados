@@ -1,0 +1,32 @@
+---
+title: "Cor II"
+subtitle: "Visualização de Dados · Aula 17"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Daltonismo e acessibilidade
+- Cor com propósito
+- Paletas no Plotly e no seaborn
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Daltonismo e acessibilidade
+
+*Em construção.*
+
+## Cor com propósito
+
+*Em construção.*
+
+## Paletas no Plotly e no seaborn
+
+*Em construção.*
+
+## Leituras
+
+Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0)).

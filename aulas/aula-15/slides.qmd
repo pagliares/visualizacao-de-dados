@@ -1,0 +1,52 @@
+---
+title: "Regras de design e integridade gráfica"
+subtitle: "Visualização de Dados · Aula 15"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Evitar 3D injustificado
+- Olhos acima da memória
+- Lie factor
+- Razão dados-tinta
+- Tinta proporcional
+- Eixos truncados
+- Crítica de gráficos reais
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Evitar 3D injustificado
+
+*Em construção.*
+
+## Olhos acima da memória
+
+*Em construção.*
+
+## Lie factor
+
+*Em construção.*
+
+## Razão dados-tinta
+
+*Em construção.*
+
+## Tinta proporcional
+
+*Em construção.*
+
+## Eixos truncados
+
+*Em construção.*
+
+## Crítica de gráficos reais
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 6 ([vídeo](https://youtu.be/GTTWM8SzCnw)); Ware cap. 7; Wilke caps. 17 e 26; Knaflic cap. 3; Cairo.

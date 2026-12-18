@@ -1,0 +1,20 @@
+---
+title: "Aula 02 · O que é visualização e por que usá-la"
+subtitle: "Semana 1 · Bloco 0 · Abertura"
+---
+
+## Conteúdo
+
+Snow, Minard, Nightingale; quarteto de Anscombe; visualização para análise e para comunicação.
+
+## Leituras
+
+Munzner cap. 1 ([vídeo](https://youtu.be/1GhZisgc6DI)); Cairo caps. 1–2; Wilke cap. 1.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

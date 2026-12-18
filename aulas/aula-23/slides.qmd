@@ -1,0 +1,37 @@
+---
+title: "Múltiplas visões"
+subtitle: "Visualização de Dados · Aula 23"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Justaposição
+- Small multiples
+- Brushing e linking
+- Callbacks encadeados e crossfilter no Dash
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Justaposição
+
+*Em construção.*
+
+## Small multiples
+
+*Em construção.*
+
+## Brushing e linking
+
+*Em construção.*
+
+## Callbacks encadeados e crossfilter no Dash
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 12 ([vídeo](https://youtu.be/hxBRDRf_rTM)).

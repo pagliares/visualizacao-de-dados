@@ -1,0 +1,20 @@
+---
+title: "Aula 11 · EDA III: qualidade e transformação"
+subtitle: "Semana 6 · Bloco 2 · Ferramental e EDA"
+---
+
+## Conteúdo
+
+Dados faltantes, outliers, escala logarítmica, groupby e agregação; viés de seleção.
+
+## Leituras
+
+Wilke cap. 18; Munzner cap. 13 (introdução).
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

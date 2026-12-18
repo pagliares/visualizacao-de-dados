@@ -1,0 +1,42 @@
+---
+title: "EDA III: qualidade e transformação"
+subtitle: "Visualização de Dados · Aula 11"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Dados faltantes
+- Outliers
+- Escala logarítmica
+- Groupby e agregação
+- Viés de seleção
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Dados faltantes
+
+*Em construção.*
+
+## Outliers
+
+*Em construção.*
+
+## Escala logarítmica
+
+*Em construção.*
+
+## Groupby e agregação
+
+*Em construção.*
+
+## Viés de seleção
+
+*Em construção.*
+
+## Leituras
+
+Wilke cap. 18; Munzner cap. 13 (introdução).

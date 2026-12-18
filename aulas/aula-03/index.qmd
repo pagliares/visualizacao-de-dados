@@ -1,0 +1,20 @@
+---
+title: "Aula 03 · Abstração de dados"
+subtitle: "Semana 2 · Bloco 1 · Abstrações"
+---
+
+## Conteúdo
+
+Tipos de dataset (tabelas, redes, campos, geometria) e de atributo (categórico, ordenado, quantitativo).
+
+## Leituras
+
+Munzner cap. 2 ([vídeo](https://youtu.be/tBWMOSrASkE)).
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

@@ -1,0 +1,37 @@
+---
+title: "Percepção visual"
+subtitle: "Visualização de Dados · Aula 06"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Processamento pré-atentivo
+- Leis da Gestalt
+- Lei de Weber
+- Separabilidade de canais
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Processamento pré-atentivo
+
+*Em construção.*
+
+## Leis da Gestalt
+
+*Em construção.*
+
+## Lei de Weber
+
+*Em construção.*
+
+## Separabilidade de canais
+
+*Em construção.*
+
+## Leituras
+
+Ware caps. 5–6; Knaflic cap. 4 (atributos pré-atentivos); Munzner ([vídeo](https://youtu.be/xP1J_FKx9JM)).

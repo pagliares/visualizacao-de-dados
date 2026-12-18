@@ -1,0 +1,20 @@
+---
+title: "Aula 13 · Arranjo de tabelas I"
+subtitle: "Semana 7 · Bloco 3 · Encoding e design"
+---
+
+## Conteúdo
+
+Barras, pontos, dispersão, heatmap, barras empilhadas, proporções; prática em Plotly.
+
+## Leituras
+
+Munzner cap. 7 ([vídeo](https://youtu.be/YLuojf_ov78)); Wilke caps. 6, 10–11.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

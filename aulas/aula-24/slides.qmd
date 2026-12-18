@@ -1,0 +1,32 @@
+---
+title: "Redução de dados"
+subtitle: "Visualização de Dados · Aula 24"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Filtragem e agregação de itens e atributos
+- Filtros dinâmicos no Dash (dropdowns
+- Sliders)
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Filtragem e agregação de itens e atributos
+
+*Em construção.*
+
+## Filtros dinâmicos no Dash (dropdowns
+
+*Em construção.*
+
+## Sliders)
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 13 ([vídeo](https://youtu.be/3KjGpVo6JDU)).

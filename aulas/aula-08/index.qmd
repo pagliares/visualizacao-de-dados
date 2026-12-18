@@ -1,0 +1,21 @@
+---
+title: "Aula 08 · Gráficos com seaborn"
+subtitle: "Semana 4 · Bloco 2 · Ferramental e EDA"
+---
+
+## Conteúdo
+
+Mapear colunas para marcas e canais (x, y, cor, tamanho, facetas); eixos e sistemas de coordenadas.
+
+## Leituras
+
+Wilke caps. 2–3; documentação do seaborn.
+
+## Materiais
+
+- [Slides](slides.qmd)
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-08/notebook.ipynb)
+
+## Entregas
+
+—

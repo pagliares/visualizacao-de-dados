@@ -1,0 +1,21 @@
+---
+title: "Aula 12 · Plotly Express"
+subtitle: "Semana 6 · Bloco 2 · Ferramental e EDA"
+---
+
+## Conteúdo
+
+Gráficos interativos em uma linha: barras, dispersão, linhas; hover e zoom nativos.
+
+## Leituras
+
+Documentação do Plotly Express.
+
+## Materiais
+
+- [Slides](slides.qmd)
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-12/notebook.ipynb)
+
+## Entregas
+
+Lançamento do [exercício 1](../../exercicios/exercicio-01.qmd) (EDA de um dataset real)

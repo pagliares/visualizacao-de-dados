@@ -1,0 +1,47 @@
+---
+title: "Dados espaciais"
+subtitle: "Visualização de Dados · Aula 18"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Mapas geográficos
+- Coropléticos
+- Projeções
+- Mapas no Plotly
+- Visão geral de campos espaciais (isolinhas
+- Campos vetoriais)
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Mapas geográficos
+
+*Em construção.*
+
+## Coropléticos
+
+*Em construção.*
+
+## Projeções
+
+*Em construção.*
+
+## Mapas no Plotly
+
+*Em construção.*
+
+## Visão geral de campos espaciais (isolinhas
+
+*Em construção.*
+
+## Campos vetoriais)
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15; Telea.

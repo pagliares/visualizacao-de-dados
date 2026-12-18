@@ -1,0 +1,12 @@
+---
+title: "Cronograma"
+toc: false
+page-layout: full
+tbl-colwidths: [5, 5, 20, 32, 24, 14]
+---
+
+São 30 aulas de 2 h, duas por semana, ao longo de 15 semanas. As datas de cada aula serão publicadas quando o calendário acadêmico de 2027/01 for divulgado, já considerando os feriados.
+
+Clique no tema para abrir a página da aula. Os vídeos indicados são da série gratuita de Tamara Munzner (2021, em inglês), para estudo opcional. Wilke refere-se ao livro *Fundamentals of Data Visualization*, gratuito em [clauswilke.com/dataviz](https://clauswilke.com/dataviz/).
+
+{{< include _cronograma_tabela.md >}}

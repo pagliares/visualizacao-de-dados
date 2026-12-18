@@ -1,0 +1,20 @@
+---
+title: "Aula 24 · Redução de dados"
+subtitle: "Semana 12 · Bloco 4 · Interação"
+---
+
+## Conteúdo
+
+Filtragem e agregação de itens e atributos; filtros dinâmicos no Dash (dropdowns, sliders).
+
+## Leituras
+
+Munzner cap. 13 ([vídeo](https://youtu.be/3KjGpVo6JDU)).
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

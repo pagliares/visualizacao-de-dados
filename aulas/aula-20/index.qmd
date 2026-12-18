@@ -1,0 +1,20 @@
+---
+title: "Aula 20 · Lançamento do projeto final"
+subtitle: "Semana 10 · Projeto final"
+---
+
+## Conteúdo
+
+Formação de grupos, escolha dos dados, abstração de dados e de tarefas, público e contexto do projeto.
+
+## Leituras
+
+Munzner cap. 4 (revisão); Knaflic cap. 1.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+[Enunciado do projeto](../../projeto/index.qmd)

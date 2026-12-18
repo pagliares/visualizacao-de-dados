@@ -1,0 +1,47 @@
+---
+title: "Gráficos com seaborn"
+subtitle: "Visualização de Dados · Aula 08"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Mapear colunas para marcas e canais (x
+- Y
+- Cor
+- Tamanho
+- Facetas)
+- Eixos e sistemas de coordenadas
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Mapear colunas para marcas e canais (x
+
+*Em construção.*
+
+## Y
+
+*Em construção.*
+
+## Cor
+
+*Em construção.*
+
+## Tamanho
+
+*Em construção.*
+
+## Facetas)
+
+*Em construção.*
+
+## Eixos e sistemas de coordenadas
+
+*Em construção.*
+
+## Leituras
+
+Wilke caps. 2–3; documentação do seaborn.

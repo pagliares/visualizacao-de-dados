@@ -1,0 +1,20 @@
+---
+title: "Aula 18 · Dados espaciais"
+subtitle: "Semana 9 · Bloco 3 · Encoding e design"
+---
+
+## Conteúdo
+
+Mapas geográficos, coropléticos, projeções; mapas no Plotly; visão geral de campos espaciais (isolinhas, campos vetoriais).
+
+## Leituras
+
+Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15; Telea.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+Lançamento do [exercício 2](../../exercicios/exercicio-02.qmd) (mapa coroplético de dados brasileiros)

@@ -1,0 +1,15 @@
+---
+title: "Exercícios práticos"
+---
+
+São três exercícios individuais em Python, que juntos valem 25% da nota.
+
+| Exercício | Tema | Lançamento | Entrega |
+|---|---|:-:|:-:|
+| [Exercício 1](exercicio-01.qmd) | Análise exploratória de um dataset real | Aula 12 | Aula 15 |
+| [Exercício 2](exercicio-02.qmd) | Mapa coroplético de dados brasileiros | Aula 18 | Aula 21 |
+| [Exercício 3](exercicio-03.qmd) | Dashboard com visões coordenadas em Dash | Aula 23 | Aula 26 |
+
+::: {.callout-warning}
+Enunciados em elaboração. Os detalhes podem mudar até a data de lançamento de cada exercício.
+:::

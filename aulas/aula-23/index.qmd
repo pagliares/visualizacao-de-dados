@@ -1,0 +1,20 @@
+---
+title: "Aula 23 · Múltiplas visões"
+subtitle: "Semana 12 · Bloco 4 · Interação"
+---
+
+## Conteúdo
+
+Justaposição, small multiples, brushing e linking; callbacks encadeados e crossfilter no Dash.
+
+## Leituras
+
+Munzner cap. 12 ([vídeo](https://youtu.be/hxBRDRf_rTM)).
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+Lançamento do [exercício 3](../../exercicios/exercicio-03.qmd) (dashboard com visões coordenadas)

@@ -1,0 +1,20 @@
+---
+title: "Aula 21 · Redes e árvores"
+subtitle: "Semana 11 · Bloco 3 · Encoding e design"
+---
+
+## Conteúdo
+
+Nó-aresta, matriz de adjacência, treemaps e sunburst; NetworkX com Plotly.
+
+## Leituras
+
+Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+Entrega do [exercício 2](../../exercicios/exercicio-02.qmd); proposta do projeto

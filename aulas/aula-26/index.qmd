@@ -1,0 +1,20 @@
+---
+title: "Aula 26 · Storytelling I: do gráfico à mensagem"
+subtitle: "Semana 13 · Bloco 5 · Storytelling e fechamento"
+---
+
+## Conteúdo
+
+Contexto e público, escolha do visual, eliminação de entulho, foco da atenção; títulos e anotações.
+
+## Leituras
+
+Knaflic caps. 1–4; Wilke cap. 22.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+Entrega do [exercício 3](../../exercicios/exercicio-03.qmd)

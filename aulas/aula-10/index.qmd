@@ -1,0 +1,20 @@
+---
+title: "Aula 10 · EDA II: relações"
+subtitle: "Semana 5 · Bloco 2 · Ferramental e EDA"
+---
+
+## Conteúdo
+
+Dispersão, correlação, matriz de dispersão, séries temporais; paradoxo de Simpson.
+
+## Leituras
+
+Wilke caps. 12–14.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

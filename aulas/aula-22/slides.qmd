@@ -1,0 +1,42 @@
+---
+title: "Interação I: manipular a visão"
+subtitle: "Visualização de Dados · Aula 22"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Mudar
+- Selecionar
+- Navegar
+- Primeiro app em Dash: layout
+- Componentes e callbacks
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Mudar
+
+*Em construção.*
+
+## Selecionar
+
+*Em construção.*
+
+## Navegar
+
+*Em construção.*
+
+## Primeiro app em Dash: layout
+
+*Em construção.*
+
+## Componentes e callbacks
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; documentação do Dash.

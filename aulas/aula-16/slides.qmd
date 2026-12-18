@@ -1,0 +1,37 @@
+---
+title: "Cor I"
+subtitle: "Visualização de Dados · Aula 16"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Luminância
+- Saturação e matiz
+- Mapas de cor categóricos
+- Sequenciais e divergentes
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Luminância
+
+*Em construção.*
+
+## Saturação e matiz
+
+*Em construção.*
+
+## Mapas de cor categóricos
+
+*Em construção.*
+
+## Sequenciais e divergentes
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilke cap. 4.

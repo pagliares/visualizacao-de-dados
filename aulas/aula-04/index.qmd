@@ -1,0 +1,20 @@
+---
+title: "Aula 04 · Abstração de tarefas e validação"
+subtitle: "Semana 2 · Bloco 1 · Abstrações"
+---
+
+## Conteúdo
+
+Ações e alvos (o “porquê”), modelo aninhado em quatro níveis.
+
+## Leituras
+
+Munzner caps. 3–4 ([vídeo](https://youtu.be/pHljd-cgICY)).
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

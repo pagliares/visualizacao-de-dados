@@ -1,0 +1,33 @@
+---
+title: "Projeto final"
+subtitle: "Dashboard em Dash com narrativa · em grupo · 35% da nota"
+---
+
+::: {.callout-warning}
+Rascunho do enunciado.
+:::
+
+## Objetivo
+
+Em grupo, escolher um conjunto de dados real, definir um público e um conjunto de tarefas, e construir um dashboard interativo em Dash que conte uma história com os dados.
+
+## Etapas
+
+| Etapa | Aula | O que entregar |
+|---|:-:|---|
+| Lançamento | 20 | Formação dos grupos |
+| Proposta | 21 | Dados escolhidos, público, abstração de dados e de tarefas, esboços |
+| Protótipo | 25 | Versão funcional com as visões principais |
+| Apresentação | 29 | Dashboard final, apresentação e crítica coletiva |
+
+## Requisitos mínimos
+
+- Abstração de dados e de tarefas documentada (Munzner caps. 2 a 4).
+- Pelo menos três visões, com pelo menos duas coordenadas.
+- Escolhas de cor justificadas e acessíveis.
+- Uma narrativa clara: título, anotações e uma ordem de leitura que guie o público (Knaflic, Duarte).
+- Código em repositório Git com README de execução.
+
+## Critérios de avaliação
+
+*A definir.*

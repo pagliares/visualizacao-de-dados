@@ -1,0 +1,37 @@
+---
+title: "Plotly Express"
+subtitle: "Visualização de Dados · Aula 12"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Gráficos interativos em uma linha: barras
+- Dispersão
+- Linhas
+- Hover e zoom nativos
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Gráficos interativos em uma linha: barras
+
+*Em construção.*
+
+## Dispersão
+
+*Em construção.*
+
+## Linhas
+
+*Em construção.*
+
+## Hover e zoom nativos
+
+*Em construção.*
+
+## Leituras
+
+Documentação do Plotly Express.

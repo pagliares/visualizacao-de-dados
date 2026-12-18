@@ -1,0 +1,47 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "*.ipynb"
+    - "!estudo-professor/"
+    - "!README.md"
+
+lang: pt-BR
+
+website:
+  title: "Visualização de Dados"
+  description: "Disciplina Visualização de Dados · Bacharelado em Ciência de Dados · UNIFAL-MG, campus Varginha · 2027/01"
+  site-url: "https://pagliares.github.io/visualizacao-de-dados/"
+  repo-url: "https://github.com/pagliares/visualizacao-de-dados"
+  repo-actions: [source, issue]
+  page-navigation: true
+  navbar:
+    left:
+      - text: "Início"
+        href: index.qmd
+      - text: "Cronograma"
+        href: cronograma.qmd
+      - text: "Aulas"
+        href: aulas/index.qmd
+      - text: "Exercícios"
+        href: exercicios/index.qmd
+      - text: "Projeto final"
+        href: projeto/index.qmd
+      - text: "Avaliação"
+        href: avaliacao.qmd
+      - text: "Referências"
+        href: referencias.qmd
+    right:
+      - text: "Ambiente"
+        href: ambiente.qmd
+      - icon: github
+        href: "https://github.com/pagliares/visualizacao-de-dados"
+  page-footer:
+    center: "Visualização de Dados · UNIFAL-MG · 2027/01"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-title: "Nesta página"

@@ -1,0 +1,20 @@
+---
+title: "Aula 14 · Arranjo de tabelas II"
+subtitle: "Semana 7 · Bloco 3 · Encoding e design"
+---
+
+## Conteúdo
+
+Multivariado: matriz de dispersão, coordenadas paralelas, layouts radiais, small multiples.
+
+## Leituras
+
+Munzner cap. 7 ([vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke cap. 21.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

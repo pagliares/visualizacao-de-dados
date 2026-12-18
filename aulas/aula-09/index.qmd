@@ -1,0 +1,20 @@
+---
+title: "Aula 09 · EDA I: distribuições"
+subtitle: "Semana 5 · Bloco 2 · Ferramental e EDA"
+---
+
+## Conteúdo
+
+Estatísticas-resumo, histograma, densidade, boxplot, violino, a abordagem de Tukey.
+
+## Leituras
+
+Wilke caps. 7–9.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

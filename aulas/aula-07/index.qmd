@@ -1,0 +1,21 @@
+---
+title: "Aula 07 · Python e pandas"
+subtitle: "Semana 4 · Bloco 2 · Ferramental e EDA"
+---
+
+## Conteúdo
+
+Jupyter, tipos e estruturas do Python para quem vem de Java; DataFrame, leitura de CSV, seleção e filtragem.
+
+## Leituras
+
+Documentação do pandas.
+
+## Materiais
+
+- [Slides](slides.qmd)
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-07/notebook.ipynb)
+
+## Entregas
+
+—
