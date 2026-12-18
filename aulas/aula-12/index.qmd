@@ -13,7 +13,7 @@ Wilke cap. 18; Munzner cap. 13 (introdução).
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-12-slides.pdf"}
 
 ## Entregas
 

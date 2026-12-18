@@ -23,6 +23,14 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: Renderizar site
         run: quarto render
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Gerar slides em PDF
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          node scripts/slides-pdf.js _site
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

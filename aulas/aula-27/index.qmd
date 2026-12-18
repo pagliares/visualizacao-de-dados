@@ -13,7 +13,7 @@ Knaflic caps. 5, 7–9; Duarte; Ware cap. 9; Wilke cap. 29; Segel e Heer (2010).
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-27-slides.pdf"}
 
 ## Entregas
 

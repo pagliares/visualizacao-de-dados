@@ -13,7 +13,7 @@ Munzner cap. 4 (revisão); Knaflic cap. 1.
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-20-slides.pdf"}
 
 ## Entregas
 

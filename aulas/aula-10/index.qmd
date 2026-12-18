@@ -13,7 +13,7 @@ Wilke caps. 7–9.
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-10-slides.pdf"}
 
 ## Entregas
 

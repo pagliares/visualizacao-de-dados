@@ -60,10 +60,20 @@ format:
   revealjs:
     slide-number: true
     history: false
-    footer: "[← Página da aula](index.html) · [Site da disciplina](../../index.html)"
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
 ---
 ```
+
+### Slides em PDF
+
+Na publicação, o GitHub Actions gera um `slides.pdf` ao lado de cada `slides.html`, com o script `scripts/slides-pdf.js` (modo de impressão do reveal.js num Chromium). Slides longos, que no navegador têm barra de rolagem, são reduzidos para caber inteiros em uma página. O estudante baixa o PDF pelo link na página da aula ou no rodapé dos slides. Ao criar uma aula nova, inclua na página da aula:
+
+```markdown
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-NN-slides.pdf"}
+```
+
+Para gerar os PDFs localmente, depois de `quarto render`: `npm install playwright && npx playwright install chromium && node scripts/slides-pdf.js`.
 
 ### Adicionar um notebook a uma aula
 

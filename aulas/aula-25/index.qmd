@@ -13,7 +13,7 @@ Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcion
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-25-slides.pdf"}
 
 ## Entregas
 

@@ -13,7 +13,7 @@ Munzner caps. 3–4 ([vídeo](https://youtu.be/pHljd-cgICY)).
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-04-slides.pdf"}
 
 ## Entregas
 

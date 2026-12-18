@@ -13,7 +13,7 @@ Knaflic caps. 1–4; Wilke cap. 22.
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-26-slides.pdf"}
 
 ## Entregas
 
