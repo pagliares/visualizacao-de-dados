@@ -1,5 +1,5 @@
 ---
-title: "Exercício 2 · Mapa coroplético de dados brasileiros"
+title: "Exercício 2 · Mapa coroplético dos municípios do Sul de Minas"
 subtitle: "Lançamento: aula 20 (14/05) · Entrega: aula 25 (04/06)"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
@@ -12,7 +12,7 @@ Rascunho do enunciado.
 
 ## Objetivo
 
-Construir um mapa coroplético de um indicador brasileiro por estado, aplicando o que foi visto sobre cor (aulas 18 e 19) e dados espaciais (aula 20).
+Construir um mapa coroplético de um indicador dos 146 municípios da mesorregião Sul/Sudoeste de Minas, onde fica Varginha, aplicando o que foi visto sobre cor (aulas 18 e 19) e dados espaciais (aula 20).
 
 ## Tempo previsto
 
@@ -20,14 +20,24 @@ O exercício foi dimensionado para **3h20 de trabalho em casa**, o tempo de estu
 
 ## Dados
 
-O professor fornece, na pasta `dados/`, a malha dos 27 estados em GeoJSON e uma tabela com alguns indicadores por estado (por exemplo, do IBGE, DATASUS ou INEP), além de um notebook modelo com o código que carrega e junta os dois. *Indicadores a definir.*
+O professor fornece, na pasta `dados/`, a malha dos 146 municípios do Sul/Sudoeste de Minas em GeoJSON (API de malhas do IBGE) e uma tabela de indicadores por município, além de um notebook modelo com o código que carrega e junta os dois pelo código IBGE do município. A tabela traz:
+
+| Indicador | Fonte | Curso do ICSA relacionado |
+|---|---|---|
+| População (Censo 2022) e área | IBGE | Todos |
+| Crescimento da população de 2010 a 2022 | IBGE, Censos | Ciências Atuariais |
+| PIB per capita | IBGE, PIB dos Municípios | Ciências Econômicas |
+| Valor da produção de café | IBGE, Produção Agrícola Municipal (SIDRA) | Ciências Econômicas, BICE |
+| Receita corrente per capita | Tesouro Nacional, FINBRA/SICONFI | Ciências Contábeis, Administração Pública |
+
+Há indicadores que pedem um mapa de cor sequencial e um que pede um divergente (o crescimento da população, com o zero no centro). Lembre que, em municípios pequenos, taxas e valores per capita variam muito com poucas pessoas: isso é uma limitação que vale comentar na tarefa 6.
 
 ## Tarefas
 
 | Tarefa | Tempo |
 |---|:-:|
 | 1. Escolha um indicador da tabela fornecida. | 10 min |
-| 2. Carregue a tabela e a malha com o código do modelo e confira se todos os estados foram ligados. | 30 min |
+| 2. Carregue a tabela e a malha com o código do modelo e confira se os 146 municípios foram ligados. | 30 min |
 | 3. Normalize o indicador quando necessário (por habitante, por área) e justifique. | 30 min |
 | 4. Escolha um mapa de cor adequado ao tipo de atributo (sequencial ou divergente) e teste-o num simulador de daltonismo. | 30 min |
 | 5. Produza o mapa em Plotly, com título, legenda e hover informativos. | 50 min |

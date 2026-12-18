@@ -17,7 +17,7 @@ Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15.
 
 ## Entregas
 
-Lançamento do [exercício 2](../../exercicios/exercicio-02.qmd) (mapa coroplético de dados brasileiros)
+Lançamento do [exercício 2](../../exercicios/exercicio-02.qmd) (mapa coroplético dos municípios do Sul de Minas)
 
 ## Estudo da semana
 

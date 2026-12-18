@@ -37,6 +37,18 @@ O projeto ocupa três semanas de estudo em casa, com **3h20 por pessoa** em cada
 
 Nas semanas 16 e 17, o tempo de casa vai para o exercício 3 e para a revisão da Prova 2. O exercício 3 pode usar os dados do projeto, e o que for feito nele (filtro e visões coordenadas) entra na versão final.
 
+## Temas e dados sugeridos
+
+Cada grupo escolhe um dos temas abaixo. São dados reais, abertos e públicos, do Sul/Sudoeste de Minas, ligados aos cursos do ICSA. O professor fornece, para cada tema, os arquivos já filtrados para a região, para que a semana da proposta caiba nas 3h20. Um grupo pode propor outro tema, desde que os dados sejam abertos e a fonte e a licença fiquem registradas no README.
+
+| Tema | Dados | Cursos do ICSA relacionados |
+|---|---|---|
+| 1. O café no Sul de Minas | IBGE, Produção Agrícola Municipal (SIDRA); MDIC, Comex Stat | Ciências Econômicas, BICE, PPGEconomia |
+| 2. Finanças dos municípios | Tesouro Nacional, FINBRA/SICONFI | Ciências Contábeis, Administração Pública, PROFIAP, PPGPS |
+| 3. Mortalidade e envelhecimento | Ministério da Saúde, SIM/DATASUS; IBGE, tábuas de mortalidade | Ciências Atuariais |
+| 4. Segurança pública | SEJUSP-MG, crimes violentos por município (lidos direto do portal de dados abertos de Minas Gerais) | Direito, Administração Pública |
+| 5. Emprego formal | Ministério do Trabalho, Novo CAGED | Ciências Econômicas, Administração Pública |
+
 ## Requisitos mínimos
 
 - Abstração de dados e de tarefas documentada (Munzner caps. 2 a 4).

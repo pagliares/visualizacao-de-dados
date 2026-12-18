@@ -200,3 +200,26 @@ Consequências:
 
 Pendente: preparar os três datasets e o notebook modelo do exercício 1, a malha e a tabela de indicadores do exercício 2, e o `app.py` modelo do exercício 3. Confirmar o tamanho dos grupos do projeto (a estimativa supõe três ou quatro pessoas).
 
+
+## 2026-12-18 · Dados reais do Sul de Minas nos trabalhos
+
+**Decidido.** Os exercícios e o projeto usam dados reais, abertos e públicos do Brasil, recortados para os 146 municípios da mesorregião Sul/Sudoeste de Minas (IBGE 3110), onde fica Varginha, e ligados aos cursos do ICSA. Motivo: aproximar os trabalhos da realidade do instituto e da região.
+
+Cursos do ICSA (site do instituto, consultado em 18/12/2026): graduação em BICE, Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências Econômicas com ênfase em Controladoria e Direito; pós-graduação PPGPS (Gestão Pública e Sociedade), PPGEconomia e PROFIAP.
+
+| Trabalho | Dados | Cursos |
+|---|---|---|
+| Exercício 1 | O aluno escolhe um de três: despesas por função dos municípios, 2023 (FINBRA/SICONFI); óbitos de residentes, 2023 (SIM/DATASUS); exportações por município, produto e ano, 2015 a 2025 (Comex Stat) | Contábeis e Adm. Pública; Atuariais; Economia e BICE |
+| Exercício 2 | Malha dos 146 municípios (API de malhas do IBGE, GeoJSON) e tabela com população e área (Censo 2022), crescimento da população 2010–2022, PIB per capita, valor da produção de café (PAM) e receita corrente per capita (FINBRA) | Todos |
+| Exercício 3 | `app.py` modelo com a série das despesas por função, 2015 a 2024 (FINBRA/SICONFI) | Contábeis, Adm. Pública |
+| Projeto | Cinco temas: café (PAM e Comex Stat), finanças municipais (FINBRA), mortalidade e envelhecimento (SIM e tábuas do IBGE), segurança pública (SEJUSP-MG), emprego formal (Novo CAGED) | Todos |
+
+Esta entrada substitui, para o exercício 2, o escopo "só por estado" da entrada "Estudo em casa: 3h20 por semana". O esforço do aluno não muda: o professor continua fornecendo a malha, a tabela e o código de junção.
+
+Regras para os arquivos:
+
+1. O professor entrega os dados já filtrados para a região, em CSV pequeno, para que cada trabalho caiba nas 3h20. Os microdados brutos do SIM e do CAGED são grandes demais para os alunos.
+2. Antes de entrar no repositório, cada arquivo tem a licença confirmada e registrada em `dados/README.md`, com fonte e data de obtenção.
+3. Dados sem licença explícita no portal de origem (é o caso da SEJUSP-MG, que aparece como "Nenhuma licença fornecida") não são copiados para o repositório: o notebook lê direto da URL oficial.
+
+Pendente: baixar e preparar os arquivos (requer liberar o acesso da sessão aos portais do IBGE, Tesouro, DATASUS, MDIC e dados.mg.gov.br) e confirmar os tamanhos, que por enquanto são estimativas.

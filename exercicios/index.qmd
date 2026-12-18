@@ -7,7 +7,7 @@ São três exercícios individuais em Python, que juntos valem 25% da nota. Cada
 | Exercício | Tema | Lançamento | Semana de trabalho | Entrega |
 |---|---|:-:|:-:|:-:|
 | [Exercício 1](exercicio-01.qmd) | Análise exploratória de um dataset real | Aula 13 (Sex 16/04 · 19h) | Semana 9 (28/04 a 04/05) | Aula 17 (Qua 05/05 · 21h) |
-| [Exercício 2](exercicio-02.qmd) | Mapa coroplético de dados brasileiros | Aula 20 (Sex 14/05 · 19h) | Semana 13 (26/05 a 01/06) | Aula 25 (Sex 04/06 · 19h) |
+| [Exercício 2](exercicio-02.qmd) | Mapa coroplético dos municípios do Sul de Minas | Aula 20 (Sex 14/05 · 19h) | Semana 13 (26/05 a 01/06) | Aula 25 (Sex 04/06 · 19h) |
 | [Exercício 3](exercicio-03.qmd) | Dashboard com visões coordenadas em Dash | Aula 27 (Sex 11/06 · 19h) | Semana 16 (16/06 a 22/06) | Aula 31 (Sex 25/06 · 19h) |
 
 ::: {.callout-warning}
