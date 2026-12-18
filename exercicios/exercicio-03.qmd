@@ -1,6 +1,6 @@
 ---
 title: "Exercício 3 · Dashboard com visões coordenadas"
-subtitle: "Lançamento: aula 23 · Entrega: aula 26"
+subtitle: "Lançamento: aula 23 (09/06) · Entrega: aula 26 (23/06)"
 author: "Prof. Rodrigo Martins Pagliares"
 ---
 

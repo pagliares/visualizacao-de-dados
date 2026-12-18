@@ -1,6 +1,6 @@
 ---
 title: "Aula 18 · Dados espaciais"
-subtitle: "Semana 9 · Unidade 4 · Encoding e design"
+subtitle: "Qua 12/05/2027 · 21h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo

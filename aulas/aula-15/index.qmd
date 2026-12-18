@@ -1,6 +1,6 @@
 ---
 title: "Aula 15 · Regras de design e integridade gráfica"
-subtitle: "Semana 8 · Unidade 4 · Encoding e design"
+subtitle: "Sex 30/04/2027 · 19h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo

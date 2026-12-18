@@ -6,9 +6,9 @@ São três exercícios individuais em Python, que juntos valem 25% da nota.
 
 | Exercício | Tema | Lançamento | Entrega |
 |---|---|:-:|:-:|
-| [Exercício 1](exercicio-01.qmd) | Análise exploratória de um dataset real | Aula 12 | Aula 15 |
-| [Exercício 2](exercicio-02.qmd) | Mapa coroplético de dados brasileiros | Aula 18 | Aula 21 |
-| [Exercício 3](exercicio-03.qmd) | Dashboard com visões coordenadas em Dash | Aula 23 | Aula 26 |
+| [Exercício 1](exercicio-01.qmd) | Análise exploratória de um dataset real | Aula 12 (Sex 16/04 · 19h) | Aula 15 (Sex 30/04 · 19h) |
+| [Exercício 2](exercicio-02.qmd) | Mapa coroplético de dados brasileiros | Aula 18 (Qua 12/05 · 21h) | Aula 21 (Qua 26/05 · 21h) |
+| [Exercício 3](exercicio-03.qmd) | Dashboard com visões coordenadas em Dash | Aula 23 (Qua 09/06 · 21h) | Aula 26 (Qua 23/06 · 21h) |
 
 ::: {.callout-warning}
 Enunciados em elaboração. Os detalhes podem mudar até a data de lançamento de cada exercício.

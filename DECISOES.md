@@ -118,3 +118,16 @@ Pendente: perguntar à professora de Fundamentos em que semana o Python começa,
 - enunciados dos exercícios e do projeto final;
 - primeira célula dos notebooks;
 - README e LICENSE do repositório.
+
+## 2026-12-18 · Datas do semestre
+
+**Decidido.** O cronograma foi datado pelo calendário acadêmico 2027 da UNIFAL-MG (Deliberação aprovada em 5/10/2026), campus Varginha.
+
+- Horário: quartas às 21h e sextas às 19h, no Laboratório do Bloco B.
+- Primeira aula em 3/3 e última em 9/7. O calendário fecha o semestre em 16/7, com notas até 15/7.
+- Sem aula em 26/3 (Sexta-feira Santa), 21/4 (Tiradentes) e 28/5 (recesso didático após Corpus Christi). O feriado de São José (19/3) é só de Alfenas, e o de São Benedito (13/5) é só de Poços de Caldas, então não afetam Varginha.
+- O calendário prevê, em Varginha, a terça 6/7 como reposição de sexta (e a segunda 5/7 como reposição de quinta).
+- Com isso há 18 quartas e 18 sextas, ou 36 encontros. Esta entrada substitui as "15 semanas" da entrada de carga horária: as 30 aulas continuam as mesmas, e os seis encontros a mais viram laboratório de Python e pandas (L1), revisão para a Prova 1 (L2), laboratório de Dash (L3), oficinas do projeto (L4 e L6) e revisão para a Prova 2 (L5).
+- Provas: Prova 1 em 19/5 (aula 19) e Prova 2 em 2/7 (aula 28).
+
+Pendente: confirmar com a coordenação a duração da hora-aula noturna e se o Lab. do Bloco B está livre na terça 6/7 às 19h.

@@ -1,6 +1,6 @@
 ---
 title: "Aula 17 · Cor II"
-subtitle: "Semana 9 · Unidade 4 · Encoding e design"
+subtitle: "Sex 07/05/2027 · 19h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo

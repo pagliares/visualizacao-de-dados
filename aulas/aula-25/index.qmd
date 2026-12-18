@@ -1,6 +1,6 @@
 ---
 title: "Aula 25 · Foco+contexto"
-subtitle: "Semana 13 · Unidade 5 · Interação"
+subtitle: "Qua 16/06/2027 · 21h · Unidade 5 · Interação"
 ---
 
 ## Conteúdo

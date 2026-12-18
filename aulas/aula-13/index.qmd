@@ -1,6 +1,6 @@
 ---
 title: "Aula 13 · Plotly Express"
-subtitle: "Semana 7 · Unidade 3 · Ferramental e EDA"
+subtitle: "Sex 23/04/2027 · 19h · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
