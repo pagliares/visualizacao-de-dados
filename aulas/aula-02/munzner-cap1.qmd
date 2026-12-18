@@ -1,0 +1,440 @@
+---
+title: "O que é visualização e por que fazê-la?"
+subtitle: "Munzner, cap. 1 · Visualização de Dados · Aula 02"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    smaller: true
+    scrollable: true
+    footer: "[← Página da aula](index.html) · [Slides em PDF](munzner-cap1.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+## Sobre estes slides
+
+- Roteiro de estudo do **capítulo 1** de *Visualization Analysis and Design*, de Tamara Munzner (CRC Press, 2015), nosso livro-texto.
+- Seguem a **ordem das seções** do capítulo (1.1 a 1.15). O número da seção aparece em cada título.
+- O texto é um resumo com palavras próprias. As definições centrais aparecem como citações curtas, traduzidas, com a página.
+- As figuras 1.3, 1.7 e 1.8 são do livro, sob licença CC BY 4.0 (créditos no fim).
+- Leia o capítulo antes ou depois da aula. Este material não o substitui.
+
+## Roteiro
+
+:::: {.columns}
+::: {.column width="50%"}
+- 1.1 O panorama geral
+- 1.2 Por que um humano no laço?
+- 1.3 Por que um computador no laço?
+- 1.4 Por que uma representação externa?
+- 1.5 Por que depender da visão?
+- 1.6 Por que mostrar os dados em detalhe?
+- 1.7 Por que usar interatividade?
+- 1.8 Por que o espaço de idiomas é enorme?
+:::
+::: {.column width="50%"}
+- 1.9 Por que focar em tarefas?
+- 1.10 Por que focar em eficácia?
+- 1.11 Por que a maioria dos projetos é ineficaz?
+- 1.12 Por que a validação é difícil?
+- 1.13 Por que há limitações de recursos?
+- 1.14 Por que analisar?
+- 1.15 Leituras complementares
+:::
+::::
+
+# 1.1 O panorama geral
+
+## 1.1 A definição de visualização
+
+> "Sistemas de visualização baseados em computador fornecem representações visuais de conjuntos de dados projetadas para ajudar pessoas a realizar tarefas de forma mais eficaz."
+>
+> Munzner (2015, p. 1, tradução nossa)
+
+Cada parte da frase abre uma pergunta que o capítulo discute:
+
+| Termo | Pergunta |
+|---|---|
+| baseados em computador | Por que um computador no laço? (1.3) |
+| representações visuais | Por que uma representação externa? Por que a visão? (1.4, 1.5) |
+| conjuntos de dados | Por que mostrar os dados em detalhe? (1.6) |
+| ajudar pessoas | Por que um humano no laço? (1.2) |
+| tarefas | Por que focar em tarefas? (1.9) |
+| de forma mais eficaz | Por que focar em eficácia? (1.10) |
+
+## 1.1 A definição estendida
+
+Logo depois da definição curta, a autora acrescenta cinco ideias, que organizam o restante do capítulo:
+
+1. Visualização serve para **ampliar** as capacidades humanas, não para substituir as pessoas por decisões automáticas.
+2. O **espaço de idiomas** possíveis é enorme e inclui tanto como desenhar quanto como interagir.
+3. O projeto é cheio de **compromissos**, e a maioria das opções é ineficaz para uma tarefa. Por isso, **validar** é necessário e difícil.
+4. Há três tipos de **limitação de recursos**: dos computadores, das pessoas e das telas.
+5. O uso pode ser **analisado** com três perguntas: por que o usuário precisa, que dados são mostrados e como o idioma é construído.
+
+# 1.2 Por que um humano no laço?
+
+## 1.2 Quando a visualização faz sentido
+
+- Se a pergunta está **bem definida**, métodos puramente computacionais (estatística, aprendizado de máquina) podem resolver.
+- Se uma solução **totalmente automática** é aceitável, não há razão para criar uma ferramenta visual. Exemplo do livro: robôs de negociação de alta frequência na bolsa, que decidem milhões de operações sem consultar ninguém.
+- Mas muitos problemas de análise são **mal especificados**: há dezenas ou milhares de perguntas possíveis, e não se sabe de antemão quais são as certas.
+- Nesses casos, vale manter a pessoa no processo e aproveitar a capacidade do sistema visual humano de **detectar padrões**.
+
+::: {.callout-note}
+## Ideia central
+Visualização é indicada quando o objetivo é **ampliar** a capacidade humana, e não eliminar o humano do processo.
+:::
+
+## 1.2 Usos transitórios e de longo prazo
+
+:::: {.columns}
+::: {.column width="50%"}
+**Transitórios** (a ferramenta "trabalha para se tornar desnecessária")
+
+- No início: explorar o problema para entender os requisitos antes de criar um modelo formal.
+- No meio: ajudar quem desenvolve o algoritmo a refinar, depurar e entender o efeito dos parâmetros.
+- No fim: ajudar o usuário final a verificar se o sistema automático merece confiança antes de colocá-lo em uso. Às vezes a ferramenta continua, para monitorar o sistema.
+:::
+::: {.column width="50%"}
+**De longo prazo** (a pessoa continua no laço)
+
+- **Análise exploratória** para descoberta científica: gerar e testar hipóteses mais rápido. Exemplo do livro: uma ferramenta que ajuda biólogos a avaliar variantes genéticas (Fig. 1.1).
+- **Apresentação**: explicar a outras pessoas algo que já se sabe, como fazem as visualizações interativas do *The New York Times*.
+:::
+::::
+
+# 1.3 Por que um computador no laço?
+
+## 1.3 O limite do desenho à mão
+
+- Dá para desenhar dados à mão ou arrumando cada item numa ferramenta de desenho. Mas a **paciência humana** limita isso a conjuntos pequenos e estáticos.
+- Conjuntos reais vão de milhares a milhões de itens, e muitos **mudam com o tempo**.
+- Com o computador, o desenho é gerado automaticamente. Isso permite explorar ou apresentar dados grandes e acompanhar como eles mudam.
+- O projetista pode estudar o que funciona nos diagramas feitos à mão e preservar esse estilo no desenho automático.
+
+::: {.callout-tip}
+## Exemplo do livro (Fig. 1.2)
+A ferramenta Cerebral desenha redes de interação entre genes no estilo dos livros de biologia, em camadas que correspondem a regiões da célula. Uma rede com 57 nós até poderia ser feita à mão. Uma com 760 nós, não, e o layout automático ainda permite interação.
+:::
+
+# 1.4 Por que uma representação externa?
+
+## 1.4 Trocar memória e raciocínio por percepção
+
+- Representações externas ajudam a superar os limites da nossa **memória** e do **raciocínio interno**. Também são chamadas de **memória externa**.
+- Podem ser objetos físicos (um ábaco, um cordão com nós). O livro trata das que aparecem numa tela bidimensional.
+- Um bom diagrama organiza a informação por **posição no espaço**, o que acelera:
+  - a **busca**: tudo o que é preciso para uma inferência fica junto;
+  - o **reconhecimento**: tudo sobre um item fica no mesmo lugar, sem precisar casar rótulos de memória.
+- Um diagrama ruim pode agrupar informação irrelevante ou sugerir inferências que não ajudam o problema.
+
+*Base da discussão: Larkin e Simon (1987), "Why a diagram is (sometimes) worth ten thousand words".*
+
+# 1.5 Por que depender da visão?
+
+## 1.5 A visão é um canal de alta largura de banda
+
+:::: {.columns}
+::: {.column width="55%"}
+- O sistema visual é bem estudado e adequado para transmitir informação.
+- Muito do processamento visual acontece **em paralelo**, antes da atenção consciente.
+- Exemplo: o efeito de **destaque** (*popout*). Um item vermelho entre cinzas é notado na hora, quer haja poucos ou muitos itens.
+- Isso nos dá a sensação de ver muita coisa de uma vez, embora só uma pequena parte do campo visual esteja em alta resolução a cada instante.
+:::
+::: {.column width="45%"}
+```{=html}
+<svg viewBox="0 0 560 230" width="100%" role="img" aria-label="Sessenta círculos cinza e um vermelho: o vermelho salta aos olhos"><circle cx="37" cy="24" r="11" fill="#9aa3ad"/><circle cx="23" cy="71" r="11" fill="#9aa3ad"/><circle cx="24" cy="110" r="11" fill="#9aa3ad"/><circle cx="37" cy="148" r="11" fill="#9aa3ad"/><circle cx="23" cy="192" r="11" fill="#9aa3ad"/><circle cx="71" cy="26" r="11" fill="#9aa3ad"/><circle cx="68" cy="68" r="11" fill="#9aa3ad"/><circle cx="82" cy="111" r="11" fill="#9aa3ad"/><circle cx="76" cy="146" r="11" fill="#9aa3ad"/><circle cx="76" cy="188" r="11" fill="#9aa3ad"/><circle cx="116" cy="26" r="11" fill="#9aa3ad"/><circle cx="114" cy="66" r="11" fill="#9aa3ad"/><circle cx="121" cy="110" r="11" fill="#9aa3ad"/><circle cx="121" cy="153" r="11" fill="#9aa3ad"/><circle cx="114" cy="194" r="11" fill="#9aa3ad"/><circle cx="160" cy="20" r="11" fill="#9aa3ad"/><circle cx="168" cy="68" r="11" fill="#9aa3ad"/><circle cx="167" cy="109" r="11" fill="#9aa3ad"/><circle cx="166" cy="154" r="11" fill="#9aa3ad"/><circle cx="164" cy="198" r="11" fill="#9aa3ad"/><circle cx="208" cy="22" r="11" fill="#d62728"/><circle cx="205" cy="70" r="11" fill="#9aa3ad"/><circle cx="203" cy="107" r="11" fill="#9aa3ad"/><circle cx="210" cy="149" r="11" fill="#9aa3ad"/><circle cx="209" cy="194" r="11" fill="#9aa3ad"/><circle cx="248" cy="25" r="11" fill="#9aa3ad"/><circle cx="250" cy="65" r="11" fill="#9aa3ad"/><circle cx="262" cy="108" r="11" fill="#9aa3ad"/><circle cx="262" cy="146" r="11" fill="#9aa3ad"/><circle cx="256" cy="196" r="11" fill="#9aa3ad"/><circle cx="305" cy="23" r="11" fill="#9aa3ad"/><circle cx="298" cy="67" r="11" fill="#9aa3ad"/><circle cx="305" cy="104" r="11" fill="#9aa3ad"/><circle cx="293" cy="148" r="11" fill="#9aa3ad"/><circle cx="303" cy="188" r="11" fill="#9aa3ad"/><circle cx="349" cy="23" r="11" fill="#9aa3ad"/><circle cx="346" cy="69" r="11" fill="#9aa3ad"/><circle cx="344" cy="112" r="11" fill="#9aa3ad"/><circle cx="351" cy="149" r="11" fill="#9aa3ad"/><circle cx="352" cy="191" r="11" fill="#9aa3ad"/><circle cx="392" cy="25" r="11" fill="#9aa3ad"/><circle cx="385" cy="64" r="11" fill="#9aa3ad"/><circle cx="394" cy="108" r="11" fill="#9aa3ad"/><circle cx="397" cy="151" r="11" fill="#9aa3ad"/><circle cx="385" cy="192" r="11" fill="#9aa3ad"/><circle cx="431" cy="21" r="11" fill="#9aa3ad"/><circle cx="434" cy="68" r="11" fill="#9aa3ad"/><circle cx="438" cy="115" r="11" fill="#9aa3ad"/><circle cx="438" cy="150" r="11" fill="#9aa3ad"/><circle cx="431" cy="188" r="11" fill="#9aa3ad"/><circle cx="474" cy="27" r="11" fill="#9aa3ad"/><circle cx="472" cy="71" r="11" fill="#9aa3ad"/><circle cx="475" cy="106" r="11" fill="#9aa3ad"/><circle cx="474" cy="151" r="11" fill="#9aa3ad"/><circle cx="482" cy="191" r="11" fill="#9aa3ad"/><circle cx="519" cy="29" r="11" fill="#9aa3ad"/><circle cx="532" cy="69" r="11" fill="#9aa3ad"/><circle cx="529" cy="108" r="11" fill="#9aa3ad"/><circle cx="531" cy="156" r="11" fill="#9aa3ad"/><circle cx="528" cy="194" r="11" fill="#9aa3ad"/></svg>
+```
+
+*Ache o círculo vermelho. Quanto tempo levou?*
+:::
+::::
+
+## 1.5 E os outros sentidos?
+
+| Sentido | Por que não serve tão bem |
+|---|---|
+| Audição | É vivida como um **fluxo sequencial**, sem visão geral de um grande volume de informação. Isso pode explicar por que a sonificação nunca se popularizou. |
+| Tato | Os dispositivos hápticos cobrem só uma parte pequena do que conseguimos sentir. O uso para informação abstrata ainda é muito inicial. |
+| Paladar e olfato | Ainda não existe tecnologia viável para gravar e reproduzir. |
+
+O capítulo 5 aprofunda as implicações da percepção visual para o projeto.
+
+# 1.6 Por que mostrar os dados em detalhe?
+
+## 1.6 Resumos perdem informação
+
+Ver a estrutura dos dados em detalhe é melhor do que ver só um resumo em duas situações:
+
+1. ao **explorar** os dados em busca de padrões, tanto para confirmar os esperados quanto para achar os inesperados;
+2. ao **avaliar um modelo estatístico**, para saber se ele de fato se ajusta aos dados.
+
+A estatística descritiva é poderosa, mas todo resumo **descarta informação**. O exemplo clássico é o quarteto de Anscombe (1973).
+
+## 1.6 O quarteto de Anscombe
+
+:::: {.columns}
+::: {.column width="45%"}
+![](figuras/munzner-fig1-3.svg){fig-alt="Tabela com os dados dos quatro conjuntos de Anscombe e quatro gráficos de dispersão com a mesma reta de regressão" height="560px"}
+:::
+::: {.column width="55%"}
+Quatro conjuntos com a mesma média, variância, correlação e reta de regressão. Nos gráficos:
+
+1. o padrão linear esperado;
+2. uma relação **curva**, que a reta não captura;
+3. um único **outlier** que inclina a reta;
+4. uma reta quase perpendicular ao padrão real, puxada por **um único ponto**.
+
+Se um resumo engana em 11 pontos, engana ainda mais em conjuntos grandes e complexos.
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 1.3 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## 1.6 Na prática, com Python
+
+```python
+import seaborn as sns
+
+df = sns.load_dataset("anscombe")
+
+# Estatísticas por conjunto: praticamente iguais
+print(df.groupby("dataset")[["x", "y"]].agg(["mean", "var"]))
+print(df.groupby("dataset")[["x", "y"]].corr().xs("x", level=1)["y"])
+
+# Os gráficos contam outra história
+sns.lmplot(data=df, x="x", y="y", col="dataset", col_wrap=2, ci=None)
+```
+
+::: {.callout-warning}
+## Atenção à variância
+A Fig. 1.3 mostra variância 10,0 para x e 3,75 para y (divisor *n*). O pandas usa divisor *n − 1* por padrão e mostra 11,0 e cerca de 4,12. As duas formas estão certas. O que importa é que os valores são iguais nos quatro conjuntos.
+:::
+
+# 1.7 Por que usar interatividade?
+
+## 1.7 Interação para lidar com a complexidade
+
+- Com dados grandes, os limites das **pessoas** e das **telas** impedem mostrar tudo de uma vez. A saída é deixar que ações do usuário mudem a vista.
+- Uma vista estática mostra **um aspecto** dos dados. Uma vista que muda responde a **muitas perguntas**.
+- A interação permite:
+  - navegar entre **níveis de detalhe**, da visão geral a um pedaço pequeno em detalhe;
+  - alternar entre **formas diferentes** de representar e resumir os dados, entendendo como elas se relacionam.
+- Antes da computação gráfica rápida, a visualização se limitava a imagens estáticas no papel. Hoje, a interação faz parte de muitos idiomas.
+
+*Na disciplina: técnicas de interação com Plotly e Dash.*
+
+# 1.8 Por que o espaço de idiomas é enorme?
+
+## 1.8 Idiomas visuais
+
+> Um idioma visual é "uma abordagem distinta para criar e manipular representações visuais".
+>
+> Munzner (2015, p. 10, tradução nossa)
+
+- Há muitas formas de **codificar** dados numa única imagem: dispersão, barras e linhas são idiomas simples e antigos.
+- O espaço cresce ainda mais quando se considera a **interação**: por exemplo, selecionar uma barra e destacar os itens correspondentes num gráfico de dispersão.
+- Idiomas complexos combinam codificação e interação. Exemplo do livro (Fig. 1.4): o Grouse, que abre aos poucos uma rede hierárquica de atores conforme o usuário navega.
+- O livro propõe pensar esse espaço de forma **sistemática**, por escolhas de projeto: como codificar com posição espacial, como **facetar** em várias vistas e como **reduzir** os dados com filtro e agregação.
+
+# 1.9 Por que focar em tarefas?
+
+## 1.9 Mesmos dados, tarefas diferentes
+
+- Uma ferramenta boa para uma tarefa pode ser ruim para outra, **com exatamente os mesmos dados**.
+- A tarefa do usuário é uma restrição tão importante quanto o tipo de dado.
+- Descrever a tarefa de forma **abstrata**, sem o vocabulário do domínio, permite comparar necessidades de contextos muito diferentes.
+- Exemplos de objetivos: apresentar, descobrir, desfrutar, ou produzir informação para uso posterior.
+- Na descoberta, a visualização pode **gerar** hipóteses (dados desconhecidos) ou **confirmar** hipóteses (dados parcialmente conhecidos).
+
+*O capítulo 3 detalha a abstração de tarefas.*
+
+# 1.10 Por que focar em eficácia?
+
+## 1.10 Correção, precisão e verdade
+
+:::: {.columns}
+::: {.column width="50%"}
+- Se o objetivo é apoiar tarefas, então **correção, precisão e verdade** passam a ser centrais.
+- Outras áreas que produzem imagens têm metas diferentes: a arte busca emoção e beleza, o cinema e os quadrinhos contam histórias, a publicidade vende. Nelas, distorcer ou inventar pode ser legítimo.
+- Em visualização, o projetista **não tem licença artística**. Um resultado bonito que não é eficaz não cumpre o objetivo.
+:::
+::: {.column width="50%"}
+::: {.callout-important}
+## Mas nenhuma imagem mostra toda a verdade
+Toda representação de dados é uma **abstração**: alguém escolheu o que enfatizar. É como a diferença entre o mapa e o terreno, ou o enquadramento escolhido por um fotógrafo.
+:::
+
+*Abstração é tema dos capítulos 3 e 4.*
+:::
+::::
+
+# 1.11 Por que a maioria dos projetos é ineficaz?
+
+## 1.11 Quase todas as opções são ruins
+
+- A maior parte das possibilidades é ineficaz para um contexto de uso específico, por dois motivos:
+  - não combina com a **percepção e a cognição** humanas; ou
+  - até seria compreensível, mas não serve para a **tarefa** pretendida.
+- Poucas opções são razoáveis, e menos ainda são excelentes. Escolher ao acaso quase nunca dá certo.
+- A meta realista não é **otimizar** (achar a melhor de todas), e sim **satisfazer**: achar uma das muitas soluções boas em vez de uma das muitíssimas ruins.
+- Projetar é cheio de **compromissos**: o que é bom por um critério costuma ser ruim por outro.
+
+## 1.11 Design como busca
+
+:::: {.columns}
+::: {.column width="58%"}
+```{=html}
+<svg viewBox="0 0 700 300" width="100%" role="img" aria-label="Duas estratégias de busca: à esquerda, espaços conhecido e considerado grandes; à direita, pequenos"><text x="170" y="22" text-anchor="middle" font-size="18" font-weight="bold" fill="#2a9d8f">Estratégia boa</text><rect x="5" y="35" width="330" height="250" rx="14" fill="#f3f5f8" stroke="#c9d1da"/><text x="170" y="278" text-anchor="middle" font-size="13" fill="#555">Espaço de soluções possíveis</text><ellipse cx="170" cy="150" rx="150" ry="100" fill="#dbe7f3" stroke="#fff"/><text x="170" y="66" text-anchor="middle" font-size="12" fill="#1b2633">Conhecido</text><ellipse cx="170" cy="162" rx="110" ry="72" fill="#b9d2ea" stroke="#fff"/><text x="170" y="106" text-anchor="middle" font-size="12" fill="#1b2633">Considerado</text><ellipse cx="170" cy="174" rx="60" ry="40" fill="#8fb6dd" stroke="#fff"/><text x="170" y="150" text-anchor="middle" font-size="12" fill="#1b2633">Propostas</text><circle cx="170" cy="186" r="7" fill="#e07a1f"/><text x="530" y="22" text-anchor="middle" font-size="18" font-weight="bold" fill="#c0392b">Estratégia ruim</text><rect x="365" y="35" width="330" height="250" rx="14" fill="#f3f5f8" stroke="#c9d1da"/><text x="530" y="278" text-anchor="middle" font-size="13" fill="#555">Espaço de soluções possíveis</text><ellipse cx="530" cy="150" rx="70" ry="48" fill="#dbe7f3" stroke="#fff"/><text x="530" y="118" text-anchor="middle" font-size="12" fill="#1b2633">Conhecido</text><ellipse cx="530" cy="162" rx="48" ry="32" fill="#b9d2ea" stroke="#fff"/><text x="530" y="146" text-anchor="middle" font-size="12" fill="#1b2633">Considerado</text><ellipse cx="530" cy="174" rx="30" ry="20" fill="#8fb6dd" stroke="#fff"/><text x="530" y="170" text-anchor="middle" font-size="12" fill="#1b2633">Propostas</text><circle cx="530" cy="186" r="7" fill="#e07a1f"/><text x="91" y="164" font-size="13" fill="#7a8794">o</text><text x="201" y="181" font-size="14" fill="#2a9d8f" font-weight="bold">o</text><text x="24" y="226" font-size="13" fill="#7a8794">o</text><text x="90" y="259" font-size="13" fill="#c0392b">x</text><text x="271" y="150" font-size="13" fill="#c0392b">x</text><text x="65" y="183" font-size="13" fill="#c0392b">x</text><text x="177" y="206" font-size="13" fill="#c0392b">x</text><text x="39" y="209" font-size="13" fill="#c0392b">x</text><text x="110" y="57" font-size="13" fill="#c0392b">x</text><text x="162" y="201" font-size="13" fill="#c0392b">x</text><text x="234" y="243" font-size="13" fill="#7a8794">o</text><text x="260" y="143" font-size="13" fill="#c0392b">x</text><text x="284" y="70" font-size="14" fill="#2a9d8f" font-weight="bold">o</text><text x="85" y="253" font-size="13" fill="#7a8794">o</text><text x="568" y="113" font-size="13" fill="#c0392b">x</text><text x="496" y="124" font-size="13" fill="#c0392b">x</text><text x="555" y="240" font-size="13" fill="#c0392b">x</text><text x="659" y="230" font-size="13" fill="#c0392b">x</text><text x="581" y="84" font-size="13" fill="#c0392b">x</text><text x="669" y="240" font-size="13" fill="#c0392b">x</text><text x="594" y="94" font-size="13" fill="#c0392b">x</text><text x="552" y="110" font-size="14" fill="#2a9d8f" font-weight="bold">o</text><text x="636" y="258" font-size="14" fill="#2a9d8f" font-weight="bold">o</text><text x="620" y="136" font-size="13" fill="#7a8794">o</text><text x="468" y="211" font-size="13" fill="#c0392b">x</text><text x="393" y="179" font-size="14" fill="#2a9d8f" font-weight="bold">o</text><text x="596" y="120" font-size="13" fill="#c0392b">x</text><text x="674" y="156" font-size="13" fill="#c0392b">x</text></svg>
+```
+
+::: {style="font-size: 0.55em; color: #666;"}
+Esquema próprio, inspirado na Fig. 1.5 do livro. Verde: boa solução; cinza: aceitável; vermelho: ruim.
+:::
+:::
+::: {.column width="42%"}
+Cinco espaços, cada um menor que o anterior:
+
+1. todas as soluções possíveis;
+2. as que **você conhece**;
+3. as que você **considera**;
+4. as **propostas** que você investiga a fundo;
+5. a solução **escolhida**.
+
+Com espaços pequenos, aumenta a chance de perder a boa solução. Gere **várias alternativas em paralelo** antes de escolher.
+:::
+::::
+
+# 1.12 Por que a validação é difícil?
+
+## 1.12 Muitas perguntas possíveis
+
+Como saber se uma visualização funciona? A dificuldade vem da quantidade de perguntas legítimas:
+
+:::: {.columns}
+::: {.column width="50%"}
+- **Melhor em quê?** Mais rápido? Mais agradável? Mais eficaz? E como medir *insight*?
+- **Melhor do que o quê?** Outra ferramenta? Fazer à mão? Automatizar tudo?
+- **Para qual tarefa** e **para quem?** Especialista ou iniciante? Usuário frequente ou de primeira vez?
+:::
+::: {.column width="50%"}
+- **Com quais dados** de teste? Para que tipos de dados a ferramenta serve?
+- **Qualidade da imagem:** métricas automáticas concordam com o julgamento humano?
+- **Questões computacionais:** o custo depende do número de itens ou de pixels? Há troca entre tempo e memória?
+:::
+::::
+
+*O capítulo 4 apresenta um arcabouço que diz quais métodos de validação usar em cada caso.*
+
+# 1.13 Por que há limitações de recursos?
+
+## 1.13 Três tipos de limitação
+
+:::: {.columns}
+::: {.column width="33%"}
+**Computadores**
+
+- Ferramentas acabam usadas com dados maiores do que os previstos: **escalabilidade** é central.
+- Para responder à interação, cada quadro precisa ser desenhado em fração de segundo.
+- Memória tem limites brandos (outros programas rodando) e rígidos (os dados não cabem).
+:::
+::: {.column width="33%"}
+**Pessoas**
+
+- Memória e atenção são finitas.
+- Guardamos pouquíssimo na memória de trabalho visual.
+- Daí a **cegueira à mudança**: mudanças grandes passam despercebidas quando a atenção está em outro lugar.
+:::
+::: {.column width="33%"}
+**Telas**
+
+- Faltam pixels para mostrar tudo de uma vez.
+- Medida-chave: a **densidade de informação** (próximo slide).
+:::
+::::
+
+## 1.13 Densidade de informação
+
+> A densidade de informação de uma imagem é "uma medida da quantidade de informação codificada em relação à quantidade de espaço não utilizado".
+>
+> Munzner (2015, p. 15, tradução nossa)
+
+- Sinônimos: densidade gráfica (Bertin) e razão dados-tinta (Tufte).
+- No livro, a Fig. 1.6 mostra a mesma árvore em três layouts: um esparso, que codifica a profundidade pela posição vertical; um compacto, que perde essa leitura; e um que consegue as duas coisas.
+- O compromisso: mostrar muito de uma vez reduz a navegação, mas mostrar demais gera **poluição visual**. O projeto busca o equilíbrio entre os dois extremos.
+
+# 1.14 Por que analisar?
+
+## 1.14 Analisar o existente para projetar o novo
+
+- Premissa do livro: **analisar sistemas existentes** é um bom degrau para projetar novos.
+- Já existem muitos idiomas e ferramentas, e as combinações de dados, tarefas e idiomas são tantas que dificilmente um artigo terá exatamente o que você precisa.
+- O livro oferece um **arcabouço de análise** que estrutura esse espaço enorme.
+- Ele é um andaime para pensar as escolhas com método, e não uma camisa de força: há outras formas válidas de pensar o problema.
+
+## 1.14 O quê, por quê e como
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figuras/munzner-fig1-7.svg){fig-alt="As perguntas What, Why e How ligadas entre si" width="100%"}
+
+- **O quê?** Que dados o usuário vê (cap. 2).
+- **Por quê?** Por que o usuário quer usar a ferramenta (cap. 3).
+- **Como?** Como os idiomas de codificação e interação são construídos (caps. 7 a 14).
+
+Cada trio de perguntas tem um trio de respostas, **dados, tarefa e idioma**, chamado de **instância** de análise.
+:::
+::: {.column width="50%"}
+![](figuras/munzner-fig1-8.svg){fig-alt="Três instâncias do arcabouço encadeadas ao longo de uma seta de dependência" width="88%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figs. 1.7 e 1.8 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## 1.14 Instâncias encadeadas: meios e fins
+
+- Ferramentas simples cabem numa única instância. Usos complexos viram uma **sequência encadeada**, em que a saída de uma instância é a entrada da seguinte (Fig. 1.8).
+- Toda instância recebe dados como entrada. Algumas também **produzem dados** como saída.
+- Separar o **por quê** do **como**, junto com o encadeamento, ajuda a distinguir meios de fins.
+
+::: {.callout-tip}
+## Exemplo: ordenar itens
+- **Fim em si:** o objetivo da sessão é produzir uma lista ordenada por um critério.
+- **Meio para outro fim:** ordenar é só um passo para encontrar outliers que fogem da tendência.
+:::
+
+# 1.15 Leituras complementares
+
+## 1.15 Para ir além
+
+::: {style="font-size: 0.8em;"}
+| Tema | Leituras indicadas no capítulo |
+|---|---|
+| Representações externas | Zhang (1997); Zhang e Norman (1995); Larkin e Simon (1987) |
+| Mostrar os dados em detalhe | Anscombe (1973); Cleveland e McGill (1984) |
+| Espaço de projeto | Sedlmair, Meyer e Munzner (2012), metodologia de *design studies* |
+| Limitações de recursos | Ware (2013), na nossa bibliografia básica; Simons (2000), sobre cegueira à mudança; Bertin (1967); Tufte (1983) |
+:::
+
+**Vídeo da autora sobre o capítulo:** [VAD Ch 1. Intro: Why Visualize?](https://youtu.be/1GhZisgc6DI) (inglês, cerca de 16 min).
+
+## Para a próxima aula
+
+- Rode o código do quarteto de Anscombe e compare as estatísticas com os gráficos.
+- Escolha uma visualização publicada num jornal e responda: qual é a **tarefa** pretendida? Ela é **eficaz** para essa tarefa? Que **alternativa** você consideraria?
+- Leia o capítulo 2 (abstração de dados), tema da aula 03.
+
+## Referência e créditos
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Capítulo 1: What's Vis, and Why Do It?
+- Figuras 1.3, 1.7 e 1.8: Tamara Munzner, *Visualization Analysis and Design*, A K Peters Visualization Series, CRC Press. Ilustrações de Eamonn Maguire. Licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Reproduzidas sem alterações, convertidas de PDF para SVG. Fonte: [cs.ubc.ca/~tmm/vadbook](https://www.cs.ubc.ca/~tmm/vadbook/).
+- Os esquemas do efeito de destaque (1.5) e da busca no espaço de projeto (1.11) foram feitos para esta disciplina.
+- O texto destes slides é um resumo próprio do capítulo. As citações curtas foram traduzidas livremente e indicam a página do original.
