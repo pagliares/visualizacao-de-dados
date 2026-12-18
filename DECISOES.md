@@ -129,6 +129,14 @@ Pendente: perguntar à professora de Fundamentos em que semana o Python começa,
 - O calendário prevê, em Varginha, a terça 6/7 como reposição de sexta (e a segunda 5/7 como reposição de quinta).
 - Com isso há 18 quartas e 18 sextas, ou 36 encontros, todos usados como aula (ver a entrada seguinte).
 
+Pendente: confirmar com a coordenação se encerrar as aulas em 23/6 atende à carga horária, dado que o semestre de Varginha vai até 10/7.
+
+## 2026-12-18 · Estilo: itens numerados sem marcador
+
+**Decidido.** Em slides, páginas e documentos da disciplina, um item que já traz número próprio (por exemplo, "1.1 O panorama geral" ou "Seção 2.3") não leva marcador de lista. Lista numerada e lista com marcadores não se misturam no mesmo item.
+
+- Para listar itens que já têm número, use linhas simples. No Quarto, use um bloco de linhas: cada linha começa com `| `.
+- Se os itens não têm número próprio, escolha só uma forma: lista numerada (`1.`) ou lista com marcadores (`-`).
 ## 2026-12-18 · 18 semanas e 36 aulas
 
 **Decidido.** Em Varginha o semestre tem 18 semanas letivas, e não 15. Esta entrada substitui a de carga horária (30 aulas em 15 semanas): são **36 aulas**, de 3/3 a 9/7.

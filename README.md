@@ -67,6 +67,27 @@ format:
 ---
 ```
 
+### Estilo do texto
+
+Um item que já tem número próprio, como "1.1 O panorama geral", não leva marcador de lista. Escreva esses itens como bloco de linhas, uma por linha, começando com `| `:
+
+```markdown
+| 1.1 O panorama geral
+| 1.2 Por que um humano no laço?
+```
+
+Para indicar a seção do livro correspondente a um slide sem pôr o número no título, coloque logo abaixo do título:
+
+```markdown
+::: {.secao-livro}
+Munzner §1.1
+:::
+```
+
+Nos slides de conteúdo, a indicação aparece pequena e cinza no canto superior direito. Nos slides de abertura de seção (título com `#`), ela aparece logo abaixo do título. Dentro do texto, use `[§1.1]{.secao-inline}`.
+
+Nos outros casos, use lista numerada (`1.`) ou lista com marcadores (`-`), sem misturar as duas no mesmo item. A regra está registrada em [DECISOES.md](DECISOES.md).
+
 ### Slides em PDF
 
 Na publicação, o GitHub Actions gera um `slides.pdf` ao lado de cada `slides.html`, com o script `scripts/slides-pdf.js` (modo de impressão do reveal.js num Chromium). Slides longos, que no navegador têm barra de rolagem, são reduzidos para caber inteiros em uma página. O estudante baixa o PDF pelo link na página da aula ou no rodapé dos slides. Ao criar uma aula nova, inclua na página da aula:
