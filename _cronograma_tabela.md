@@ -6,7 +6,7 @@
 | 4 | 2 | [Abstração de tarefas e validação](aulas/aula-04/index.qmd) | Ações e alvos (o “porquê”), modelo aninhado em quatro níveis | Munzner caps. 3–4 ([vídeo](https://youtu.be/pHljd-cgICY)) | — |
 | 5 | 3 | [Marcas e canais](aulas/aula-05/index.qmd) | Expressividade e efetividade, ranking de canais, experimentos de Cleveland e McGill | Munzner cap. 5 ([vídeo](https://youtu.be/xplSAMwlTmY)); Wilke cap. 2 | — |
 | 6 | 3 | [Percepção visual](aulas/aula-06/index.qmd) | Processamento pré-atentivo, leis da Gestalt, lei de Weber, separabilidade de canais | Ware caps. 5–6; Knaflic cap. 4 (atributos pré-atentivos); Munzner ([vídeo](https://youtu.be/xP1J_FKx9JM)) | — |
-| 7 | 4 | [Python e pandas](aulas/aula-07/index.qmd) | Jupyter, tipos e estruturas do Python para quem vem de Java; DataFrame, leitura de CSV, seleção e filtragem | Documentação do pandas | — |
+| 7 | 4 | [Python e pandas](aulas/aula-07/index.qmd) | Jupyter e Colab; primeiros passos em Python (variáveis, tipos, listas, dicionários, funções); DataFrame, leitura de CSV, seleção e filtragem | Documentação do pandas | — |
 | 8 | 4 | [Gráficos com seaborn](aulas/aula-08/index.qmd) | Mapear colunas para marcas e canais (x, y, cor, tamanho, facetas); eixos e sistemas de coordenadas | Wilke caps. 2–3; documentação do seaborn | — |
 | 9 | 5 | [EDA I: distribuições](aulas/aula-09/index.qmd) | Estatísticas-resumo, histograma, densidade, boxplot, violino, a abordagem de Tukey | Wilke caps. 7–9 | — |
 | 10 | 5 | [EDA II: relações](aulas/aula-10/index.qmd) | Dispersão, correlação, matriz de dispersão, séries temporais; paradoxo de Simpson | Wilke caps. 12–14 | — |

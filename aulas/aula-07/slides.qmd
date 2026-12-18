@@ -14,16 +14,16 @@ format:
 
 ## Roteiro da aula
 
-1. Por que Python nesta disciplina
+1. Por que programar para analisar dados
 2. Jupyter e Google Colab
-3. Python para quem vem de Java
+3. Primeiros passos em Python
 4. O DataFrame do pandas
 5. Leitura de CSV
 6. Seleção e filtragem
 7. Mão na massa: notebook da aula
 
 ::: {.notes}
-Aula de transição: até aqui foi teoria (abstração, marcas e canais, percepção). A partir de hoje cada conceito vira código.
+Aula de transição: até aqui foi teoria (abstração, marcas e canais, percepção). A partir de hoje cada conceito vira código. Turma de primeiro período: não supor experiência prévia com programação.
 :::
 
 # Por que Python? {background-color="#2c3e50"}
@@ -49,11 +49,11 @@ Em Python, isso é feito por um ecossistema de bibliotecas:
 | Plotly | gráficos interativos | 12 em diante |
 | Dash | dashboards | 22 em diante |
 
-## Por que não Java?
+## Por que programar, e não só usar planilha?
 
-Java resolve, mas o custo de cada pergunta aos dados é alto: compilar, criar classes, tratar tipos.
+Planilhas são ótimas para olhar dados. Mas, quando a análise cresce, elas ficam difíceis de **repetir** e de **conferir**.
 
-Em análise de dados o ciclo é **pergunta → código curto → gráfico → nova pergunta**. Python com pandas encurta esse ciclo.
+Com código, cada passo fica escrito: dá para refazer tudo com dados novos, outra pessoa consegue conferir, e funciona com milhões de linhas.
 
 ```python
 import pandas as pd
@@ -61,7 +61,7 @@ df = pd.read_csv("vendas.csv")
 df.groupby("regiao")["valor"].sum().plot(kind="bar")
 ```
 
-Três linhas: ler, agregar e desenhar.
+Três linhas: ler, somar por região e desenhar.
 
 # Jupyter e Colab {background-color="#2c3e50"}
 
@@ -89,107 +89,128 @@ pandas, seaborn e Plotly já vêm instalados.
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-07/notebook.ipynb)
 
-# Python para quem vem de Java {background-color="#2c3e50"}
+# Primeiros passos em Python {background-color="#2c3e50"}
 
-## Variáveis e tipos
+## Python como calculadora
 
-:::: {.columns}
-::: {.column width="50%"}
-**Java**
-
-```java
-String nome = "Ana";
-int idade = 20;
-double nota = 8.5;
-boolean aprovado = true;
-```
-:::
-::: {.column width="50%"}
-**Python**
+Digite uma expressão em uma célula e execute com **Shift+Enter**:
 
 ```python
-nome = "Ana"
-idade = 20
-nota = 8.5
-aprovado = True
+2 + 3          # 5
+10 / 4         # 2.5
+2 ** 10        # 1024 (potência)
+(8 + 9) / 2    # 8.5
 ```
-:::
-::::
 
-- Não se declara o tipo: ele vem do valor (**tipagem dinâmica**).
-- Mas o tipo existe e é verificado: `"20" + 1` dá erro.
-- `type(idade)` mostra o tipo: `int`.
+O que vem depois de `#` é um **comentário**: o Python ignora, serve para quem lê.
 
-## Blocos por indentação
+## Variáveis
 
-:::: {.columns}
-::: {.column width="50%"}
-```java
-for (int i = 0; i < 3; i++) {
-    if (i % 2 == 0) {
-        System.out.println(i);
-    }
-}
-```
-:::
-::: {.column width="50%"}
+Uma variável é um **nome** que guarda um valor. O sinal `=` significa "guarde em":
+
 ```python
-for i in range(3):
-    if i % 2 == 0:
-        print(i)
+nota_prova = 7.5
+nota_trabalho = 9.0
+media = (nota_prova + nota_trabalho) / 2
+print(media)    # 8.25
 ```
-:::
-::::
 
-- Sem chaves e sem ponto e vírgula.
-- Os dois pontos `:` abrem o bloco; a **indentação** (4 espaços) o delimita.
-- Indentação errada é erro de sintaxe, não só de estilo.
+- Escolha nomes que digam o que o valor é: `media`, e não `m` ou `x`.
+- Sem acentos e sem espaços: use `_` para separar palavras.
 
-## Estruturas de dados
+## Tipos de valor
 
-| Python | Equivalente em Java | Exemplo |
+Todo valor tem um **tipo**:
+
+| Tipo | Para quê | Exemplo |
 |---|---|---|
-| `list` | `ArrayList` | `notas = [7.0, 8.5, 9.0]` |
-| `tuple` | lista imutável | `ponto = (10, 20)` |
-| `dict` | `HashMap` | `aluno = {"nome": "Ana", "nota": 8.5}` |
-| `set` | `HashSet` | `cursos = {"BCC", "BCD"}` |
+| `int` | números inteiros | `idade = 18` |
+| `float` | números com casas decimais | `nota = 8.5` |
+| `str` | texto, entre aspas | `nome = "Ana"` |
+| `bool` | verdadeiro ou falso | `aprovado = True` |
 
 ```python
-notas.append(6.0)        # adiciona ao fim
-notas[0]                 # primeiro elemento: 7.0
-notas[-1]                # último elemento: 6.0
-aluno["nota"]            # acesso por chave: 8.5
-len(notas)               # tamanho: 4
+type(nota)      # float
+"18" + 1        # erro: não dá para somar texto com número
 ```
 
-## Funções e f-strings
+::: {.notes}
+Ligar com a aula 3: tipo no Python (int, float, str) não é o mesmo que tipo de atributo (categórico, ordenado, quantitativo).
+:::
+
+## Listas
+
+Uma **lista** guarda vários valores em ordem, entre colchetes:
+
+```python
+notas = [7.0, 8.5, 9.0]
+
+notas[0]          # 7.0: a contagem começa em 0
+notas[-1]         # 9.0: o último
+len(notas)        # 3: quantos elementos
+sum(notas)        # 24.5
+notas.append(6.0) # acrescenta ao final
+```
+
+## Dicionários
+
+Um **dicionário** guarda pares **chave → valor**, como uma ficha:
+
+```python
+aluno = {"nome": "Ana", "curso": "Ciência de Dados", "nota": 8.5}
+
+aluno["nome"]     # "Ana"
+aluno["nota"]     # 8.5
+```
+
+. . .
+
+Uma tabela de dados é, no fundo, uma coleção de fichas assim: cada ficha é uma linha, cada chave é uma coluna. É exatamente isso que o pandas organiza para nós.
+
+## Funções
+
+Uma **função** recebe valores, faz algo e devolve um resultado. Você já usou várias: `print`, `len`, `sum`, `type`.
+
+Também dá para criar as suas:
 
 ```python
 def media(valores):
     return sum(valores) / len(valores)
 
-notas = [7.0, 8.5, 9.0]
-print(f"Média: {media(notas):.2f}")   # Média: 8.17
+media([7.0, 8.5, 9.0])    # 8.1666...
 ```
 
-- `def` define a função; não há tipo de retorno declarado.
-- **f-strings**: `f"...{expressão}..."` insere valores no texto. `:.2f` formata com duas casas.
+- `def` cria a função; `return` diz o que ela devolve.
+- As linhas de dentro ficam **recuadas** (4 espaços). No Python, o recuo faz parte da regra, não é só estética.
 
-## List comprehension
-
-Uma forma compacta de criar listas a partir de outras:
+## Decisões e repetição
 
 ```python
-notas = [7.0, 4.5, 9.0, 5.5]
+nota = 6.5
+if nota >= 6:
+    print("Aprovado")
+else:
+    print("Reprovado")
+```
 
-# Java: laço + if + add
-aprovadas = [n for n in notas if n >= 6]     # [7.0, 9.0]
-dobro     = [n * 2 for n in notas]           # [14.0, 9.0, 18.0, 11.0]
+```python
+for n in [7.0, 4.5, 9.0]:
+    print(n * 2)
 ```
 
 . . .
 
-Na prática, com pandas, quase nunca escrevemos laços: as operações se aplicam à coluna inteira de uma vez.
+Com pandas, quase nunca escrevemos `for`: as operações valem para a coluna inteira de uma vez. Mas é bom reconhecer quando aparecer.
+
+## Mostrando resultados com texto
+
+```python
+nome = "Ana"
+nota = 8.25
+print(f"{nome} tirou {nota:.2f}")    # Ana tirou 8.25
+```
+
+Um texto com `f` antes das aspas pode receber valores entre `{ }`. O `:.2f` pede duas casas decimais.
 
 # O DataFrame {background-color="#2c3e50"}
 
@@ -313,7 +334,7 @@ americas_2007 = df[(df["year"] == 2007) & (df["continent"] == "Americas")]
 # loc: por rótulo (linhas por condição, colunas por nome)
 df.loc[df["country"] == "Brazil", ["year", "lifeExp", "pop"]]
 
-# iloc: por posição, como em um array
+# iloc: por posição (contando a partir de 0)
 df.iloc[0:2, 0:3]      # 2 primeiras linhas, 3 primeiras colunas
 ```
 
@@ -384,7 +405,7 @@ Com o dataset gapminder, responda:
 
 ## Resumo
 
-- Python: tipos dinâmicos, blocos por indentação, `list` e `dict`.
+- Python: variáveis, tipos (`int`, `float`, `str`, `bool`), listas, dicionários e funções.
 - Notebook: código, texto e resultado juntos; a ordem de execução importa.
 - `DataFrame`: linhas são itens, colunas são atributos.
 - `read_csv` + `head()` + `info()` para carregar e conferir.
