@@ -10,7 +10,7 @@ Não é preciso instalar nada. Em cada notebook do site há um botão:
 
 Clique, entre com sua conta Google e execute as células com **Shift+Enter**. Para guardar suas alterações, use **Arquivo → Salvar uma cópia no Drive**.
 
-pandas, seaborn e Plotly já vêm instalados no Colab. Para o Dash (bloco de interação), rode na primeira célula:
+pandas, seaborn e Plotly já vêm instalados no Colab. Para o Dash (unidade de interação), rode na primeira célula:
 
 ```python
 !pip install dash

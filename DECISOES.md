@@ -1,0 +1,69 @@
+# Registro de decisões da disciplina
+
+Decisões de planejamento da disciplina Visualização de Dados (2027/01), em ordem cronológica. Cada entrada traz a data, o que foi decidido e o motivo. Para mudar uma decisão, acrescente uma nova entrada que a substitua em vez de apagar a antiga.
+
+Situação: **decidido** (vale para o semestre) ou **em avaliação** (pode mudar).
+
+---
+
+## 2026-12-18 · Carga horária e calendário
+
+**Decidido.** São 30 aulas de 2 h (60 h), duas por semana, ao longo de 15 semanas.
+
+- Aula 1: apresentação do programa.
+- Aula 30: retrospectiva do semestre.
+- Provas nas aulas 19 e 28.
+- As datas reais dependem do calendário acadêmico de 2027/01, incluindo os feriados.
+
+O cronograma aula a aula está em [cronograma.qmd](cronograma.qmd).
+
+## 2026-12-18 · Livro-texto
+
+**Em avaliação.** A princípio, Munzner (*Visualization analysis and design*) é a espinha dorsal teórica.
+
+- Os slides da autora serão usados só para estudo próprio do professor, fora do repositório (pasta `estudo-professor/`, ignorada pelo Git).
+- O pedido de permissão para usar os slides em aula será enviado à autora por e-mail só depois que o professor estudar o material e decidir usá-lo.
+- Nenhum slide ou conteúdo adaptado de Munzner entra no repositório público. Apenas as figuras do livro são CC-BY-4.0 e podem ser usadas com atribuição.
+
+## 2026-12-18 · Linguagem e ferramentas da prática
+
+**Decidido.** A prática é em Python:
+
+- pandas e seaborn na análise exploratória;
+- Plotly nos gráficos interativos;
+- Dash nos dashboards (exercício 3 e projeto final).
+
+D3 aparece só como demonstração (aula 25), e o livro de Murray vira leitura opcional. Como Murray está na bibliografia básica da ementa, a troca precisa ser justificada no plano de ensino.
+
+## 2026-12-18 · Material complementar
+
+**Decidido.** Além da ementa, entram como complemento:
+
+- Knaflic (*Storytelling com dados*), na unidade de storytelling;
+- Ware (*Information visualization: perception for design*), em percepção e cor;
+- Wilke (*Fundamentals of Data Visualization*), gratuito em <https://clauswilke.com/dataviz/>, como referência prática de tipos de gráfico.
+
+## 2026-12-18 · Cursos da Udemy para estudo do professor
+
+**Decidido.** Quatro cursos servem de preparação do professor. Por serem pagos, não aparecem como leitura obrigatória nas páginas dos alunos.
+
+| Sigla | Curso | Uso |
+|---|---|---|
+| U1 | Data Science in Python: Data Prep & EDA (Maven Analytics) | pandas e EDA (aulas 7 a 11) |
+| U2 | Python Dashboards with Plotly & Dash | Plotly e Dash (aulas 12 a 25) |
+| U3 | Mastering Data Visualization | percepção, tipos de gráfico, cor, Tufte |
+| U4 | Data storytelling baseado em Knaflic | storytelling (aulas 26 a 29) |
+
+No curso de data storytelling, a preferência é pela versão em inglês, porque a versão em português é tradução.
+
+## 2026-12-18 · Repositório e site
+
+**Decidido.** Todo o conteúdo da disciplina (slides, notebooks, enunciados de exercícios e do projeto) fica centralizado neste repositório no GitHub.
+
+- O site é feito em Quarto e publicado pelo GitHub Pages a cada push na `main`.
+- Os slides são escritos em Quarto (reveal.js), versionáveis como o resto do material.
+- Cada notebook tem um botão "Abrir no Colab", para os alunos rodarem sem instalar nada.
+
+## 2026-12-18 · Terminologia: unidades em vez de blocos
+
+**Decidido.** As partes da disciplina passam a se chamar **unidades** (por exemplo, "a disciplina se divide em seis unidades"), e não mais blocos. A numeração (Unidade 0 a Unidade 5) e os nomes de cada uma continuam os mesmos.

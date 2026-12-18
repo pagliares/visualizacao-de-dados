@@ -1,6 +1,6 @@
 ---
 title: "Aula 05 · Marcas e canais"
-subtitle: "Semana 3 · Bloco 1 · Abstrações"
+subtitle: "Semana 3 · Unidade 1 · Abstrações"
 ---
 
 ## Conteúdo
