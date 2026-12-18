@@ -1,0 +1,52 @@
+---
+title: "Arranjo de tabelas I"
+subtitle: "Visualização de Dados · Aula 13"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Barras
+- Pontos
+- Dispersão
+- Heatmap
+- Barras empilhadas
+- Proporções
+- Prática em Plotly
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Barras
+
+*Em construção.*
+
+## Pontos
+
+*Em construção.*
+
+## Dispersão
+
+*Em construção.*
+
+## Heatmap
+
+*Em construção.*
+
+## Barras empilhadas
+
+*Em construção.*
+
+## Proporções
+
+*Em construção.*
+
+## Prática em Plotly
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 7 ([vídeo](https://youtu.be/YLuojf_ov78)); Wilke caps. 6, 10–11.

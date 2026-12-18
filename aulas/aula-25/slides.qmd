@@ -1,0 +1,42 @@
+---
+title: "Foco+contexto"
+subtitle: "Visualização de Dados · Aula 25"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Fisheye
+- Distorção
+- Zoom semântico
+- Range slider e zoom no Plotly
+- Demonstração de D3
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Fisheye
+
+*Em construção.*
+
+## Distorção
+
+*Em construção.*
+
+## Zoom semântico
+
+*Em construção.*
+
+## Range slider e zoom no Plotly
+
+*Em construção.*
+
+## Demonstração de D3
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcional).

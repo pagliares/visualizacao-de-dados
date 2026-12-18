@@ -1,0 +1,20 @@
+---
+title: "Aula 06 · Percepção visual"
+subtitle: "Semana 3 · Bloco 1 · Abstrações"
+---
+
+## Conteúdo
+
+Processamento pré-atentivo, leis da Gestalt, lei de Weber, separabilidade de canais.
+
+## Leituras
+
+Ware caps. 5–6; Knaflic cap. 4 (atributos pré-atentivos); Munzner ([vídeo](https://youtu.be/xP1J_FKx9JM)).
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

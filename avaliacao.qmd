@@ -1,0 +1,14 @@
+---
+title: "Avaliação"
+---
+
+| Componente | Quando | Peso |
+|---|---|:-:|
+| Prova 1 | Aula 19 (conteúdo das aulas 2 a 18) | 20% |
+| Prova 2 | Aula 28 (conteúdo das aulas 20 a 27) | 20% |
+| Exercícios práticos em Python (três) | Ver [Exercícios](exercicios/index.qmd) | 25% |
+| [Projeto final](projeto/index.qmd) em grupo: dashboard em Dash com narrativa | Lançado na aula 20, apresentado na aula 29 | 35% |
+
+::: {.callout-note}
+Os critérios detalhados de cada exercício e do projeto estão nas respectivas páginas.
+:::

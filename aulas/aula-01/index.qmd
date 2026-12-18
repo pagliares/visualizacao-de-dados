@@ -1,0 +1,20 @@
+---
+title: "Aula 01 · Apresentação do programa"
+subtitle: "Semana 1 · Bloco 0 · Abertura"
+---
+
+## Conteúdo
+
+Objetivos, cronograma, avaliação; configuração do ambiente (Jupyter ou Google Colab).
+
+## Leituras
+
+[Configuração do ambiente](../../ambiente.qmd).
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

@@ -1,0 +1,37 @@
+---
+title: "Arranjo de tabelas II"
+subtitle: "Visualização de Dados · Aula 14"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Multivariado: matriz de dispersão
+- Coordenadas paralelas
+- Layouts radiais
+- Small multiples
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Multivariado: matriz de dispersão
+
+*Em construção.*
+
+## Coordenadas paralelas
+
+*Em construção.*
+
+## Layouts radiais
+
+*Em construção.*
+
+## Small multiples
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 7 ([vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke cap. 21.

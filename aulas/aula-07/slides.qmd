@@ -1,0 +1,42 @@
+---
+title: "Python e pandas"
+subtitle: "Visualização de Dados · Aula 07"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Jupyter
+- Tipos e estruturas do Python para quem vem de Java
+- DataFrame
+- Leitura de CSV
+- Seleção e filtragem
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Jupyter
+
+*Em construção.*
+
+## Tipos e estruturas do Python para quem vem de Java
+
+*Em construção.*
+
+## DataFrame
+
+*Em construção.*
+
+## Leitura de CSV
+
+*Em construção.*
+
+## Seleção e filtragem
+
+*Em construção.*
+
+## Leituras
+
+Documentação do pandas.

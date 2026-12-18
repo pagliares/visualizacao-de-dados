@@ -1,0 +1,20 @@
+---
+title: "Aula 15 · Regras de design e integridade gráfica"
+subtitle: "Semana 8 · Bloco 3 · Encoding e design"
+---
+
+## Conteúdo
+
+Evitar 3D injustificado, olhos acima da memória; lie factor, razão dados-tinta, tinta proporcional, eixos truncados; crítica de gráficos reais.
+
+## Leituras
+
+Munzner cap. 6 ([vídeo](https://youtu.be/GTTWM8SzCnw)); Ware cap. 7; Wilke caps. 17 e 26; Knaflic cap. 3; Cairo.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+Entrega do [exercício 1](../../exercicios/exercicio-01.qmd)

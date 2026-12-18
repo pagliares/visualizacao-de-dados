@@ -1,0 +1,32 @@
+---
+title: "Marcas e canais"
+subtitle: "Visualização de Dados · Aula 05"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Expressividade e efetividade
+- Ranking de canais
+- Experimentos de Cleveland e McGill
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Expressividade e efetividade
+
+*Em construção.*
+
+## Ranking de canais
+
+*Em construção.*
+
+## Experimentos de Cleveland e McGill
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 5 ([vídeo](https://youtu.be/xplSAMwlTmY)); Wilke cap. 2.

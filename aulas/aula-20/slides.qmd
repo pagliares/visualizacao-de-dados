@@ -1,0 +1,37 @@
+---
+title: "Lançamento do projeto final"
+subtitle: "Visualização de Dados · Aula 20"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Formação de grupos
+- Escolha dos dados
+- Abstração de dados e de tarefas
+- Público e contexto do projeto
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Formação de grupos
+
+*Em construção.*
+
+## Escolha dos dados
+
+*Em construção.*
+
+## Abstração de dados e de tarefas
+
+*Em construção.*
+
+## Público e contexto do projeto
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 4 (revisão); Knaflic cap. 1.

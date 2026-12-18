@@ -1,0 +1,42 @@
+---
+title: "Storytelling I: do gráfico à mensagem"
+subtitle: "Visualização de Dados · Aula 26"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Contexto e público
+- Escolha do visual
+- Eliminação de entulho
+- Foco da atenção
+- Títulos e anotações
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Contexto e público
+
+*Em construção.*
+
+## Escolha do visual
+
+*Em construção.*
+
+## Eliminação de entulho
+
+*Em construção.*
+
+## Foco da atenção
+
+*Em construção.*
+
+## Títulos e anotações
+
+*Em construção.*
+
+## Leituras
+
+Knaflic caps. 1–4; Wilke cap. 22.

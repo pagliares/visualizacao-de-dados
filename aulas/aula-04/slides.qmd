@@ -1,0 +1,27 @@
+---
+title: "Abstração de tarefas e validação"
+subtitle: "Visualização de Dados · Aula 04"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Ações e alvos (o “porquê”)
+- Modelo aninhado em quatro níveis
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Ações e alvos (o “porquê”)
+
+*Em construção.*
+
+## Modelo aninhado em quatro níveis
+
+*Em construção.*
+
+## Leituras
+
+Munzner caps. 3–4 ([vídeo](https://youtu.be/pHljd-cgICY)).

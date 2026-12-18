@@ -1,0 +1,20 @@
+---
+title: "Aula 30 · Retrospectiva do semestre"
+subtitle: "Semana 15 · Bloco 5 · Storytelling e fechamento"
+---
+
+## Conteúdo
+
+Revisão dos conceitos, avaliação da disciplina pelos alunos.
+
+## Leituras
+
+—
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

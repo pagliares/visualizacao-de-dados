@@ -1,0 +1,39 @@
+---
+title: "Visualização de Dados"
+subtitle: "Bacharelado em Ciência de Dados · UNIFAL-MG, campus Varginha · 2027/01"
+toc: false
+---
+
+Bem-vindo ao site da disciplina. Aqui ficam o cronograma, os slides, os notebooks e os enunciados dos exercícios e do projeto final.
+
+## Ementa
+
+Definição e importância da visualização. Abstração dos tipos de dados, marcas visuais e tarefas. Análise exploratória de dados. Visual encoding e design. Técnicas de interação. Narrativas (data storytelling).
+
+## Informações gerais
+
+| | |
+|---|---|
+| Carga horária | 60 h (30 aulas de 2 h, duas por semana, 15 semanas) |
+| Semestre | 2027/01 (fevereiro a julho) |
+| Linguagem | Python: pandas, seaborn, Plotly e Dash |
+| Avaliação | Duas provas, três exercícios práticos e um projeto final em grupo ([detalhes](avaliacao.qmd)) |
+
+## Por onde começar
+
+1. Veja o [cronograma](cronograma.qmd) do semestre.
+2. Prepare o [ambiente](ambiente.qmd). O caminho mais simples é o Google Colab: cada notebook tem um botão **Abrir no Colab**, e não é preciso instalar nada.
+3. Antes de cada aula, abra a página dela em [Aulas](aulas/index.qmd) para ver leituras e materiais.
+
+## Organização
+
+A disciplina se divide em seis blocos:
+
+| Bloco | Aulas | Tópico da ementa |
+|---|:-:|---|
+| 0. Abertura | 1–2 | Definição e importância da visualização |
+| 1. Abstrações | 3–6 | Abstração de dados, marcas visuais e tarefas |
+| 2. Ferramental e EDA | 7–12 | Análise exploratória de dados |
+| 3. Encoding e design | 13–18, 21 | Visual encoding e design |
+| 4. Interação | 22–25 | Técnicas de interação |
+| 5. Storytelling e fechamento | 26–30 | Narrativas (data storytelling) |

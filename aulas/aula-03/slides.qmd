@@ -1,0 +1,47 @@
+---
+title: "Abstração de dados"
+subtitle: "Visualização de Dados · Aula 03"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Tipos de dataset (tabelas
+- Redes
+- Campos
+- Geometria) e de atributo (categórico
+- Ordenado
+- Quantitativo)
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Tipos de dataset (tabelas
+
+*Em construção.*
+
+## Redes
+
+*Em construção.*
+
+## Campos
+
+*Em construção.*
+
+## Geometria) e de atributo (categórico
+
+*Em construção.*
+
+## Ordenado
+
+*Em construção.*
+
+## Quantitativo)
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 2 ([vídeo](https://youtu.be/tBWMOSrASkE)).

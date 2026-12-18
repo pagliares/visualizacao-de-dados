@@ -1,0 +1,37 @@
+---
+title: "Apresentação do programa"
+subtitle: "Visualização de Dados · Aula 01"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Objetivos
+- Cronograma
+- Avaliação
+- Configuração do ambiente (Jupyter ou Google Colab)
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Objetivos
+
+*Em construção.*
+
+## Cronograma
+
+*Em construção.*
+
+## Avaliação
+
+*Em construção.*
+
+## Configuração do ambiente (Jupyter ou Google Colab)
+
+*Em construção.*
+
+## Leituras
+
+[Configuração do ambiente](../../ambiente.qmd).

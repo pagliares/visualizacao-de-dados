@@ -1,2 +1,70 @@
-# visualizacao-de-dados
-Repositório para a disciplina Visualização de Dados - Curso de bacharelado em Ciência de Dados - UNIFAL - Varginha - MG
+# Visualização de Dados
+
+Repositório da disciplina Visualização de Dados do Bacharelado em Ciência de Dados da UNIFAL-MG, campus Varginha (2027/01).
+
+**Site da disciplina:** <https://pagliares.github.io/visualizacao-de-dados/>
+
+Todo o material (cronograma, slides, notebooks, exercícios e projeto) fica neste repositório e é publicado como site pelo GitHub Pages a cada push na branch `main`.
+
+## Estrutura
+
+```
+_quarto.yml               configuração do site (Quarto)
+index.qmd                 página inicial
+cronograma.qmd            cronograma do semestre
+avaliacao.qmd             critérios de avaliação
+ambiente.qmd              como configurar o Colab ou o ambiente local
+referencias.qmd           bibliografia
+_cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
+aulas/
+  aula-NN/
+    index.qmd             página da aula: conteúdo, leituras, materiais, entregas
+    slides.qmd            slides em Quarto (reveal.js)
+    notebook.ipynb        notebook da aula prática, quando houver
+exercicios/               enunciados dos exercícios
+projeto/                  enunciado do projeto final
+dados/                    conjuntos de dados pequenos usados nas aulas
+requirements.txt          dependências Python
+.github/workflows/        publicação automática do site
+```
+
+## Para alunos
+
+Use o site. Cada notebook tem um botão **Abrir no Colab**, que roda o código no navegador sem instalar nada. Para trabalhar localmente, veja a página [Ambiente](https://pagliares.github.io/visualizacao-de-dados/ambiente.html) do site.
+
+## Para o professor
+
+### Pré-visualizar o site
+
+Instale o [Quarto](https://quarto.org/docs/get-started/) e rode:
+
+```bash
+quarto preview
+```
+
+Para ver só os slides de uma aula: `quarto preview aulas/aula-05/slides.qmd`.
+
+### Adicionar um notebook a uma aula
+
+1. Salve o notebook como `aulas/aula-NN/notebook.ipynb`.
+2. Na primeira célula, inclua o botão do Colab:
+
+   ```markdown
+   [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-NN/notebook.ipynb)
+   ```
+
+3. Na página `aulas/aula-NN/index.qmd`, adicione o link em **Materiais**.
+
+O site mostra os notebooks como estão salvos, sem executá-los. Salve-os com ou sem as saídas, como preferir.
+
+### Material de estudo pessoal
+
+A pasta `estudo-professor/` está no `.gitignore` e fora da renderização do site. Use-a para material que não deve ser publicado, como slides adaptados de terceiros sem licença de uso.
+
+### Publicação (configuração única)
+
+Em **Settings → Pages**, escolha **Source: GitHub Actions**. Depois disso, cada push na `main` publica o site.
+
+## Licença
+
+O código está sob a licença MIT (ver [LICENSE](LICENSE)).

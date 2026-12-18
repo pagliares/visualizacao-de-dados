@@ -1,0 +1,20 @@
+---
+title: "Aula 17 · Cor II"
+subtitle: "Semana 9 · Bloco 3 · Encoding e design"
+---
+
+## Conteúdo
+
+Daltonismo e acessibilidade, cor com propósito, paletas no Plotly e no seaborn.
+
+## Leituras
+
+Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0)).
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

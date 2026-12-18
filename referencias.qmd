@@ -1,0 +1,24 @@
+---
+title: "Referências"
+---
+
+## Básicas
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. 404 p. (A K Peters Visualization Series). ISBN 978-1466508910.
+- WARE, Colin. *Information visualization: perception for design*. 3. ed. San Francisco (CA): Morgan Kaufmann/Elsevier, 2013. 512 p. ISBN 978-0-12-381464-7.
+- MURRAY, Scott. *Interactive data visualization for the web: an introduction to designing with D3*. 2. ed. Sebastopol: O'Reilly Media, 2017. 474 p. ISBN 9781491921289.
+
+## Complementares
+
+- CAIRO, Alberto. *The functional art: an introduction to information graphics and visualization*. Berkeley: New Riders, 2012.
+- KNAFLIC, Cole Nussbaumer. *Storytelling com dados: um guia de visualização de dados para profissionais de negócios*. Tradução de Bruno Contro. 1. ed. Rio de Janeiro: Alta Books, 2019. ISBN 978-855080468.
+- TELEA, Alexandru C. *Data visualization: principles and practice*. 2. ed. A K Peters, 2015.
+- DUARTE, Nancy. *Data story: explique dados e inspire ações por meio de histórias*. Rio de Janeiro: Alta Books, 2021.
+- STRACHNYI, Kate. *A cor dos dados: um guia para o uso de cores em storytelling de dados*. 1. ed. São Paulo: Novatec, 2023.
+
+## Material de apoio gratuito
+
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. Disponível em: <https://clauswilke.com/dataviz/>.
+- MUNZNER, Tamara. Série de vídeos *Visualization analysis and design* (2021). Disponível em: <https://www.youtube.com/watch?v=1GhZisgc6DI&list=PLT4XLHmqHJBeB5LwmRmo6ln-m7K3lGvrk>.
+- SEGEL, Edward; HEER, Jeffrey. Narrative visualization: telling stories with data. *IEEE Transactions on Visualization and Computer Graphics*, v. 16, n. 6, p. 1139–1148, 2010.
+- Documentação: [pandas](https://pandas.pydata.org/docs/), [seaborn](https://seaborn.pydata.org/), [Plotly](https://plotly.com/python/), [Dash](https://dash.plotly.com/).

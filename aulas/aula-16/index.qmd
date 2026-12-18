@@ -1,0 +1,20 @@
+---
+title: "Aula 16 · Cor I"
+subtitle: "Semana 8 · Bloco 3 · Encoding e design"
+---
+
+## Conteúdo
+
+Luminância, saturação e matiz; mapas de cor categóricos, sequenciais e divergentes.
+
+## Leituras
+
+Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilke cap. 4.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

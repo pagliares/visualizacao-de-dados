@@ -1,0 +1,38 @@
+---
+title: "Exercício 1 · Análise exploratória de dados"
+subtitle: "Lançamento: aula 12 · Entrega: aula 15"
+---
+
+::: {.callout-warning}
+Rascunho do enunciado.
+:::
+
+## Objetivo
+
+Aplicar a análise exploratória (aulas 7 a 12) a um conjunto de dados real, documentando perguntas, gráficos e conclusões em um notebook.
+
+## Tarefas
+
+1. Escolha um dataset (sugestões abaixo) e descreva sua abstração: tipo de dataset, itens, atributos e tipos de atributo.
+2. Formule pelo menos três perguntas sobre os dados.
+3. Analise as distribuições dos principais atributos (histograma, boxplot ou violino).
+4. Analise relações entre atributos (dispersão, correlação, séries temporais).
+5. Trate dados faltantes e outliers, justificando cada decisão.
+6. Responda às perguntas com gráficos e um parágrafo de conclusão para cada uma.
+
+## Sugestões de dados
+
+*A definir.*
+
+## Entregável
+
+Um notebook `.ipynb` que execute do início ao fim sem erros.
+
+## Critérios de avaliação
+
+| Critério | Peso |
+|---|:-:|
+| Abstração dos dados e perguntas | 20% |
+| Escolha e correção dos gráficos | 40% |
+| Tratamento dos dados | 20% |
+| Conclusões e clareza do texto | 20% |

@@ -1,0 +1,33 @@
+---
+title: "Exercício 3 · Dashboard com visões coordenadas"
+subtitle: "Lançamento: aula 23 · Entrega: aula 26"
+---
+
+::: {.callout-warning}
+Rascunho do enunciado.
+:::
+
+## Objetivo
+
+Construir um pequeno app em Dash com duas ou mais visões coordenadas, aplicando as técnicas de interação das aulas 22 a 24. Este exercício prepara o projeto final.
+
+## Tarefas
+
+1. Escolha um dataset tabular e defina as tarefas que o usuário deve realizar.
+2. Crie pelo menos duas visões diferentes dos mesmos dados.
+3. Implemente pelo menos um filtro (dropdown, slider ou checklist).
+4. Implemente brushing e linking: uma seleção em uma visão atualiza a outra.
+5. Explique, em um README curto, as escolhas de encoding e de interação.
+
+## Entregável
+
+Um arquivo `app.py` e um `README.md`.
+
+## Critérios de avaliação
+
+| Critério | Peso |
+|---|:-:|
+| Visões e encoding | 30% |
+| Filtros e callbacks | 30% |
+| Coordenação entre visões | 25% |
+| README | 15% |

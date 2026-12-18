@@ -1,0 +1,47 @@
+---
+title: "EDA I: distribuições"
+subtitle: "Visualização de Dados · Aula 09"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Estatísticas-resumo
+- Histograma
+- Densidade
+- Boxplot
+- Violino
+- A abordagem de Tukey
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Estatísticas-resumo
+
+*Em construção.*
+
+## Histograma
+
+*Em construção.*
+
+## Densidade
+
+*Em construção.*
+
+## Boxplot
+
+*Em construção.*
+
+## Violino
+
+*Em construção.*
+
+## A abordagem de Tukey
+
+*Em construção.*
+
+## Leituras
+
+Wilke caps. 7–9.

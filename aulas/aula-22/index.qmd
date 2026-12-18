@@ -1,0 +1,20 @@
+---
+title: "Aula 22 · Interação I: manipular a visão"
+subtitle: "Semana 11 · Bloco 4 · Interação"
+---
+
+## Conteúdo
+
+Mudar, selecionar, navegar; primeiro app em Dash: layout, componentes e callbacks.
+
+## Leituras
+
+Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; documentação do Dash.
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+—

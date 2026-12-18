@@ -1,0 +1,20 @@
+---
+title: "Aula 25 · Foco+contexto"
+subtitle: "Semana 13 · Bloco 4 · Interação"
+---
+
+## Conteúdo
+
+Fisheye, distorção, zoom semântico; range slider e zoom no Plotly; demonstração de D3.
+
+## Leituras
+
+Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcional).
+
+## Materiais
+
+- [Slides](slides.qmd)
+
+## Entregas
+
+Protótipo do projeto

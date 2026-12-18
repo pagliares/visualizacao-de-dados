@@ -1,0 +1,37 @@
+---
+title: "Redes e árvores"
+subtitle: "Visualização de Dados · Aula 21"
+format:
+  revealjs:
+    slide-number: true
+    footer: "Visualização de Dados · 2027/01"
+---
+
+## Roteiro da aula
+
+- Nó-aresta
+- Matriz de adjacência
+- Treemaps e sunburst
+- NetworkX com Plotly
+
+<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Nó-aresta
+
+*Em construção.*
+
+## Matriz de adjacência
+
+*Em construção.*
+
+## Treemaps e sunburst
+
+*Em construção.*
+
+## NetworkX com Plotly
+
+*Em construção.*
+
+## Leituras
+
+Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.
