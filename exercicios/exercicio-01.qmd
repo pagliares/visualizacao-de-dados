@@ -9,7 +9,7 @@ Rascunho do enunciado.
 
 ## Objetivo
 
-Aplicar a análise exploratória (aulas 7 a 12) a um conjunto de dados real, documentando perguntas, gráficos e conclusões em um notebook.
+Aplicar a análise exploratória (aulas 8 a 12) a um conjunto de dados real, documentando perguntas, gráficos e conclusões em um notebook.
 
 ## Tarefas
 

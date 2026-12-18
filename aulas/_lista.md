@@ -1,4 +1,4 @@
-| Aula | Sem. | Tema | Unidade |
+| Aula | Sem. | Tema | Bloco |
 |:-:|:-:|---|---|
 | 01 | 1 | [Apresentação do programa](aula-01/index.qmd) | Unidade 1 · Abertura |
 | 02 | 1 | [O que é visualização e por que usá-la](aula-02/index.qmd) | Unidade 1 · Abertura |
@@ -6,14 +6,14 @@
 | 04 | 2 | [Abstração de tarefas e validação](aula-04/index.qmd) | Unidade 2 · Abstrações |
 | 05 | 3 | [Marcas e canais](aula-05/index.qmd) | Unidade 2 · Abstrações |
 | 06 | 3 | [Percepção visual](aula-06/index.qmd) | Unidade 2 · Abstrações |
-| 07 | 4 | [Python e pandas](aula-07/index.qmd) | Unidade 3 · Ferramental e EDA |
-| 08 | 4 | [Gráficos com seaborn](aula-08/index.qmd) | Unidade 3 · Ferramental e EDA |
-| 09 | 5 | [EDA I: distribuições](aula-09/index.qmd) | Unidade 3 · Ferramental e EDA |
-| 10 | 5 | [EDA II: relações](aula-10/index.qmd) | Unidade 3 · Ferramental e EDA |
-| 11 | 6 | [EDA III: qualidade e transformação](aula-11/index.qmd) | Unidade 3 · Ferramental e EDA |
-| 12 | 6 | [Plotly Express](aula-12/index.qmd) | Unidade 3 · Ferramental e EDA |
-| 13 | 7 | [Arranjo de tabelas I](aula-13/index.qmd) | Unidade 4 · Encoding e design |
-| 14 | 7 | [Arranjo de tabelas II](aula-14/index.qmd) | Unidade 4 · Encoding e design |
+| 07 | 4 | [Primeiros passos em Python](aula-07/index.qmd) | Unidade 3 · Ferramental e EDA |
+| 08 | 4 | [Python e pandas](aula-08/index.qmd) | Unidade 3 · Ferramental e EDA |
+| 09 | 5 | [Gráficos com seaborn](aula-09/index.qmd) | Unidade 3 · Ferramental e EDA |
+| 10 | 5 | [EDA I: distribuições](aula-10/index.qmd) | Unidade 3 · Ferramental e EDA |
+| 11 | 6 | [EDA II: relações](aula-11/index.qmd) | Unidade 3 · Ferramental e EDA |
+| 12 | 6 | [EDA III: qualidade e transformação](aula-12/index.qmd) | Unidade 3 · Ferramental e EDA |
+| 13 | 7 | [Plotly Express](aula-13/index.qmd) | Unidade 3 · Ferramental e EDA |
+| 14 | 7 | [Arranjo de tabelas](aula-14/index.qmd) | Unidade 4 · Encoding e design |
 | 15 | 8 | [Regras de design e integridade gráfica](aula-15/index.qmd) | Unidade 4 · Encoding e design |
 | 16 | 8 | [Cor I](aula-16/index.qmd) | Unidade 4 · Encoding e design |
 | 17 | 9 | [Cor II](aula-17/index.qmd) | Unidade 4 · Encoding e design |

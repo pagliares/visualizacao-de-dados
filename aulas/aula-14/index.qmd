@@ -1,15 +1,15 @@
 ---
-title: "Aula 14 · Arranjo de tabelas II"
+title: "Aula 14 · Arranjo de tabelas"
 subtitle: "Semana 7 · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo
 
-Multivariado: matriz de dispersão, coordenadas paralelas, layouts radiais, small multiples.
+Barras, pontos, heatmap, barras empilhadas, proporções; coordenadas paralelas e layouts radiais; prática em Plotly.
 
 ## Leituras
 
-Munzner cap. 7 ([vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke cap. 21.
+Munzner cap. 7 ([vídeo](https://youtu.be/YLuojf_ov78), [vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke caps. 6, 10–11 e 21.
 
 ## Materiais
 

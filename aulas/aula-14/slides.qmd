@@ -1,5 +1,5 @@
 ---
-title: "Arranjo de tabelas II"
+title: "Arranjo de tabelas"
 subtitle: "Visualização de Dados · Aula 14"
 format:
   revealjs:
@@ -11,29 +11,44 @@ format:
 
 ## Roteiro da aula
 
-- Multivariado: matriz de dispersão
-- Coordenadas paralelas
-- Layouts radiais
-- Small multiples
+- Barras
+- Pontos
+- Heatmap
+- Barras empilhadas
+- Proporções
+- Coordenadas paralelas e layouts radiais
+- Prática em Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Multivariado: matriz de dispersão
+## Barras
 
 *Em construção.*
 
-## Coordenadas paralelas
+## Pontos
 
 *Em construção.*
 
-## Layouts radiais
+## Heatmap
 
 *Em construção.*
 
-## Small multiples
+## Barras empilhadas
+
+*Em construção.*
+
+## Proporções
+
+*Em construção.*
+
+## Coordenadas paralelas e layouts radiais
+
+*Em construção.*
+
+## Prática em Plotly
 
 *Em construção.*
 
 ## Leituras
 
-Munzner cap. 7 ([vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke cap. 21.
+Munzner cap. 7 ([vídeo](https://youtu.be/YLuojf_ov78), [vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke caps. 6, 10–11 e 21.

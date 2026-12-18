@@ -1,20 +1,19 @@
 ---
-title: "Aula 12 · Plotly Express"
+title: "Aula 12 · EDA III: qualidade e transformação"
 subtitle: "Semana 6 · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo
 
-Gráficos interativos em uma linha: barras, dispersão, linhas; hover e zoom nativos.
+Dados faltantes, outliers, escala logarítmica, groupby e agregação; viés de seleção.
 
 ## Leituras
 
-Documentação do Plotly Express.
+Wilke cap. 18; Munzner cap. 13 (introdução).
 
 ## Materiais
 
 - [Slides](slides.qmd)
-- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-12/notebook.ipynb)
 
 ## Entregas
 
