@@ -13,7 +13,7 @@ Revisão dos conceitos, avaliação da disciplina pelos alunos.
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-30-slides.pdf"}
 
 ## Entregas
 

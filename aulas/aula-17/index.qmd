@@ -13,7 +13,7 @@ Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0))
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-17-slides.pdf"}
 
 ## Entregas
 

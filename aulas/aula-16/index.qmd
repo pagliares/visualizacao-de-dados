@@ -13,7 +13,7 @@ Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilk
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-16-slides.pdf"}
 
 ## Entregas
 

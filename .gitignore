@@ -229,3 +229,6 @@ __marimo__/
 
 # Material de estudo do professor (não publicar)
 /estudo-professor/
+
+# Dependência para gerar os PDFs dos slides (instalada no CI)
+node_modules/

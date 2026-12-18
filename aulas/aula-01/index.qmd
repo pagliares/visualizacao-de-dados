@@ -13,7 +13,7 @@ Objetivos, cronograma, avaliação; configuração do ambiente (Jupyter ou Googl
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-01-slides.pdf"}
 
 ## Entregas
 

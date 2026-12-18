@@ -13,7 +13,7 @@ Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-21-slides.pdf"}
 
 ## Entregas
 

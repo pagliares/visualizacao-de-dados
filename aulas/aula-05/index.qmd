@@ -13,7 +13,7 @@ Munzner cap. 5 ([vídeo](https://youtu.be/xplSAMwlTmY)); Wilke cap. 2.
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-05-slides.pdf"}
 
 ## Entregas
 

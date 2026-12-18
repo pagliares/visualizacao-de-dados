@@ -13,7 +13,7 @@ Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; document
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-22-slides.pdf"}
 
 ## Entregas
 

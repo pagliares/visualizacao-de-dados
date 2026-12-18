@@ -13,7 +13,7 @@ Munzner cap. 2 ([vídeo](https://youtu.be/tBWMOSrASkE)).
 
 ## Materiais
 
-- [Slides](slides.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-03-slides.pdf"}
 
 ## Entregas
 

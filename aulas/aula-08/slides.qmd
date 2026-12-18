@@ -6,7 +6,7 @@ format:
   revealjs:
     slide-number: true
     history: false
-    footer: "[← Página da aula](index.html) · [Site da disciplina](../../index.html)"
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
     code-line-numbers: false
     scrollable: true
