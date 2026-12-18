@@ -1,8 +1,9 @@
-// Gera slides.pdf ao lado de cada slides.html do site renderizado.
+// Gera um PDF ao lado de cada apresentação reveal.js das aulas do site renderizado
+// (slides.html e decks extras, como munzner-cap1.html).
 // Uso: node scripts/slides-pdf.js [pasta-do-site]   (padrão: _site)
 // Usa o modo de impressão do reveal.js (?print-pdf) num Chromium headless.
 const { chromium } = require('playwright');
-const { readdirSync, existsSync } = require('node:fs');
+const { readdirSync, readFileSync } = require('node:fs');
 const { join, resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 
@@ -10,9 +11,14 @@ const { pathToFileURL } = require('node:url');
 
 const site = resolve(process.argv[2] ?? '_site');
 const aulasDir = join(site, 'aulas');
-const decks = readdirSync(aulasDir)
-  .map((d) => join(aulasDir, d, 'slides.html'))
-  .filter(existsSync)
+// Todo .html de uma pasta de aula que seja uma apresentação reveal.js
+// (a página da aula e os notebooks não são).
+const decks = readdirSync(aulasDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .flatMap((d) => readdirSync(join(aulasDir, d.name))
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => join(aulasDir, d.name, f)))
+  .filter((f) => readFileSync(f, 'utf8').includes('class="reveal"'))
   .sort();
 
 const browser = await chromium.launch();
