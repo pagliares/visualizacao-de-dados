@@ -31,9 +31,9 @@ A disciplina se divide em seis unidades:
 
 | Unidade | Aulas | Tópico da ementa |
 |---|:-:|---|
-| 0. Abertura | 1–2 | Definição e importância da visualização |
-| 1. Abstrações | 3–6 | Abstração de dados, marcas visuais e tarefas |
-| 2. Ferramental e EDA | 7–12 | Análise exploratória de dados |
-| 3. Encoding e design | 13–18, 21 | Visual encoding e design |
-| 4. Interação | 22–25 | Técnicas de interação |
-| 5. Storytelling e fechamento | 26–30 | Narrativas (data storytelling) |
+| 1. Abertura | 1–2 | Definição e importância da visualização |
+| 2. Abstrações | 3–6 | Abstração de dados, marcas visuais e tarefas |
+| 3. Ferramental e EDA | 7–12 | Análise exploratória de dados |
+| 4. Encoding e design | 13–18, 21 | Visual encoding e design |
+| 5. Interação | 22–25 | Técnicas de interação |
+| 6. Storytelling e fechamento | 26–30 | Narrativas (data storytelling) |

@@ -1,6 +1,6 @@
 ---
 title: "Aula 13 · Arranjo de tabelas I"
-subtitle: "Semana 7 · Unidade 3 · Encoding e design"
+subtitle: "Semana 7 · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo

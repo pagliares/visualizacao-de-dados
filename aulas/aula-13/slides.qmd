@@ -5,6 +5,7 @@ format:
   revealjs:
     slide-number: true
     footer: "Visualização de Dados · 2027/01"
+    css: ../../recursos/slides.css
 ---
 
 ## Roteiro da aula

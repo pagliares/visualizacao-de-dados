@@ -1,6 +1,6 @@
 ---
 title: "Aula 26 · Storytelling I: do gráfico à mensagem"
-subtitle: "Semana 13 · Unidade 5 · Storytelling e fechamento"
+subtitle: "Semana 13 · Unidade 6 · Storytelling e fechamento"
 ---
 
 ## Conteúdo

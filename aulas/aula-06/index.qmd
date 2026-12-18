@@ -1,6 +1,6 @@
 ---
 title: "Aula 06 · Percepção visual"
-subtitle: "Semana 3 · Unidade 1 · Abstrações"
+subtitle: "Semana 3 · Unidade 2 · Abstrações"
 ---
 
 ## Conteúdo

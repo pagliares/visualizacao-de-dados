@@ -67,3 +67,16 @@ No curso de data storytelling, a preferência é pela versão em inglês, porque
 ## 2026-12-18 · Terminologia: unidades em vez de blocos
 
 **Decidido.** As partes da disciplina passam a se chamar **unidades** (por exemplo, "a disciplina se divide em seis unidades"), e não mais blocos. A numeração (Unidade 0 a Unidade 5) e os nomes de cada uma continuam os mesmos.
+
+## 2026-12-18 · Numeração das unidades
+
+**Decidido.** As unidades são numeradas de 1 a 6, e não de 0 a 5. Esta entrada substitui a numeração citada na entrada anterior.
+
+| Unidade | Aulas | Tópico da ementa |
+|---|:-:|---|
+| 1. Abertura | 1–2 | Definição e importância da visualização |
+| 2. Abstrações | 3–6 | Abstração de dados, marcas visuais e tarefas |
+| 3. Ferramental e EDA | 7–12 | Análise exploratória de dados |
+| 4. Encoding e design | 13–18, 21 | Visual encoding e design |
+| 5. Interação | 22–25 | Técnicas de interação |
+| 6. Storytelling e fechamento | 26–30 | Narrativas (data storytelling) |
