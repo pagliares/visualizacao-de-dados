@@ -18,3 +18,18 @@ Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilk
 ## Entregas
 
 —
+
+## Estudo da semana
+
+**Semana 10** · Qua 05/05 a Ter 11/05 · aulas 17 e 18 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler Munzner cap. 6 (§6.1 a 6.9) | 50 min |
+| Ler Munzner cap. 10 (§10.1 a 10.3) | 50 min |
+| Ler Wilke cap. 4 | 20 min |
+| Crítica: escolher um gráfico enganoso publicado e escrever meia página apontando o problema (eixo truncado, 3D, área desproporcional) e como corrigi-lo | 50 min |
+| Prática: refazer um gráfico seu trocando a paleta por uma adequada ao tipo de atributo (categórica, sequencial ou divergente) | 30 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

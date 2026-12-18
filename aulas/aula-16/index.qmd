@@ -18,3 +18,22 @@ Munzner cap. 7 ([vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke caps. 10–11.
 ## Entregas
 
 —
+
+## Estudo da semana
+
+**Semana 9** · Qua 28/04 a Ter 04/05 · aulas 15 e 16 · total: **3h20**
+
+Semana de trabalho avaliado: as 3h20 vão para o [exercício 1](../../exercicios/exercicio-01.qmd), que vence na quarta, 05/05, às 21h. O conteúdo das aulas 15 e 16 volta na semana 12, de revisão.
+
+| Atividade | Tempo |
+|---|:-:|
+| Escolher um dos datasets indicados e descrever sua abstração | 15 min |
+| Formular duas perguntas sobre os dados | 15 min |
+| Distribuições de dois atributos | 40 min |
+| Uma relação entre atributos | 40 min |
+| Faltantes e outliers de um atributo, com justificativa | 30 min |
+| Responder às perguntas com gráfico e parágrafo | 40 min |
+| Reiniciar o notebook e executar tudo do início | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

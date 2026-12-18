@@ -19,3 +19,17 @@ Tutorial oficial do Python (em português), seção 3.
 ## Entregas
 
 —
+
+## Estudo da semana
+
+**Semana 4** · Qua 24/03 a Ter 30/03 · aula 7 (sexta-feira santa sem aula) · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Refazer o notebook da aula 7 numa cópia em branco, sem olhar o original, e conferir no final | 1h |
+| Ler e testar os exemplos da seção 3 do Tutorial oficial do Python (em português) | 1h |
+| Prática num notebook novo: criar variáveis com seu nome, sua idade e sua altura; montar uma lista com cinco notas e calcular a média; mostrar o resultado numa frase com `print` | 1h |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

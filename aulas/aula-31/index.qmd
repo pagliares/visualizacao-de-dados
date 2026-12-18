@@ -18,3 +18,21 @@ Knaflic caps. 1–4; Wilke cap. 22.
 ## Entregas
 
 Entrega do [exercício 3](../../exercicios/exercicio-03.qmd)
+
+## Estudo da semana
+
+**Semana 17** · Qua 23/06 a Ter 29/06 · aulas 30 e 31 · total: **3h20**
+
+Semana de prova: as 3h20 vão para a revisão da Prova 2 (sexta, 02/07, às 19h), sobre as aulas 24 a 32. Os ajustes do projeto pedidos na oficina ficam para a semana 18.
+
+| Atividade | Tempo |
+|---|:-:|
+| Fazer um resumo de uma página para cada unidade (5 e 6) e para a aula 25 (redes e árvores) | 1h |
+| Rever pelos slides os capítulos 11 a 14 de Munzner e anotar um exemplo de cada técnica de interação | 1h |
+| Rever Knaflic caps. 1 a 4 e reescrever o título e as anotações de um gráfico seu | 50 min |
+| Anotar as dúvidas para levar à aula 32 | 30 min |
+| **Total** | **3h20** |
+
+A aula 32 (quarta, 30/06) também cai na prova. Reserve uns 30 minutos entre ela e a prova para rever os slides dela.
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

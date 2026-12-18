@@ -18,3 +18,20 @@ Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15.
 ## Entregas
 
 Lançamento do [exercício 2](../../exercicios/exercicio-02.qmd) (mapa coroplético de dados brasileiros)
+
+## Estudo da semana
+
+**Semana 11** · Qua 12/05 a Ter 18/05 · aulas 19 e 20 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler Wilke caps. 19 e 20 | 40 min |
+| Ler Munzner cap. 8 (§8.1 a 8.3) | 40 min |
+| Ler Wilke cap. 15 | 20 min |
+| Prática: passar uma figura sua por um simulador de daltonismo e ajustar a paleta se for preciso | 40 min |
+| Prática: reproduzir o exemplo de mapa coroplético da documentação do Plotly e trocar o mapa de cor | 1h |
+| **Total** | **3h20** |
+
+O [exercício 2](../../exercicios/exercicio-02.qmd) é lançado nesta sexta, mas a semana dele é a 13, depois da prova.
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

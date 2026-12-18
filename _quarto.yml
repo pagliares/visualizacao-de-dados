@@ -30,6 +30,8 @@ website:
         href: projeto/index.qmd
       - text: "Avaliação"
         href: avaliacao.qmd
+      - text: "Estudo em casa"
+        href: estudo.qmd
       - text: "Referências"
         href: referencias.qmd
     right:

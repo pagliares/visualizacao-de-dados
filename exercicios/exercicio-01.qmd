@@ -12,18 +12,26 @@ Rascunho do enunciado.
 
 Aplicar a análise exploratória (aulas 9 a 13) a um conjunto de dados real, documentando perguntas, gráficos e conclusões em um notebook.
 
+## Tempo previsto
+
+O exercício foi dimensionado para **3h20 de trabalho em casa**, o tempo de estudo da [semana 9](../estudo.qmd) (28/04 a 04/05). Os tempos abaixo são uma referência. Se passar muito deles, simplifique e anote no notebook onde travou.
+
 ## Tarefas
 
-1. Escolha um dataset (sugestões abaixo) e descreva sua abstração: tipo de dataset, itens, atributos e tipos de atributo.
-2. Formule pelo menos três perguntas sobre os dados.
-3. Analise as distribuições dos principais atributos (histograma, boxplot ou violino).
-4. Analise relações entre atributos (dispersão, correlação, séries temporais).
-5. Trate dados faltantes e outliers, justificando cada decisão.
-6. Responda às perguntas com gráficos e um parágrafo de conclusão para cada uma.
+| Tarefa | Tempo |
+|---|:-:|
+| 1. Escolha um dos datasets indicados abaixo e descreva sua abstração: tipo de dataset, itens, atributos e tipos de atributo. | 15 min |
+| 2. Formule duas perguntas sobre os dados. | 15 min |
+| 3. Analise a distribuição de dois atributos (histograma, boxplot ou violino). | 40 min |
+| 4. Analise uma relação entre atributos (dispersão, correlação ou série temporal). | 40 min |
+| 5. Trate os dados faltantes e os outliers de um atributo, justificando a decisão. | 30 min |
+| 6. Responda às duas perguntas com um gráfico e um parágrafo de conclusão para cada uma. | 40 min |
+| 7. Reinicie o notebook e execute tudo do início para conferir que roda sem erros. | 20 min |
+| **Total** | **3h20** |
 
-## Sugestões de dados
+## Dados
 
-*A definir.*
+O professor indica três datasets já baixados, na pasta `dados/` do repositório, e um notebook modelo com as seções do exercício. Assim, o tempo vai para a análise, e não para procurar e limpar dados. *Lista a definir.*
 
 ## Entregável
 

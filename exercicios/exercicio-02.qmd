@@ -12,15 +12,28 @@ Rascunho do enunciado.
 
 ## Objetivo
 
-Construir um mapa coroplético de um indicador brasileiro por estado ou município, aplicando o que foi visto sobre cor (aulas 18 e 19) e dados espaciais (aula 20).
+Construir um mapa coroplético de um indicador brasileiro por estado, aplicando o que foi visto sobre cor (aulas 18 e 19) e dados espaciais (aula 20).
+
+## Tempo previsto
+
+O exercício foi dimensionado para **3h20 de trabalho em casa**, o tempo de estudo da [semana 13](../estudo.qmd) (26/05 a 01/06), logo depois da Prova 1. Os tempos abaixo são uma referência.
+
+## Dados
+
+O professor fornece, na pasta `dados/`, a malha dos 27 estados em GeoJSON e uma tabela com alguns indicadores por estado (por exemplo, do IBGE, DATASUS ou INEP), além de um notebook modelo com o código que carrega e junta os dois. *Indicadores a definir.*
 
 ## Tarefas
 
-1. Escolha um indicador (por exemplo, dados do IBGE, DATASUS ou INEP) e obtenha a malha geográfica correspondente.
-2. Normalize o indicador quando necessário (por habitante, por área) e justifique.
-3. Escolha um mapa de cor adequado ao tipo de atributo (sequencial ou divergente) e acessível a pessoas com daltonismo.
-4. Produza o mapa em Plotly, com título, legenda e hover informativos.
-5. Escreva um parágrafo sobre o que o mapa revela e suas limitações.
+| Tarefa | Tempo |
+|---|:-:|
+| 1. Escolha um indicador da tabela fornecida. | 10 min |
+| 2. Carregue a tabela e a malha com o código do modelo e confira se todos os estados foram ligados. | 30 min |
+| 3. Normalize o indicador quando necessário (por habitante, por área) e justifique. | 30 min |
+| 4. Escolha um mapa de cor adequado ao tipo de atributo (sequencial ou divergente) e teste-o num simulador de daltonismo. | 30 min |
+| 5. Produza o mapa em Plotly, com título, legenda e hover informativos. | 50 min |
+| 6. Escreva um parágrafo sobre o que o mapa revela e suas limitações. | 30 min |
+| 7. Reinicie o notebook e execute tudo do início. | 20 min |
+| **Total** | **3h20** |
 
 ## Entregável
 

@@ -15,6 +15,7 @@ _quarto.yml               configuração do site (Quarto)
 index.qmd                 página inicial
 cronograma.qmd            cronograma do semestre
 avaliacao.qmd             critérios de avaliação
+estudo.qmd                regra e plano do estudo em casa (3h20 por semana)
 ambiente.qmd              como configurar o Colab ou o ambiente local
 referencias.qmd           bibliografia
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
@@ -36,6 +37,10 @@ requirements.txt          dependências Python
 Use o site. Cada notebook tem um botão **Abrir no Colab**, que roda o código no navegador sem instalar nada. Para trabalhar localmente, veja a página [Ambiente](https://pagliares.github.io/visualizacao-de-dados/ambiente.html) do site.
 
 ## Para o professor
+
+### Estudo da semana
+
+A página de uma aula de cada semana de estudo (de quarta a terça; em geral, a última aula da semana) termina com a seção `## Estudo da semana`: uma tabela com as atividades e o tempo de cada uma, somando 3h20. Nas semanas de trabalho avaliado, a tabela traz as tarefas do trabalho; nas de prova, a revisão. Ao mudar um exercício ou uma etapa do projeto, ajuste também o bloco da semana dele e a tabela de [estudo.qmd](estudo.qmd). A regra está em [DECISOES.md](DECISOES.md).
 
 ### Pré-visualizar o site
 

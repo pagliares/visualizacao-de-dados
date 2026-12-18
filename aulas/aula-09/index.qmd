@@ -19,3 +19,17 @@ Documentação do pandas: 10 minutos para o pandas.
 ## Entregas
 
 —
+
+## Estudo da semana
+
+**Semana 5** · Qua 31/03 a Ter 06/04 · aulas 8 e 9 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler e testar os exemplos das seções 4 e 5 do Tutorial oficial do Python (`if`, `for`, funções, listas e dicionários) | 1h |
+| Refazer os notebooks das aulas 8 e 9 | 50 min |
+| Ler as primeiras partes de *10 minutos para o pandas* (criar, ver e selecionar dados) | 40 min |
+| Prática: carregar o CSV do notebook da aula 9 e responder a três perguntas suas usando seleção e filtragem | 50 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

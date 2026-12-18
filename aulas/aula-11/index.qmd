@@ -18,3 +18,18 @@ Wilke caps. 7–9.
 ## Entregas
 
 —
+
+## Estudo da semana
+
+**Semana 6** · Qua 07/04 a Ter 13/04 · aulas 10 e 11 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler Wilke caps. 2 e 3 | 40 min |
+| Ler Wilke caps. 7 a 9 | 50 min |
+| Refazer o notebook da aula 10 | 40 min |
+| Prática: com o mesmo dataset, fazer o histograma, o boxplot e o violino de um atributo e comparar o que cada um mostra | 50 min |
+| Escrita: um parágrafo sobre o que essa distribuição revela | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

@@ -18,3 +18,18 @@ Munzner caps. 3–4 ([vídeo](https://youtu.be/pHljd-cgICY)).
 ## Entregas
 
 —
+
+## Estudo da semana
+
+**Semana 2** · Qua 10/03 a Ter 16/03 · aulas 3 e 4 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler Munzner cap. 2 (§2.1 a 2.6) | 1h10 |
+| Ler Munzner cap. 3 (§3.1 a 3.5) | 50 min |
+| Ler Munzner cap. 4 (§4.1 a 4.3) | 30 min |
+| Exercício no papel: pegar uma tabela do seu dia a dia (por exemplo, as disciplinas do curso com período e carga horária) e classificar o tipo de dataset, os itens e cada atributo (categórico, ordinal ou quantitativo) | 30 min |
+| Escrita: descrever duas tarefas que alguém faria com essa tabela, usando o vocabulário de ações e alvos do cap. 3 | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

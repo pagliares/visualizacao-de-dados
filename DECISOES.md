@@ -169,3 +169,34 @@ Datas principais:
 | 6. Storytelling e fechamento | 30–36 |
 
 Pendente: confirmar se o Laboratório do Bloco B está livre na terça 6/7 às 19h.
+
+## 2026-12-18 · Estudo em casa: 3h20 por semana
+
+**Decidido.** Para cada semana de aulas (duas aulas de 1h40, ou 3h20 em sala), o estudante reserva no mínimo **3h20 de estudo em casa**: leitura, exercício de programação, escrita ou desenho à mão. São 18 semanas de estudo, ou 60 h em casa, o mesmo tempo das aulas.
+
+1. Nas semanas com trabalho avaliado, as 3h20 vão inteiras para o trabalho.
+2. Nas semanas de prova, as 3h20 vão para a revisão.
+
+Como funciona no site:
+
+- A semana de estudo vai de quarta (primeira aula) a terça. As 18 semanas cobrem de 3/3 a 6/7; as aulas 35 e 36 (7/7 e 9/7) encerram o semestre sem estudo novo.
+- A página de uma aula de cada semana (em geral, a última; na semana 18, a da Prova 2) traz o bloco "Estudo da semana", com as atividades e o tempo de cada uma. A página `estudo.qmd` explica a regra e resume as 18 semanas.
+- Cada exercício tem **uma** semana de trabalho, a semana anterior à entrega, mesmo ficando disponível por mais tempo: exercício 1 na semana 9, exercício 2 na 13 e exercício 3 na 16. O projeto tem três semanas: proposta (14), protótipo (15) e versão final (18). A revisão das provas fica nas semanas 12 e 17.
+
+Escopo revisto para caber em 3h20 por pessoa:
+
+| Trabalho | Antes | Agora |
+|---|---|---|
+| Exercício 1 | Dataset livre, três perguntas, todos os atributos principais | Um de três datasets indicados pelo professor, com notebook modelo; duas perguntas; distribuição de dois atributos, uma relação, faltantes e outliers de um atributo |
+| Exercício 2 | Estado ou município; aluno obtém o indicador e a malha | Só por estado; professor fornece a malha (GeoJSON) e a tabela de indicadores, com o código de junção |
+| Exercício 3 | App do zero | App modelo com layout e uma visão; o aluno acrescenta a segunda visão, um filtro e o linking; README de até dez linhas; pode usar os dados do projeto |
+| Projeto, protótipo | "Versão funcional com as visões principais" | App Dash com duas visões funcionando, ainda sem coordenação |
+| Projeto, total | Sem estimativa | Três semanas de 3h20 por pessoa (30 a 40 h num grupo de três ou quatro) |
+
+Consequências:
+
+- Da semana 12 em diante não há estudo livre: trabalhos e provas ocupam todo o tempo de casa. As aulas 15, 16 e 21 não têm semana de estudo própria e entram na revisão da Prova 1.
+- A aula 32 (30/6) cai dois dias antes da Prova 2, depois da semana de revisão.
+
+Pendente: preparar os três datasets e o notebook modelo do exercício 1, a malha e a tabela de indicadores do exercício 2, e o `app.py` modelo do exercício 3. Confirmar o tamanho dos grupos do projeto (a estimativa supõe três ou quatro pessoas).
+

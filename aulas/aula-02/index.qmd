@@ -19,3 +19,17 @@ Munzner cap. 1 ([vídeo](https://youtu.be/1GhZisgc6DI)); Cairo caps. 1–2; Wilk
 ## Entregas
 
 —
+
+## Estudo da semana
+
+**Semana 1** · Qua 03/03 a Ter 09/03 · aulas 1 e 2 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Preparar o ambiente seguindo a página [Ambiente](../../ambiente.qmd) e executar as células do notebook da aula 7 no Colab, só para testar | 30 min |
+| Ler Munzner cap. 1 (§1.1 a 1.14) acompanhando o [roteiro de estudo do capítulo 1](munzner-cap1.qmd) | 1h50 |
+| Ler Wilke cap. 1, gratuito em [clauswilke.com/dataviz](https://clauswilke.com/dataviz/) | 20 min |
+| Escrita: escolher um gráfico publicado num jornal ou site e escrever um parágrafo dizendo o que ele mostra, para quem e se serve para análise ou para comunicação | 40 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

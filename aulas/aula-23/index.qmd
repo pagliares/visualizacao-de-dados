@@ -18,3 +18,22 @@ Conteúdo das aulas 2 a 21.
 ## Entregas
 
 Prova 1
+
+## Estudo da semana
+
+**Semana 13** · Qua 26/05 a Ter 01/06 · aula 23 (recesso na sexta) · total: **3h20**
+
+Semana de trabalho avaliado: depois da prova, as 3h20 vão para o [exercício 2](../../exercicios/exercicio-02.qmd), que vence na sexta, 04/06, às 19h.
+
+| Atividade | Tempo |
+|---|:-:|
+| Escolher um indicador da tabela fornecida | 10 min |
+| Carregar a tabela e a malha com o código do modelo e conferir a junção | 30 min |
+| Normalizar o indicador, se preciso, e justificar | 30 min |
+| Escolher o mapa de cor e testá-lo num simulador de daltonismo | 30 min |
+| Fazer o mapa em Plotly com título, legenda e hover | 50 min |
+| Escrever o parágrafo de interpretação | 30 min |
+| Reiniciar o notebook e executar tudo do início | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

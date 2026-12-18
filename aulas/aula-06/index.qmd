@@ -18,3 +18,18 @@ Ware caps. 5–6; Knaflic cap. 4 (atributos pré-atentivos); Munzner ([vídeo](h
 ## Entregas
 
 —
+
+## Estudo da semana
+
+**Semana 3** · Qua 17/03 a Ter 23/03 · aulas 5 e 6 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler Munzner cap. 5 (§5.1 a 5.6) | 1h20 |
+| Ler Ware cap. 5, sobre o processamento pré-atentivo | 40 min |
+| Ler Knaflic cap. 4 (atributos pré-atentivos) | 30 min |
+| Exercício no papel: desenhar à mão os mesmos cinco números com três canais diferentes (posição, comprimento e área) e anotar em qual deles a comparação é mais fácil | 30 min |
+| Escrita: listar as marcas e os canais de dois gráficos dos slides das aulas 5 e 6 | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).
