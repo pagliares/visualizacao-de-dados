@@ -108,3 +108,13 @@ Para abrir espaço, as duas aulas de arranjo de tabelas viraram uma só (aula 14
 As aulas 1 e 30, as provas (19 e 28) e as aulas de 15 em diante não mudaram. O exercício 1 continua com lançamento na aula 12 e entrega na aula 15. A unidade 3 passa a ir da aula 7 à 13, e a unidade 4, da 14 à 18, mais a 21.
 
 Pendente: perguntar à professora de Fundamentos em que semana o Python começa, para alinhar o ritmo.
+
+## 2026-12-18 · Autoria do material
+
+**Decidido.** O nome do professor, Rodrigo Martins Pagliares, aparece no material da disciplina:
+
+- rodapé de todas as páginas do site e tabela de informações gerais da página inicial;
+- slide de título de todas as aulas;
+- enunciados dos exercícios e do projeto final;
+- primeira célula dos notebooks;
+- README e LICENSE do repositório.

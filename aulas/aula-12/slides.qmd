@@ -1,6 +1,7 @@
 ---
 title: "EDA III: qualidade e transformação"
 subtitle: "Visualização de Dados · Aula 12"
+author: "Prof. Rodrigo Martins Pagliares"
 format:
   revealjs:
     slide-number: true

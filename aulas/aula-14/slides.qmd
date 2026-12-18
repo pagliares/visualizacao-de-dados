@@ -1,6 +1,7 @@
 ---
 title: "Arranjo de tabelas"
 subtitle: "Visualização de Dados · Aula 14"
+author: "Prof. Rodrigo Martins Pagliares"
 format:
   revealjs:
     slide-number: true

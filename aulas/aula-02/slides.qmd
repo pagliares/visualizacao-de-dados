@@ -1,6 +1,7 @@
 ---
 title: "O que é visualização e por que usá-la"
 subtitle: "Visualização de Dados · Aula 02"
+author: "Prof. Rodrigo Martins Pagliares"
 format:
   revealjs:
     slide-number: true

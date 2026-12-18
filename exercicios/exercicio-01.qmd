@@ -1,6 +1,7 @@
 ---
 title: "Exercício 1 · Análise exploratória de dados"
 subtitle: "Lançamento: aula 12 · Entrega: aula 15"
+author: "Prof. Rodrigo Martins Pagliares"
 ---
 
 ::: {.callout-warning}
