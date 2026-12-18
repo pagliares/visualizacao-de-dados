@@ -1,6 +1,6 @@
 ---
 title: "Aula 28 · Prova 2"
-subtitle: "Sex 02/07/2027 · 19h · Avaliação"
+subtitle: "Qua 16/06/2027 · 21h · Avaliação"
 ---
 
 ## Conteúdo

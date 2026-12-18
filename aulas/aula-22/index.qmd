@@ -1,6 +1,6 @@
 ---
 title: "Aula 22 · Interação I: manipular a visão"
-subtitle: "Qua 02/06/2027 · 21h · Unidade 5 · Interação"
+subtitle: "Sex 21/05/2027 · 19h · Unidade 5 · Interação"
 ---
 
 ## Conteúdo

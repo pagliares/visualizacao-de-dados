@@ -1,6 +1,6 @@
 ---
 title: "Aula 09 · Gráficos com seaborn"
-subtitle: "Qua 07/04/2027 · 21h · Unidade 3 · Ferramental e EDA"
+subtitle: "Sex 02/04/2027 · 19h · Unidade 3 · Ferramental e EDA"
 ---
 
 ## Conteúdo

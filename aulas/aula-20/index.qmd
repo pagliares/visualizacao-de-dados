@@ -1,6 +1,6 @@
 ---
 title: "Aula 20 · Lançamento do projeto final"
-subtitle: "Sex 21/05/2027 · 19h · Projeto final"
+subtitle: "Sex 14/05/2027 · 19h · Projeto final"
 ---
 
 ## Conteúdo

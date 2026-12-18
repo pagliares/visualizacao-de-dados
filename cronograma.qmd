@@ -5,9 +5,9 @@ page-layout: full
 tbl-colwidths: [5, 5, 20, 32, 24, 14]
 ---
 
-As aulas são às **quartas, às 21h**, e às **sextas, às 19h**, no Laboratório do Bloco B do campus Varginha, de 3 de março a 9 de julho de 2027. As datas seguem o [calendário acadêmico 2027 da UNIFAL-MG](https://www.unifal-mg.edu.br/graduacao/wp-content/uploads/sites/94/2026/11/Calendario_Academico_2027_aprovado_5_10_2026.pdf) e já descontam os feriados e recessos.
+As aulas são às **quartas, às 21h**, e às **sextas, às 19h**, no Laboratório do Bloco B do campus Varginha, de 3 de março a 23 de junho de 2027. As datas seguem o [calendário acadêmico 2027 da UNIFAL-MG](https://www.unifal-mg.edu.br/graduacao/wp-content/uploads/sites/94/2026/11/Calendario_Academico_2027_aprovado_5_10_2026.pdf) e já descontam os feriados e recessos.
 
-São 36 encontros: as 30 aulas numeradas e seis encontros de laboratório, revisão ou oficina do projeto (L1 a L6), que não trazem conteúdo novo. O L6 cai numa terça-feira (6/7), que o calendário define como reposição das aulas de sexta.
+São 30 aulas de 2 h. O calendário de Varginha tem 36 encontros possíveis às quartas e sextas, até 9 de julho. As 30 aulas ocupam os primeiros, e os encontros de 25/6, 30/6, 2/7, 6/7 (terça com horário de sexta), 7/7 e 9/7 ficam sem atividade programada.
 
 Clique no tema para abrir a página da aula. Os vídeos indicados são da série gratuita de Tamara Munzner (2021, em inglês), para estudo opcional. Wilke refere-se ao livro *Fundamentals of Data Visualization*, gratuito em [clauswilke.com/dataviz](https://clauswilke.com/dataviz/).
 
