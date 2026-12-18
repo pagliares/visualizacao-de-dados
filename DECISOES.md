@@ -209,7 +209,7 @@ Cursos do ICSA (site do instituto, consultado em 18/12/2026): graduação em BIC
 
 | Trabalho | Dados | Cursos |
 |---|---|---|
-| Exercício 1 | O aluno escolhe um de três: despesas por função dos municípios, 2023 (FINBRA/SICONFI); óbitos de residentes, 2023 (SIM/DATASUS); exportações por município, produto e ano, 2015 a 2025 (Comex Stat) | Contábeis e Adm. Pública; Atuariais; Economia e BICE |
+| Exercício 1 | O aluno escolhe um de três: despesas por função dos municípios, 2023 (FINBRA/SICONFI); óbitos de residentes, 2020 (SIM/DATASUS); produção de café por município, 2000 a 2024 (IBGE, PAM) | Contábeis e Adm. Pública; Atuariais; Economia e BICE |
 | Exercício 2 | Malha dos 146 municípios (API de malhas do IBGE, GeoJSON) e tabela com população e área (Censo 2022), crescimento da população 2010–2022, PIB per capita, valor da produção de café (PAM) e receita corrente per capita (FINBRA) | Todos |
 | Exercício 3 | `app.py` modelo com a série das despesas por função, 2015 a 2024 (FINBRA/SICONFI) | Contábeis, Adm. Pública |
 | Projeto | Cinco temas: café (PAM e Comex Stat), finanças municipais (FINBRA), mortalidade e envelhecimento (SIM e tábuas do IBGE), segurança pública (SEJUSP-MG), emprego formal (Novo CAGED) | Todos |
@@ -222,4 +222,11 @@ Regras para os arquivos:
 2. Antes de entrar no repositório, cada arquivo tem a licença confirmada e registrada em `dados/README.md`, com fonte e data de obtenção.
 3. Dados sem licença explícita no portal de origem (é o caso da SEJUSP-MG, que aparece como "Nenhuma licença fornecida") não são copiados para o repositório: o notebook lê direto da URL oficial.
 
-Pendente: baixar e preparar os arquivos (requer liberar o acesso da sessão aos portais do IBGE, Tesouro, DATASUS, MDIC e dados.mg.gov.br) e confirmar os tamanhos, que por enquanto são estimativas.
+Ajustes feitos ao preparar os arquivos (18/12/2026), registrados em `dados/README.md`:
+
+1. As exportações do Comex Stat saíram do exercício 1 porque o certificado de segurança do site do MDIC estava vencido. Entrou a série do café da Produção Agrícola Municipal (IBGE), também ligada a Economia. O Comex Stat continua no tema 1 do projeto.
+2. Os óbitos são de 2020, porque o arquivo de 2023 estava fora do ar no portal do Ministério da Saúde. O arquivo guarda só o mês do óbito, para proteger a identidade das pessoas em municípios pequenos.
+3. Varginha declarou ao SICONFI valores errados em 2022 e 2023, cerca de nove vezes maiores que os reais. As despesas ficam como publicadas, porque o erro serve para a aula de outliers. A receita do exercício 2 usa 2024.
+4. Nenhum portal federal exibe uma licença específica para esses conjuntos. Eles entram no repositório como dados abertos do Decreto nº 8.777/2016, com citação da fonte.
+
+Pendente: notebook modelo do exercício 1, notebook com o código de junção do exercício 2 e `app.py` modelo do exercício 3. Trocar os óbitos de 2020 pelos de 2023 se o professor preferir, quando o portal voltar.

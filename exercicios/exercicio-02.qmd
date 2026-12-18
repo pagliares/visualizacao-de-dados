@@ -28,7 +28,7 @@ O professor fornece, na pasta `dados/`, a malha dos 146 municípios do Sul/Sudoe
 | Crescimento da população de 2010 a 2022 | IBGE, Censos | Ciências Atuariais |
 | PIB per capita | IBGE, PIB dos Municípios | Ciências Econômicas |
 | Valor da produção de café | IBGE, Produção Agrícola Municipal (SIDRA) | Ciências Econômicas, BICE |
-| Receita corrente per capita | Tesouro Nacional, FINBRA/SICONFI | Ciências Contábeis, Administração Pública |
+| Receita corrente per capita (2024) | Tesouro Nacional, FINBRA/SICONFI | Ciências Contábeis, Administração Pública |
 
 Há indicadores que pedem um mapa de cor sequencial e um que pede um divergente (o crescimento da população, com o zero no centro). Lembre que, em municípios pequenos, taxas e valores per capita variam muito com poucas pessoas: isso é uma limitação que vale comentar na tarefa 6.
 

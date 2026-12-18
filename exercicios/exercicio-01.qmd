@@ -33,13 +33,13 @@ O exercício foi dimensionado para **3h20 de trabalho em casa**, o tempo de estu
 
 O professor fornece três datasets, já baixados e filtrados para os 146 municípios da mesorregião Sul/Sudoeste de Minas (onde fica Varginha), na pasta `dados/` do repositório, e um notebook modelo com as seções do exercício. Assim, o tempo vai para a análise, e não para procurar e limpar dados. São dados reais, abertos e públicos, ligados aos cursos do ICSA. Escolha um:
 
-| Dataset | Fonte | Tamanho aproximado | Curso do ICSA relacionado |
+| Dataset | Fonte | Tamanho | Curso do ICSA relacionado |
 |---|---|---|---|
-| Despesas por função dos municípios, 2023 | Tesouro Nacional, FINBRA/SICONFI | 146 linhas × 30 colunas | Ciências Contábeis, Administração Pública |
-| Óbitos de residentes, 2023 | Ministério da Saúde, SIM/DATASUS | 18 mil linhas × 15 colunas | Ciências Atuariais |
-| Exportações por município, produto e ano, 2015 a 2025 | MDIC, Comex Stat | 20 mil linhas × 6 colunas | Ciências Econômicas, BICE |
+| Despesas por função dos municípios, 2023 | Tesouro Nacional, FINBRA/SICONFI | 146 linhas × 31 colunas | Ciências Contábeis, Administração Pública |
+| Óbitos de residentes, 2020 | Ministério da Saúde, SIM/DATASUS | 19.926 linhas × 14 colunas | Ciências Atuariais |
+| Produção de café por município e ano, 2000 a 2024 | IBGE, Produção Agrícola Municipal | 3.650 linhas × 8 colunas | Ciências Econômicas, BICE |
 
-Os três trazem dados faltantes e outliers reais, como a escolaridade "ignorada" nos óbitos ou os municípios maiores, como Varginha e Poços de Caldas, nas finanças. A fonte, a licença e a data de obtenção de cada arquivo estão em `dados/README.md`.
+Os três trazem dados faltantes e outliers reais, como a escolaridade "ignorada" nos óbitos, os municípios sem café em alguns anos ou um erro de declaração nas finanças de Varginha. A fonte, a licença e a data de obtenção de cada arquivo estão em `dados/README.md`.
 
 ## Entregável
 
