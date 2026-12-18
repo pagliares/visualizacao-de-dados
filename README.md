@@ -47,6 +47,24 @@ quarto preview
 
 Para ver só os slides de uma aula: `quarto preview aulas/aula-05/slides.qmd`.
 
+### Criar os slides de uma aula
+
+Crie `aulas/aula-NN/slides.qmd` com este cabeçalho. O campo `author` põe o nome do professor no slide de título:
+
+```yaml
+---
+title: "Título da aula"
+subtitle: "Visualização de Dados · Aula NN"
+author: "Prof. Rodrigo Martins Pagliares"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+```
+
 ### Adicionar um notebook a uma aula
 
 1. Salve o notebook como `aulas/aula-NN/notebook.ipynb`.
