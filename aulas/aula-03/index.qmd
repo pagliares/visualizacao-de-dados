@@ -1,6 +1,6 @@
 ---
 title: "Aula 03 · Abstração de dados"
-subtitle: "Semana 2 · Unidade 2 · Abstrações"
+subtitle: "Qua 10/03/2027 · 21h · Unidade 2 · Abstrações"
 ---
 
 ## Conteúdo

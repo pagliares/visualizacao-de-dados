@@ -1,6 +1,6 @@
 ---
 title: "Aula 14 · Arranjo de tabelas"
-subtitle: "Semana 7 · Unidade 4 · Encoding e design"
+subtitle: "Sex 23/04/2027 · 19h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo

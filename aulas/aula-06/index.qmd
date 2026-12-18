@@ -1,6 +1,6 @@
 ---
 title: "Aula 06 · Percepção visual"
-subtitle: "Semana 3 · Unidade 2 · Abstrações"
+subtitle: "Sex 19/03/2027 · 19h · Unidade 2 · Abstrações"
 ---
 
 ## Conteúdo

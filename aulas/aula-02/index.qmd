@@ -1,6 +1,6 @@
 ---
 title: "Aula 02 · O que é visualização e por que usá-la"
-subtitle: "Semana 1 · Unidade 1 · Abertura"
+subtitle: "Sex 05/03/2027 · 19h · Unidade 1 · Abertura"
 ---
 
 ## Conteúdo

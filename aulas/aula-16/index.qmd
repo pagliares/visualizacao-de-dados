@@ -1,6 +1,6 @@
 ---
 title: "Aula 16 · Cor I"
-subtitle: "Semana 8 · Unidade 4 · Encoding e design"
+subtitle: "Sex 30/04/2027 · 19h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo

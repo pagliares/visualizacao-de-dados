@@ -1,6 +1,6 @@
 ---
 title: "Aula 04 · Abstração de tarefas e validação"
-subtitle: "Semana 2 · Unidade 2 · Abstrações"
+subtitle: "Sex 12/03/2027 · 19h · Unidade 2 · Abstrações"
 ---
 
 ## Conteúdo

@@ -1,6 +1,6 @@
 ---
 title: "Aula 21 · Redes e árvores"
-subtitle: "Semana 11 · Unidade 4 · Encoding e design"
+subtitle: "Qua 19/05/2027 · 21h · Unidade 4 · Encoding e design"
 ---
 
 ## Conteúdo

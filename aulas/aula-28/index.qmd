@@ -1,6 +1,6 @@
 ---
 title: "Aula 28 · Prova 2"
-subtitle: "Semana 14 · Avaliação"
+subtitle: "Qua 16/06/2027 · 21h · Avaliação"
 ---
 
 ## Conteúdo

@@ -16,12 +16,12 @@ Em grupo, escolher um conjunto de dados real, definir um público e um conjunto 
 
 ## Etapas
 
-| Etapa | Aula | O que entregar |
-|---|:-:|---|
-| Lançamento | 20 | Formação dos grupos |
-| Proposta | 21 | Dados escolhidos, público, abstração de dados e de tarefas, esboços |
-| Protótipo | 25 | Versão funcional com as visões principais |
-| Apresentação | 29 | Dashboard final, apresentação e crítica coletiva |
+| Etapa | Aula | Data | O que entregar |
+|---|:-:|:-:|---|
+| Lançamento | 20 | Sex 14/05 · 19h | Formação dos grupos |
+| Proposta | 21 | Qua 19/05 · 21h | Dados escolhidos, público, abstração de dados e de tarefas, esboços |
+| Protótipo | 25 | Sex 04/06 · 19h | Versão funcional com as visões principais |
+| Apresentação | 29 | Sex 18/06 · 19h | Dashboard final, apresentação e crítica coletiva |
 
 ## Requisitos mínimos
 

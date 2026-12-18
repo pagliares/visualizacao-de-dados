@@ -1,6 +1,6 @@
 ---
 title: "Aula 19 · Prova 1"
-subtitle: "Semana 10 · Avaliação"
+subtitle: "Qua 12/05/2027 · 21h · Avaliação"
 ---
 
 ## Conteúdo

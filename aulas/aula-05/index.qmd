@@ -1,6 +1,6 @@
 ---
 title: "Aula 05 · Marcas e canais"
-subtitle: "Semana 3 · Unidade 2 · Abstrações"
+subtitle: "Qua 17/03/2027 · 21h · Unidade 2 · Abstrações"
 ---
 
 ## Conteúdo

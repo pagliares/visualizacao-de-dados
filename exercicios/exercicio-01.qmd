@@ -1,9 +1,7 @@
 ---
 title: "Exercício 1 · Análise exploratória de dados"
-subtitle: "Lançamento: aula 12 · Entrega: aula 15"
-author:
-  - name: "Prof. Rodrigo Martins Pagliares"
-    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+subtitle: "Lançamento: aula 12 (14/04) · Entrega: aula 15 (28/04)"
+author: "Prof. Rodrigo Martins Pagliares"
 ---
 
 ::: {.callout-warning}
