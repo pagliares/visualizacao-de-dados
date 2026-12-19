@@ -234,3 +234,12 @@ Pendente: notebook modelo do exercício 1, notebook com o código de junção do
 ## 2026-12-19 · Terminologia: sem o termo "bloco"
 
 **Decidido.** O termo "bloco" não é usado no site nem nos materiais para se referir a partes do conteúdo. As partes da disciplina são **unidades** (ver "Terminologia: unidades em vez de blocos"), e o Estudo da semana é citado pelo próprio nome, sem substantivo antes, como em "A página da aula traz, em **Estudo da semana**, o que fazer". Ficam de fora desta regra o nome do prédio (Lab. Bloco B) e o recurso técnico "bloco de linhas" do Quarto, citado só nas instruções do repositório.
+
+## 2026-12-19 · Programa de ensino
+
+**Decidido.** O programa de ensino no modelo da UNIFAL-MG é gerado em PDF por `scripts/programa_ensino.py`, a partir do mesmo conteúdo do site: seis unidades (I a VI), objetivos específicos por unidade, bibliografia da ementa e sistema de avaliação (Prova 1 com peso 0,20, Prova 2 com 0,20, exercícios com 0,25 e projeto com 0,35).
+
+- A troca do Murray (D3) por Python é justificada no campo Observações: turma do 1º período sem experiência em programação, D3 exige JavaScript, HTML, CSS e SVG, e Plotly e Dash cobrem os mesmos conceitos. Murray continua na bibliografia básica, conforme a ementa.
+- O PDF leva o brasão e a marca da UNIFAL-MG, que não entram no repositório público: o script lê os logos de `estudo-professor/logos/` (ignorada pelo Git) e o PDF gerado fica fora do repositório (`/programa/`).
+
+Pendente: código da disciplina e do curso, distribuição da carga horária (teórica e prática) conforme o PPC, datas da Prova Especial e do Instrumento de Recuperação de Aprendizagem no calendário de 2027, e data de aprovação pelo Colegiado.
