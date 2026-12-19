@@ -36,6 +36,6 @@
 | 31 | Sex 25/06 · 19h | [Storytelling I: do gráfico à mensagem](aulas/aula-31/index.qmd) | Contexto e público, escolha do visual, eliminação de entulho, foco da atenção; títulos e anotações | Knaflic caps. 1–4; Wilke cap. 22 | Entrega do [exercício 3](exercicios/exercicio-03.qmd) |
 | 32 | Qua 30/06 · 21h | [Storytelling II: estrutura narrativa](aulas/aula-32/index.qmd) | Pensar como designer, arco narrativo, gêneros de visualização narrativa, estudos de caso; oficina de reformulação de um gráfico | Knaflic caps. 5, 7–9; Duarte; Ware cap. 9; Wilke cap. 29; Segel e Heer (2010) | — |
 | 33 | Sex 02/07 · 19h | [Prova 2](aulas/aula-33/index.qmd) | Conteúdo das aulas 24 a 32 | — | Prova 2 |
-| 34 | Ter 06/07 · 19h | [Apresentação dos projetos I](aulas/aula-34/index.qmd) | Demonstração dos dashboards e crítica coletiva | — | Projeto final (primeira metade dos grupos) |
+| 34 | Ter 06/07 · 19h | [Apresentação dos projetos I](aulas/aula-34/index.qmd) | Demonstração dos dashboards e crítica coletiva | — | Projeto final (primeira metade dos grupos); Prova Especial |
 | 35 | Qua 07/07 · 21h | [Apresentação dos projetos II](aulas/aula-35/index.qmd) | Demonstração dos dashboards e crítica coletiva | — | Projeto final (segunda metade dos grupos) |
-| 36 | Sex 09/07 · 19h | [Retrospectiva do semestre](aulas/aula-36/index.qmd) | Revisão dos conceitos, avaliação da disciplina pelos alunos | — | — |
+| 36 | Sex 09/07 · 19h | [Retrospectiva do semestre](aulas/aula-36/index.qmd) | Revisão dos conceitos, avaliação da disciplina pelos alunos; Instrumento de Recuperação de Aprendizagem | — | Instrumento de Recuperação de Aprendizagem |

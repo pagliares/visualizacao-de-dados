@@ -243,4 +243,9 @@ Pendente: notebook modelo do exercício 1, notebook com o código de junção do
 - A página inicial do site tem um link para o PDF, gerado pelo CI a cada publicação, só com o cabeçalho em texto (sem os logos).
 - O PDF oficial leva o brasão e a marca da UNIFAL-MG, que não entram no repositório público: o script lê os logos de `estudo-professor/logos/` (ignorada pelo Git) e o PDF gerado fica fora do repositório (`/programa/`).
 
-Pendente: código da disciplina e do curso, distribuição da carga horária (teórica e prática) conforme o PPC, datas da Prova Especial e do Instrumento de Recuperação de Aprendizagem no calendário de 2027, e data de aprovação pelo Colegiado.
+Datas definidas pelo professor (o calendário de 2027 não traz essas datas):
+
+- Prova Especial na terça 6/7, dia da aula 34.
+- Instrumento de Recuperação de Aprendizagem na sexta 9/7, na aula 36, junto com a retrospectiva.
+
+Pendente: código da disciplina e do curso, distribuição da carga horária (teórica e prática) conforme o PPC e data de aprovação pelo Colegiado.

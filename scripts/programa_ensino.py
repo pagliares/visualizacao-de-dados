@@ -202,14 +202,14 @@ AVALIACAO = [
     ("Prova 2 (Unidades IV a VI, aulas 24 a 32)", "02/07/2027", "10.0", "0.20"),
     ("Exercícios práticos individuais (três)", "05/05, 04/06 e 25/06/2027", "10.0", "0.25"),
     ("Projeto final em grupo: dashboard com narrativa", "06/07 e 07/07/2027", "10.0", "0.35"),
-    ("Prova Especial", "a definir", "", ""),
+    ("Prova Especial", "06/07/2027", "", ""),
 ]
 
 NOTAS_AVALIACAO = [
     "1) As datas de entrega dos trabalhos e as datas de realização das avaliações e respectivos "
     "conteúdos cobrados poderão ser modificadas em comum acordo com os discentes.",
     "2) O discente que não obtiver nota mínima 6,0 terá direito ao Instrumento de Recuperação de "
-    "Aprendizagem, com data a definir conforme o calendário acadêmico de 2027. A prova abrangerá "
+    "Aprendizagem, com previsão de ser aplicado em 09/07/2027. A prova abrangerá "
     "todo o conteúdo desenvolvido ao longo do semestre. A nota final corresponderá à maior entre:",
 ]
 
