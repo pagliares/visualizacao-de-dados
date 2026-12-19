@@ -266,3 +266,11 @@ Pendente: código do curso, distribuição da carga horária (teórica e prátic
 | Projeto final | 20% |
 
 O sistema também registra a turma como "1º Período" e o curso como "Ciência de Dados (58)".
+
+## 2026-12-19 · PDF oficial do programa de ensino
+
+**Decidido.** O site publica o PDF do programa de ensino gerado pelo sistema acadêmico da UNIFAL-MG, com os logos, e não mais o PDF gerado pelo CI. Esta entrada substitui, para o site, a escolha de publicar o PDF sem logos.
+
+- O arquivo fica na raiz do repositório (`programa-de-ensino.pdf`), e a página inicial aponta para ele.
+- Quando o sistema gerar uma nova versão, basta trocar o arquivo por PR.
+- O script `scripts/programa_ensino.py` continua no repositório para gerar rascunhos.
