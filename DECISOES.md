@@ -280,3 +280,11 @@ O sistema também registra a turma como "1º Período" e o curso como "Ciência 
 **Decidido.** No site, o código aparece só na tabela "Informações gerais" da página inicial, na linha "Código e nome da disciplina: ICSA2002 - Visualização de Dados". Título, descrição e rodapé do site, slides e notebooks voltam a citar só o nome, "Visualização de Dados". Esta entrada substitui, para o site, a regra de "Código da disciplina".
 
 O README e o script do programa de ensino também citam só o nome. O código fica no PDF oficial, gerado pelo sistema acadêmico.
+
+## 2026-12-19 · Uma só página para o cronograma
+
+**Decidido.** O site tem uma única página com a lista de aulas, o Cronograma. A página "Aulas" foi removida, porque repetia data, aula e tema do cronograma, e as duas tabelas ficavam fora de sincronia a cada mudança.
+
+- O cronograma ganhou a coluna Unidade, que liga cada aula ao tópico da ementa (antes só na página "Aulas").
+- O tema de cada aula continua com link para a página da aula.
+- O menu do site não tem mais o item "Aulas".

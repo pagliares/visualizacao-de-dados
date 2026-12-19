@@ -24,8 +24,6 @@ website:
         href: index.qmd
       - text: "Cronograma"
         href: cronograma.qmd
-      - text: "Aulas"
-        href: aulas/index.qmd
       - text: "Exercícios"
         href: exercicios/index.qmd
       - text: "Projeto final"
