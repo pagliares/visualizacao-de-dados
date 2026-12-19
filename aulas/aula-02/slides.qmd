@@ -1,6 +1,6 @@
 ---
 title: "O que é visualização e por que usá-la"
-subtitle: "Visualização de Dados · Aula 02"
+subtitle: "ICSA2000 Visualização de Dados · Aula 02"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"

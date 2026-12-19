@@ -1,5 +1,5 @@
 ---
-title: "Visualização de Dados"
+title: "ICSA2000 Visualização de Dados"
 subtitle: "Bacharelado em Ciência de Dados · Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG, campus Varginha · 2027/01"
 toc: false
 ---

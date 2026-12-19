@@ -10,8 +10,8 @@ project:
 lang: pt-BR
 
 website:
-  title: "Visualização de Dados"
-  description: "Disciplina Visualização de Dados · Bacharelado em Ciência de Dados · Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG, campus Varginha · 2027/01"
+  title: "ICSA2000 Visualização de Dados"
+  description: "Disciplina ICSA2000 Visualização de Dados · Bacharelado em Ciência de Dados · Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG, campus Varginha · 2027/01"
   site-url: "https://pagliares.github.io/visualizacao-de-dados/"
   repo-url: "https://github.com/pagliares/visualizacao-de-dados"
   repo-actions: [source, issue]
@@ -40,7 +40,7 @@ website:
       - icon: github
         href: "https://github.com/pagliares/visualizacao-de-dados"
   page-footer:
-    center: "Visualização de Dados · Prof. Rodrigo Martins Pagliares · ICSA/UNIFAL-MG · 2027/01"
+    center: "ICSA2000 Visualização de Dados · Prof. Rodrigo Martins Pagliares · ICSA/UNIFAL-MG · 2027/01"
 
 format:
   html:
