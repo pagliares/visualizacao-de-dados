@@ -1,6 +1,6 @@
 ---
 title: "Dados espaciais: mapas"
-subtitle: "Visualização de Dados · Aula 20"
+subtitle: "ICSA2000 Visualização de Dados · Aula 20"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
