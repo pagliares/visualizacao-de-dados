@@ -37,7 +37,7 @@ pdfmetrics.registerFontFamily("DejaVu", normal="DejaVu", bold="DejaVu-Bold")
 # ---------------------------------------------------------------- conteúdo
 
 CABECALHO = [
-    ("Turma: A - ICSA2002 Visualização de Dados (Data Visualization)", None),
+    ("Turma: A - Visualização de Dados (Data Visualization)", None),
     ("Curso: Bacharelado em Ciência de Dados · ICSA · campus Varginha", None),
     ("Carga Horária Total: 60h", "Ano / Semestre: 2027 / Primeiro"),
     ("Distribuição da Carga Horária: Teórica - 60h", None),
@@ -311,7 +311,7 @@ def montar():
     doc = SimpleDocTemplate(
         str(SAIDA), pagesize=A4, topMargin=MARGEM_TOPO, bottomMargin=20 * mm,
         leftMargin=20 * mm, rightMargin=20 * mm,
-        title="Programa de Ensino · ICSA2002 Visualização de Dados · 2027/01",
+        title="Programa de Ensino · Visualização de Dados · 2027/01",
         author="Rodrigo Martins Pagliares",
     )
     w = doc.width

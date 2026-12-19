@@ -1,6 +1,6 @@
 ---
 title: "EDA III: qualidade e transformação"
-subtitle: "ICSA2002 Visualização de Dados · Aula 13"
+subtitle: "Visualização de Dados · Aula 13"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"

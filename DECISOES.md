@@ -1,6 +1,6 @@
 # Registro de decisões da disciplina
 
-Decisões de planejamento da disciplina ICSA2002 Visualização de Dados (2027/01), em ordem cronológica. Cada entrada traz a data, o que foi decidido e o motivo. Para mudar uma decisão, acrescente uma nova entrada que a substitua em vez de apagar a antiga.
+Decisões de planejamento da disciplina Visualização de Dados (2027/01), em ordem cronológica. Cada entrada traz a data, o que foi decidido e o motivo. Para mudar uma decisão, acrescente uma nova entrada que a substitua em vez de apagar a antiga.
 
 Situação: **decidido** (vale para o semestre) ou **em avaliação** (pode mudar).
 
@@ -274,3 +274,9 @@ O sistema também registra a turma como "1º Período" e o curso como "Ciência 
 - O arquivo fica na raiz do repositório (`programa-de-ensino.pdf`), e a página inicial aponta para ele.
 - Quando o sistema gerar uma nova versão, basta trocar o arquivo por PR.
 - O script `scripts/programa_ensino.py` continua no repositório para gerar rascunhos.
+
+## 2026-12-19 · Código só em Informações gerais
+
+**Decidido.** No site, o código aparece só na tabela "Informações gerais" da página inicial, na linha "Código e nome da disciplina: ICSA2002 - Visualização de Dados". Título, descrição e rodapé do site, slides e notebooks voltam a citar só o nome, "Visualização de Dados". Esta entrada substitui, para o site, a regra de "Código da disciplina".
+
+O README e o script do programa de ensino também citam só o nome. O código fica no PDF oficial, gerado pelo sistema acadêmico.
