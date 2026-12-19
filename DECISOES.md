@@ -180,7 +180,7 @@ Pendente: confirmar se o Laboratório do Bloco B está livre na terça 6/7 às 1
 Como funciona no site:
 
 - A semana de estudo vai de quarta (primeira aula) a terça. As 18 semanas cobrem de 3/3 a 6/7; as aulas 35 e 36 (7/7 e 9/7) encerram o semestre sem estudo novo.
-- A página de uma aula de cada semana (em geral, a última; na semana 18, a da Prova 2) traz o bloco "Estudo da semana", com as atividades e o tempo de cada uma. A página `estudo.qmd` explica a regra e resume as 18 semanas.
+- A página de uma aula de cada semana (em geral, a última; na semana 18, a da Prova 2) traz o "Estudo da semana", com as atividades e o tempo de cada uma. A página `estudo.qmd` explica a regra e resume as 18 semanas.
 - Cada exercício tem **uma** semana de trabalho, a semana anterior à entrega, mesmo ficando disponível por mais tempo: exercício 1 na semana 9, exercício 2 na 13 e exercício 3 na 16. O projeto tem três semanas: proposta (14), protótipo (15) e versão final (18). A revisão das provas fica nas semanas 12 e 17.
 
 Escopo revisto para caber em 3h20 por pessoa:
@@ -230,3 +230,7 @@ Ajustes feitos ao preparar os arquivos (18/12/2026), registrados em `dados/READM
 4. Nenhum portal federal exibe uma licença específica para esses conjuntos. Eles entram no repositório como dados abertos do Decreto nº 8.777/2016, com citação da fonte.
 
 Pendente: notebook modelo do exercício 1, notebook com o código de junção do exercício 2 e `app.py` modelo do exercício 3. Trocar os óbitos de 2020 pelos de 2023 se o professor preferir, quando o portal voltar.
+
+## 2026-12-19 · Terminologia: sem o termo "bloco"
+
+**Decidido.** O termo "bloco" não é usado no site nem nos materiais para se referir a partes do conteúdo. As partes da disciplina são **unidades** (ver "Terminologia: unidades em vez de blocos"), e o Estudo da semana é citado pelo próprio nome, sem substantivo antes, como em "A página da aula traz, em **Estudo da semana**, o que fazer". Ficam de fora desta regra o nome do prédio (Lab. Bloco B) e o recurso técnico "bloco de linhas" do Quarto, citado só nas instruções do repositório.
