@@ -1,8 +1,0 @@
----
-title: "Aulas"
-toc: false
----
-
-Cada aula tem uma página com conteúdo, leituras, slides e, nas aulas práticas, um notebook que pode ser aberto no Google Colab.
-
-{{< include _lista.md >}}
