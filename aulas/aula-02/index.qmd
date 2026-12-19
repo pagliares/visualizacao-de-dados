@@ -13,7 +13,6 @@ Munzner cap. 1 ([vídeo](https://youtu.be/1GhZisgc6DI)); Cairo caps. 1–2; Wilk
 
 ## Materiais
 
-- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-02-slides.pdf"}
 - [Slides do capítulo 1 da Munzner](munzner-cap1.qmd) · [baixar em PDF](munzner-cap1.pdf){download="vis-dados-aula-02-munzner-cap1.pdf"}: roteiro de estudo seção por seção, com as figuras do livro sob CC BY 4.0
 
 ## Entregas
