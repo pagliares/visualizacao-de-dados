@@ -1,5 +1,5 @@
 ---
-title: "ICSA2002 Visualização de Dados"
+title: "Visualização de Dados"
 subtitle: "Bacharelado em Ciência de Dados · Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG, campus Varginha · 2027/01"
 toc: false
 ---
@@ -14,6 +14,7 @@ Definição e importância da visualização. Abstração dos tipos de dados, ma
 
 | | |
 |---|---|
+| Código e nome da disciplina | ICSA2002 - Visualização de Dados |
 | Professor | Rodrigo Martins Pagliares, Instituto de Ciências Sociais Aplicadas (ICSA) |
 | Carga horária | 60h (36 aulas de 1h40, duas vezes por semana, em um total de 18 semanas) |
 | Horário | Quartas das 21h às 22h40 e sextas das 19h às 20h40 · Laboratório do Bloco B |

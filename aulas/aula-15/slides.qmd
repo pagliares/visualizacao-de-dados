@@ -1,6 +1,6 @@
 ---
 title: "Arranjo de tabelas I"
-subtitle: "ICSA2002 Visualização de Dados · Aula 15"
+subtitle: "Visualização de Dados · Aula 15"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"

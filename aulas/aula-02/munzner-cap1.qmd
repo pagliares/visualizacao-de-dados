@@ -1,6 +1,6 @@
 ---
 title: "O que é visualização e por que fazê-la?"
-subtitle: "Munzner, cap. 1 · ICSA2002 Visualização de Dados · Aula 02"
+subtitle: "Munzner, cap. 1 · Visualização de Dados · Aula 02"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"

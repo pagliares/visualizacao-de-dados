@@ -274,3 +274,9 @@ O sistema também registra a turma como "1º Período" e o curso como "Ciência 
 - O arquivo fica na raiz do repositório (`programa-de-ensino.pdf`), e a página inicial aponta para ele.
 - Quando o sistema gerar uma nova versão, basta trocar o arquivo por PR.
 - O script `scripts/programa_ensino.py` continua no repositório para gerar rascunhos.
+
+## 2026-12-19 · Código só em Informações gerais
+
+**Decidido.** No site, o código aparece só na tabela "Informações gerais" da página inicial, na linha "Código e nome da disciplina: ICSA2002 - Visualização de Dados". Título, descrição e rodapé do site, slides e notebooks voltam a citar só o nome, "Visualização de Dados". Esta entrada substitui, para o site, a regra de "Código da disciplina".
+
+O README e o script do programa de ensino mantêm o código até o professor decidir.

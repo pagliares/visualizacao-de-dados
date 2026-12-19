@@ -59,7 +59,7 @@ Crie `aulas/aula-NN/slides.qmd` com este cabeçalho. O campo `author` põe o nom
 ```yaml
 ---
 title: "Título da aula"
-subtitle: "ICSA2002 Visualização de Dados · Aula NN"
+subtitle: "Visualização de Dados · Aula NN"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
