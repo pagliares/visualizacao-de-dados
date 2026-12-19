@@ -14,7 +14,7 @@ Tutorial oficial do Python (em português), seção 3.
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-07-slides.pdf"}
-- [Notebook da aula](Aula_07_Primeiros_Passos_Python.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-07/Aula_07_Primeiros_Passos_Python.ipynb)
+- [Notebook da aula](Primeiros_Passos_Python.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-07/Primeiros_Passos_Python.ipynb)
 
 ## Entregas
 
