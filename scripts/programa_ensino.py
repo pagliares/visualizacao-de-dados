@@ -37,7 +37,7 @@ pdfmetrics.registerFontFamily("DejaVu", normal="DejaVu", bold="DejaVu-Bold")
 # ---------------------------------------------------------------- conteúdo
 
 CABECALHO = [
-    ("Turma: A - ICSA2000 Visualização de Dados (Data Visualization)", None),
+    ("Turma: A - ICSA2002 Visualização de Dados (Data Visualization)", None),
     ("Curso: Bacharelado em Ciência de Dados · ICSA · campus Varginha", None),
     ("Carga Horária Total: 60h", "Ano / Semestre: 2027 / Primeiro"),
     ("Distribuição da Carga Horária: Teórica - 60h", None),
@@ -198,10 +198,10 @@ BIB_COMPLEMENTAR = [
 ]
 
 AVALIACAO = [
-    ("Prova 1 (Unidades I a IV, aulas 2 a 21)", "26/05/2027", "10.0", "0.20"),
-    ("Prova 2 (Unidades IV a VI, aulas 24 a 32)", "02/07/2027", "10.0", "0.20"),
-    ("Exercícios práticos individuais (três)", "05/05, 04/06 e 25/06/2027", "10.0", "0.25"),
-    ("Projeto final em grupo: dashboard com narrativa", "06/07 e 07/07/2027", "10.0", "0.35"),
+    ("Prova 1 (Unidades I a IV, aulas 2 a 21)", "26/05/2027", "10.0", "0.30"),
+    ("Prova 2 (Unidades IV a VI, aulas 24 a 32)", "02/07/2027", "10.0", "0.30"),
+    ("Exercícios práticos individuais (três)", "05/05, 04/06 e 25/06/2027", "10.0", "0.20"),
+    ("Projeto final em grupo: dashboard com narrativa", "06/07 e 07/07/2027", "10.0", "0.20"),
     ("Prova Especial", "06/07/2027", "", ""),
 ]
 
@@ -311,7 +311,7 @@ def montar():
     doc = SimpleDocTemplate(
         str(SAIDA), pagesize=A4, topMargin=MARGEM_TOPO, bottomMargin=20 * mm,
         leftMargin=20 * mm, rightMargin=20 * mm,
-        title="Programa de Ensino · ICSA2000 Visualização de Dados · 2027/01",
+        title="Programa de Ensino · ICSA2002 Visualização de Dados · 2027/01",
         author="Rodrigo Martins Pagliares",
     )
     w = doc.width

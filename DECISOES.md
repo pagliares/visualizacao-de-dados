@@ -1,6 +1,6 @@
 # Registro de decisões da disciplina
 
-Decisões de planejamento da disciplina ICSA2000 Visualização de Dados (2027/01), em ordem cronológica. Cada entrada traz a data, o que foi decidido e o motivo. Para mudar uma decisão, acrescente uma nova entrada que a substitua em vez de apagar a antiga.
+Decisões de planejamento da disciplina ICSA2002 Visualização de Dados (2027/01), em ordem cronológica. Cada entrada traz a data, o que foi decidido e o motivo. Para mudar uma decisão, acrescente uma nova entrada que a substitua em vez de apagar a antiga.
 
 Situação: **decidido** (vale para o semestre) ou **em avaliação** (pode mudar).
 
@@ -252,4 +252,25 @@ Pendente: código do curso, distribuição da carga horária (teórica e prátic
 
 ## 2026-12-19 · Código da disciplina
 
-**Decidido.** O código da disciplina é **ICSA2000**. Sempre que o material cita o nome da disciplina, o código vem antes do nome: "ICSA2000 Visualização de Dados". Vale para o site (título, descrição e rodapé), os slides, os notebooks, o README e o programa de ensino em PDF. A expressão "visualização de dados" usada como conceito, e não como nome da disciplina, fica sem o código.
+**Decidido.** O código da disciplina é **ICSA2002**. Sempre que o material cita o nome da disciplina, o código vem antes do nome: "ICSA2002 Visualização de Dados". Vale para o site (título, descrição e rodapé), os slides, os notebooks, o README e o programa de ensino em PDF. A expressão "visualização de dados" usada como conceito, e não como nome da disciplina, fica sem o código.
+
+## 2026-12-19 · Pesos da avaliação
+
+**Decidido.** Valem os pesos lançados no sistema acadêmico da UNIFAL-MG. Esta entrada substitui os pesos citados em "Programa de ensino".
+
+| Componente | Peso |
+|---|:-:|
+| Prova 1 | 30% |
+| Prova 2 | 30% |
+| Exercícios práticos (três) | 20% |
+| Projeto final | 20% |
+
+O sistema também registra a turma como "1º Período" e o curso como "Ciência de Dados (58)".
+
+## 2026-12-19 · PDF oficial do programa de ensino
+
+**Decidido.** O site publica o PDF do programa de ensino gerado pelo sistema acadêmico da UNIFAL-MG, com os logos, e não mais o PDF gerado pelo CI. Esta entrada substitui, para o site, a escolha de publicar o PDF sem logos.
+
+- O arquivo fica na raiz do repositório (`programa-de-ensino.pdf`), e a página inicial aponta para ele.
+- Quando o sistema gerar uma nova versão, basta trocar o arquivo por PR.
+- O script `scripts/programa_ensino.py` continua no repositório para gerar rascunhos.
