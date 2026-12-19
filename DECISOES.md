@@ -253,3 +253,16 @@ Pendente: código do curso, distribuição da carga horária (teórica e prátic
 ## 2026-12-19 · Código da disciplina
 
 **Decidido.** O código da disciplina é **ICSA2002**. Sempre que o material cita o nome da disciplina, o código vem antes do nome: "ICSA2002 Visualização de Dados". Vale para o site (título, descrição e rodapé), os slides, os notebooks, o README e o programa de ensino em PDF. A expressão "visualização de dados" usada como conceito, e não como nome da disciplina, fica sem o código.
+
+## 2026-12-19 · Pesos da avaliação
+
+**Decidido.** Valem os pesos lançados no sistema acadêmico da UNIFAL-MG. Esta entrada substitui os pesos citados em "Programa de ensino".
+
+| Componente | Peso |
+|---|:-:|
+| Prova 1 | 30% |
+| Prova 2 | 30% |
+| Exercícios práticos (três) | 20% |
+| Projeto final | 20% |
+
+O sistema também registra a turma como "1º Período" e o curso como "Ciência de Dados (58)".

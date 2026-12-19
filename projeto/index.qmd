@@ -1,6 +1,6 @@
 ---
 title: "Projeto final"
-subtitle: "Dashboard em Dash com narrativa · em grupo · 35% da nota"
+subtitle: "Dashboard em Dash com narrativa · em grupo · 20% da nota"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"

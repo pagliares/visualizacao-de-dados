@@ -198,10 +198,10 @@ BIB_COMPLEMENTAR = [
 ]
 
 AVALIACAO = [
-    ("Prova 1 (Unidades I a IV, aulas 2 a 21)", "26/05/2027", "10.0", "0.20"),
-    ("Prova 2 (Unidades IV a VI, aulas 24 a 32)", "02/07/2027", "10.0", "0.20"),
-    ("Exercícios práticos individuais (três)", "05/05, 04/06 e 25/06/2027", "10.0", "0.25"),
-    ("Projeto final em grupo: dashboard com narrativa", "06/07 e 07/07/2027", "10.0", "0.35"),
+    ("Prova 1 (Unidades I a IV, aulas 2 a 21)", "26/05/2027", "10.0", "0.30"),
+    ("Prova 2 (Unidades IV a VI, aulas 24 a 32)", "02/07/2027", "10.0", "0.30"),
+    ("Exercícios práticos individuais (três)", "05/05, 04/06 e 25/06/2027", "10.0", "0.20"),
+    ("Projeto final em grupo: dashboard com narrativa", "06/07 e 07/07/2027", "10.0", "0.20"),
     ("Prova Especial", "06/07/2027", "", ""),
 ]
 
