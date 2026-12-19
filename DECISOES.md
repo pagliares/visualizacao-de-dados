@@ -288,3 +288,13 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O cronograma ganhou a coluna Unidade, que liga cada aula ao tópico da ementa (antes só na página "Aulas").
 - O tema de cada aula continua com link para a página da aula.
 - O menu do site não tem mais o item "Aulas".
+
+## 2026-12-19 · Fotos na página inicial
+
+**Decidido.** A página inicial do site mostra uma foto do ICSA, logo abaixo da mensagem de boas-vindas.
+
+- O professor informou ter autorização para usar no site fotos publicadas no site da UNIFAL-MG. Esta autorização é a exceção registrada à regra de não colocar no repositório público material de terceiros sem licença, e vale só para fotos do site da UNIFAL-MG.
+- Foto escolhida: Prédio D do campus Varginha, da página do ICSA (https://www.unifal-mg.edu.br/icsa/). Arquivo original `Prédio-D.jpg` (1000 × 599), salvo em `imagens/icsa-predio-d.jpg`. Os metadados da foto indicam "2016 Beth Ju".
+- Crédito na legenda: "Foto: Beth Ju/UNIFAL-MG, 2016. Reproduzida com autorização da UNIFAL-MG."
+- Toda foto da UNIFAL-MG usada no site leva crédito à UNIFAL-MG (e ao fotógrafo, quando conhecido).
+- Pendente: foto do professor, a ser enviada por ele.
