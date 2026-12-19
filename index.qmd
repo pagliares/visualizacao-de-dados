@@ -19,6 +19,7 @@ Definição e importância da visualização. Abstração dos tipos de dados, ma
 | Horário | Quartas das 21h às 22h40 e sextas das 19h às 20h40 · Laboratório do Bloco B |
 | Semestre | 2027/01 (aulas de 3 de março a 9 de julho de 2027) |
 | Linguagem | Python: pandas, seaborn, Plotly e Dash |
+| Programa de ensino | [Baixar em PDF](programa-de-ensino.pdf){download="programa-de-ensino-visualizacao-de-dados-2027-1.pdf"} |
 | Avaliação | Duas provas, três exercícios práticos e um projeto final em grupo ([detalhes](avaliacao.qmd)) |
 | Estudo em casa | No mínimo 3h20 por semana, o mesmo tempo das aulas ([detalhes](estudo.qmd)) |
 
