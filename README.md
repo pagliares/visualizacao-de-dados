@@ -1,6 +1,6 @@
-# ICSA2000 Visualização de Dados
+# ICSA2002 Visualização de Dados
 
-Repositório da disciplina ICSA2000 Visualização de Dados do Bacharelado em Ciência de Dados do Instituto de Ciências Sociais Aplicadas (ICSA) da UNIFAL-MG, campus Varginha (2027/01).
+Repositório da disciplina ICSA2002 Visualização de Dados do Bacharelado em Ciência de Dados do Instituto de Ciências Sociais Aplicadas (ICSA) da UNIFAL-MG, campus Varginha (2027/01).
 
 **Professor:** Rodrigo Martins Pagliares (ICSA/UNIFAL-MG)
 
@@ -59,7 +59,7 @@ Crie `aulas/aula-NN/slides.qmd` com este cabeçalho. O campo `author` põe o nom
 ```yaml
 ---
 title: "Título da aula"
-subtitle: "ICSA2000 Visualização de Dados · Aula NN"
+subtitle: "ICSA2002 Visualização de Dados · Aula NN"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"

@@ -1,6 +1,6 @@
 ---
 title: "Gráficos com seaborn"
-subtitle: "ICSA2000 Visualização de Dados · Aula 10"
+subtitle: "ICSA2002 Visualização de Dados · Aula 10"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"

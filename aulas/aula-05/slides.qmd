@@ -1,6 +1,6 @@
 ---
 title: "Marcas e canais"
-subtitle: "ICSA2000 Visualização de Dados · Aula 05"
+subtitle: "ICSA2002 Visualização de Dados · Aula 05"
 author:
   - name: "Prof. Rodrigo Martins Pagliares"
     affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"

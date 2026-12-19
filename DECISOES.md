@@ -1,6 +1,6 @@
 # Registro de decisões da disciplina
 
-Decisões de planejamento da disciplina ICSA2000 Visualização de Dados (2027/01), em ordem cronológica. Cada entrada traz a data, o que foi decidido e o motivo. Para mudar uma decisão, acrescente uma nova entrada que a substitua em vez de apagar a antiga.
+Decisões de planejamento da disciplina ICSA2002 Visualização de Dados (2027/01), em ordem cronológica. Cada entrada traz a data, o que foi decidido e o motivo. Para mudar uma decisão, acrescente uma nova entrada que a substitua em vez de apagar a antiga.
 
 Situação: **decidido** (vale para o semestre) ou **em avaliação** (pode mudar).
 
@@ -252,4 +252,4 @@ Pendente: código do curso, distribuição da carga horária (teórica e prátic
 
 ## 2026-12-19 · Código da disciplina
 
-**Decidido.** O código da disciplina é **ICSA2000**. Sempre que o material cita o nome da disciplina, o código vem antes do nome: "ICSA2000 Visualização de Dados". Vale para o site (título, descrição e rodapé), os slides, os notebooks, o README e o programa de ensino em PDF. A expressão "visualização de dados" usada como conceito, e não como nome da disciplina, fica sem o código.
+**Decidido.** O código da disciplina é **ICSA2002**. Sempre que o material cita o nome da disciplina, o código vem antes do nome: "ICSA2002 Visualização de Dados". Vale para o site (título, descrição e rodapé), os slides, os notebooks, o README e o programa de ensino em PDF. A expressão "visualização de dados" usada como conceito, e não como nome da disciplina, fica sem o código.
