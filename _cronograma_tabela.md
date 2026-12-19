@@ -1,7 +1,7 @@
 | Aula | Data | Tema | Conteúdo | Leituras | Entregas |
 |:-:|:-:|---|---|---|---|
 | 1 | Qua 03/03 · 21h | [Apresentação do programa](aulas/aula-01/index.qmd) | Objetivos, cronograma, avaliação; configuração do ambiente (Jupyter ou Google Colab) | [Configuração do ambiente](ambiente.qmd) | — |
-| 2 | Sex 05/03 · 19h | [O que é visualização e por que usá-la](aulas/aula-02/index.qmd) | Snow, Minard, Nightingale; quarteto de Anscombe; visualização para análise e para comunicação | Munzner cap. 1 ([vídeo](https://youtu.be/1GhZisgc6DI)); Cairo caps. 1–2; Wilke cap. 1 | — |
+| 2 | Sex 05/03 · 19h | [O que é visualização e por que usá-la](aulas/aula-02/index.qmd) | Quarteto de Anscombe; visualização para análise e para comunicação | Munzner cap. 1 ([vídeo](https://youtu.be/1GhZisgc6DI)); Cairo caps. 1–2; Wilke cap. 1 | — |
 | 3 | Qua 10/03 · 21h | [Abstração de dados](aulas/aula-03/index.qmd) | Tipos de dataset (tabelas, redes, campos, geometria) e de atributo (categórico, ordenado, quantitativo) | Munzner cap. 2 ([vídeo](https://youtu.be/tBWMOSrASkE)) | — |
 | 4 | Sex 12/03 · 19h | [Abstração de tarefas e validação](aulas/aula-04/index.qmd) | Ações e alvos (o “porquê”), modelo aninhado em quatro níveis | Munzner caps. 3–4 ([vídeo](https://youtu.be/pHljd-cgICY)) | — |
 | 5 | Qua 17/03 · 21h | [Marcas e canais](aulas/aula-05/index.qmd) | Expressividade e efetividade, ranking de canais, experimentos de Cleveland e McGill | Munzner cap. 5 ([vídeo](https://youtu.be/xplSAMwlTmY)); Wilke cap. 2 | — |
