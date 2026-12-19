@@ -5,7 +5,7 @@ subtitle: "Sex 05/03/2027 · 19h · Unidade 1 · Abertura"
 
 ## Conteúdo
 
-Snow, Minard, Nightingale; quarteto de Anscombe; visualização para análise e para comunicação.
+Quarteto de Anscombe; visualização para análise e para comunicação.
 
 ## Leituras
 
@@ -13,12 +13,11 @@ Munzner cap. 1 ([vídeo](https://youtu.be/1GhZisgc6DI)); Cairo caps. 1–2; Wilk
 
 ## Materiais
 
-- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-02-slides.pdf"}
 - [Slides do capítulo 1 da Munzner](munzner-cap1.qmd) · [baixar em PDF](munzner-cap1.pdf){download="vis-dados-aula-02-munzner-cap1.pdf"}: roteiro de estudo seção por seção, com as figuras do livro sob CC BY 4.0
 
 ## Entregas
 
-—
+Nesta semana não há nada a entregar ao professor. As atividades do Estudo da semana, inclusive o parágrafo escrito, são para o seu próprio estudo.
 
 ## Estudo da semana
 

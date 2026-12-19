@@ -84,7 +84,6 @@ UNIDADES = [
             "Apresentação do programa, do cronograma e do sistema de avaliação",
             "Configuração do ambiente de trabalho: Google Colab e Jupyter",
             "O que é visualização de dados e por que usá-la: visualização para análise e para comunicação",
-            "Exemplos históricos: Snow, Minard e Nightingale",
             "O quarteto de Anscombe e os limites das estatísticas-resumo",
         ],
         "objetivos": [
