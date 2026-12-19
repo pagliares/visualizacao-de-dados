@@ -4,7 +4,7 @@ title: "Estudo em casa"
 
 ## A regra
 
-Cada semana tem duas aulas de 1h40, ou 3h20 em sala. Fora da sala, reserve **no mínimo o mesmo tempo: 3h20 por semana**. Esse estudo pode ser leitura, exercício de programação, escrita ou desenho à mão. A página da aula de cada semana traz um bloco **Estudo da semana** com as atividades e o tempo estimado de cada uma.
+Cada semana tem duas aulas de 1h40, ou 3h20 em sala. Fora da sala, reserve **no mínimo o mesmo tempo: 3h20 por semana**. Esse estudo pode ser leitura, exercício de programação, escrita ou desenho à mão. A página da aula de cada semana traz, em **Estudo da semana**, as atividades e o tempo estimado de cada uma.
 
 Há duas exceções:
 
@@ -19,7 +19,7 @@ A semana de estudo começa na quarta, com a primeira aula, e vai até a terça s
 
 ## As 18 semanas
 
-| Semana | Período | Aulas | Foco das 3h20 | Onde está o bloco |
+| Semana | Período | Aulas | Foco das 3h20 | Onde está o Estudo da semana |
 |:-:|---|:-:|---|---|
 | 1 | 03/03 a 09/03 | 1–2 | Estudo: o que é visualização (Munzner cap. 1) | [Aula 02](aulas/aula-02/index.qmd#estudo-da-semana) |
 | 2 | 10/03 a 16/03 | 3–4 | Estudo: abstração de dados e de tarefas (Munzner caps. 2 a 4) | [Aula 04](aulas/aula-04/index.qmd#estudo-da-semana) |

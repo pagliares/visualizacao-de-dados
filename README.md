@@ -40,7 +40,7 @@ Use o site. Cada notebook tem um botão **Abrir no Colab**, que roda o código n
 
 ### Estudo da semana
 
-A página de uma aula de cada semana de estudo (de quarta a terça; em geral, a última aula da semana) termina com a seção `## Estudo da semana`: uma tabela com as atividades e o tempo de cada uma, somando 3h20. Nas semanas de trabalho avaliado, a tabela traz as tarefas do trabalho; nas de prova, a revisão. Ao mudar um exercício ou uma etapa do projeto, ajuste também o bloco da semana dele e a tabela de [estudo.qmd](estudo.qmd). A regra está em [DECISOES.md](DECISOES.md).
+A página de uma aula de cada semana de estudo (de quarta a terça; em geral, a última aula da semana) termina com a seção `## Estudo da semana`: uma tabela com as atividades e o tempo de cada uma, somando 3h20. Nas semanas de trabalho avaliado, a tabela traz as tarefas do trabalho; nas de prova, a revisão. Ao mudar um exercício ou uma etapa do projeto, ajuste também o Estudo da semana correspondente e a tabela de [estudo.qmd](estudo.qmd). A regra está em [DECISOES.md](DECISOES.md).
 
 ### Pré-visualizar o site
 

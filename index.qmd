@@ -27,7 +27,7 @@ Definição e importância da visualização. Abstração dos tipos de dados, ma
 1. Veja o [cronograma](cronograma.qmd) do semestre.
 2. Prepare o [ambiente](ambiente.qmd). O caminho mais simples é o Google Colab: cada notebook tem um botão **Abrir no Colab**, e não é preciso instalar nada.
 3. Antes de cada aula, abra a página dela em [Aulas](aulas/index.qmd) para ver leituras e materiais.
-4. Reserve 3h20 por semana para estudar em casa, o mesmo tempo das aulas. A página da aula traz o bloco **Estudo da semana** com o que fazer, e a página [Estudo em casa](estudo.qmd) explica a regra.
+4. Reserve 3h20 por semana para estudar em casa, o mesmo tempo das aulas. A página da aula traz, em **Estudo da semana**, o que fazer, e a página [Estudo em casa](estudo.qmd) explica a regra.
 
 ## Organização
 
