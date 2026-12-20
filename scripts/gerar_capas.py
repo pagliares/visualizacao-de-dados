@@ -31,6 +31,39 @@ def desvanecer(cor, inicio=0.30, fim=0.62, id_="fade"):
             f'<stop offset="{fim}" stop-color="{cor}" stop-opacity="0"/>'
             f'</linearGradient>')
 
+def plano_cartesiano(rnd):
+    """Lado esquerdo da capa: grade e eixos de gráfico bem suaves, com uma
+    dispersão rala de pontos pequenos que fica mais densa para a direita,
+    onde começa a constelação. Fica por cima do esmaecimento, sem tirar a
+    leitura do título."""
+    x0, y0, x1, y1, passo = 120, 110, 1240, 960, 85
+    grade = []
+    for x in range(x0, x1 + 1, passo):
+        grade.append(f'<line x1="{x}" y1="{y0}" x2="{x}" y2="{y1}"/>')
+    for y in range(y1, y0 - 1, -passo):
+        grade.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}"/>')
+    marcas = [f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y1 + 12}"/>' for x in range(x0, x1 + 1, passo)]
+    marcas += [f'<line x1="{x0 - 12}" y1="{y}" x2="{x0}" y2="{y}"/>' for y in range(y1, y0 - 1, -passo)]
+    pontos = []
+    for _ in range(90):
+        x = x0 + (x1 - x0) * rnd.random() ** 0.6      # mais pontos à direita
+        y = rnd.uniform(y0 + 20, y1 - 20)
+        op = 0.10 + 0.30 * (x - x0) / (x1 - x0)
+        cor = rnd.choice(["#2ec4b6", "#8ecae6", "#cfe3ff"])
+        pontos.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.choice([1.6, 2.2, 3])}" '
+                      f'fill="{cor}" fill-opacity="{op:.2f}"/>')
+    some = ('<linearGradient id="some" x1="0" y1="0" x2="1" y2="0">'
+            '<stop offset="0" stop-color="#fff" stop-opacity="1"/>'
+            '<stop offset="0.5" stop-color="#fff" stop-opacity="0.7"/>'
+            '<stop offset="0.68" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<mask id="m-plano"><rect width="{W}" height="{H}" fill="url(#some)"/></mask>')
+    return (f'<defs>{some}</defs><g mask="url(#m-plano)">'
+            f'<g stroke="#9fc5ff" stroke-opacity="0.08" stroke-width="1">{"".join(grade)}</g>'
+            f'<g stroke="#9fc5ff" stroke-opacity="0.28" stroke-width="2" fill="none">'
+            f'<polyline points="{x0},{y0} {x0},{y1} {x1},{y1}"/></g>'
+            f'<g stroke="#9fc5ff" stroke-opacity="0.28" stroke-width="2">{"".join(marcas)}</g>'
+            f'<g>{"".join(pontos)}</g></g>')
+
 
 # A. Constelação: dispersão em grupos ligada como rede, sobre azul-noite.
 def capa_constelacao():
@@ -63,7 +96,8 @@ def capa_constelacao():
     corpo = (f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
              f'<g stroke="#9fc5ff" stroke-opacity="0.16" stroke-width="1.2">{"".join(linhas)}</g>'
              f'<g>{"".join(circs)}</g>'
-             f'<rect width="{W}" height="{H}" fill="url(#fade)"/>')
+             f'<rect width="{W}" height="{H}" fill="url(#fade)"/>'
+             + plano_cartesiano(rnd))
     return svg(corpo, defs)
 
 
