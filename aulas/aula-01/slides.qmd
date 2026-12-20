@@ -14,33 +14,323 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
 ---
 
 ## Roteiro da aula
 
-- Objetivos
-- Cronograma
-- Avaliação
-- Configuração do ambiente (Jupyter ou Google Colab)
+1. A disciplina: ementa, objetivos e metodologia
+2. Conteúdo programático: as seis unidades
+3. Cronograma do semestre
+4. Avaliação
+5. Estudo em casa e bibliografia
+6. Mão na massa: configuração do ambiente (Google Colab ou Jupyter)
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+::: {.notes}
+Primeira aula do semestre e primeira disciplina de muitos alunos no curso. O objetivo é que saiam sabendo onde está o material, como serão avaliados, quanto tempo de estudo em casa se espera e com o Colab funcionando. Reservar os últimos 30 a 35 minutos para o laboratório.
+:::
 
-## Objetivos
+# A disciplina {background-color="#2c3e50"}
 
-*Em construção.*
+## Informações gerais
 
-## Cronograma
+| | |
+|---|---|
+| Disciplina | Visualização de Dados · Bacharelado em Ciência de Dados · 1º período |
+| Professor | Rodrigo Martins Pagliares (ICSA/UNIFAL-MG) |
+| Carga horária | 60 h: 36 aulas de 1h40, duas por semana, ao longo de 18 semanas |
+| Horário | Quartas das 21h às 22h40 e sextas das 19h às 20h40 |
+| Local | Laboratório do Bloco B, campus Varginha |
+| Período | De 3 de março a 9 de julho de 2027 |
+| Site | [pagliares.github.io/visualizacao-de-dados](https://pagliares.github.io/visualizacao-de-dados/) |
 
-*Em construção.*
+::: {.notes}
+Mostrar o site no projetor: menu, cronograma, página da aula, botão de PDF dos slides. Tudo o que for usado em aula fica lá. O programa de ensino em PDF está na página inicial.
+:::
 
-## Avaliação
+## Ementa
 
-*Em construção.*
+| Definição e importância da visualização.
+| Abstração dos tipos de dados, marcas visuais e tarefas.
+| Análise exploratória de dados.
+| Visual encoding e design.
+| Técnicas de interação.
+| Narrativas (data storytelling).
 
-## Configuração do ambiente (Jupyter ou Google Colab)
+## Objetivo geral
 
-*Em construção.*
+Ao final da disciplina, você estará apto a **analisar, projetar, construir e criticar** visualizações de dados estáticas e interativas.
 
-## Leituras
+Para isso, vai aprender a escolher abstrações, codificações visuais e interações adequadas **aos dados, às tarefas e ao público**, e a usá-las em dois momentos:
 
-[Configuração do ambiente](../../ambiente.qmd).
+- na **análise exploratória**, para entender os dados;
+- na **comunicação de resultados**, por meio de narrativas.
+
+## Competências
+
+- Compreender a visualização como ferramenta de análise e de comunicação de dados.
+- Fundamentar escolhas de projeto visual em princípios de percepção e de abstração de dados e tarefas.
+- Usar a visualização com integridade e responsabilidade, de forma acessível ao público.
+
+## Habilidades
+
+- Classificar dados e tarefas; escolher marcas, canais, arranjos e cores.
+- Conduzir a análise exploratória de um conjunto de dados real em Python.
+- Construir gráficos interativos, mapas e dashboards com visões coordenadas.
+- Criticar gráficos quanto à efetividade e à integridade.
+- Estruturar e apresentar uma narrativa com dados.
+
+## Como serão as aulas
+
+- Aulas teóricas e práticas no laboratório, com exposição dialogada e **crítica de gráficos reais**.
+- Programação em **Python** (pandas, seaborn, Plotly e Dash), em notebooks no **Google Colab**, sem instalar nada.
+- Três exercícios individuais e um projeto em grupo com **dados reais e abertos do Sul/Sudoeste de Minas**, ligados aos cursos do ICSA.
+- Todo o material (cronograma, slides, notebooks e enunciados) fica no site da disciplina.
+
+Não é preciso saber programar: o mínimo de Python é ensinado nas aulas 7 e 8.
+
+::: {.notes}
+Tranquilizar a turma: muitos nunca programaram. A disciplina de Fundamentos de Programação, cursada ao mesmo tempo, cuida da lógica; aqui o foco é só o necessário para trabalhar com dados.
+:::
+
+# Conteúdo programático {background-color="#2c3e50"}
+
+## As seis unidades
+
+| Unidade | Aulas | O que vamos estudar |
+|---|:-:|---|
+| 1. Abertura | 1–2 | O que é visualização e por que usá-la; Snow, Minard e Nightingale; o quarteto de Anscombe |
+| 2. Abstrações | 3–6 | Tipos de dados e de atributos; tarefas (ações e alvos); marcas e canais; percepção visual |
+| 3. Ferramental e EDA | 7–14 | Python do zero, pandas, seaborn; distribuições, relações e qualidade dos dados; Plotly Express |
+| 4. Encoding e design | 15–21, 25 | Arranjo de tabelas; integridade gráfica; cor; mapas; campos espaciais; redes e árvores |
+| 5. Interação | 26–29 | Manipular a visão; múltiplas visões; redução de dados; foco e contexto; dashboards em Dash |
+| 6. Storytelling e fechamento | 30–36 | Do gráfico à mensagem; estrutura narrativa; projeto final; retrospectiva |
+
+: {tbl-colwidths="[30,12,58]"}
+
+::: {.notes}
+As unidades seguem a ordem da ementa. A unidade 4 inclui a aula 25 (redes e árvores), que fica depois da Prova 1 e do lançamento do projeto.
+:::
+
+## O que você vai saber fazer
+
+| Unidade | Ao final, você estará apto a... |
+|---|---|
+| 1 | definir visualização e reconhecer quando ela revela o que as estatísticas-resumo escondem |
+| 2 | classificar dados e tarefas e escolher canais visuais adequados a cada tipo de atributo |
+| 3 | ler, filtrar e agregar dados com pandas e conduzir a análise exploratória de um dataset real |
+| 4 | criticar gráficos, escolher mapas de cor acessíveis e construir um mapa coroplético |
+| 5 | construir um dashboard em Dash com filtros e visões coordenadas |
+| 6 | estruturar uma narrativa com dados e apresentar, em grupo, um dashboard com narrativa |
+
+: {tbl-colwidths="[12,88]"}
+
+## A ferramenta ao longo do semestre
+
+| Biblioteca | Para que serve | A partir da aula |
+|---|---|:-:|
+| Python | a linguagem: variáveis, listas, funções | 7 |
+| pandas | ler e manipular tabelas | 9 |
+| seaborn | gráficos estatísticos para a análise exploratória | 10 |
+| Plotly | gráficos interativos e mapas | 14 |
+| Dash | dashboards com filtros e visões coordenadas | 26 |
+
+A biblioteca D3, tema do livro de Murray, aparece como **demonstração** na aula 29.
+
+::: {.notes}
+Murray (D3) está na bibliografia básica da ementa. Explicar a troca em uma frase: D3 exige JavaScript, HTML, CSS e SVG, o que tiraria o foco de uma turma iniciante; Plotly e Dash cobrem os mesmos conceitos (vínculo entre dados e elementos gráficos, escalas, eixos, interação e transições) em Python, a linguagem central do curso.
+:::
+
+# Cronograma {background-color="#2c3e50"}
+
+## Datas que importam
+
+| Data | Aula | O quê |
+|---|:-:|---|
+| Sex 16/04 | 13 | Lançamento do exercício 1 |
+| Qua 05/05 | 17 | Entrega do exercício 1 |
+| Sex 14/05 | 20 | Lançamento do exercício 2 |
+| **Qua 26/05** | 23 | **Prova 1** (aulas 2 a 21) |
+| Qua 02/06 | 24 | Lançamento do projeto final |
+| Sex 04/06 | 25 | Entrega do exercício 2 |
+| Sex 11/06 | 27 | Lançamento do exercício 3 |
+| Sex 25/06 | 31 | Entrega do exercício 3 |
+| **Sex 02/07** | 33 | **Prova 2** (aulas 24 a 32) |
+| Ter 06/07 e Qua 07/07 | 34 e 35 | Apresentação dos projetos |
+
+Sem aula em 26/03 (Sexta-feira Santa), 21/04 (Tiradentes) e 28/05 (recesso após Corpus Christi).
+
+::: {.notes}
+A aula 34 cai numa terça (6/7), reposição de sexta prevista no calendário acadêmico de Varginha. O cronograma completo, aula a aula, com leituras e entregas, está na página Cronograma do site.
+:::
+
+## Onde ver o cronograma completo
+
+No menu do site, **Cronograma**: uma linha por aula, com data, tema, unidade, conteúdo, leituras e entregas.
+
+Cada tema leva à **página da aula**, com:
+
+1. o conteúdo e as leituras;
+2. os slides (no navegador ou em PDF) e os notebooks;
+3. o que entregar, quando houver;
+4. o **Estudo da semana**, na aula que fecha cada semana.
+
+# Avaliação {background-color="#2c3e50"}
+
+## Composição da nota
+
+| Componente | Quando | Peso |
+|---|---|:-:|
+| Prova 1 | Aula 23, Qua 26/05 (aulas 2 a 21) | 30% |
+| Prova 2 | Aula 33, Sex 02/07 (aulas 24 a 32) | 30% |
+| Exercícios práticos individuais em Python (três) | Entregas em 05/05, 04/06 e 25/06 | 20% |
+| Projeto final em grupo: dashboard em Dash com narrativa | Apresentações em 06/07 e 07/07 | 20% |
+
+: {tbl-colwidths="[44,44,12]"}
+
+Cada componente vale de 0 a 10. As datas podem mudar em comum acordo com a turma.
+
+## Prova Especial e recuperação
+
+- **Prova Especial:** Ter 06/07.
+- Quem não obtiver nota mínima **6,0** tem direito ao **Instrumento de Recuperação de Aprendizagem**, na Sex 09/07 (aula 36), sobre todo o conteúdo do semestre.
+
+A nota final é a **maior** entre:
+
+1. a nota do semestre; ou
+2. a média simples entre a nota do semestre e a nota da recuperação.
+
+::: {.notes}
+Exemplo para fixar: nota do semestre 5,0 e recuperação 8,0. A média simples é 6,5, que é maior que 5,0, então a nota final é 6,5. Se a recuperação fosse 4,0, a média seria 4,5 e valeria o 5,0 do semestre: a recuperação nunca diminui a nota.
+:::
+
+## Exercícios práticos
+
+| Exercício | Tema | Lançamento | Entrega |
+|---|---|:-:|:-:|
+| Exercício&nbsp;1 | Análise exploratória de um dataset real | Aula 13 (16/04) | Aula 17 (05/05) |
+| Exercício&nbsp;2 | Mapa coroplético dos municípios do Sul de Minas | Aula 20 (14/05) | Aula 25 (04/06) |
+| Exercício&nbsp;3 | Dashboard com visões coordenadas em Dash | Aula 27 (11/06) | Aula 31 (25/06) |
+
+: {tbl-colwidths="[16,44,20,20]"}
+
+Cada exercício é individual e foi dimensionado para **3h20 de trabalho em casa**, o estudo de uma semana. O professor entrega os dados já preparados, com um notebook ou app modelo.
+
+## Projeto final
+
+Em grupo, escolher um tema, definir um público e um conjunto de tarefas, e construir um **dashboard em Dash que conte uma história com os dados**.
+
+| Etapa | Aula | Data |
+|---|:-:|:-:|
+| Lançamento e formação dos grupos | 24 | 02/06 |
+| Proposta | 26 | 09/06 |
+| Protótipo | 29 | 18/06 |
+| Oficina | 30 | 23/06 |
+| Apresentação | 34 e 35 | 06/07 e 07/07 |
+
+Temas sugeridos, com dados do Sul/Sudoeste de Minas: café, finanças dos municípios, mortalidade e envelhecimento, segurança pública e emprego formal.
+
+::: {.notes}
+Os temas conversam com os cursos do ICSA: Economia e BICE (café), Contábeis e Administração Pública (finanças), Atuariais (mortalidade), Direito (segurança pública), Economia (emprego formal). Um grupo pode propor outro tema, desde que os dados sejam abertos.
+:::
+
+# Estudo em casa e bibliografia {background-color="#2c3e50"}
+
+## A regra das 3h20
+
+Cada semana tem duas aulas de 1h40, ou **3h20 em sala**. Fora da sala, reserve **no mínimo o mesmo tempo: 3h20 por semana**.
+
+- Nas semanas comuns: leitura, exercício de programação, escrita ou desenho à mão.
+- Nas semanas com trabalho avaliado: as 3h20 vão inteiras para o trabalho.
+- Nas semanas de prova: as 3h20 vão para a revisão.
+
+A semana de estudo vai de **quarta a terça**. A página da aula traz, em **Estudo da semana**, as atividades e o tempo de cada uma.
+
+::: {.notes}
+Da semana 12 em diante, trabalhos e provas ocupam todo o tempo de casa: as semanas 1 a 11 são a base do semestre. Quem as cumpre chega aos trabalhos com o ferramental pronto.
+:::
+
+## Estudo da semana 1 (03/03 a 09/03)
+
+| Atividade | Tempo |
+|---|:-:|
+| Preparar o ambiente e executar o notebook da aula 7 no Colab, só para testar | 30 min |
+| Ler Munzner cap. 1, com o roteiro de estudo do capítulo 1 | 1h50 |
+| Ler Wilke cap. 1, gratuito em [clauswilke.com/dataviz](https://clauswilke.com/dataviz/) | 20 min |
+| Escrever um parágrafo sobre um gráfico publicado num jornal ou site: o que mostra, para quem, e se serve para análise ou comunicação | 40 min |
+| **Total** | **3h20** |
+
+O detalhe está na página da [aula 2](../aula-02/index.qmd#estudo-da-semana).
+
+## Bibliografia básica
+
+- MUNZNER, Tamara. *Visualization analysis and design*. CRC Press, 2015. **Livro-texto principal.**
+- WARE, Colin. *Information visualization: perception for design*. 3. ed. Morgan Kaufmann, 2013. Percepção e cor.
+- MURRAY, Scott. *Interactive data visualization for the web*. 2. ed. O'Reilly, 2017. D3, leitura opcional.
+
+Também usaremos o livro gratuito de Claus Wilke, *Fundamentals of Data Visualization*, em [clauswilke.com/dataviz](https://clauswilke.com/dataviz/), como referência prática de tipos de gráfico.
+
+## Bibliografia complementar
+
+- CAIRO, Alberto. *The functional art*. New Riders, 2012.
+- KNAFLIC, Cole Nussbaumer. *Storytelling com dados*. Alta Books, 2019.
+- TELEA, Alexandru C. *Data visualization: principles and practice*. 2. ed. A K Peters, 2015.
+- DUARTE, Nancy. *Data story*. Alta Books, 2021.
+- STRACHNYI, Kate. *A cor dos dados*. Novatec, 2023.
+
+As referências completas, com o material de apoio gratuito, estão em [Referências](../../referencias.qmd).
+
+# Mão na massa: o ambiente {background-color="#2c3e50"}
+
+## Duas opções
+
+**Opção 1: Google Colab (recomendada)**
+
+Notebook no navegador, sem instalar nada. pandas, seaborn e Plotly já vêm instalados. Basta uma conta Google.
+
+**Opção 2: instalação local (Jupyter)**
+
+Python 3.11 ou mais recente no seu computador, com as bibliotecas do arquivo `requirements.txt` do repositório. Os passos estão na página [Ambiente](../../ambiente.qmd).
+
+::: {.notes}
+Recomendar o Colab para todos nesta aula. Quem quiser instalar localmente segue a página Ambiente em casa; dúvidas na próxima aula.
+:::
+
+## No laboratório, agora
+
+1. Abra o notebook da aula 7 pelo botão abaixo.
+2. Entre com sua conta Google.
+3. Clique na primeira célula de código e aperte **Shift+Enter**.
+4. Salve uma cópia: **Arquivo → Salvar uma cópia no Drive**.
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-07/Primeiros_Passos_Python.ipynb)
+
+::: {.callout-tip}
+Se aparecer o aviso "Este notebook não foi criado pelo Google", clique em **Executar assim mesmo**.
+:::
+
+## Seu primeiro gráfico
+
+Crie uma célula nova (**+ Código**), cole o código abaixo e execute:
+
+```python
+import plotly.express as px
+
+anos = [2019, 2020, 2021, 2022, 2023]
+valores = [3, 5, 4, 7, 9]
+
+px.line(x=anos, y=valores, markers=True, title="Meu primeiro gráfico")
+```
+
+Passe o mouse sobre os pontos: o gráfico é **interativo**. Não se preocupe em entender cada linha agora: isso vem nas aulas 7 a 14.
+
+::: {.notes}
+Valores inventados, só para ver o Colab funcionando e mostrar que um gráfico interativo sai em poucas linhas. Circular pelo laboratório ajudando quem não conseguiu entrar no Colab.
+:::
+
+## Para a próxima aula
+
+- Confira se você consegue abrir o site e o Colab também em casa.
+- Comece o **Estudo da semana 1**, na página da [aula 2](../aula-02/index.qmd#estudo-da-semana).
+
+**Próxima aula (Sex 05/03 · 19h):** o que é visualização e por que usá-la. Vamos ver por que quatro conjuntos de dados com a mesma média, a mesma variância e a mesma correlação podem ser completamente diferentes.
