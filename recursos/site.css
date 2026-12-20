@@ -58,3 +58,21 @@
     background-size: min(420px, 22vw) auto, min(420px, 22vw) auto;
   }
 }
+
+/* Modo escuro: a capa fica mais transparente e se dissolve na base, para se
+   fundir com o fundo da página e com a constelação das margens. */
+body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner {
+  background: transparent;
+}
+body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url("capa/capa-a-constelacao.svg") left top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
+}
+body.quarto-dark #title-block-header .quarto-title-banner > * { position: relative; z-index: 1; }
+body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::after {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
