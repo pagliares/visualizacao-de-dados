@@ -2,7 +2,8 @@
 
 Uso: python scripts/gerar-fundo-margens.py
 Cria, em recursos/fundo/, as faixas esquerda e direita do modo escuro
-(margem-esquerda.svg, margem-direita.svg) e do modo claro
+em azul (margem-esquerda.svg, margem-direita.svg), do modo escuro em roxo
+(margem-esquerda-roxo.svg, margem-direita-roxo.svg) e do modo claro
 (margem-esquerda-claro.svg, margem-direita-claro.svg).
 Cada faixa é um ladrilho que se repete na vertical; os pontos ficam longe das
 bordas de cima e de baixo para a emenda não aparecer. A constelação some aos
@@ -19,6 +20,11 @@ PALETAS = {
     "escuro": {
         "cores": ["#cfe3ff"] * 5 + ["#8ecae6"] * 3 + ["#2ec4b6"] * 3 + ["#ff6b6b", "#ffb703"],
         "solta": "#cfe3ff", "linha": "#9fc5ff", "linha_op": 0.22, "opacidade": 0.55,
+    },
+    # Modo escuro do site: tons de roxo da capa roxa (gerar-capa-roxa.py).
+    "roxo": {
+        "cores": ["#ecdfff"] * 5 + ["#c3a6f2"] * 3 + ["#2ec4b6"] * 3 + ["#ff6b6b", "#ffb703"],
+        "solta": "#ecdfff", "linha": "#d1b3ff", "linha_op": 0.22, "opacidade": 0.55,
     },
     "claro": {
         "cores": ["#3d6a9e"] * 5 + ["#5a9ec4"] * 3 + ["#1f9e92"] * 3 + ["#e05a5a", "#e0a000"],
@@ -91,6 +97,6 @@ def svg(pontos, linhas, espelhar, paleta="escuro"):
 if __name__ == "__main__":
     pasta = Path(__file__).resolve().parent.parent / "recursos" / "fundo"
     pasta.mkdir(parents=True, exist_ok=True)
-    for paleta, sufixo in (("escuro", ""), ("claro", "-claro")):
+    for paleta, sufixo in (("escuro", ""), ("claro", "-claro"), ("roxo", "-roxo")):
         (pasta / f"margem-esquerda{sufixo}.svg").write_text(svg(*gerar(2027), espelhar=False, paleta=paleta))
         (pasta / f"margem-direita{sufixo}.svg").write_text(svg(*gerar(1), espelhar=True, paleta=paleta))
