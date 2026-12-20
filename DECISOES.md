@@ -307,6 +307,15 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Crédito na legenda: "Montagem sobre foto de Beth Ju/UNIFAL-MG (2016), reproduzida com autorização da UNIFAL-MG."
 - Foram avaliadas e descartadas a foto original (alta demais) e um desenho vetorial no estilo da capa.
 
+## 2026-12-20 · Caixa d'água de Varginha na página inicial
+
+**Decidido.** A página inicial passa a mostrar a caixa d'água de Varginha, em forma de disco voador, no lugar do Prédio D. A receita é a mesma da imagem anterior: céu de espirais inspirado na *Noite Estrelada*, com os grupos de pontos em rede da capa "Constelação", e a cidade à noite, com janelas e postes acesos.
+
+- O professor informou que a foto de origem é liberada para publicação no repositório público. Fica em `imagens/caixa-dagua-varginha.png` (569 × 378). O nome do autor, para crédito, ainda não foi informado.
+- Mudanças sobre a foto: os carros da avenida foram apagados, a pintura e a placa do muro foram cobertas com tinta branca e azul, e o disco ganhou um anel de luzes turquesa.
+- Um único eVTOL (carro voador), modelado em 3D com three.js (`scripts/evtol-3d.html`), sobrevoa a avenida em cinza-azulado claro, para não chamar atenção de cara. Foram descartados dois eVTOLs desenhados em traço vetorial, o eVTOL branco (destacado demais) e o azul-noite (escuro demais).
+- A imagem (`imagens/caixa-dagua-noite.jpg`, 1707 × 726) é gerada por `scripts/gerar_foto_noturna_caixa_dagua.py`. A imagem do Prédio D e os scripts dela continuam no repositório e podem ser usados em outra disciplina.
+
 ## 2026-12-20 · Foto do professor no site e na capa dos slides
 
 **Decidido.** A foto do professor aparece no slide de capa de todas as aulas e no banner do topo da página inicial.

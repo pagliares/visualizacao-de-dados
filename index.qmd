@@ -8,7 +8,7 @@ title-block-banner-color: "#ffffff"
 
 Bem-vindo ao site da disciplina. Aqui ficam o cronograma, os slides, os notebooks e os enunciados dos exercícios e do projeto final.
 
-![Prédio D do campus Varginha da UNIFAL-MG, sede do ICSA, em versão noturna com o céu inspirado na *Noite Estrelada*, de Van Gogh.](imagens/icsa-noite.jpg){fig-alt="Fachada do Prédio D do campus Varginha da UNIFAL-MG à noite, com o letreiro UNIFAL-MG na torre central e várias janelas acesas em amarelo. O céu é feito de espirais de pinceladas azuis, com uma lua crescente, estrelas com halos amarelos e grupos de pontos coloridos ligados por linhas, como uma constelação." width="100%"}
+![A caixa d'água de Varginha, em versão noturna com o céu inspirado na *Noite Estrelada*, de Van Gogh.](imagens/caixa-dagua-noite.jpg){fig-alt="A caixa d'água de Varginha, em forma de disco voador, à noite, com um anel de luzes turquesa na borda do disco. À esquerda, um prédio de vidro com antena e janelas acesas em amarelo; à direita, prédios com janelas acesas e um muro branco e azul. Um carro voador cinza-azulado, com quatro hélices em anéis, sobrevoa a avenida. O céu é feito de espirais de pinceladas azuis, com uma lua crescente, estrelas com halos amarelos e grupos de pontos coloridos ligados por linhas, como uma constelação." width="100%"}
 
 ## Ementa
 
