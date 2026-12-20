@@ -7,10 +7,6 @@ subtitle: "Qua 03/03/2027 · 21h · Unidade 1 · Abertura"
 
 Objetivos, cronograma, avaliação; configuração do ambiente (Jupyter ou Google Colab).
 
-## Leituras
-
-[Configuração do ambiente](../../ambiente.qmd).
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-01-slides.pdf"}
@@ -18,3 +14,7 @@ Objetivos, cronograma, avaliação; configuração do ambiente (Jupyter ou Googl
 ## Entregas
 
 Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 1, com as leituras, está na [página da aula 02](../aula-02/index.qmd#estudo-da-semana).

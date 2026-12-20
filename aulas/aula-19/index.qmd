@@ -7,10 +7,6 @@ subtitle: "Qua 12/05/2027 · 21h · Unidade 4 · Encoding e design"
 
 Daltonismo e acessibilidade, cor com propósito, paletas no Plotly e no seaborn.
 
-## Leituras
-
-Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0)).
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-19-slides.pdf"}
@@ -18,3 +14,7 @@ Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0))
 ## Entregas
 
 Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 11, com as leituras, está na [página da aula 20](../aula-20/index.qmd#estudo-da-semana).

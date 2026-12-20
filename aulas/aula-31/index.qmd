@@ -7,10 +7,6 @@ subtitle: "Sex 25/06/2027 · 19h · Unidade 6 · Storytelling e fechamento"
 
 Contexto e público, escolha do visual, eliminação de entulho, foco da atenção; títulos e anotações.
 
-## Leituras
-
-Knaflic caps. 1–4; Wilke cap. 22.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-31-slides.pdf"}
@@ -34,5 +30,7 @@ Semana de prova: as 3h20 vão para a revisão da Prova 2 (sexta, 02/07, às 19h)
 | **Total** | **3h20** |
 
 A aula 32 (quarta, 30/06) também cai na prova. Reserve uns 30 minutos entre ela e a prova para rever os slides dela.
+
+**Para ir além (opcional):** Wilke cap. 22.
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

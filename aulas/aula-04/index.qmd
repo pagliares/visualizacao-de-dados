@@ -7,10 +7,6 @@ subtitle: "Sex 12/03/2027 · 19h · Unidade 2 · Abstrações"
 
 Ações e alvos (o “porquê”), modelo aninhado em quatro níveis.
 
-## Leituras
-
-Munzner caps. 3–4 ([vídeo](https://youtu.be/pHljd-cgICY)).
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-04-slides.pdf"}
@@ -31,5 +27,7 @@ Nesta semana não há nada para me entregar. As atividades do Estudo da semana s
 | Exercício no papel: pegar uma tabela do seu dia a dia (por exemplo, as disciplinas do curso com período e carga horária) e classificar o tipo de dataset, os itens e cada atributo (categórico, ordinal ou quantitativo) | 30 min |
 | Escrita: descrever duas tarefas que alguém faria com essa tabela, usando o vocabulário de ações e alvos do cap. 3 | 20 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** [vídeo sobre o cap. 2 de Munzner](https://youtu.be/tBWMOSrASkE); [vídeo sobre o caps. 3 e 4 de Munzner](https://youtu.be/pHljd-cgICY).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

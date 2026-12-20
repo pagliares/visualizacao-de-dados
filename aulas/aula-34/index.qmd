@@ -7,10 +7,6 @@ subtitle: "Ter 06/07/2027 · 19h · Projeto final"
 
 Demonstração dos dashboards e crítica coletiva.
 
-## Leituras
-
-—
-
 ## Materiais
 
 - —
@@ -20,3 +16,7 @@ Demonstração dos dashboards e crítica coletiva.
 Projeto final (primeira metade dos grupos)
 
 Prova Especial
+
+## Estudo da semana
+
+O estudo em casa da semana 18, com as leituras, está na [página da aula 33](../aula-33/index.qmd#estudo-da-semana).

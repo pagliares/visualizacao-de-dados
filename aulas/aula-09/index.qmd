@@ -7,10 +7,6 @@ subtitle: "Sex 02/04/2027 · 19h · Unidade 3 · Ferramental e EDA"
 
 DataFrame, leitura de CSV, seleção e filtragem.
 
-## Leituras
-
-Documentação do pandas: 10 minutos para o pandas.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-09-slides.pdf"}

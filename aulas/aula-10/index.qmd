@@ -7,10 +7,6 @@ subtitle: "Qua 07/04/2027 · 21h · Unidade 3 · Ferramental e EDA"
 
 Mapear colunas para marcas e canais (x, y, cor, tamanho, facetas); eixos e sistemas de coordenadas.
 
-## Leituras
-
-Wilke caps. 2–3; documentação do seaborn.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-10-slides.pdf"}
@@ -19,3 +15,7 @@ Wilke caps. 2–3; documentação do seaborn.
 ## Entregas
 
 Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 6, com as leituras, está na [página da aula 11](../aula-11/index.qmd#estudo-da-semana).

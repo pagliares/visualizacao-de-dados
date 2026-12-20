@@ -7,10 +7,6 @@ subtitle: "Qua 14/04/2027 · 21h · Unidade 3 · Ferramental e EDA"
 
 Dispersão, correlação, matriz de dispersão, séries temporais; paradoxo de Simpson.
 
-## Leituras
-
-Wilke caps. 12–14.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-12-slides.pdf"}
@@ -18,3 +14,7 @@ Wilke caps. 12–14.
 ## Entregas
 
 Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 7, com as leituras, está na [página da aula 13](../aula-13/index.qmd#estudo-da-semana).

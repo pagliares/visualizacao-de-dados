@@ -7,10 +7,6 @@ subtitle: "Sex 07/05/2027 · 19h · Unidade 4 · Encoding e design"
 
 Luminância, saturação e matiz; mapas de cor categóricos, sequenciais e divergentes.
 
-## Leituras
-
-Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilke cap. 4.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-18-slides.pdf"}
@@ -31,5 +27,7 @@ Nesta aula não há nada para me entregar.
 | Crítica: escolher um gráfico enganoso publicado e escrever meia página apontando o problema (eixo truncado, 3D, área desproporcional) e como corrigi-lo | 50 min |
 | Prática: refazer um gráfico seu trocando a paleta por uma adequada ao tipo de atributo (categórica, sequencial ou divergente) | 30 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** Ware caps. 3, 4 e 7; Wilke caps. 17 e 26; Knaflic cap. 3; Cairo; [vídeo sobre o cap. 6 de Munzner](https://youtu.be/GTTWM8SzCnw); [vídeo sobre o cap. 10 de Munzner](https://youtu.be/QNDd_hvdORw).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

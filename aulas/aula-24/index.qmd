@@ -7,10 +7,6 @@ subtitle: "Qua 02/06/2027 · 21h · Projeto final"
 
 Formação de grupos, escolha dos dados, abstração de dados e de tarefas, público e contexto do projeto.
 
-## Leituras
-
-Munzner cap. 4 (revisão); Knaflic cap. 1.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-24-slides.pdf"}
@@ -18,3 +14,7 @@ Munzner cap. 4 (revisão); Knaflic cap. 1.
 ## Entregas
 
 [Enunciado do projeto](../../projeto/index.qmd)
+
+## Estudo da semana
+
+O estudo em casa da semana 14, com as leituras, está na [página da aula 25](../aula-25/index.qmd#estudo-da-semana).

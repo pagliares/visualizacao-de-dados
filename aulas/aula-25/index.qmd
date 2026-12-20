@@ -7,10 +7,6 @@ subtitle: "Sex 04/06/2027 · 19h · Unidade 4 · Encoding e design"
 
 Nó-aresta, matriz de adjacência, treemaps e sunburst; NetworkX com Plotly.
 
-## Leituras
-
-Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-25-slides.pdf"}
@@ -32,5 +28,7 @@ Semana de trabalho avaliado: as 3h20 vão para a proposta do [projeto final](../
 | Esboços à mão de três visões | 50 min |
 | Escrever a proposta (uma a duas páginas) | 40 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** Knaflic cap. 1; Munzner cap. 9 e o [vídeo sobre o cap. 9](https://youtu.be/XOUJssmvz58); Wilke cap. 11.
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

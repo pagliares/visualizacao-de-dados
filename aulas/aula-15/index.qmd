@@ -7,10 +7,6 @@ subtitle: "Qua 28/04/2027 · 21h · Unidade 4 · Encoding e design"
 
 Barras, pontos, heatmap e barras empilhadas; prática em Plotly.
 
-## Leituras
-
-Munzner cap. 7 ([vídeo](https://youtu.be/YLuojf_ov78)); Wilke caps. 6 e 21.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-15-slides.pdf"}
@@ -18,3 +14,7 @@ Munzner cap. 7 ([vídeo](https://youtu.be/YLuojf_ov78)); Wilke caps. 6 e 21.
 ## Entregas
 
 Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 9, com as leituras, está na [página da aula 16](../aula-16/index.qmd#estudo-da-semana).

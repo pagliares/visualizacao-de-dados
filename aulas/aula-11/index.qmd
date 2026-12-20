@@ -7,10 +7,6 @@ subtitle: "Sex 09/04/2027 · 19h · Unidade 3 · Ferramental e EDA"
 
 Estatísticas-resumo, histograma, densidade, boxplot, violino, a abordagem de Tukey.
 
-## Leituras
-
-Wilke caps. 7–9.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-11-slides.pdf"}
@@ -31,5 +27,7 @@ Nesta semana não há nada para me entregar. As atividades do Estudo da semana s
 | Prática: com o mesmo dataset, fazer o histograma, o boxplot e o violino de um atributo e comparar o que cada um mostra | 50 min |
 | Escrita: um parágrafo sobre o que essa distribuição revela | 20 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** documentação do seaborn.
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).
