@@ -86,16 +86,27 @@ body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::af
 }
 
 /* Modo claro: o texto da capa é branco, então ela fica opaca atrás dele e só
-   se dissolve no branco abaixo do texto, numa faixa extra no pé da capa. */
+   se dissolve no branco abaixo do texto, numa faixa extra e longa no pé da
+   capa, em degradê bem suave. A foto mantém o tamanho e a posição do modo
+   escuro: a conta desconta essa faixa extra (8rem - 2.4rem = 5.6rem). */
 body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner {
-  padding-bottom: 5.5rem;
+  padding-bottom: 8rem;
 }
 body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner::before {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom,
+    #000 0, #000 calc(100% - 7.5rem),
+    rgba(0,0,0,0.88) calc(100% - 6rem), rgba(0,0,0,0.66) calc(100% - 4.5rem),
+    rgba(0,0,0,0.40) calc(100% - 3rem), rgba(0,0,0,0.17) calc(100% - 1.5rem),
+    transparent 100%);
+          mask-image: linear-gradient(to bottom,
+    #000 0, #000 calc(100% - 7.5rem),
+    rgba(0,0,0,0.88) calc(100% - 6rem), rgba(0,0,0,0.66) calc(100% - 4.5rem),
+    rgba(0,0,0,0.40) calc(100% - 3rem), rgba(0,0,0,0.17) calc(100% - 1.5rem),
+    transparent 100%);
 }
 body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner::after {
-  bottom: 3.6rem;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  bottom: 5.6rem;
+  height: calc((100% - 5.6rem) * 0.66);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
