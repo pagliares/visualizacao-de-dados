@@ -56,7 +56,7 @@
 .reveal .slides > .pdf-page:first-child > .slide-background .slide-background-content {
   background-image: url("capa/professor.png"), url("capa/capa-a-constelacao.svg") !important;
   background-size: 29% auto, cover !important;
-  background-position: right -3.5vw bottom, left center !important;
+  background-position: right -8vw bottom, left center !important;
   background-repeat: no-repeat, no-repeat !important;
 }
 /* No PDF a página é mais estreita que a tela 16:9 e o título encostaria no eixo y
