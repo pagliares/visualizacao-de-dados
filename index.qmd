@@ -1,10 +1,9 @@
 ---
 title: "Visualização de Dados"
-subtitle: "Bacharelado em Ciência de Dados · Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG, campus Varginha · 2027/01"
+subtitle: "[Bacharelado em Ciência de Dados]{.capa-curso} [Instituto de Ciências Sociais Aplicadas (ICSA) · [UNIFAL-MG, campus Varginha]{.sem-quebra}]{.capa-instituicao} [[Semestre 2027/01]{.capa-selo} [Prof. Rodrigo Martins Pagliares]{.capa-selo .capa-selo-prof}]{.capa-selos}"
 toc: false
 title-block-banner: recursos/capa/capa-a-constelacao.svg
 title-block-banner-color: "#ffffff"
-css: recursos/site.css
 ---
 
 Bem-vindo ao site da disciplina. Aqui ficam o cronograma, os slides, os notebooks e os enunciados dos exercícios e do projeto final.
