@@ -9,7 +9,7 @@ Objetivos, cronograma, avaliação; configuração do ambiente (Jupyter ou Googl
 
 ## Leituras
 
-[Configuração do ambiente](ambiente.qmd).
+[Configuração do ambiente](../../ambiente.qmd).
 
 ## Materiais
 
