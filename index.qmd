@@ -8,6 +8,8 @@ title-block-banner-color: "#ffffff"
 
 Bem-vindo ao site da disciplina. Aqui ficam o cronograma, os slides, os notebooks e os enunciados dos exercícios e do projeto final.
 
+![Prédio D do campus Varginha da UNIFAL-MG, sede do ICSA. Foto: Beth Ju/UNIFAL-MG, 2016. Reproduzida com autorização da UNIFAL-MG.](imagens/icsa-predio-d.jpg){fig-alt="Fachada do Prédio D do campus Varginha da UNIFAL-MG: edifício de quatro andares, com a parte central revestida de azul e o letreiro UNIFAL-MG, e carros estacionados em frente." width="100%"}
+
 ## Ementa
 
 Definição e importância da visualização. Abstração dos tipos de dados, marcas visuais e tarefas. Análise exploratória de dados. Visual encoding e design. Técnicas de interação. Narrativas (data storytelling).
