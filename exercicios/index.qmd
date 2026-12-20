@@ -1,5 +1,7 @@
 ---
 title: "Exercícios práticos"
+page-layout: full
+toc: false
 ---
 
 São três exercícios individuais em Python, que juntos valem 20% da nota. Cada um foi dimensionado para **3h20 de trabalho em casa**, o tempo de estudo de uma semana (ver [Estudo em casa](../estudo.qmd)). O exercício fica disponível antes, mas a semana de trabalho é a indicada na tabela.
