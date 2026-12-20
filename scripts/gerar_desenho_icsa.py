@@ -4,7 +4,9 @@ O desenho foi traçado à mão, em coordenadas, a partir da foto do Prédio D do
 campus Varginha (imagens/icsa-predio-d.jpg, da UNIFAL-MG, usada com
 autorização). Usa o mesmo fundo azul-noite e as mesmas cores da capa dos
 slides (scripts/gerar_capas.py): o prédio aparece "à noite", com as janelas
-acesas, e o céu traz grupos de pontos ligados em rede, como na capa.
+acesas. O céu, inspirado na "Noite Estrelada" de Van Gogh, tem espirais de
+pinceladas azuis e amarelas e, por cima, grupos de pontos ligados em rede,
+como na capa.
 
 Uso:   python3 scripts/gerar_desenho_icsa.py
 Saída: imagens/icsa-constelacao.svg
@@ -18,8 +20,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "imagens" / "icsa-constelacao.svg"
 
 # Coordenadas traçadas sobre a foto original (1000 x 599 px). A tela vai de
-# x = 0 a 1240 (a ala direita foi prolongada) e de y = 60 a 480.
-X0, Y0, X1, Y1 = 0, 60, 1240, 480
+# x = 0 a 1240 (a ala direita foi prolongada) e de y = 40 a 480.
+X0, Y0, X1, Y1 = 0, 40, 1240, 480
 S = 1.6
 W, H = round((X1 - X0) * S), round((Y1 - Y0) * S)
 
@@ -83,6 +85,64 @@ def sobre_predio(x, y):
         return True
     return False
 
+# Céu à maneira da "Noite Estrelada": redemoinhos (centro, raio, sentido) e
+# astros com halos (centro, raio).
+REDEMOINHOS = [((330, 120), 95, 1), ((640, 70), 70, -1), ((180, 210), 60, -1), ((1000, 60), 60, 1)]
+ASTROS = [((85, 88), 26, True), ((1150, 52), 9, False), ((520, 92), 12, False), ((790, 95), 11, False)]
+AZUIS = ["#1f4f8f", "#2b63a8", "#3b78c0", "#5a93d1", "#8ecae6", "#cfe3ff"]
+AMARELOS = ["#ffd166", "#ffb703", "#fff1b8"]
+
+
+def fluxo(x, y):
+    """Direção da pincelada: corrente para a direita, desviada pelos redemoinhos."""
+    vx, vy = 1.0, 0.12 * math.sin(x / 90)
+    for (cx, cy), r, sentido in REDEMOINHOS:
+        dx, dy = x - cx, y - cy
+        d = math.hypot(dx, dy) + 1e-6
+        forca = 2.6 * math.exp(-((d - r * 0.7) / r) ** 2)
+        vx += sentido * forca * (-dy / d)
+        vy += sentido * forca * (dx / d)
+    n = math.hypot(vx, vy)
+    return vx / n, vy / n
+
+
+def pinceladas():
+    traços = []
+    for _ in range(2600):
+        x, y = rnd.uniform(X0 - 20, X1 + 20), rnd.uniform(Y0 - 10, 300)
+        if sobre_predio(x, y + 10):
+            continue
+        perto_astro = min(math.hypot(x - a, y - b) / r for (a, b), r, _g in ASTROS)
+        cor = rnd.choice(AMARELOS) if perto_astro < 2.6 and rnd.random() < 0.8 else \
+            AZUIS[min(len(AZUIS) - 1, int(abs(rnd.gauss(1.2, 1.3))))]
+        caminho = [(x, y)]
+        for _ in range(rnd.randint(5, 10)):
+            ux, uy = fluxo(x, y)
+            x, y = x + 4.5 * ux, y + 4.5 * uy
+            caminho.append((x, y))
+        d = " ".join(f"{a:.0f},{b:.0f}" for a, b in (P(*q) for q in caminho))
+        traços.append(f'<polyline points="{d}" stroke="{cor}" stroke-width="{rnd.choice([3, 4, 5])}" '
+                      f'stroke-opacity="{rnd.choice([0.35, 0.5, 0.7])}"/>')
+    partes.append(f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{"".join(traços)}</g>')
+    # Halos concêntricos em volta dos astros, feitos de arcos curtos.
+    for (cx, cy), r, lua in ASTROS:
+        for k, raio in enumerate([r * f for f in (1.0, 1.5, 2.1, 2.8)]):
+            n = int(10 + raio / 3)
+            for i in range(n):
+                a0 = 2 * math.pi * i / n + rnd.uniform(-0.1, 0.1)
+                a1 = a0 + 2 * math.pi / n * 0.75
+                p0 = P(cx + raio * math.cos(a0), cy + raio * math.sin(a0))
+                p1 = P(cx + raio * math.cos(a1), cy + raio * math.sin(a1))
+                cor = AMARELOS[k % 3] if k < 2 or lua else AZUIS[4]
+                partes.append(f'<path d="M{p0[0]:.0f},{p0[1]:.0f} A{raio * S:.0f},{raio * S:.0f} 0 0 1 {p1[0]:.0f},{p1[1]:.0f}" '
+                              f'fill="none" stroke="{cor}" stroke-width="4" stroke-linecap="round" '
+                              f'stroke-opacity="{0.8 - 0.15 * k:.2f}"/>')
+        c = P(cx, cy)
+        partes.append(f'<circle cx="{c[0]:.0f}" cy="{c[1]:.0f}" r="{r * S * 0.75:.0f}" fill="{AMARELOS[0]}"/>')
+        if lua:  # lua crescente: um disco da cor do céu recorta o astro
+            partes.append(f'<circle cx="{c[0] + r * S * 0.35:.0f}" cy="{c[1] - r * S * 0.2:.0f}" '
+                          f'r="{r * S * 0.62:.0f}" fill="#16345f"/>')
+
 
 def ceu():
     """Grupos de pontos ligados em rede, como na capa dos slides."""
@@ -107,7 +167,7 @@ def ceu():
                 tracos.append((x, y, fortes[j][0], fortes[j][1]))
     g = "".join(f'<line x1="{P(a, b)[0]:.0f}" y1="{P(a, b)[1]:.0f}" x2="{P(c, d)[0]:.0f}" y2="{P(c, d)[1]:.0f}"/>'
                 for a, b, c, d in tracos)
-    partes.append(f'<g stroke="{TRACO}" stroke-opacity="0.22" stroke-width="1.2">{g}</g>')
+    partes.append(f'<g stroke="{TRACO}" stroke-opacity="0.55" stroke-width="1.4">{g}</g>')
     for x, y, cor, r, op in estrelas:
         cx, cy = P(x, y)
         partes.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r}" fill="{cor}" fill-opacity="{op}"/>')
@@ -118,7 +178,7 @@ def ala_esquerda():
     laje2, laje1, chao = reta(60, 346, 405, 310), reta(60, 406, 405, 387), reta(60, 467, 405, 460)
     xe = lambda y: 95 - (y - 257) * (23 / 210)  # parede esquerda, levemente inclinada
     poly([(xe(257), parapeito(xe(257))), (410, parapeito(410)), (410, chao(410)), (72, chao(72))],
-         fill="#1d3f6e", fop=0.55, sw=1.6)
+         fill="#14315a", fop=1, sw=1.6)
     for f in (cornija, laje2, laje1):
         linha((62, f(62)), (410, f(410)), stroke=ESTRELA, sop=0.75, sw=2.0)
         nos.append((62, f(62)))
@@ -145,12 +205,12 @@ def ala_esquerda():
 
 def torre():
     # Volume lateral, atrás da torre, e a caixa-d'água.
-    poly([(590, 100), (660, 135), (660, 455), (590, 455)], fill="#1d3f6e", fop=0.6, sw=1.2)
+    poly([(590, 100), (660, 135), (660, 455), (590, 455)], fill="#14315a", fop=1, sw=1.2)
     poly([(657, 133), (682, 131), (682, 147), (660, 147)], fill=TURQUESA, fop=0.35, sw=1.0)
     # Pilares e painel central, revestidos de azul (turquesa no desenho).
     corpo = [(410, 131), (427, 129), (442, 124), (452, 123), (455, 125), (580, 106), (580, 94),
              (590, 92), (615, 85), (625, 85), (625, 455), (410, 455)]
-    poly(corpo, fill="#145a6e", fop=0.8, stroke=TURQUESA, sop=0.95, sw=1.8)
+    poly(corpo, fill="#11485f", fop=1, stroke=TURQUESA, sop=0.95, sw=1.8)
     for x, yt in ((427, 129), (442, 124), (452, 123), (580, 106), (590, 92), (615, 85)):
         linha((x, yt), (x, 455), stroke=TURQUESA, sop=0.55, sw=1.2)
     for y in (212, 296, 380):
@@ -177,7 +237,7 @@ def ala_direita():
     parapeito, cornija = reta(630, 152, 1000, 95), reta(630, 192, 1000, 135)
     laje2, laje1, chao = reta(630, 282, 1000, 242), reta(630, 375, 1000, 350), reta(630, 460, 1000, 447)
     poly([(625, parapeito(625)), (X1 + 5, parapeito(X1 + 5)), (X1 + 5, chao(X1 + 5)), (625, chao(625))],
-         fill="#1d3f6e", fop=0.55, sw=1.6)
+         fill="#14315a", fop=1, sw=1.6)
     for f in (cornija, laje2, laje1):
         linha((625, f(625)), (X1, f(X1)), stroke=ESTRELA, sop=0.75, sw=2.0)
         nos.append((625, f(625)))
@@ -222,6 +282,7 @@ def nos_constelacao():
 
 
 def main():
+    pinceladas()
     ceu()
     ala_esquerda()
     ala_direita()
