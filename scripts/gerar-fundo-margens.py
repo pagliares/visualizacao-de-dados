@@ -1,7 +1,9 @@
 """Gera as faixas de constelação das margens laterais do modo escuro do site.
 
 Uso: python scripts/gerar-fundo-margens.py
-Cria recursos/fundo/margem-esquerda.svg e recursos/fundo/margem-direita.svg.
+Cria, em recursos/fundo/, as faixas esquerda e direita do modo escuro
+(margem-esquerda.svg, margem-direita.svg) e do modo claro
+(margem-esquerda-claro.svg, margem-direita-claro.svg).
 Cada faixa é um ladrilho que se repete na vertical; os pontos ficam longe das
 bordas de cima e de baixo para a emenda não aparecer. A constelação some aos
 poucos em direção ao centro da página, para não passar por trás do texto.
@@ -11,7 +13,19 @@ import random
 from pathlib import Path
 
 LARGURA, ALTURA = 420, 1400
-CORES = ["#cfe3ff"] * 5 + ["#8ecae6"] * 3 + ["#2ec4b6"] * 3 + ["#ff6b6b", "#ffb703"]
+# Paletas: a do modo escuro é a da capa; a do modo claro usa tons mais
+# fechados das mesmas cores, para aparecerem de leve sobre o fundo branco.
+PALETAS = {
+    "escuro": {
+        "cores": ["#cfe3ff"] * 5 + ["#8ecae6"] * 3 + ["#2ec4b6"] * 3 + ["#ff6b6b", "#ffb703"],
+        "solta": "#cfe3ff", "linha": "#9fc5ff", "linha_op": 0.22, "opacidade": 0.55,
+    },
+    "claro": {
+        "cores": ["#3d6a9e"] * 5 + ["#5a9ec4"] * 3 + ["#1f9e92"] * 3 + ["#e05a5a", "#e0a000"],
+        "solta": "#5b7fa8", "linha": "#5b7fa8", "linha_op": 0.3, "opacidade": 0.55,
+    },
+}
+CORES = PALETAS["escuro"]["cores"]
 
 
 def gerar(semente):
@@ -44,7 +58,12 @@ def gerar(semente):
     return pontos, linhas
 
 
-def svg(pontos, linhas, espelhar):
+def svg(pontos, linhas, espelhar, paleta="escuro"):
+    pal = PALETAS[paleta]
+    # Troca as cores dos pontos pela cor equivalente da paleta pedida.
+    mapa = dict(zip(PALETAS["escuro"]["cores"], pal["cores"]))
+    mapa[PALETAS["escuro"]["solta"]] = mapa.get(PALETAS["escuro"]["solta"], pal["solta"])
+    pontos = [(x, y, r, pal["solta"] if r < 1.2 else mapa[c]) for x, y, r, c in pontos]
     # Máscara: opaca na borda externa, transparente na interna.
     x1, x2 = ("1", "0") if espelhar else ("0", "1")
     partes = [
@@ -54,8 +73,8 @@ def svg(pontos, linhas, espelhar):
         '<stop offset="0.55" stop-color="#fff" stop-opacity="0.55"/>'
         '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
         f'<mask id="m"><rect width="{LARGURA}" height="{ALTURA}" fill="url(#f)"/></mask></defs>',
-        '<g mask="url(#m)" opacity="0.55">',
-        '<g stroke="#9fc5ff" stroke-opacity="0.22" stroke-width="1">',
+        f'<g mask="url(#m)" opacity="{pal["opacidade"]}">',
+        f'<g stroke="{pal["linha"]}" stroke-opacity="{pal["linha_op"]}" stroke-width="1">',
     ]
     fx = (lambda x: LARGURA - x) if espelhar else (lambda x: x)
     for i, j in linhas:
@@ -72,5 +91,6 @@ def svg(pontos, linhas, espelhar):
 if __name__ == "__main__":
     pasta = Path(__file__).resolve().parent.parent / "recursos" / "fundo"
     pasta.mkdir(parents=True, exist_ok=True)
-    (pasta / "margem-esquerda.svg").write_text(svg(*gerar(2027), espelhar=False))
-    (pasta / "margem-direita.svg").write_text(svg(*gerar(1), espelhar=True))
+    for paleta, sufixo in (("escuro", ""), ("claro", "-claro")):
+        (pasta / f"margem-esquerda{sufixo}.svg").write_text(svg(*gerar(2027), espelhar=False, paleta=paleta))
+        (pasta / f"margem-direita{sufixo}.svg").write_text(svg(*gerar(1), espelhar=True, paleta=paleta))
