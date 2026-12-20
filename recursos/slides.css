@@ -30,7 +30,8 @@
 
 /* Slide de capa: fundo "Constelação" (recursos/capa/, gerado por scripts/gerar_capas.py).
    Texto à esquerda, em branco; o lado direito fica livre para a foto do professor.
-   Para incluir a foto no futuro: um <img class="foto-capa"> posicionado à direita. */
+   A foto do professor (recursos/capa/professor.png) entra à direita como segunda
+   camada do fundo do primeiro slide, sem mudar os arquivos .qmd. */
 .reveal #title-slide { text-align: left; padding-right: 34%; box-sizing: border-box; }
 .reveal #title-slide .subtitle {
   color: #2ec4b6; font-size: 0.55em; font-weight: 600;
@@ -48,3 +49,11 @@
 /* Rodapé legível sobre fundo escuro (a capa declara data-background-color escuro). */
 .reveal.has-dark-background .footer a { color: #8ecae6; }
 .reveal.has-dark-background .slide-number { color: #9fb6d6; background: transparent; }
+
+/* Foto do professor no slide de capa (sempre o primeiro slide do deck). */
+.reveal .backgrounds > .slide-background:first-child .slide-background-content {
+  background-image: url("capa/professor.png"), url("capa/capa-a-constelacao.svg") !important;
+  background-size: auto 66%, cover !important;
+  background-position: right 5% bottom, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
