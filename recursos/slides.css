@@ -51,9 +51,12 @@
 .reveal.has-dark-background .slide-number { color: #9fb6d6; background: transparent; }
 
 /* Foto do professor no slide de capa (sempre o primeiro slide do deck).
-   A segunda regra cobre o modo de impressão (?print-pdf), usado para gerar o PDF. */
+   A segunda e a terceira regras cobrem o modo de impressão (?print-pdf), usado para gerar o PDF.
+   A terceira vale para decks com seções (títulos de nível 1): o reveal.js deixa as pilhas
+   de seção, vazias, antes das páginas, e a primeira página deixa de ser :first-child. */
 .reveal .backgrounds > .slide-background:first-child .slide-background-content,
-.reveal .slides > .pdf-page:first-child > .slide-background .slide-background-content {
+.reveal .slides > .pdf-page:first-child > .slide-background .slide-background-content,
+.reveal .slides > div.pdf-page:first-of-type > .slide-background .slide-background-content {
   background-image: url("capa/professor.png"), url("capa/capa-a-constelacao.svg") !important;
   background-size: 29% auto, cover !important;
   background-position: right -8vw bottom, left center !important;
