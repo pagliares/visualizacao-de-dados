@@ -45,3 +45,16 @@
   .capa-curso { font-size: 1.15rem; }
   .sem-quebra { white-space: normal; }
 }
+
+/* ===== Modo escuro: constelação discreta nas margens laterais =====
+   Duas faixas (recursos/fundo/, geradas por scripts/gerar-fundo-margens.py)
+   que somem em direção ao centro, sem passar por trás do texto.
+   Em telas estreitas, onde não há margem, elas não aparecem. */
+@media (min-width: 1200px) {
+  body.quarto-dark {
+    background-image: url("fundo/margem-esquerda.svg"), url("fundo/margem-direita.svg");
+    background-repeat: repeat-y, repeat-y;
+    background-position: left top, right top;
+    background-size: min(420px, 22vw) auto, min(420px, 22vw) auto;
+  }
+}
