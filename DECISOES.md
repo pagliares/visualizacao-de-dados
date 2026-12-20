@@ -288,3 +288,11 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O cronograma ganhou a coluna Unidade, que liga cada aula ao tópico da ementa (antes só na página "Aulas").
 - O tema de cada aula continua com link para a página da aula.
 - O menu do site não tem mais o item "Aulas".
+
+## 2026-12-19 · Imagem de capa dos slides e do site
+
+**Decidido.** Todos os slides abrem com um slide de capa sobre a imagem "Constelação": pontos em grupos coloridos ligados como rede, sobre fundo azul-noite. A mesma imagem aparece no topo da página inicial do site. Foi escolhida entre três opções (constelação, ondas e mosaico).
+
+- A imagem é própria, gerada por código (`scripts/gerar_capas.py`), e fica em `recursos/capa/capa-a-constelacao.svg`. Não há material de terceiros.
+- No slide de capa o texto fica à esquerda, em branco. O lado direito fica livre para a foto do professor, que entra depois.
+- Cada `slides.qmd` declara a imagem em `title-slide-attributes`, e o estilo da capa fica em `recursos/slides.css`. Uma aula nova deve copiar esse cabeçalho.

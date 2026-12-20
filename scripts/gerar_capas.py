@@ -2,7 +2,9 @@
 
 As imagens são feitas só com código, sem material de terceiros.
 Uso:  python3 scripts/gerar_capas.py
-Saída: recursos/capa/capa-a-constelacao.svg, capa-b-ondas.svg, capa-c-mosaico.svg
+Saída: recursos/capa/capa-a-constelacao.svg (opção escolhida em dez/2026).
+As opções B (ondas) e C (mosaico) ficam no código, caso se queira trocar:
+    python3 scripts/gerar_capas.py --todas
 
 O lado esquerdo fica limpo para o título; o lado direito guarda o
 desenho e, no futuro, a foto do professor.
@@ -121,9 +123,12 @@ def capa_mosaico():
 
 
 if __name__ == "__main__":
+    import sys
     SAIDA.mkdir(parents=True, exist_ok=True)
-    for nome, f in [("capa-a-constelacao", capa_constelacao),
-                    ("capa-b-ondas", capa_ondas), ("capa-c-mosaico", capa_mosaico)]:
+    opcoes = [("capa-a-constelacao", capa_constelacao)]
+    if "--todas" in sys.argv:
+        opcoes += [("capa-b-ondas", capa_ondas), ("capa-c-mosaico", capa_mosaico)]
+    for nome, f in opcoes:
         caminho = SAIDA / f"{nome}.svg"
         caminho.write_text(f(), encoding="utf-8")
         print(caminho, f"{caminho.stat().st_size / 1024:.0f} KB")
