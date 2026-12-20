@@ -332,3 +332,13 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 **Decidido.** O menu passa a ter esta ordem: Início, Cronograma, Estudo em casa, Exercícios, Avaliação, Projeto final, Referências. À direita continuam Ambiente e o link para o GitHub.
 
 - A mesma ordem vale para o site de Introdução à Ciência de Dados, para que as duas disciplinas tenham a mesma estrutura.
+
+
+## 2026-12-20 · Texto do site em primeira pessoa
+
+**Decidido.** Nas páginas do site, nos slides e nos notebooks, o professor fala com os alunos na primeira pessoa do singular. Nada de "O professor publica…" ou "O professor fornece…": usar "Publicarei…", "Fornecerei…", "Tire suas dúvidas comigo…".
+
+- Continuam em terceira pessoa só os dados de identificação: o nome no campo `author`, a capa e a linha "Professor" da tabela de informações gerais.
+- Citações e resumos de autores (por exemplo, "não há professores de ciência de dados na academia") ficam como estão.
+- Vale também para o site da outra disciplina, para que os dois tenham o mesmo estilo.
+- README, DECISOES e MAPA_FONTES são documentos de trabalho, fora do site, e podem continuar em terceira pessoa.

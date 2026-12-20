@@ -20,7 +20,7 @@ O exercício foi dimensionado para **3h20 de trabalho em casa**, o tempo de estu
 
 ## Dados
 
-O professor fornece, na pasta `dados/`, a malha dos 146 municípios do Sul/Sudoeste de Minas em GeoJSON (API de malhas do IBGE) e uma tabela de indicadores por município, além de um notebook modelo com o código que carrega e junta os dois pelo código IBGE do município. A tabela traz:
+Fornecerei, na pasta `dados/`, a malha dos 146 municípios do Sul/Sudoeste de Minas em GeoJSON (API de malhas do IBGE) e uma tabela de indicadores por município, além de um notebook modelo com o código que carrega e junta os dois pelo código IBGE do município. A tabela traz:
 
 | Indicador | Fonte | Curso do ICSA relacionado |
 |---|---|---|
