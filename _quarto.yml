@@ -26,14 +26,14 @@ website:
         href: index.qmd
       - text: "Cronograma"
         href: cronograma.qmd
-      - text: "Exercícios"
-        href: exercicios/index.qmd
-      - text: "Projeto final"
-        href: projeto/index.qmd
-      - text: "Avaliação"
-        href: avaliacao.qmd
       - text: "Estudo em casa"
         href: estudo.qmd
+      - text: "Exercícios"
+        href: exercicios/index.qmd
+      - text: "Avaliação"
+        href: avaliacao.qmd
+      - text: "Projeto final"
+        href: projeto/index.qmd
       - text: "Referências"
         href: referencias.qmd
     right:

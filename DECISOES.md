@@ -317,3 +317,9 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Site: a foto fica à esquerda do banner "Constelação" (`recursos/site.css`, ligado só em `index.qmd`). Em telas com menos de 1300 px de largura ela some, para não cobrir o título.
 - Capa "Constelação": o lado esquerdo ganhou um plano cartesiano bem suave (eixos com marcações, grade quase invisível e uma dispersão rala de pontos que fica mais densa para a direita). Gerado por `scripts/gerar_capas.py`. No PDF, o fundo fica ancorado à esquerda para o eixo y não ser cortado.
 - Melhoria futura: trocar `professor.png` por uma foto de resolução maior, só do professor. Basta substituir o arquivo.
+
+## 2026-12-20 · Ordem do menu do site
+
+**Decidido.** O menu passa a ter esta ordem: Início, Cronograma, Estudo em casa, Exercícios, Avaliação, Projeto final, Referências. À direita continuam Ambiente e o link para o GitHub.
+
+- A mesma ordem vale para o site de Introdução à Ciência de Dados, para que as duas disciplinas tenham a mesma estrutura.
