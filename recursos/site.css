@@ -2,6 +2,13 @@
    O menu usa o mesmo azul-noite da capa "Constelação" (_quarto.yml).
    Na página inicial, menu e capa formam um bloco só, sem linha divisória. */
 .navbar { box-shadow: none; border-bottom: 0; }
+/* Degradê horizontal que acompanha a borda superior da capa: azul-noite à
+   esquerda, clareando para o azul da constelação à direita. */
+.navbar {
+  background-image: linear-gradient(90deg,
+    #0a1830 0%, #0a1830 25%, #0b1b34 40%, #0c1e3b 50%,
+    #0f2343 60%, #102749 70%, #11274a 82%, #102546 100%);
+}
 .navbar .nav-link.active { color: #ffffff; box-shadow: inset 0 -2px 0 #4fd1c5; }
 
 /* Capa da página inicial */
