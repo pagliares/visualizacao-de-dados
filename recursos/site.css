@@ -86,16 +86,30 @@ body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::af
 }
 
 /* Modo claro: o texto da capa é branco, então ela fica opaca atrás dele e só
-   se dissolve no branco abaixo do texto, numa faixa extra no pé da capa. */
+   se dissolve no branco numa faixa curta abaixo do texto, em degradê suave.
+   Essa faixa já serve de respiro, por isso as margens entre a capa e o
+   conteúdo somem. A foto mantém o tamanho e a posição do modo escuro: a
+   conta desconta a faixa extra (4.6rem - 2.4rem = 2.2rem). */
 body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner {
-  padding-bottom: 5.5rem;
+  padding-bottom: 4.6rem; margin-bottom: 0;
 }
+body:not(.quarto-dark) #title-block-header.quarto-title-block { margin-bottom: 0; }
+body:not(.quarto-dark) main.quarto-banner-title-block { margin-top: 0; }
 body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner::before {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom,
+    #000 0, #000 calc(100% - 4.4rem),
+    rgba(0,0,0,0.85) calc(100% - 3.5rem), rgba(0,0,0,0.6) calc(100% - 2.6rem),
+    rgba(0,0,0,0.34) calc(100% - 1.7rem), rgba(0,0,0,0.13) calc(100% - 0.8rem),
+    transparent 100%);
+          mask-image: linear-gradient(to bottom,
+    #000 0, #000 calc(100% - 4.4rem),
+    rgba(0,0,0,0.85) calc(100% - 3.5rem), rgba(0,0,0,0.6) calc(100% - 2.6rem),
+    rgba(0,0,0,0.34) calc(100% - 1.7rem), rgba(0,0,0,0.13) calc(100% - 0.8rem),
+    transparent 100%);
 }
 body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner::after {
-  bottom: 3.6rem;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  bottom: 2.2rem;
+  height: calc((100% - 2.2rem) * 0.66);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
