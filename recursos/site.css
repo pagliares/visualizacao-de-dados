@@ -1,0 +1,13 @@
+/* Página inicial: foto do professor à esquerda do banner "Constelação". */
+#title-block-header.quarto-title-block .quarto-title-banner { position: relative; overflow: hidden; }
+#title-block-header.quarto-title-block .quarto-title-banner::after {
+  content: ""; position: absolute; left: 3%; bottom: 0; height: 88%;
+  aspect-ratio: 1060 / 950;
+  background: url("capa/professor.png") no-repeat left bottom / contain;
+  pointer-events: none;
+}
+#title-block-header.quarto-title-block .quarto-title-banner { padding-top: 2.2rem; padding-bottom: 2.2rem; }
+/* Em telas estreitas a foto some, para não cobrir o título. */
+@media (max-width: 1299.98px) {
+  #title-block-header.quarto-title-block .quarto-title-banner::after { display: none; }
+}
