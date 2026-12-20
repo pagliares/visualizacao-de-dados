@@ -289,12 +289,10 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O tema de cada aula continua com link para a página da aula.
 - O menu do site não tem mais o item "Aulas".
 
-## 2026-12-19 · Fotos na página inicial
+## 2026-12-19 · Imagem de capa dos slides e do site
 
-**Decidido.** A página inicial do site mostra uma foto do ICSA, logo abaixo da mensagem de boas-vindas.
+**Decidido.** Todos os slides abrem com um slide de capa sobre a imagem "Constelação": pontos em grupos coloridos ligados como rede, sobre fundo azul-noite. A mesma imagem aparece no topo da página inicial do site. Foi escolhida entre três opções (constelação, ondas e mosaico).
 
-- O professor informou ter autorização para usar no site fotos publicadas no site da UNIFAL-MG. Esta autorização é a exceção registrada à regra de não colocar no repositório público material de terceiros sem licença, e vale só para fotos do site da UNIFAL-MG.
-- Foto escolhida: Prédio D do campus Varginha, da página do ICSA (https://www.unifal-mg.edu.br/icsa/). Arquivo original `Prédio-D.jpg` (1000 × 599), salvo em `imagens/icsa-predio-d.jpg`. Os metadados da foto indicam "2016 Beth Ju".
-- Crédito na legenda: "Foto: Beth Ju/UNIFAL-MG, 2016. Reproduzida com autorização da UNIFAL-MG."
-- Toda foto da UNIFAL-MG usada no site leva crédito à UNIFAL-MG (e ao fotógrafo, quando conhecido).
-- Pendente: foto do professor, a ser enviada por ele.
+- A imagem é própria, gerada por código (`scripts/gerar_capas.py`), e fica em `recursos/capa/capa-a-constelacao.svg`. Não há material de terceiros.
+- No slide de capa o texto fica à esquerda, em branco. O lado direito fica livre para a foto do professor, que entra depois.
+- Cada `slides.qmd` declara a imagem em `title-slide-attributes`, e o estilo da capa fica em `recursos/slides.css`. Uma aula nova deve copiar esse cabeçalho.
