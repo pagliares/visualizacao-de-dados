@@ -40,7 +40,3 @@ format:
 ## De onde vêm esses dados: simulações e sensores
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 8; Telea (visualização escalar e vetorial).

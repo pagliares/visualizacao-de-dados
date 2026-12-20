@@ -40,7 +40,3 @@ format:
 ## Callbacks encadeados e crossfilter no Dash
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 12 ([vídeo](https://youtu.be/hxBRDRf_rTM)).

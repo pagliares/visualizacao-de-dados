@@ -30,7 +30,3 @@ format:
 ## Modelo aninhado em quatro níveis
 
 *Em construção.*
-
-## Leituras
-
-Munzner caps. 3–4 ([vídeo](https://youtu.be/pHljd-cgICY)).

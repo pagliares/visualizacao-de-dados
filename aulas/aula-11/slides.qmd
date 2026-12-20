@@ -50,7 +50,3 @@ format:
 ## A abordagem de Tukey
 
 *Em construção.*
-
-## Leituras
-
-Wilke caps. 7–9.

@@ -40,7 +40,3 @@ format:
 ## NetworkX com Plotly
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 9 ([vídeo](https://youtu.be/XOUJssmvz58)); Wilke cap. 11.

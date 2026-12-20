@@ -40,7 +40,3 @@ format:
 ## Hover e zoom nativos
 
 *Em construção.*
-
-## Leituras
-
-Documentação do Plotly Express.

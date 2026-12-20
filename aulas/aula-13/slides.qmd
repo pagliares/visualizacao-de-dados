@@ -45,7 +45,3 @@ format:
 ## Viés de seleção
 
 *Em construção.*
-
-## Leituras
-
-Wilke cap. 18; Munzner cap. 13 (introdução).

@@ -50,7 +50,3 @@ format:
 ## Eixos e sistemas de coordenadas
 
 *Em construção.*
-
-## Leituras
-
-Wilke caps. 2–3; documentação do seaborn.

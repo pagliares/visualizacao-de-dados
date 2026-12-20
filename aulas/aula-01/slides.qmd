@@ -161,19 +161,19 @@ Murray (D3) está na bibliografia básica da ementa. Explicar a troca em uma fra
 Sem aula em 26/03 (Sexta-feira Santa), 21/04 (Tiradentes) e 28/05 (recesso após Corpus Christi).
 
 ::: {.notes}
-A aula 34 cai numa terça (6/7), reposição de sexta prevista no calendário acadêmico de Varginha. O cronograma completo, aula a aula, com leituras e entregas, está na página Cronograma do site.
+A aula 34 cai numa terça (6/7), reposição de sexta prevista no calendário acadêmico de Varginha. O cronograma completo, aula a aula, com entregas, está na página Cronograma do site.
 :::
 
 ## Onde ver o cronograma completo
 
-No menu do site, **Cronograma**: uma linha por aula, com data, tema, unidade, conteúdo, leituras e entregas.
+No menu do site, **Cronograma**: uma linha por aula, com data, tema, unidade, conteúdo e entregas.
 
 Cada tema leva à **página da aula**, com:
 
-1. o conteúdo e as leituras;
+1. o conteúdo;
 2. os slides (no navegador ou em PDF) e os notebooks;
 3. o que entregar, quando houver;
-4. o **Estudo da semana**, na aula que fecha cada semana.
+4. o **Estudo da semana**, com as leituras, na aula que fecha cada semana.
 
 # Avaliação {background-color="#2c3e50"}
 

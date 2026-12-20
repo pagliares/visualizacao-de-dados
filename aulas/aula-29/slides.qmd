@@ -45,7 +45,3 @@ format:
 ## Demonstração de D3
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcional).
