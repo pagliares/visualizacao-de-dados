@@ -54,6 +54,6 @@
 .reveal .backgrounds > .slide-background:first-child .slide-background-content {
   background-image: url("capa/professor.png"), url("capa/capa-a-constelacao.svg") !important;
   background-size: auto 46%, cover !important;
-  background-position: right 3% bottom, center !important;
+  background-position: right -3.5vw bottom, center !important;
   background-repeat: no-repeat, no-repeat !important;
 }
