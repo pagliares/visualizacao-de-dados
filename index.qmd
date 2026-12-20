@@ -1,6 +1,6 @@
 ---
 title: "Visualização de Dados"
-subtitle: "[Bacharelado em Ciência de Dados]{.capa-curso} [Instituto de Ciências Sociais Aplicadas (ICSA) · [UNIFAL-MG, campus Varginha]{.sem-quebra}]{.capa-instituicao} [[Semestre 2027/01]{.capa-selo} [Prof. Rodrigo Martins Pagliares]{.capa-selo .capa-selo-prof}]{.capa-selos}"
+subtitle: "[Bacharelado em Ciência de Dados]{.capa-curso} [Instituto de Ciências Sociais Aplicadas (ICSA) · [UNIFAL-MG, campus Varginha]{.sem-quebra}]{.capa-instituicao} [Prof. Rodrigo Martins Pagliares · Semestre 2027/01]{.capa-autoria}"
 toc: false
 title-block-banner: recursos/capa/capa-a-constelacao.svg
 title-block-banner-color: "#ffffff"

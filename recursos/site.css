@@ -19,19 +19,15 @@
 }
 #title-block-header .quarto-title-banner .title { font-size: 2.6rem; margin-bottom: 0.6rem; }
 
-/* Subtítulo em três linhas: curso, instituição e selos */
+/* Subtítulo em três linhas: curso, instituição e professor/semestre */
 #title-block-header .quarto-title-banner .subtitle { line-height: 1.35; margin-bottom: 0; }
 .capa-curso { display: block; font-size: 1.35rem; color: #ffffff; font-weight: 500; }
 .capa-instituicao { display: block; font-size: 1.02rem; color: #b9cbe6; margin-top: 0.15rem; }
 .sem-quebra { white-space: nowrap; }
-.capa-selos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
-.capa-selo {
-  display: inline-block; font-size: 0.85rem; line-height: 1;
-  padding: 0.38rem 0.75rem; border-radius: 999px;
-  border: 1px solid rgba(79, 209, 197, 0.55); color: #c9f3ee;
-  background: rgba(79, 209, 197, 0.10);
+.capa-autoria {
+  display: block; font-size: 0.98rem; color: #8fe0d6; margin-top: 0.85rem;
+  letter-spacing: 0.01em;
 }
-.capa-selo-prof { border-color: rgba(159, 197, 255, 0.35); color: #d6e2f3; background: rgba(159, 197, 255, 0.08); }
 
 /* Foto do professor: menor, apoiada na base da capa, à esquerda */
 #title-block-header.quarto-title-block .quarto-title-banner::after {
