@@ -294,7 +294,7 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 **Decidido.** Todos os slides abrem com um slide de capa sobre a imagem "Constelação": pontos em grupos coloridos ligados como rede, sobre fundo azul-noite. A mesma imagem aparece no topo da página inicial do site. Foi escolhida entre três opções (constelação, ondas e mosaico).
 
 - A imagem é própria, gerada por código (`scripts/gerar_capas.py`), e fica em `recursos/capa/capa-a-constelacao.svg`. Não há material de terceiros.
-- No slide de capa o texto fica à esquerda, em branco. O lado direito fica livre para a foto do professor, que entra depois.
+- No slide de capa o texto fica à esquerda, em branco. A foto do professor fica no canto inferior direito (ver "Foto do professor no site e na capa dos slides").
 - Cada `slides.qmd` declara a imagem em `title-slide-attributes`, e o estilo da capa fica em `recursos/slides.css`. Uma aula nova deve copiar esse cabeçalho.
 
 ## 2026-12-19 · Foto do ICSA na página inicial
@@ -306,4 +306,14 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - A versão noturna (`imagens/icsa-noite.jpg`, 2000 × 850) é gerada por `scripts/gerar_foto_noturna_icsa.py`, que reaproveita o céu e o traçado das janelas de `scripts/gerar_desenho_icsa.py`. O formato é mais baixo que o da foto original, a pedido do professor.
 - Crédito na legenda: "Montagem sobre foto de Beth Ju/UNIFAL-MG (2016), reproduzida com autorização da UNIFAL-MG."
 - Foram avaliadas e descartadas a foto original (alta demais) e um desenho vetorial no estilo da capa.
-- Pendente: foto do professor, a ser enviada por ele.
+
+## 2026-12-20 · Foto do professor no site e na capa dos slides
+
+**Decidido.** A foto do professor aparece no slide de capa de todas as aulas e no banner do topo da página inicial.
+
+- A foto foi enviada pelo professor. O arquivo `recursos/capa/professor.png` traz só ele, recortado da cabeça ao peito, acima do logotipo da camiseta. A foto original não entra no repositório.
+- Tratamento: menos saturação, sombras azuladas e um halo turquesa suave, para combinar com o azul-noite da capa. A base se dissolve no fundo.
+- Slide de capa: a foto fica no canto inferior direito, encostada na borda (parte do ombro é cortada), com 29% da largura do slide. Entra como segunda camada do fundo do primeiro slide, por CSS (`recursos/slides.css`), sem mudar os arquivos `.qmd`. A mesma regra vale para o PDF gerado por `scripts/slides-pdf.js`, que também recua o título para não encostar no eixo do fundo.
+- Site: a foto fica à esquerda do banner "Constelação" (`recursos/site.css`, ligado só em `index.qmd`). Em telas com menos de 1300 px de largura ela some, para não cobrir o título.
+- Capa "Constelação": o lado esquerdo ganhou um plano cartesiano bem suave (eixos com marcações, grade quase invisível e uma dispersão rala de pontos que fica mais densa para a direita). Gerado por `scripts/gerar_capas.py`. No PDF, o fundo fica ancorado à esquerda para o eixo y não ser cortado.
+- Melhoria futura: trocar `professor.png` por uma foto de resolução maior, só do professor. Basta substituir o arquivo.
