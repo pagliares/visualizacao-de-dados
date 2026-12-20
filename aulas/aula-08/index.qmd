@@ -17,4 +17,4 @@ Tutorial oficial do Python (em português), seções 4 e 5.
 
 ## Entregas
 
-Nesta aula não há nada a entregar ao professor.
+Nesta aula não há nada para me entregar.

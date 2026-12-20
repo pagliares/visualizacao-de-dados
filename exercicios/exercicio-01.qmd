@@ -31,7 +31,7 @@ O exercício foi dimensionado para **3h20 de trabalho em casa**, o tempo de estu
 
 ## Dados
 
-O professor fornece três datasets, já baixados e filtrados para os 146 municípios da mesorregião Sul/Sudoeste de Minas (onde fica Varginha), na pasta `dados/` do repositório, e um notebook modelo com as seções do exercício. Assim, o tempo vai para a análise, e não para procurar e limpar dados. São dados reais, abertos e públicos, ligados aos cursos do ICSA. Escolha um:
+Fornecerei três datasets, já baixados e filtrados para os 146 municípios da mesorregião Sul/Sudoeste de Minas (onde fica Varginha), na pasta `dados/` do repositório, e um notebook modelo com as seções do exercício. Assim, o tempo vai para a análise, e não para procurar e limpar dados. São dados reais, abertos e públicos, ligados aos cursos do ICSA. Escolha um:
 
 | Dataset | Fonte | Tamanho | Curso do ICSA relacionado |
 |---|---|---|---|

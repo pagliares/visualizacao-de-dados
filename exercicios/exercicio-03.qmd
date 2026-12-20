@@ -18,7 +18,7 @@ Construir um pequeno app em Dash com duas ou mais visões coordenadas, aplicando
 
 O exercício foi dimensionado para **3h20 de trabalho em casa**, o tempo de estudo da [semana 16](../estudo.qmd) (16/06 a 22/06). Os tempos abaixo são uma referência.
 
-O professor fornece um `app.py` modelo que já carrega um dataset, monta o layout e mostra uma visão. O dataset do modelo é a série das despesas por função dos 146 municípios do Sul/Sudoeste de Minas, de 2015 a 2024 (Tesouro Nacional, FINBRA/SICONFI; 23.357 linhas), a mesma fonte de um dos datasets do exercício 1. Você pode trocar o dataset pelo do projeto do seu grupo: assim, o que fizer aqui serve também para o projeto.
+Fornecerei um `app.py` modelo que já carrega um dataset, monta o layout e mostra uma visão. O dataset do modelo é a série das despesas por função dos 146 municípios do Sul/Sudoeste de Minas, de 2015 a 2024 (Tesouro Nacional, FINBRA/SICONFI; 23.357 linhas), a mesma fonte de um dos datasets do exercício 1. Você pode trocar o dataset pelo do projeto do seu grupo: assim, o que fizer aqui serve também para o projeto.
 
 ## Tarefas
 

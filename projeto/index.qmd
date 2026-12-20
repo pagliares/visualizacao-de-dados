@@ -39,7 +39,7 @@ Nas semanas 16 e 17, o tempo de casa vai para o exercício 3 e para a revisão d
 
 ## Temas e dados sugeridos
 
-Cada grupo escolhe um dos temas abaixo. São dados reais, abertos e públicos, do Sul/Sudoeste de Minas, ligados aos cursos do ICSA. O professor fornece, para cada tema, os arquivos já filtrados para a região, para que a semana da proposta caiba nas 3h20. Um grupo pode propor outro tema, desde que os dados sejam abertos e a fonte e a licença fiquem registradas no README.
+Cada grupo escolhe um dos temas abaixo. São dados reais, abertos e públicos, do Sul/Sudoeste de Minas, ligados aos cursos do ICSA. Fornecerei, para cada tema, os arquivos já filtrados para a região, para que a semana da proposta caiba nas 3h20. Um grupo pode propor outro tema, desde que os dados sejam abertos e a fonte e a licença fiquem registradas no README.
 
 | Tema | Dados | Cursos do ICSA relacionados |
 |---|---|---|

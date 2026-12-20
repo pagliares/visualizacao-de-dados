@@ -214,7 +214,7 @@ Exemplo para fixar: nota do semestre 5,0 e recuperação 8,0. A média simples �
 
 : {tbl-colwidths="[16,44,20,20]"}
 
-Cada exercício é individual e foi dimensionado para **3h20 de trabalho em casa**, o estudo de uma semana. O professor entrega os dados já preparados, com um notebook ou app modelo.
+Cada exercício é individual e foi dimensionado para **3h20 de trabalho em casa**, o estudo de uma semana. Entregarei os dados já preparados, com um notebook ou app modelo.
 
 ## Projeto final
 
