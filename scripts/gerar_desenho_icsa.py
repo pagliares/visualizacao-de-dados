@@ -89,6 +89,7 @@ def sobre_predio(x, y):
 # astros com halos (centro, raio).
 REDEMOINHOS = [((330, 120), 95, 1), ((640, 70), 70, -1), ((180, 210), 60, -1), ((1000, 60), 60, 1)]
 ASTROS = [((85, 88), 26, True), ((1150, 52), 9, False), ((520, 92), 12, False), ((790, 95), 11, False)]
+Y_PINCEL = 300  # até onde vão as pinceladas (a versão fotográfica usa 470)
 AZUIS = ["#1f4f8f", "#2b63a8", "#3b78c0", "#5a93d1", "#8ecae6", "#cfe3ff"]
 AMARELOS = ["#ffd166", "#ffb703", "#fff1b8"]
 
@@ -109,7 +110,7 @@ def fluxo(x, y):
 def pinceladas():
     traços = []
     for _ in range(2600):
-        x, y = rnd.uniform(X0 - 20, X1 + 20), rnd.uniform(Y0 - 10, 300)
+        x, y = rnd.uniform(X0 - 20, X1 + 20), rnd.uniform(Y0 - 10, Y_PINCEL)
         if sobre_predio(x, y + 10):
             continue
         perto_astro = min(math.hypot(x - a, y - b) / r for (a, b), r, _g in ASTROS)
