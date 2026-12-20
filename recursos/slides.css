@@ -30,7 +30,7 @@
 
 /* Slide de capa: fundo "Constelação" (recursos/capa/, gerado por scripts/gerar_capas.py).
    Texto à esquerda, em branco; o lado direito fica livre para a foto do professor.
-   A foto do professor, em círculo (recursos/capa/professor-circulo.png), entra à direita como segunda
+   A foto do professor (recursos/capa/professor.png) entra à direita como segunda
    camada do fundo do primeiro slide, sem mudar os arquivos .qmd. */
 .reveal #title-slide { text-align: left; padding-right: 34%; box-sizing: border-box; }
 .reveal #title-slide .subtitle {
@@ -52,8 +52,8 @@
 
 /* Foto do professor no slide de capa (sempre o primeiro slide do deck). */
 .reveal .backgrounds > .slide-background:first-child .slide-background-content {
-  background-image: url("capa/professor-circulo.png"), url("capa/capa-a-constelacao.svg") !important;
-  background-size: auto 50%, cover !important;
-  background-position: right 3% center, center !important;
+  background-image: url("capa/professor.png"), url("capa/capa-a-constelacao.svg") !important;
+  background-size: auto 46%, cover !important;
+  background-position: right 3% bottom, center !important;
   background-repeat: no-repeat, no-repeat !important;
 }
