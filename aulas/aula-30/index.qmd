@@ -7,10 +7,6 @@ subtitle: "Qua 23/06/2027 · 21h · Projeto final"
 
 Acompanhamento dos grupos e retorno sobre os protótipos.
 
-## Leituras
-
-—
-
 ## Materiais
 
 - —
@@ -18,3 +14,7 @@ Acompanhamento dos grupos e retorno sobre os protótipos.
 ## Entregas
 
 Ajustes do projeto a partir do retorno
+
+## Estudo da semana
+
+O estudo em casa da semana 17, com as leituras, está na [página da aula 31](../aula-31/index.qmd#estudo-da-semana).

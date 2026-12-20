@@ -45,7 +45,3 @@ format:
 ## Paradoxo de Simpson
 
 *Em construção.*
-
-## Leituras
-
-Wilke caps. 12–14.

@@ -342,3 +342,13 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Citações e resumos de autores (por exemplo, "não há professores de ciência de dados na academia") ficam como estão.
 - Vale também para o site da outra disciplina, para que os dois tenham o mesmo estilo.
 - README, DECISOES e MAPA_FONTES são documentos de trabalho, fora do site, e podem continuar em terceira pessoa.
+
+## 2026-12-20 · Páginas das aulas sem a seção Leituras
+
+**Decidido.** As páginas das aulas deixam de ter a seção "Leituras". Tudo o que ela indicava (leituras e vídeos) passa para o Estudo da semana, que continua com 3h20 por semana.
+
+- As leituras obrigatórias ficam na tabela de atividades, com tempo estimado. As demais (vídeos de Munzner, capítulos complementares de Ware, Wilke, Knaflic, Cairo e outros, documentação de bibliotecas) ficam numa linha "Para ir além (opcional)" logo abaixo da tabela, fora das 3h20.
+- Semana 12: a revisão passa a incluir a leitura de Munzner cap. 7 (aulas 15 e 16, que caíram na semana do exercício 1), com 1h; o ranking de canais passa a 20 min.
+- As aulas que não trazem o Estudo da semana ganham um link para a página da aula que o traz.
+- A mesma regra vale para o site de Introdução à Ciência de Dados.
+- Os slides também deixam de ter o slide "Leituras" (25 decks), como já foi feito em Introdução à Ciência de Dados. O slide de cronograma da aula 1 passa a dizer que as leituras estão no Estudo da semana.

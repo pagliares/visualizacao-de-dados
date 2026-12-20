@@ -7,10 +7,6 @@ subtitle: "Qua 09/06/2027 · 21h · Unidade 5 · Interação"
 
 Mudar, selecionar, navegar; primeiro app em Dash: layout, componentes e callbacks.
 
-## Leituras
-
-Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; documentação do Dash.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-26-slides.pdf"}
@@ -18,3 +14,7 @@ Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; document
 ## Entregas
 
 Proposta do projeto
+
+## Estudo da semana
+
+O estudo em casa da semana 15, com as leituras, está na [página da aula 27](../aula-27/index.qmd#estudo-da-semana).

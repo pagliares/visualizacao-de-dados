@@ -7,10 +7,6 @@ subtitle: "Sex 21/05/2027 · 19h · Avaliação"
 
 Resolução de questões e dúvidas sobre as aulas 2 a 21.
 
-## Leituras
-
-—
-
 ## Materiais
 
 - —
@@ -29,8 +25,10 @@ Semana de prova: as 3h20 vão para a revisão da Prova 1 (quarta, 26/05, às 21h
 |---|:-:|
 | Fazer um resumo de uma página para cada unidade (2, 3 e 4) com os conceitos principais | 1h |
 | Refazer as questões resolvidas na aula 22, principalmente as que você errou | 1h |
-| Rever pelos slides o que ficou sem estudo em casa: arranjo de tabelas (aulas 15 e 16) e campos espaciais (aula 21) | 50 min |
-| Reescrever de memória o ranking de canais do Munzner cap. 5 e conferir | 30 min |
+| Ler Munzner cap. 7 (arranjo de tabelas, base das aulas 15 e 16) e rever pelos slides os campos espaciais (aula 21) | 1h |
+| Reescrever de memória o ranking de canais do Munzner cap. 5 e conferir | 20 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** Telea (visualização escalar e vetorial).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

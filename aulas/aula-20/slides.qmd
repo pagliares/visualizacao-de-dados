@@ -40,7 +40,3 @@ format:
 ## Mapas no Plotly
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15.

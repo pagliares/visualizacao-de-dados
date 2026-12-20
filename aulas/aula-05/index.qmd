@@ -7,10 +7,6 @@ subtitle: "Qua 17/03/2027 · 21h · Unidade 2 · Abstrações"
 
 Expressividade e efetividade, ranking de canais, experimentos de Cleveland e McGill.
 
-## Leituras
-
-Munzner cap. 5 ([vídeo](https://youtu.be/xplSAMwlTmY)); Wilke cap. 2.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-05-slides.pdf"}
@@ -18,3 +14,7 @@ Munzner cap. 5 ([vídeo](https://youtu.be/xplSAMwlTmY)); Wilke cap. 2.
 ## Entregas
 
 Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 3, com as leituras, está na [página da aula 06](../aula-06/index.qmd#estudo-da-semana).

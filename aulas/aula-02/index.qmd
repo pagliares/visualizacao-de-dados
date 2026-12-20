@@ -7,10 +7,6 @@ subtitle: "Sex 05/03/2027 · 19h · Unidade 1 · Abertura"
 
 Quarteto de Anscombe; visualização para análise e para comunicação.
 
-## Leituras
-
-Munzner cap. 1 ([vídeo](https://youtu.be/1GhZisgc6DI)); Cairo caps. 1–2; Wilke cap. 1.
-
 ## Materiais
 
 - [Slides do capítulo 1 da Munzner](munzner-cap1.qmd) · [baixar em PDF](munzner-cap1.pdf){download="vis-dados-aula-02-munzner-cap1.pdf"}: roteiro de estudo seção por seção, com as figuras do livro sob CC BY 4.0
@@ -30,5 +26,7 @@ Nesta semana não há nada para me entregar. As atividades do Estudo da semana, 
 | Ler Wilke cap. 1, gratuito em [clauswilke.com/dataviz](https://clauswilke.com/dataviz/) | 20 min |
 | Escrita: escolher um gráfico publicado num jornal ou site e escrever um parágrafo dizendo o que ele mostra, para quem e se serve para análise ou para comunicação | 40 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** Cairo caps. 1 e 2; [vídeo sobre o cap. 1 de Munzner](https://youtu.be/1GhZisgc6DI).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

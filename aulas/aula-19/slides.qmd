@@ -35,7 +35,3 @@ format:
 ## Paletas no Plotly e no seaborn
 
 *Em construção.*
-
-## Leituras
-
-Strachnyi; Wilke caps. 19–20; Munzner ([vídeo](https://youtu.be/yUsL6a1d9n0)).

@@ -40,7 +40,3 @@ format:
 ## Público e contexto do projeto
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 4 (revisão); Knaflic cap. 1.

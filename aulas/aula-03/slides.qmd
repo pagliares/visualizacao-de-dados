@@ -50,7 +50,3 @@ format:
 ## Quantitativo)
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 2 ([vídeo](https://youtu.be/tBWMOSrASkE)).

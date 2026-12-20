@@ -40,7 +40,3 @@ format:
 ## Sequenciais e divergentes
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 10 ([vídeo](https://youtu.be/QNDd_hvdORw)); Ware caps. 3–4; Wilke cap. 4.

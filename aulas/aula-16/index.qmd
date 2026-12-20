@@ -7,10 +7,6 @@ subtitle: "Sex 30/04/2027 · 19h · Unidade 4 · Encoding e design"
 
 Proporções, coordenadas paralelas e layouts radiais; prática em Plotly.
 
-## Leituras
-
-Munzner cap. 7 ([vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke caps. 10–11.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-16-slides.pdf"}
@@ -35,5 +31,7 @@ Semana de trabalho avaliado: as 3h20 vão para o [exercício 1](../../exercicios
 | Responder às perguntas com gráfico e parágrafo | 40 min |
 | Reiniciar o notebook e executar tudo do início | 20 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** Wilke caps. 6, 10, 11 e 21; [vídeo sobre o cap. 7 de Munzner (parte 1)](https://youtu.be/YLuojf_ov78); [vídeo sobre o cap. 7 de Munzner (parte 2)](https://youtu.be/pAeHOa0AdNE). A leitura de Munzner cap. 7, base das aulas 15 e 16, entra no estudo da semana 12.
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

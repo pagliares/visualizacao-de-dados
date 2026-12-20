@@ -7,10 +7,6 @@ subtitle: "Sex 16/04/2027 · 19h · Unidade 3 · Ferramental e EDA"
 
 Dados faltantes, outliers, escala logarítmica, groupby e agregação; viés de seleção.
 
-## Leituras
-
-Wilke cap. 18; Munzner cap. 13 (introdução).
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-13-slides.pdf"}

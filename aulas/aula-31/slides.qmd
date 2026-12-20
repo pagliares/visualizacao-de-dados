@@ -45,7 +45,3 @@ format:
 ## Títulos e anotações
 
 *Em construção.*
-
-## Leituras
-
-Knaflic caps. 1–4; Wilke cap. 22.

@@ -45,7 +45,3 @@ format:
 ## Componentes e callbacks
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 11 ([vídeo](https://youtu.be/dHSYXZMY96s)); Ware cap. 10; documentação do Dash.

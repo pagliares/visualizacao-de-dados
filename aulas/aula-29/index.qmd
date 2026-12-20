@@ -7,10 +7,6 @@ subtitle: "Sex 18/06/2027 · 19h · Unidade 5 · Interação"
 
 Fisheye, distorção, zoom semântico; range slider e zoom no Plotly; demonstração de D3.
 
-## Leituras
-
-Munzner cap. 14 ([vídeo](https://youtu.be/A6NfuuAlENc)); Murray (leitura opcional).
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-29-slides.pdf"}
@@ -34,5 +30,7 @@ Semana de trabalho avaliado: as 3h20 vão para o [exercício 3](../../exercicios
 | Ligar as visões: uma seleção numa atualiza a outra | 50 min |
 | Escrever o README curto | 25 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** Munzner caps. 13 e 14, com o [vídeo sobre o cap. 13](https://youtu.be/3KjGpVo6JDU) e o [vídeo sobre o cap. 14](https://youtu.be/A6NfuuAlENc); Murray.
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

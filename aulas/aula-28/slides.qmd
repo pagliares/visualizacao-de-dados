@@ -35,7 +35,3 @@ format:
 ## Sliders)
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 13 ([vídeo](https://youtu.be/3KjGpVo6JDU)).

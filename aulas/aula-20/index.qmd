@@ -7,10 +7,6 @@ subtitle: "Sex 14/05/2027 · 19h · Unidade 4 · Encoding e design"
 
 Mapas geográficos, coropléticos, projeções; mapas no Plotly.
 
-## Leituras
-
-Munzner cap. 8 ([vídeo](https://youtu.be/YgOtivuo-h8)); Wilke cap. 15.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-20-slides.pdf"}
@@ -33,5 +29,7 @@ Lançamento do [exercício 2](../../exercicios/exercicio-02.qmd) (mapa coroplét
 | **Total** | **3h20** |
 
 O [exercício 2](../../exercicios/exercicio-02.qmd) é lançado nesta sexta, mas a semana dele é a 13, depois da prova.
+
+**Para ir além (opcional):** Strachnyi; [vídeo sobre o tema da aula 19](https://youtu.be/yUsL6a1d9n0); [vídeo sobre o cap. 8 de Munzner](https://youtu.be/YgOtivuo-h8).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

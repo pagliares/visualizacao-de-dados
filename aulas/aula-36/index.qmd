@@ -7,10 +7,6 @@ subtitle: "Sex 09/07/2027 · 19h · Unidade 6 · Storytelling e fechamento"
 
 Revisão dos conceitos, avaliação da disciplina pelos alunos. Instrumento de Recuperação de Aprendizagem, para quem não obtiver nota mínima 6,0.
 
-## Leituras
-
-—
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-36-slides.pdf"}

@@ -40,7 +40,3 @@ format:
 ## Prática em Plotly
 
 *Em construção.*
-
-## Leituras
-
-Munzner cap. 7 ([vídeo](https://youtu.be/pAeHOa0AdNE)); Wilke caps. 10–11.

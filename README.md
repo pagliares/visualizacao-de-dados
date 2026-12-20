@@ -21,7 +21,7 @@ referencias.qmd           bibliografia
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
 aulas/
   aula-NN/
-    index.qmd             página da aula: conteúdo, leituras, materiais, entregas
+    index.qmd             página da aula: conteúdo, materiais, entregas, estudo da semana
     slides.qmd            slides em Quarto (reveal.js)
     notebook.ipynb        notebook da aula prática, quando houver
 exercicios/               enunciados dos exercícios

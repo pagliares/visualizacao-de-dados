@@ -7,10 +7,6 @@ subtitle: "Qua 16/06/2027 · 21h · Unidade 5 · Interação"
 
 Filtragem e agregação de itens e atributos; filtros dinâmicos no Dash (dropdowns, sliders).
 
-## Leituras
-
-Munzner cap. 13 ([vídeo](https://youtu.be/3KjGpVo6JDU)).
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-28-slides.pdf"}
@@ -18,3 +14,7 @@ Munzner cap. 13 ([vídeo](https://youtu.be/3KjGpVo6JDU)).
 ## Entregas
 
 Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 16, com as leituras, está na [página da aula 29](../aula-29/index.qmd#estudo-da-semana).

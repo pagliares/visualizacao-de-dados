@@ -7,10 +7,6 @@ subtitle: "Qua 05/05/2027 · 21h · Unidade 4 · Encoding e design"
 
 Evitar 3D injustificado, olhos acima da memória; lie factor, razão dados-tinta, tinta proporcional, eixos truncados; crítica de gráficos reais.
 
-## Leituras
-
-Munzner cap. 6 ([vídeo](https://youtu.be/GTTWM8SzCnw)); Ware cap. 7; Wilke caps. 17 e 26; Knaflic cap. 3; Cairo.
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-17-slides.pdf"}
@@ -18,3 +14,7 @@ Munzner cap. 6 ([vídeo](https://youtu.be/GTTWM8SzCnw)); Ware cap. 7; Wilke caps
 ## Entregas
 
 Entrega do [exercício 1](../../exercicios/exercicio-01.qmd)
+
+## Estudo da semana
+
+O estudo em casa da semana 10, com as leituras, está na [página da aula 18](../aula-18/index.qmd#estudo-da-semana).

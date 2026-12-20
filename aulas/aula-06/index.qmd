@@ -7,10 +7,6 @@ subtitle: "Sex 19/03/2027 · 19h · Unidade 2 · Abstrações"
 
 Processamento pré-atentivo, leis da Gestalt, lei de Weber, separabilidade de canais.
 
-## Leituras
-
-Ware caps. 5–6; Knaflic cap. 4 (atributos pré-atentivos); Munzner ([vídeo](https://youtu.be/xP1J_FKx9JM)).
-
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-06-slides.pdf"}
@@ -31,5 +27,7 @@ Nesta semana não há nada para me entregar. As atividades do Estudo da semana s
 | Exercício no papel: desenhar à mão os mesmos cinco números com três canais diferentes (posição, comprimento e área) e anotar em qual deles a comparação é mais fácil | 30 min |
 | Escrita: listar as marcas e os canais de dois gráficos dos slides das aulas 5 e 6 | 20 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** Ware cap. 6; [vídeo sobre o cap. 5 de Munzner](https://youtu.be/xplSAMwlTmY); [vídeo sobre atributos pré-atentivos](https://youtu.be/xP1J_FKx9JM). Wilke cap. 2 entra no estudo da semana 6.
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

@@ -30,7 +30,3 @@ format:
 ## Avaliação da disciplina pelos alunos
 
 *Em construção.*
-
-## Leituras
-
-—

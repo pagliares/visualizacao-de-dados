@@ -7,10 +7,6 @@ subtitle: "Sex 02/07/2027 · 19h · Avaliação"
 
 Conteúdo das aulas 24 a 32.
 
-## Leituras
-
-—
-
 ## Materiais
 
 - —
@@ -34,5 +30,7 @@ Semana de trabalho avaliado: depois da prova, as 3h20 vão para a versão final 
 | **Total** | **3h20** |
 
 Depois desta semana vêm só as apresentações e a retrospectiva, sem estudo novo em casa.
+
+**Para ir além (opcional):** Knaflic caps. 5, 7, 8 e 9; Duarte; Ware cap. 9; Wilke cap. 29; Segel e Heer (2010).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

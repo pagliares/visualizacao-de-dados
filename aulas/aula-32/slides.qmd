@@ -45,7 +45,3 @@ format:
 ## Oficina de reformulação de um gráfico
 
 *Em construção.*
-
-## Leituras
-
-Knaflic caps. 5, 7–9; Duarte; Ware cap. 9; Wilke cap. 29; Segel e Heer (2010).
