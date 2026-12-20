@@ -296,3 +296,14 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - A imagem é própria, gerada por código (`scripts/gerar_capas.py`), e fica em `recursos/capa/capa-a-constelacao.svg`. Não há material de terceiros.
 - No slide de capa o texto fica à esquerda, em branco. O lado direito fica livre para a foto do professor, que entra depois.
 - Cada `slides.qmd` declara a imagem em `title-slide-attributes`, e o estilo da capa fica em `recursos/slides.css`. Uma aula nova deve copiar esse cabeçalho.
+
+## 2026-12-19 · Foto do ICSA na página inicial
+
+**Decidido.** A página inicial mostra o Prédio D do campus Varginha, sede do ICSA, em versão noturna: a foto real, escurecida e com janelas acesas, sob um céu de espirais inspirado na *Noite Estrelada*, de Van Gogh, com os grupos de pontos ligados em rede da capa "Constelação". A imagem fica logo abaixo da mensagem de boas-vindas.
+
+- O professor informou ter autorização para usar no site fotos publicadas no site da UNIFAL-MG. Esta é a exceção registrada à regra de não colocar no repositório público material de terceiros sem licença, e vale só para fotos do site da UNIFAL-MG.
+- Foto de origem: Prédio D, da página do ICSA (https://www.unifal-mg.edu.br/icsa/), arquivo `Prédio-D.jpg` (1000 × 599). Os metadados indicam "2016 Beth Ju". Fica em `imagens/icsa-predio-d.jpg`.
+- A versão noturna (`imagens/icsa-noite.jpg`, 2000 × 850) é gerada por `scripts/gerar_foto_noturna_icsa.py`, que reaproveita o céu e o traçado das janelas de `scripts/gerar_desenho_icsa.py`. O formato é mais baixo que o da foto original, a pedido do professor.
+- Crédito na legenda: "Montagem sobre foto de Beth Ju/UNIFAL-MG (2016), reproduzida com autorização da UNIFAL-MG."
+- Foram avaliadas e descartadas a foto original (alta demais) e um desenho vetorial no estilo da capa.
+- Pendente: foto do professor, a ser enviada por ele.

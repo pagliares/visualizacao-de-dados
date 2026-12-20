@@ -9,7 +9,9 @@ pinceladas azuis e amarelas e, por cima, grupos de pontos ligados em rede,
 como na capa.
 
 Uso:   python3 scripts/gerar_desenho_icsa.py
-Saída: imagens/icsa-constelacao.svg
+Saída: imagens/icsa-constelacao.svg (só para estudo; o site usa a versão
+fotográfica de scripts/gerar_foto_noturna_icsa.py, que reaproveita o céu e o
+traçado das janelas deste script).
 Não depende de bibliotecas externas.
 """
 import math
