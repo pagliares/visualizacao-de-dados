@@ -46,7 +46,13 @@ website:
 
 format:
   html:
-    theme: cosmo
+    # Modo claro e modo escuro: o Quarto põe um ícone de alternância no menu
+    # e guarda a escolha do aluno no navegador. Na primeira visita, vale a
+    # preferência do sistema operacional. Os slides não são afetados.
+    theme:
+      light: cosmo
+      dark: [cosmo, recursos/tema-escuro.scss]
+    respect-user-color-scheme: true
     toc: true
     toc-title: "Nesta página"
     css: recursos/site.css
