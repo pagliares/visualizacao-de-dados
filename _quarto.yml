@@ -19,6 +19,8 @@ website:
   repo-actions: [source, issue]
   page-navigation: true
   navbar:
+    background: "#0a1830"
+    foreground: "#e8eef7"
     left:
       - text: "Início"
         href: index.qmd
@@ -47,3 +49,4 @@ format:
     theme: cosmo
     toc: true
     toc-title: "Nesta página"
+    css: recursos/site.css
