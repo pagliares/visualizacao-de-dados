@@ -59,3 +59,6 @@
   background-position: right -3.5vw bottom, left center !important;
   background-repeat: no-repeat, no-repeat !important;
 }
+/* No PDF a página é mais estreita que a tela 16:9 e o título encostaria no eixo y
+   do fundo: recua o texto como na tela. */
+html.print-pdf .reveal #title-slide { padding-left: 11% !important; padding-right: 22% !important; }
