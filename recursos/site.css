@@ -58,7 +58,7 @@
     background-size: min(420px, 22vw) auto, min(420px, 22vw) auto;
   }
   body.quarto-dark {
-    background-image: url("fundo/margem-esquerda.svg"), url("fundo/margem-direita.svg");
+    background-image: url("fundo/margem-esquerda-roxo.svg"), url("fundo/margem-direita-roxo.svg");
   }
 }
 
@@ -74,6 +74,20 @@
 }
 #title-block-header .quarto-title-banner > * { position: relative; z-index: 1; }
 #title-block-header.quarto-title-block .quarto-title-banner::after { z-index: 1; }
+
+/* ===== Modo escuro em tom de roxo =====
+   Menu, capa, fundo e constelação das margens passam do azul-noite para o
+   roxo-noite. O modo claro e os slides continuam azuis. */
+body.quarto-dark .navbar {
+  background-color: #1c0f33;
+  background-image: linear-gradient(90deg,
+    #1c0f33 0%, #1c0f33 25%, #1f1137 40%, #24133f 50%,
+    #2a1748 60%, #2e194e 70%, #2f1a4f 82%, #2c184b 100%);
+}
+body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::before {
+  background-image: url("capa/capa-a-constelacao-roxa.svg");
+}
+body.quarto-dark .capa-instituicao { color: #d2c2ea; }
 
 /* Modo escuro: a capa fica mais transparente e se dissolve aos poucos. */
 body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::before {
