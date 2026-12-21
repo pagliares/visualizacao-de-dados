@@ -1,0 +1,45 @@
+---
+title: "Professor"
+subtitle: "Prof. Rodrigo Martins Pagliares · Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG, campus Varginha"
+toc: false
+---
+
+:::: {.professor-apresentacao}
+
+![](recursos/capa/professor.png){.professor-foto fig-alt="Foto do professor Rodrigo Martins Pagliares, da cabeça ao peito, com tratamento em tons de azul."}
+
+::: {.professor-resumo}
+[A PREENCHER: duas ou três frases de apresentação, em primeira pessoa. Por exemplo: há quanto tempo é professor da UNIFAL-MG, o que mais gosta de ensinar e um convite para os alunos procurarem você.]{.a-preencher}
+:::
+
+::::
+
+## Formação
+
+- [A PREENCHER: doutorado · área · instituição · ano]{.a-preencher}
+- [A PREENCHER: mestrado · área · instituição · ano]{.a-preencher}
+- [A PREENCHER: graduação · curso · instituição · ano]{.a-preencher}
+
+## Interesses de pesquisa
+
+[A PREENCHER: dois a quatro temas, em linguagem que um aluno do 1º período entenda. Se quiser, diga se há vagas de iniciação científica e como pedir.]{.a-preencher}
+
+## Disciplinas
+
+- Visualização de Dados · Bacharelado em Ciência de Dados · 2027/01 ([este site](index.qmd))
+- [A PREENCHER: outras disciplinas que você ministra no ICSA]{.a-preencher}
+
+## Contato
+
+| | |
+|---|---|
+| E-mail | [A PREENCHER: e-mail institucional]{.a-preencher} |
+| Sala | [A PREENCHER: prédio e sala no campus Varginha]{.a-preencher} |
+| Atendimento | [A PREENCHER: dia e horário de atendimento aos alunos]{.a-preencher} |
+| Currículo Lattes | [A PREENCHER: endereço do Lattes, no formato http://lattes.cnpq.br/NNNNNNNNNNNNNNNN]{.a-preencher} |
+
+: {tbl-colwidths="[22,78]"}
+
+## Fora da sala de aula
+
+[A PREENCHER: dois ou três hobbies, em uma ou duas frases.]{.a-preencher}
