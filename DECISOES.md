@@ -382,3 +382,11 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - A foto e o nome levam à página "Professor". No celular, "ICSA/UNIFAL-MG" sai para o semestre não ser cortado.
 - Os slides não têm a faixa: a identificação já está na capa de cada deck.
 - Arquivos: `recursos/faixa-professor.html` (incluído pelo `_quarto.yml`), com os estilos dentro dele, para não depender de um `site.css` guardado no cache do navegador, e a foto `recursos/capa/professor-mini.jpg`, recortada de `professor.png`.
+
+## 2026-12-21 · Foto do professor no rodapé, no lugar da faixa do topo
+
+**Decidido.** A faixa do professor abaixo do menu sai. A foto em círculo vai para o rodapé de todas as páginas, à esquerda da identificação, que fica em duas linhas: "Visualização de Dados" e "Prof. Rodrigo Martins Pagliares · ICSA/UNIFAL-MG · 2027/01". O nome do professor leva à página "Professor".
+
+- Assim o conteúdo de Cronograma, aulas e Exercícios começa logo abaixo do menu, e a identificação fica onde o aluno espera achar autoria e instituição.
+- Tamanho, forma e arranjo do rodapé vão no atributo `style` do próprio `_quarto.yml`, para não depender de um `site.css` antigo no cache do navegador.
+- Sai o arquivo `recursos/faixa-professor.html`. A foto `recursos/capa/professor-mini.jpg` continua, agora no rodapé. A mesma mudança foi feita no site de Introdução à Ciência de Dados.
