@@ -748,6 +748,18 @@ Munzner §2.7
 | §2.5.3, §2.6.2 | Atributos hierárquicos e semântica temporal | 12 · EDA II: relações (séries temporais) |
 :::
 
+## O capítulo numa tela só
+
+::: {.secao-livro}
+Munzner cap. 2
+:::
+
+[![](figuras/mapa-mental-cap2.svg){fig-alt="Mapa mental do capítulo 2. Do centro, Abstração de dados, saem cinco ramos: tipos de dados (§2.3), tipos de dataset (§2.4), disponibilidade (§2.4.6), tipos de atributo (§2.5) e semântica (§2.6)" width="100%"}](figuras/mapa-mental-cap2.svg){target="_blank"}
+
+::: {style="font-size: 0.6em; color: #666;"}
+Mapa mental feito para esta disciplina. Cada ramo traz a seção do livro. Clique na imagem para abri-la em tamanho maior.
+:::
+
 ## Para a próxima aula
 
 - Exercício no papel: pegue uma tabela do seu dia a dia (por exemplo, as disciplinas do curso com período e carga horária) e classifique o tipo de dataset, os itens, a chave e o tipo de cada atributo.
@@ -761,7 +773,7 @@ Munzner §2.7
 
 - MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Capítulo 2: What: Data Abstraction.
 - Figuras 2.1, 2.2, 2.3, 2.4, 2.6 e 2.7: Tamara Munzner, *Visualization Analysis and Design*, A K Peters Visualization Series, CRC Press. Ilustrações de Eamonn Maguire. Licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Reproduzidas sem alterações, convertidas de PDF para SVG. Fonte: [cs.ubc.ca/~tmm/vadbook](https://www.cs.ubc.ca/~tmm/vadbook/).
-- As tabelas de exemplo (pessoas, frutas e municípios) foram feitas para esta disciplina. As Figs. 2.5, 2.8 e 2.9 do livro são citadas, mas não reproduzidas.
+- As tabelas de exemplo (pessoas, frutas e municípios) e o mapa mental do capítulo foram feitos para esta disciplina. As Figs. 2.5, 2.8 e 2.9 do livro são citadas, mas não reproduzidas.
 - O texto destes slides é um resumo próprio do capítulo. As citações curtas foram traduzidas livremente e indicam a página do original.
 - Capa do livro: © CRC Press / Taylor & Francis, usada apenas para identificar a obra. A imagem não fica no repositório: é carregada da [página do livro mantida pela autora](https://www.cs.ubc.ca/~tmm/vadbook/). Livro na [editora](https://www.routledge.com/Visualization-Analysis-and-Design/Munzner/p/book/9781466508910).
 :::

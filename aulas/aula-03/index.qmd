@@ -11,6 +11,14 @@ Munzner, cap. 2 completo: tipos de dados e de dataset (tabelas, redes, campos, g
 
 - [Slides do capítulo 2 da Munzner](munzner-cap2.qmd) · [baixar em PDF](munzner-cap2.pdf){download="vis-dados-aula-03-munzner-cap2.pdf"}: roteiro de estudo seção por seção (§2.1 a 2.7), com as figuras do livro sob CC BY 4.0 e a indicação das aulas em que cada seção é retomada
 
+## Mapa do capítulo
+
+Use este mapa para revisar o capítulo 2 depois da aula. Cada ramo traz a seção do livro onde o assunto é tratado.
+
+::: {.column-page}
+[![](figuras/mapa-mental-cap2.svg){fig-alt="Mapa mental do capítulo 2 da Munzner. Do centro, Abstração de dados, saem cinco ramos. Tipos de dados (§2.3): itens, atributos, links, posições e grades. Tipos de dataset (§2.4): tabelas, redes e árvores, campos, geometria e outras coleções (agrupamentos, conjuntos, listas). Disponibilidade (§2.4.6): estática ou dinâmica. Tipos de atributo (§2.5): categórico; ordenado, que se divide em ordinal e quantitativo e tem direção de ordenação sequencial, divergente ou cíclica; hierárquico. Semântica (§2.6): chave e valor; temporal."}](figuras/mapa-mental-cap2.svg){target="_blank"}
+:::
+
 ## Entregas
 
 Nesta aula não há nada para me entregar.
