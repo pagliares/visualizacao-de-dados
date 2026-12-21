@@ -374,3 +374,11 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Os livros foram sorteados da lista de leituras do professor, entre os de 2026 que têm nota e ainda não estavam na página. Os sem nota ficaram fora do sorteio, porque podem ainda não ter sido lidos.
 - *Macabéa: Flor de Mulungu* também foi sorteado, mas não tem capa no Open Library. *Devoradores de estrelas*, o seguinte no sorteio, entrou no lugar.
 - As capas continuam vindo do Open Library. As de *Viagem ao fim da noite* e *A ilha de coral* são de edições em inglês, porque o Open Library não tem capa das edições em português.
+
+## 2026-12-21 · Faixa do professor nas páginas internas
+
+**Decidido.** A capa completa (foto e dados do curso) fica só na página inicial. Todas as outras páginas do site ganham, logo abaixo do menu, uma faixa compacta de uma linha no mesmo roxo-noite do menu: foto pequena do professor e "Prof. Rodrigo Pagliares · ICSA/UNIFAL-MG · 2027/01". É a mesma faixa do site de Introdução à Ciência de Dados, que lá é azul.
+
+- A foto e o nome levam à página "Professor". No celular, "ICSA/UNIFAL-MG" sai para o semestre não ser cortado.
+- Os slides não têm a faixa: a identificação já está na capa de cada deck.
+- Arquivos: `recursos/faixa-professor.html` (incluído pelo `_quarto.yml`), com os estilos dentro dele, para não depender de um `site.css` guardado no cache do navegador, e a foto `recursos/capa/professor-mini.jpg`, recortada de `professor.png`.
