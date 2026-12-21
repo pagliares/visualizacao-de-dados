@@ -361,3 +361,8 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Sem sala nem horário de atendimento por enquanto (ainda não definidos) e sem chamada para iniciação científica (não há vagas).
 - Os hobbies incluem o canal do YouTube com covers acústicos e seis livros lidos em 2026, com capa.
 - As capas são carregadas do Open Library (covers.openlibrary.org) pelo navegador do aluno e não ficam no repositório, que é público.
+- Ajuste (mesmo dia): a foto passa a ter a mesma largura da foto da capa da página inicial (175 px), os livros ficam numa tabela com a capa pequena na primeira coluna e a frase sobre orientações de TCC sai. A página foi replicada no site de Introdução à Ciência de Dados, e as duas devem ser mantidas iguais, exceto pela ordem das disciplinas.
+
+## 2026-12-21 · Imagem de Varginha à noite vai para a página "Professor"
+
+**Decidido.** A imagem da caixa d'água de Varginha à noite, com o carro voador, sai do fim da página inicial e vai para a página "Professor", logo abaixo de uma nova linha de pesquisa: mobilidade urbana e gestão do tráfego aéreo urbano com eVTOLs. No lugar dela, a página inicial passa a mostrar o Prédio D à Van Gogh (`imagens/icsa-noite.jpg`), com a mesma legenda usada no site de Introdução à Ciência de Dados. A página "Professor" dos dois sites recebe a mesma mudança.
