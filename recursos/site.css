@@ -85,19 +85,28 @@
 }
 .capa-instituicao { color: #d2c2ea; }
 
-/* Rodapé no mesmo roxo-noite do menu, nos dois modos: topo e rodapé
-   emolduram o conteúdo. */
-footer.footer, body.quarto-dark footer.footer {
-  background-color: #1c0f33;
-  background-image: linear-gradient(90deg,
-    #1c0f33 0%, #1c0f33 25%, #1f1137 40%, #24133f 50%,
-    #2a1748 60%, #2e194e 70%, #2f1a4f 82%, #2c184b 100%);
-  border-top: 0;
-}
+/* Rodapé. Modo claro: o mesmo roxo-noite do menu, que surge aos poucos a
+   partir do branco, espelhando a capa que se dissolve no topo. Modo escuro:
+   sem faixa, o rodapé se confunde com o fundo do conteúdo. */
+footer.footer { border-top: 0; }
 footer.footer .nav-footer { background: transparent; }
-footer.footer .nav-footer, footer.footer .nav-footer a,
-footer.footer .nav-footer .toc-actions a { color: #d2c2ea; }
-footer.footer .nav-footer a:hover { color: #ffffff; }
+body:not(.quarto-dark) footer.footer {
+  padding-top: 3.2rem;
+  background-color: transparent;
+  background-image:
+    linear-gradient(to bottom,
+      #fff 0, rgba(255,255,255,0.88) 0.8rem, rgba(255,255,255,0.66) 1.6rem,
+      rgba(255,255,255,0.45) 2.4rem, rgba(255,255,255,0.3) 3.2rem,
+      rgba(255,255,255,0.2) 4.4rem, rgba(255,255,255,0.16) 100%),
+    linear-gradient(90deg,
+      #1c0f33 0%, #1c0f33 25%, #1f1137 40%, #24133f 50%,
+      #2a1748 60%, #2e194e 70%, #2f1a4f 82%, #2c184b 100%);
+}
+body:not(.quarto-dark) footer.footer .nav-footer,
+body:not(.quarto-dark) footer.footer .nav-footer a,
+body:not(.quarto-dark) footer.footer .nav-footer .toc-actions a { color: #f1eafb; }
+body:not(.quarto-dark) footer.footer .nav-footer a:hover { color: #ffffff; }
+body.quarto-dark footer.footer { background: transparent; }
 
 /* Modo escuro: a capa fica mais transparente e se dissolve aos poucos. */
 body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::before {
