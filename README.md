@@ -18,6 +18,7 @@ avaliacao.qmd             critérios de avaliação
 estudo.qmd                regra e plano do estudo em casa (3h20 por semana)
 ambiente.qmd              como configurar o Colab ou o ambiente local
 referencias.qmd           bibliografia
+professor.qmd             apresentação do professor (formação, pesquisa, contato, Lattes)
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
 aulas/
   aula-NN/

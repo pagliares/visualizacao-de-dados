@@ -27,7 +27,7 @@ Sou professor da UNIFAL-MG desde 2010. Trabalho com Engenharia de Software e de 
 - **Inteligência Artificial na Engenharia de Software**: como assistentes de IA mudam a forma de projetar, programar e testar software.
 - **Simulação e modelagem de processos**.
 
-Desde 2018, orientei 19 Trabalhos de Conclusão de Curso, vários deles com dados abertos e geoespaciais. [A PREENCHER: se houver vagas de iniciação científica, diga como o aluno interessado deve pedir.]{.a-preencher}
+Desde 2018, orientei 19 Trabalhos de Conclusão de Curso, vários deles com dados abertos e geoespaciais.
 
 ## Disciplinas
 
@@ -38,13 +38,60 @@ Desde 2018, orientei 19 Trabalhos de Conclusão de Curso, vários deles com dado
 
 | | |
 |---|---|
-| E-mail | [A PREENCHER: e-mail institucional]{.a-preencher} |
-| Sala | [A PREENCHER: prédio e sala no campus Varginha]{.a-preencher} |
-| Atendimento | [A PREENCHER: dia e horário de atendimento aos alunos]{.a-preencher} |
+| E-mail | <rodrigo.pagliares@unifal-mg.edu.br> |
 | Currículo Lattes | <http://lattes.cnpq.br/1194178136211401> |
 
 : {tbl-colwidths="[22,78]"}
 
 ## Fora da sala de aula
 
-[A PREENCHER: dois ou três hobbies, em uma ou duas frases.]{.a-preencher}
+Gosto de literatura clássica e de música. Toco e gravo covers acústicos, que publico no [meu canal do YouTube](https://www.youtube.com/@rodrigomartinspagliares8257).
+
+### Alguns livros que li em 2026
+
+:::: {.livros}
+::: {.livro}
+![](https://covers.openlibrary.org/b/id/12370540-M.jpg){fig-alt="Capa de O Idiota, de Fiódor Dostoiévski." loading="lazy"}
+
+*O Idiota*  
+Fiódor Dostoiévski (1869)
+:::
+
+::: {.livro}
+![](https://covers.openlibrary.org/b/id/103691-M.jpg){fig-alt="Capa de A dama de espadas, de Aleksandr Púchkin." loading="lazy"}
+
+*A dama de espadas*  
+Aleksandr Púchkin (1834)
+:::
+
+::: {.livro}
+![](https://covers.openlibrary.org/b/id/8310729-M.jpg){fig-alt="Capa de Stoner, de John Williams." loading="lazy"}
+
+*Stoner*  
+John Williams (1965)
+:::
+
+::: {.livro}
+![](https://covers.openlibrary.org/b/id/14566809-M.jpg){fig-alt="Capa de A terceira margem do rio, de João Guimarães Rosa." loading="lazy"}
+
+*A terceira margem do rio*  
+João Guimarães Rosa (1962)
+:::
+
+::: {.livro}
+![](https://covers.openlibrary.org/b/id/5404762-M.jpg){fig-alt="Capa de O pagador de promessas, de Dias Gomes." loading="lazy"}
+
+*O pagador de promessas*  
+Dias Gomes (1960)
+:::
+
+::: {.livro}
+![](https://covers.openlibrary.org/b/id/15621609-M.jpg){fig-alt="Capa de Agosto, de Rubem Fonseca." loading="lazy"}
+
+*Agosto*  
+Rubem Fonseca (1990)
+:::
+
+::::
+
+Capas: [Open Library](https://openlibrary.org). "A terceira margem do rio" é um conto de *Primeiras estórias*, e a capa é a do livro.
