@@ -18,12 +18,29 @@ format:
 
 ## Roteiro da aula
 
+- Retomada: direção da ordem
 - Luminância
 - Saturação e matiz
 - Mapas de cor categóricos
 - Sequenciais e divergentes
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Retomada: direção da ordem
+
+::: {.secao-livro}
+Munzner §2.5.2.1–2.5.2.2
+:::
+
+| Direção | Ideia | Mapa de cor indicado |
+|---|---|---|
+| **Sequencial** | do mínimo ao máximo | sequencial (claro → escuro) |
+| **Divergente** | dois sentidos a partir de um zero comum | divergente (duas matizes, centro neutro) |
+| **Cíclico** | os valores voltam ao início (hora, dia da semana, mês) | cíclico |
+| *Categórico* | sem ordem (§2.5.1) | categórico (matizes distintas) |
+
+Antes de escolher a paleta, classifique o atributo. Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
+
 
 ## Luminância
 

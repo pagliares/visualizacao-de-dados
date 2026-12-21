@@ -21,7 +21,7 @@ Nesta semana não há nada para me entregar. As atividades do Estudo da semana s
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler Munzner cap. 2 (§2.1 a 2.6) | 1h10 |
+| Ler Munzner cap. 2 (§2.1 a 2.6) acompanhando o [roteiro de estudo do capítulo 2](../aula-03/munzner-cap2.qmd) | 1h10 |
 | Ler Munzner cap. 3 (§3.1 a 3.5) | 50 min |
 | Ler Munzner cap. 4 (§4.1 a 4.3) | 30 min |
 | Exercício no papel: pegar uma tabela do seu dia a dia (por exemplo, as disciplinas do curso com período e carga horária) e classificar o tipo de dataset, os itens e cada atributo (categórico, ordinal ou quantitativo) | 30 min |

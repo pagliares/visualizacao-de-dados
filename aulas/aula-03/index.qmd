@@ -5,11 +5,11 @@ subtitle: "Qua 10/03/2027 · 21h · Unidade 2 · Abstrações"
 
 ## Conteúdo
 
-Tipos de dataset (tabelas, redes, campos, geometria) e de atributo (categórico, ordenado, quantitativo).
+Munzner, cap. 2 completo: tipos de dados e de dataset (tabelas, redes, campos, geometria), disponibilidade estática ou dinâmica, tipos de atributo (categórico, ordinal, quantitativo; sequencial, divergente, cíclico), semântica de chave e valor e semântica temporal.
 
 ## Materiais
 
-- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-03-slides.pdf"}
+- [Slides do capítulo 2 da Munzner](munzner-cap2.qmd) · [baixar em PDF](munzner-cap2.pdf){download="vis-dados-aula-03-munzner-cap2.pdf"}: roteiro de estudo seção por seção (§2.1 a 2.7), com as figuras do livro sob CC BY 4.0 e a indicação das aulas em que cada seção é retomada
 
 ## Entregas
 

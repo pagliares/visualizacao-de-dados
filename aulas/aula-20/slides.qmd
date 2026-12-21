@@ -18,12 +18,28 @@ format:
 
 ## Roteiro da aula
 
+- Retomada: geometria
 - Mapas geográficos
 - Coropléticos
 - Projeções
 - Mapas no Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Retomada: geometria
+
+::: {.secao-livro}
+Munzner §2.4.4
+:::
+
+- Um dataset de **geometria** descreve a **forma** de itens com posição explícita: pontos, linhas, regiões, volumes.
+- Diferente de tabelas, redes e campos, geometria **não precisa ter atributos**.
+- Interessa à visualização quando é **derivada** ou **simplificada** para a tarefa, como os contornos dos municípios num nível de detalhe adequado.
+- Num mapa coroplético, a geometria é o **pano de fundo**, e os atributos da tabela (população, renda) são codificados por cor.
+- Geografia é também um **atributo hierárquico**: município → microrregião → estado (§2.5.3).
+
+Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
+
 
 ## Mapas geográficos
 
