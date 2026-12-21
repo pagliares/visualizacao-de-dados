@@ -13,3 +13,7 @@ Fonte: pacote de diagramas da página do livro, https://www.cs.ubc.ca/~tmm/vadbo
 | munzner-fig2-6.svg | fig2.1d.pdf | Fig. 2.6 |
 | munzner-fig2-7a.svg | fig2.1e.pdf | Fig. 2.7 (tipos de atributo) |
 | munzner-fig2-7b.svg | fig2.1f.pdf | Fig. 2.7 (direção de ordenação) |
+
+## Mapa mental do capítulo 2
+
+`mapa-mental-cap2.svg` foi feito para esta disciplina e não é figura do livro. É gerado por `scripts/gerar_mapa_mental_cap2.py` (para mudar um rótulo, edite o script e rode de novo). Partiu de um mapa em inglês enviado pelo professor, com estas mudanças: rótulos em português, selo da seção do livro em cada ramo, ramo de semântica (chave e valor, temporal, §2.6) e atributos hierárquicos (§2.5.3) acrescentados, e a direção de ordenação pendurada em "Ordenado".
