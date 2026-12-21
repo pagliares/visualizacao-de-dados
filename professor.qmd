@@ -30,6 +30,7 @@ Sou professor da UNIFAL-MG desde 2010. Trabalho com Engenharia de Software e de 
 ## Disciplinas
 
 - Visualização de Dados · Bacharelado em Ciência de Dados · 2027/01 ([este site](index.qmd))
+- Introdução à Ciência de Dados · Bacharelado em Ciência de Dados · 2027/01 ([site da disciplina](https://pagliares.github.io/introducao-a-ciencia-de-dados/))
 - No Bacharelado em Ciência da Computação, em Alfenas: Inteligência Artificial, Orientação a Objetos, Projeto de Software, Engenharia de Requisitos, Sistemas Distribuídos e Programação Web, entre outras
 
 ## Contato
