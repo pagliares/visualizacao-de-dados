@@ -18,10 +18,27 @@ format:
 
 ## Roteiro da aula
 
+- Retomada: do "o quê?" ao "por quê?"
 - Ações e alvos (o “porquê”)
 - Modelo aninhado em quatro níveis
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Retomada: do "o quê?" ao "por quê?"
+
+::: {.secao-livro}
+Munzner §2.1
+:::
+
+- Na aula 03 respondemos à pergunta **o quê?**: que dados temos (cap. 2).
+  - Tipo de dataset: tabela, rede, campo ou geometria.
+  - Tipo de cada atributo: categórico, ordinal ou quantitativo.
+  - Semântica: quais atributos são **chave** e quais são **valor**; se há **tempo**.
+- Hoje respondemos à pergunta **por quê?**: o que a pessoa quer fazer com esses dados (cap. 3).
+- O exercício da semana junta as duas: classificar uma tabela do dia a dia e descrever duas tarefas sobre ela.
+
+Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
+
 
 ## Ações e alvos (o “porquê”)
 
