@@ -9,25 +9,30 @@ toc: false
 ![](recursos/capa/professor.png){.professor-foto fig-alt="Foto do professor Rodrigo Martins Pagliares, da cabeça ao peito, com tratamento em tons de azul."}
 
 ::: {.professor-resumo}
-[A PREENCHER: duas ou três frases de apresentação, em primeira pessoa. Por exemplo: há quanto tempo é professor da UNIFAL-MG, o que mais gosta de ensinar e um convite para os alunos procurarem você.]{.a-preencher}
+Sou professor da UNIFAL-MG desde 2010. Trabalho com Engenharia de Software e de Sistemas e, nos últimos anos, com computação aplicada à saúde e a sistemas aeronáuticos e com os impactos da Inteligência Artificial no desenvolvimento de software. Gosto de aulas com projetos práticos sobre dados reais, de preferência abertos. Se tiver dúvidas sobre a disciplina, o curso ou a pesquisa, me procure.
 :::
 
 ::::
 
 ## Formação
 
-- [A PREENCHER: doutorado · área · instituição · ano]{.a-preencher}
-- [A PREENCHER: mestrado · área · instituição · ano]{.a-preencher}
-- [A PREENCHER: graduação · curso · instituição · ano]{.a-preencher}
+- Doutorado em Engenharia Eletrônica e Computação, Instituto Tecnológico de Aeronáutica (ITA), 2017
+- Mestrado em Ciência da Computação, Universidade Federal de Santa Catarina (UFSC), 2002
+- Bacharelado em Ciência da Computação, Universidade Federal de Ouro Preto (UFOP), 1999
 
 ## Interesses de pesquisa
 
-[A PREENCHER: dois a quatro temas, em linguagem que um aluno do 1º período entenda. Se quiser, diga se há vagas de iniciação científica e como pedir.]{.a-preencher}
+- **Inteligência Artificial aplicada à saúde**, em especial ao processo de enfermagem e ao cuidado. Sou pesquisador do GEPEC-IA (Grupo de Estudo sobre o Processo de Enfermagem aplicado ao Cuidado com Inteligência Artificial, cadastrado no CNPq) e tutor do PET TECH-SUS, que leva saúde digital e IA ao SUS.
+- **Segurança e privacidade de sistemas**: como evitar acidentes (*safety*), ataques (*security*) e vazamento de dados pessoais em sistemas que usam dados e IA, com a abordagem STAMP/STPA e a Lei Geral de Proteção de Dados (LGPD).
+- **Inteligência Artificial na Engenharia de Software**: como assistentes de IA mudam a forma de projetar, programar e testar software.
+- **Simulação e modelagem de processos**.
+
+Desde 2018, orientei 19 Trabalhos de Conclusão de Curso, vários deles com dados abertos e geoespaciais. [A PREENCHER: se houver vagas de iniciação científica, diga como o aluno interessado deve pedir.]{.a-preencher}
 
 ## Disciplinas
 
 - Visualização de Dados · Bacharelado em Ciência de Dados · 2027/01 ([este site](index.qmd))
-- [A PREENCHER: outras disciplinas que você ministra no ICSA]{.a-preencher}
+- No Bacharelado em Ciência da Computação, em Alfenas: Inteligência Artificial, Orientação a Objetos, Projeto de Software, Engenharia de Requisitos, Sistemas Distribuídos e Programação Web, entre outras
 
 ## Contato
 
@@ -36,7 +41,7 @@ toc: false
 | E-mail | [A PREENCHER: e-mail institucional]{.a-preencher} |
 | Sala | [A PREENCHER: prédio e sala no campus Varginha]{.a-preencher} |
 | Atendimento | [A PREENCHER: dia e horário de atendimento aos alunos]{.a-preencher} |
-| Currículo Lattes | [A PREENCHER: endereço do Lattes, no formato http://lattes.cnpq.br/NNNNNNNNNNNNNNNN]{.a-preencher} |
+| Currículo Lattes | <http://lattes.cnpq.br/1194178136211401> |
 
 : {tbl-colwidths="[22,78]"}
 
