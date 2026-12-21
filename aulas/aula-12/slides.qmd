@@ -18,6 +18,7 @@ format:
 
 ## Roteiro da aula
 
+- Retomada: tempo como chave
 - Dispersão
 - Correlação
 - Matriz de dispersão
@@ -25,6 +26,20 @@ format:
 - Paradoxo de Simpson
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Retomada: tempo como chave
+
+::: {.secao-livro}
+Munzner §2.6.2
+:::
+
+- Uma **série temporal** é uma sequência ordenada de pares (tempo, valor): uma tabela em que o **tempo é a chave**.
+- Tempo também pode ser **valor**, como a data de uma compra. Só há dado "que varia no tempo" quando o tempo é chave (§2.6.2.1).
+- O tempo tem **hierarquia multiescala** (dia, semana, mês, ano) e pode ser **periódico**; semanas não cabem certinho em meses (§2.5.3, §2.6.2).
+- Tarefas típicas: tendências, correlações e variações por hora, dia, semana ou estação.
+
+Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
+
 
 ## Dispersão
 

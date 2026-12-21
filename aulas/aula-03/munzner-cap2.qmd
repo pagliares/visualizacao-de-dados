@@ -1,0 +1,771 @@
+---
+title: "O quê? Abstração de dados"
+subtitle: "Munzner, cap. 2 · Visualização de Dados · Aula 03"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    smaller: true
+    scrollable: true
+    footer: "[← Página da aula](index.html) · [Slides em PDF](munzner-cap2.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+## Sobre estes slides
+
+:::: {.columns}
+::: {.column width="72%"}
+- Roteiro de estudo do **capítulo 2** de *Visualization Analysis and Design*, de Tamara Munzner (CRC Press, 2015), nosso livro-texto: *What: Data Abstraction*.
+- Seguem a **ordem das seções** do capítulo (2.1 a 2.7). A seção correspondente aparece discretamente no canto de cada slide.
+- O texto é um resumo com palavras próprias. As definições centrais aparecem como citações curtas, traduzidas, com a página.
+- As figuras 2.1, 2.2, 2.3, 2.4, 2.6 e 2.7 são do livro, sob licença CC BY 4.0 (créditos no fim). As tabelas de exemplo foram feitas para esta disciplina.
+- Algumas seções voltam mais tarde no semestre. O último slide mostra em que aula cada uma é retomada.
+- Leia o capítulo antes ou depois da aula. Este material não o substitui.
+:::
+::: {.column width="28%"}
+[![](https://www.cs.ubc.ca/~tmm/vadbook/vadcover.med.png){.capa-livro fig-alt="Capa do livro Visualization Analysis and Design, de Tamara Munzner"}](https://www.routledge.com/Visualization-Analysis-and-Design/Munzner/p/book/9781466508910)
+
+::: {.credito-capa}
+Capa: © CRC Press / Taylor & Francis. Imagem exibida a partir da [página do livro](https://www.cs.ubc.ca/~tmm/vadbook/).
+:::
+:::
+::::
+
+## Roteiro
+
+:::: {.columns}
+::: {.column width="50%"}
+| O panorama geral [§2.1]{.secao-inline}
+| Por que semântica e tipos importam? [§2.2]{.secao-inline}
+| Tipos de dados [§2.3]{.secao-inline}
+| Tipos de dataset [§2.4]{.secao-inline}
+|   Tabelas [§2.4.1]{.secao-inline}
+|   Redes e árvores [§2.4.2]{.secao-inline}
+|   Campos [§2.4.3]{.secao-inline}
+|   Geometria [§2.4.4]{.secao-inline}
+|   Outras combinações [§2.4.5]{.secao-inline}
+|   Disponibilidade do dataset [§2.4.6]{.secao-inline}
+:::
+::: {.column width="50%"}
+| Tipos de atributo [§2.5]{.secao-inline}
+|   Categórico [§2.5.1]{.secao-inline}
+|   Ordenado: ordinal e quantitativo [§2.5.2]{.secao-inline}
+|   Atributos hierárquicos [§2.5.3]{.secao-inline}
+| Semântica [§2.6]{.secao-inline}
+|   Chave e valor [§2.6.1]{.secao-inline}
+|   Semântica temporal [§2.6.2]{.secao-inline}
+| Leituras complementares [§2.7]{.secao-inline}
+:::
+::::
+
+# O panorama geral
+
+::: {.secao-livro}
+Munzner §2.1
+:::
+
+## O que pode ser visualizado
+
+::: {.secao-livro}
+Munzner §2.1
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+- O capítulo responde à primeira pergunta do arcabouço do livro: **o quê?**, ou seja, que dados são mostrados.
+- Há **quatro tipos básicos de dataset**: tabelas, redes, campos e geometria. Clusters, conjuntos e listas são outras formas de agrupar itens.
+- Todos são montados com **cinco tipos de dados**: itens, atributos, ligações, posições e grades.
+- Qualquer dataset pode estar disponível de uma vez (**estático**) ou chegar aos poucos (**dinâmico**).
+- Um atributo é **categórico** ou **ordenado**, e o ordenado se divide em **ordinal** e **quantitativo**.
+- A ordem pode ser **sequencial**, **divergente** ou **cíclica**.
+:::
+::: {.column width="48%"}
+![](figuras/munzner-fig2-1.svg){fig-alt="Panorama da abstração de dados: tipos de dados, tipos de dataset, disponibilidade, tipos de atributo e direção de ordenação" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 2.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+# Por que semântica e tipos importam?
+
+::: {.secao-livro}
+Munzner §2.2
+:::
+
+## Números soltos não dizem nada
+
+::: {.secao-livro}
+Munzner §2.2
+:::
+
+Imagine que você recebe esta linha:
+
+<p style="text-align:center; font-size:1.4em; font-family: monospace;">Lavras, 3, P, Café</p>
+
+- Pode ser uma remessa de café que saiu de Lavras no dia 3, classificada como "P".
+- Pode ser a terceira tentativa de um time chamado Lavras numa partida de pingue-pongue.
+- Pode ser o tamanho P de uma camiseta, da cor café, vendida em 3 unidades na loja de Lavras.
+
+Sem mais informação, não há como saber. O livro faz o mesmo exercício com uma sequência de seis números e com uma linha de palavras e números: cada interpretação muda o que faz sentido desenhar.
+
+## Semântica e tipo
+
+::: {.secao-livro}
+Munzner §2.2
+:::
+
+Para sair do chute, é preciso saber duas coisas, que se cruzam:
+
+:::: {.columns}
+::: {.column width="50%"}
+**Semântica** é o significado no mundo real.
+
+- Esta palavra é um nome de pessoa, de cidade ou de fruta?
+- Este número é um dia do mês, uma idade, uma altura, um código pessoal, um CEP?
+:::
+::: {.column width="50%"}
+**Tipo** é a interpretação estrutural ou matemática.
+
+- No nível do dado: é um item, uma ligação, um atributo?
+- No nível do dataset: forma uma tabela, uma árvore, um campo amostrado?
+- No nível do atributo: que **operações matemáticas** fazem sentido?
+:::
+::::
+
+::: {.callout-tip}
+## Exemplo
+Somar duas quantidades de caixas de sabão faz sentido: é uma **quantidade**. Somar dois CEPs não faz: o CEP é um **código**, o nome de uma categoria que por acaso é escrito com algarismos.
+:::
+
+## Quem informa a semântica?
+
+::: {.secao-livro}
+Munzner §2.2
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+Tabela de exemplo (feita para a disciplina), com os títulos das colunas dizendo o significado de cada atributo:
+
+::: {style="font-size: 0.85em;"}
+| ID | Nome | Idade | Tamanho da camiseta | Fruta preferida |
+|:-:|---|:-:|:-:|---|
+| 1 | Ana | 8 | P | Manga |
+| 2 | Bruno | 7 | P | Caju |
+| 3 | Carla | 9 | M | Jabuticaba |
+| 4 | Davi | 13 | G | Pequi |
+| 5 | Elisa | 12 | G | Goiaba |
+| 6 | Fábio | 10 | P | Acerola |
+| 7 | Gabi | 9 | M | Laranja |
+| 8 | Hugo | 8 | G | Cajá |
+| 9 | Íris | 10 | M | Caju |
+| 10 | Ana | 12 | M | Laranja |
+:::
+:::
+::: {.column width="45%"}
+- Quem cria o dataset deve fornecer a semântica. Aqui ela está nos títulos das colunas.
+- Às vezes dá para **inferir** tipo e semântica olhando o arquivo ou o nome das variáveis. Muitas vezes, não.
+- Essa informação extra costuma ser chamada de **metadado**. O livro não separa dado de metadado: chama tudo de dado.
+- A classificação que vem a seguir é geral o bastante para cobrir a visualização e específica o bastante para guiar escolhas de projeto.
+:::
+::::
+
+# Tipos de dados
+
+::: {.secao-livro}
+Munzner §2.3
+:::
+
+## Os cinco tipos de dados
+
+::: {.secao-livro}
+Munzner §2.3
+:::
+
+![](figuras/munzner-fig2-2.svg){fig-alt="Os cinco tipos de dados: itens, atributos, ligações, posições e grades" width="70%"}
+
+| Tipo | O que é | Exemplos |
+|---|---|---|
+| **Item** | Entidade individual e discreta: uma linha de tabela, um nó de rede | pessoas, ações da bolsa, cafeterias, genes, cidades |
+| **Atributo** | Propriedade que pode ser medida, observada ou registrada | salário, preço, vendas, temperatura |
+| **Ligação** | Relação entre itens, em geral numa rede | amizade, cabo entre computadores |
+| **Posição** | Dado espacial: um local em 2D ou 3D | latitude e longitude; ponto num exame de tomografia |
+| **Grade** | Estratégia de amostragem de dados contínuos, com relações geométricas e topológicas entre células | malha de pontos de um exame médico |
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 2.2 de T. Munzner, *Visualization Analysis and Design*. Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+## Uma nota de vocabulário
+
+::: {.secao-livro}
+Munzner §2.3
+:::
+
+- Sinônimos de **atributo**: variável, dimensão de dados, ou só **dimensão**.
+- Como "dimensão" tem muitos sentidos, o livro reserva a palavra para os **canais visuais de posição espacial** (tema do cap. 6 e da nossa aula 05).
+- Nestes slides seguimos a mesma convenção: falamos em **atributo** para os dados e em **dimensão** só para o espaço do desenho.
+
+# Tipos de dataset
+
+::: {.secao-livro}
+Munzner §2.4
+:::
+
+## O que é um dataset
+
+::: {.secao-livro}
+Munzner §2.4
+:::
+
+> "Um dataset é qualquer coleção de informação que é alvo de análise."
+>
+> Munzner (2015, p. 24, tradução nossa)
+
+:::: {.columns}
+::: {.column width="45%"}
+- Quatro tipos básicos: **tabelas, redes, campos e geometria**.
+- Outras formas de agrupar itens: **clusters, conjuntos e listas**.
+- No mundo real, combinações complexas desses tipos são comuns.
+:::
+::: {.column width="55%"}
+![](figuras/munzner-fig2-3.svg){fig-alt="Quadro que mostra, para cada tipo de dataset, quais tipos de dados o compõem" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 2.3 de T. Munzner, *Visualization Analysis and Design*. Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## A estrutura interna de cada tipo
+
+::: {.secao-livro}
+Munzner §2.4
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figuras/munzner-fig2-4.svg){fig-alt="Estrutura dos tipos de dataset: tabela, tabela multidimensional, rede, árvore, campo e geometria" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 2.4 de T. Munzner, *Visualization Analysis and Design*. Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::: {.column width="50%"}
+- **Tabelas**: células indexadas por item e atributo, no caso simples (plano) ou no caso multidimensional.
+- **Redes**: os itens se chamam **nós** e são conectados por **ligações**. Árvores são um caso especial.
+- **Campos**: grades baseadas em posições espaciais, com atributos nas células.
+- **Geometria**: só informação de posição.
+:::
+::::
+
+## Tabelas
+
+::: {.secao-livro}
+Munzner §2.4.1
+:::
+
+- Linhas e colunas, a forma conhecida de quem já usou uma planilha.
+- Aqui a tabela é um **tipo de dataset**, independente de qualquer desenho. Como dispor tabelas na tela é assunto do cap. 7 (aulas 15 e 16).
+- Numa **tabela plana**:
+  - cada **linha** é um **item**;
+  - cada **coluna** é um **atributo**;
+  - cada **célula** é definida pelo par (item, atributo) e guarda o **valor** desse par.
+- O livro ilustra com uma tabela de pedidos de uma loja, com atributos como número do pedido, data, prioridade, tipo de embalagem, margem e data de envio (Fig. 2.5).
+- Uma **tabela multidimensional** precisa de **mais de uma chave** para chegar a uma célula (volta na §2.6.1).
+
+::: {.callout-note}
+## No pandas
+Um `DataFrame` é exatamente isso: linhas são itens, colunas são atributos. Veremos na aula 09.
+:::
+
+## Redes e árvores
+
+::: {.secao-livro}
+Munzner §2.4.2
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+- Redes servem para dizer que existe **alguma relação** entre dois ou mais itens.
+- Um item numa rede é um **nó**; uma relação entre dois itens é uma **ligação**.
+- Exemplos: rede social (pessoas e amizades), interação entre genes, rede de computadores.
+- Nós podem ter atributos, como itens de uma tabela. As **ligações também podem ter** atributos próprios.
+- De novo, a rede abstrata é diferente de qualquer desenho dela. Como posicionar nós e ligações é assunto do cap. 9 (aula 25).
+:::
+::: {.column width="45%"}
+**Sinônimos**
+
+| Livro | Também se diz |
+|---|---|
+| rede | grafo |
+| nó | vértice |
+| ligação | aresta |
+
+"Grafo" é uma palavra sobrecarregada: na estatística, às vezes quer dizer simplesmente "gráfico", como em gráfico de barras.
+:::
+::::
+
+## Árvores
+
+::: {.secao-livro}
+Munzner §2.4.2.1
+:::
+
+- Redes com **estrutura hierárquica** são chamadas de **árvores**.
+- Diferente de uma rede geral, uma árvore **não tem ciclos**: cada nó filho tem **um único pai**.
+- Exemplos do livro: o organograma de uma empresa (quem responde a quem) e a árvore da vida, em que humanos e outros macacos têm o mesmo nó pai, os primatas.
+- Exemplo nosso: UNIFAL-MG → campus Varginha → ICSA → cursos → disciplinas.
+
+## Campos
+
+::: {.secao-livro}
+Munzner §2.4.3
+:::
+
+- Campos também guardam **valores de atributos em células**, mas cada célula traz medidas ou cálculos de um **domínio contínuo**.
+- Contínuo quer dizer que sempre se poderia medir um novo valor **entre** dois já medidos: temperatura, pressão, velocidade, força, densidade.
+- Exemplo do livro: um exame médico com a densidade do tecido medida em pontos espalhados regularmente num volume 3D. Uma grade de 64 × 64 × 64 já tem **262.144 células**.
+- Dados contínuos exigem cuidado com duas questões matemáticas:
+  - **amostragem**: com que frequência medir;
+  - **interpolação**: como mostrar os valores entre os pontos medidos sem enganar.
+- Tabelas e redes, por outro lado, são **discretas**: há um número finito de itens, e interpolar entre eles não faz sentido.
+
+## Campos espaciais e as duas tradições da área
+
+::: {.secao-livro}
+Munzner §2.4.3.1
+:::
+
+- Num **campo espacial**, as células vêm de amostras em **posições no espaço**. As tarefas costumam envolver entender **forma**.
+- Exemplos: achar tumores num exame de imagem; comparar o escoamento de ar sobre a asa de um avião num túnel de vento.
+- Os dados **não espaciais** (também chamados de **abstratos**) dão liberdade ao projetista para escolher o uso do espaço. Os espaciais, não.
+
+| | **Scivis** (visualização científica) | **Infovis** (visualização de informação) |
+|---|---|---|
+| Posição espacial | vem com os dados | é escolhida pelo projetista |
+| Preocupação central | tratar dados contínuos com processamento de sinais | ver se o idioma serve para a combinação de dados e tarefa |
+| Métodos | matemática, processamento de sinais | interação humano-computador e design |
+
+## Tipos de grade
+
+::: {.secao-livro}
+Munzner §2.4.3.2
+:::
+
+Quanto mais irregular a grade, mais informação sobre ela precisa ser guardada:
+
+| Grade | Como é | O que precisa ser armazenado |
+|---|---|---|
+| **Uniforme** | amostras em intervalos totalmente regulares | nada além das medidas |
+| **Retilínea** | espaçamento desigual por linha e coluna, mais denso onde o fenômeno é complexo | a posição de cada linha |
+| **Estruturada** | formas curvilíneas | a posição de cada célula |
+| **Não estruturada** | total flexibilidade | posições e, explicitamente, como as células se conectam |
+
+Campos voltam na aula 21 (campos espaciais).
+
+## Geometria
+
+::: {.secao-livro}
+Munzner §2.4.4
+:::
+
+- O dataset de **geometria** descreve a **forma** de itens com posições espaciais explícitas: pontos, linhas ou curvas, superfícies ou regiões 2D, volumes 3D.
+- Como nos campos espaciais, as tarefas costumam envolver **entender forma**. É comum haver hierarquia em várias escalas.
+- Diferente dos outros três tipos, geometria **não precisa ter atributos**.
+- Só mostrar uma geometria não é um problema de visualização (isso é **computação gráfica**). Ela interessa quando é **derivada** ou **transformada**:
+  - curvas de nível calculadas a partir de um campo (cap. 8);
+  - contornos de cidades, florestas, estradas ou países, simplificados no nível de detalhe certo para a tarefa.
+- Às vezes a geometria aparece sozinha; muitas vezes é o **pano de fundo** sobre o qual outras informações são desenhadas, como num mapa.
+
+Geometria volta na aula 20 (mapas).
+
+## Outras combinações
+
+::: {.secao-livro}
+Munzner §2.4.5
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+**Agrupamentos de itens**
+
+- **Conjunto**: grupo de itens **sem ordem**.
+- **Lista**: grupo de itens **com ordem** definida (em computação, também se diz *array*).
+- **Cluster**: grupo formado por **semelhança de atributos**. Os itens de um cluster se parecem mais entre si do que com os de outro.
+:::
+::: {.column width="50%"}
+**Estruturas sobre redes**
+
+- **Caminho**: sequência ordenada de segmentos formados por ligações entre nós.
+- **Rede composta**: uma rede com uma árvore associada. Os nós da rede são as folhas da árvore, e os nós internos dão uma hierarquia diferente das ligações da rede.
+:::
+::::
+
+- Muitos dados se encaixam nos tipos básicos diretamente ou depois de **derivar** atributos novos.
+- Na prática, datasets **híbridos** são comuns. A meta é traduzir os termos do domínio para palavras **tão genéricas quanto possível**: essa é a **abstração de dados**.
+
+## Disponibilidade do dataset
+
+::: {.secao-livro}
+Munzner §2.4.6
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+- **Estático** (*offline*): o dataset inteiro está disponível de uma vez, num arquivo. É o caso padrão.
+- **Dinâmico** (*online*): o dataset chega aos poucos, como um **fluxo**, durante a sessão de visualização.
+  - Itens novos podem ser **acrescentados** ou antigos **removidos**.
+  - Valores de itens existentes podem **mudar**.
+- Essa distinção **cruza** os tipos de dataset: qualquer um deles pode ser estático ou dinâmico.
+- Projetar para fluxos complica muitas etapas que são simples quando tudo está disponível desde o início.
+:::
+::: {.column width="45%"}
+![](figuras/munzner-fig2-6.svg){fig-alt="Disponibilidade do dataset: estática, um arquivo; dinâmica, pontos chegando ao longo do tempo" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 2.6 de T. Munzner, *Visualization Analysis and Design*. Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+Exemplo: um painel com a cotação do dólar atualizada a cada minuto trabalha com dados dinâmicos.
+:::
+::::
+
+# Tipos de atributo
+
+::: {.secao-livro}
+Munzner §2.5
+:::
+
+## A grande divisão
+
+::: {.secao-livro}
+Munzner §2.5
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+- A primeira distinção é entre **categórico** e **ordenado**.
+- O ordenado se divide em **ordinal** e **quantitativo**.
+- Dados ordenados podem ir de um mínimo a um máximo (**sequencial**), afastar-se de um zero central para os dois lados (**divergente**) ou dar a volta (**cíclico**).
+- Atributos também podem ter **estrutura hierárquica**.
+:::
+::: {.column width="45%"}
+![](figuras/munzner-fig2-7a.svg){fig-alt="Tipos de atributo: categórico, ordenado ordinal e ordenado quantitativo" width="85%"}
+
+![](figuras/munzner-fig2-7b.svg){fig-alt="Direção de ordenação: sequencial, divergente e cíclica" width="85%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 2.7 de T. Munzner, *Visualization Analysis and Design*. Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Categórico
+
+::: {.secao-livro}
+Munzner §2.5.1
+:::
+
+- Sinônimo: **nominal**.
+- **Não tem ordem implícita**, mas muitas vezes tem hierarquia.
+- Categorias só permitem dizer se duas coisas são **iguais** (manga e manga) ou **diferentes** (manga e caju).
+- Dá para **impor** uma ordem externa, como a alfabética ou o preço da fruta, mas só se essa informação extra existir. A ordem não está no próprio atributo.
+- Exemplos: fruta preferida, nome, gênero de filme, tipo de arquivo, nome de cidade.
+
+## Ordenado: ordinal e quantitativo
+
+::: {.secao-livro}
+Munzner §2.5.2
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+**Ordinal**
+
+- Há uma ordem bem definida, mas **não dá para fazer aritmética**.
+- Tamanho de camiseta: "G menos M" não significa nada, mas sabemos que M fica entre P e G.
+- Rankings também são ordinais: os dez filmes mais vistos, a ordem de classificação de times num campeonato.
+:::
+::: {.column width="50%"}
+**Quantitativo**
+
+- Uma **medida de grandeza** que admite comparação aritmética.
+- 172 cm menos 107 cm dá 65 cm, e a conta faz sentido.
+- Exemplos: altura, peso, temperatura, preço de uma ação, número de cafés vendidos num dia.
+- Inteiros e números reais são quantitativos.
+:::
+::::
+
+::: {.callout-note}
+## Intervalo e razão
+Algumas áreas dividem o quantitativo em **intervalar** e **de razão** (Stevens, 1946). Para escolher uma codificação visual essa diferença quase nunca importa, e o livro trata os dois como um só tipo. No livro, "ordenado" aparece muito; "ordinal" só quando a diferença para o quantitativo importa.
+:::
+
+## Sequencial, divergente e cíclico
+
+::: {.secao-livro}
+Munzner §2.5.2.1–2.5.2.2
+:::
+
+| Direção | Ideia | Exemplo do livro | Exemplo nosso |
+|---|---|---|---|
+| **Sequencial** | faixa homogênea do mínimo ao máximo | altura das montanhas, do nível do mar ao Everest; profundidade do oceano, do nível do mar ao ponto mais fundo | renda per capita dos municípios do Sul de Minas |
+| **Divergente** | duas sequências em sentidos opostos que se encontram num **zero** comum | altitude completa: sobe nas montanhas, desce nos vales submarinos, com o nível do mar no meio | variação do PIB em relação ao ano anterior |
+| **Cíclico** | os valores dão a volta e retornam ao início | hora do dia, dia da semana, mês do ano | direção do vento |
+
+Essa distinção é a base da escolha de **mapas de cor** sequenciais, divergentes e cíclicos (aula 18).
+
+## Atributos hierárquicos
+
+::: {.secao-livro}
+Munzner §2.5.3
+:::
+
+- Pode haver hierarquia **dentro** de um atributo ou **entre** vários atributos.
+- Exemplo do livro: preços diários de ações ao longo de uma década, uma **série temporal**. O tempo pode ser agregado de dias para semanas, meses e anos.
+  - Pode haver padrões em várias escalas: variação forte entre dias úteis e fim de semana, variação mais sutil entre verão e inverno.
+- Outro exemplo: o CEP pode ser agregado em cidade, estado e país.
+- Exemplo nosso: município → microrregião → mesorregião (Sul/Sudoeste de Minas) → estado.
+
+A agregação hierárquica é tratada no cap. 13 (aula 28), e a codificação de hierarquias de atributos, na §7.5 (aula 16).
+
+# Semântica
+
+::: {.secao-livro}
+Munzner §2.6
+:::
+
+## Tipo não determina semântica
+
+::: {.secao-livro}
+Munzner §2.6
+:::
+
+- Saber o **tipo** de um atributo não diz qual é sua **semântica**. As duas perguntas são independentes.
+- Várias áreas propõem formas de pensar a semântica. O livro foca em:
+  - **chave** versus **valor**;
+  - dados **espaciais e contínuos** versus **não espaciais e discretos**;
+  - se o atributo é **temporal**.
+- Essa escolha casa com o arcabouço de análise dos idiomas, que veremos ao longo do semestre.
+
+## Chave e valor
+
+::: {.secao-livro}
+Munzner §2.6.1
+:::
+
+> "Um atributo-chave funciona como um índice usado para buscar atributos de valor."
+>
+> Munzner (2015, p. 34, tradução nossa)
+
+| Livro | Estatística | Data warehouse |
+|---|---|---|
+| chave | variável independente | dimensão |
+| valor | variável dependente | medida |
+
+- A distinção importa para **tabelas** e **campos** (Fig. 2.8 do livro).
+- No cap. 7, os idiomas de tabela são organizados justamente pelo **número de chaves**: isso volta na aula 15.
+
+## Tabelas planas
+
+::: {.secao-livro}
+Munzner §2.6.1.1
+:::
+
+- Uma tabela plana tem **uma chave** (cada item é uma linha) e qualquer número de valores.
+- A chave pode ser **implícita** (o número da linha) ou **explícita** (uma coluna da tabela). Se for explícita, **não pode ter valores repetidos**.
+- Chaves costumam ser **categóricas** ou **ordinais**. Atributos quantitativos em geral não servem, porque nada impede que dois itens tenham o mesmo valor.
+
+**Na nossa tabela de exemplo:**
+
+| Atributo | Tipo | Serve de chave? |
+|---|---|---|
+| ID | categórico (ou ordinal, se a ordem de cadastro importar) | **sim**: é único |
+| Nome | categórico | não: há duas "Ana" |
+| Idade | quantitativo | não: há repetições |
+| Tamanho da camiseta | ordinal | não: há repetições |
+| Fruta preferida | categórico | não: "Caju" aparece duas vezes |
+
+::: {style="font-size: 0.8em;"}
+O livro também mostra (Fig. 2.9) uma tabela de pedidos em que **nenhuma** coluna é chave: até o número do pedido se repete, porque um pedido tem vários produtos. Nesse caso, a chave é implícita, o número da linha. Costuma-se guardar a chave na **primeira coluna**.
+:::
+
+## Tabelas multidimensionais
+
+::: {.secao-livro}
+Munzner §2.6.1.2
+:::
+
+- Precisam de **várias chaves** para localizar um item. A **combinação** das chaves é única, ainda que cada chave sozinha se repita.
+- Exemplo do livro, da biologia: **gene** e **tempo** como chaves; o valor é o nível de atividade do gene naquele instante.
+- Exemplo nosso: **município** e **ano** como chaves; o valor é a população.
+
+::: {style="font-size: 0.85em;"}
+| Município | 2020 | 2021 | 2022 |
+|---|:-:|:-:|:-:|
+| Varginha | valor | valor | valor |
+| Alfenas | valor | valor | valor |
+| Três Corações | valor | valor | valor |
+:::
+
+::: {.callout-tip}
+## Nem sempre se sabe de antemão
+Muitas vezes, descobrir quais atributos são chaves e quais são valores é o **objetivo** da análise, e não o ponto de partida. Um bom resultado pode ser reescrever uma tabela plana como uma tabela multidimensional mais significativa. No pandas, isso aparece como `pivot` e `groupby` (aula 13).
+:::
+
+## Campos: chaves e valores
+
+::: {.secao-livro}
+Munzner §2.6.1.3
+:::
+
+- Campos são contínuos, mas chave e valor continuam centrais. Na área de campos espaciais, diz-se **variável independente** e **dependente**.
+- Cada célula da grade cobre uma faixa única de um domínio contínuo. A **posição espacial é uma chave quantitativa**, ao contrário das chaves categóricas ou ordinais das tabelas.
+- Diferença crucial: um campo responde com valores úteis **em qualquer ponto** da faixa amostrada, e não só onde houve medida.
+- Campos são descritos pelo número de chaves e de valores:
+  - **multidimensional**: mais de uma chave. Casos típicos: 2D e 3D; com o tempo, 3 ou 4 chaves;
+  - **multivariado**: mais de um valor. Um campo pode ser as duas coisas.
+
+## Escalar, vetorial e tensorial
+
+::: {.secao-livro}
+Munzner §2.6.1.4–2.6.1.6
+:::
+
+| Campo | Valores por célula | Intuição geométrica | Exemplo |
+|---|---|---|---|
+| **Escalar** | um (univariado) | cada ponto tem um número | temperatura em cada ponto de uma sala; densidade num exame médico |
+| **Vetorial** | dois ou mais | uma seta com direção e comprimento | velocidade do ar numa sala num instante |
+| **Tensorial** | muitos (uma matriz) | uma forma mais complexa, como um elipsoide | tensão mecânica em 3D, com nove números por ponto |
+
+- Vários números sem relação entre si num mesmo ponto são apenas **vários campos escalares**.
+- No campo vetorial, o número de componentes acompanha a dimensão do campo (2, 3 ou 4), e o comprimento da seta sai da fórmula da distância euclidiana.
+- Esses nomes seguem o uso em visualização. Na matemática, escalares e vetores são casos particulares de tensores (de ordem 0 e 1).
+
+## Semântica de campos
+
+::: {.secao-livro}
+Munzner §2.6.1.7
+:::
+
+- Classificar um campo exige conhecer a **semântica**: o tipo sozinho não basta.
+- Se você recebe **nove valores** por ponto e nada mais, eles podem ser:
+  - nove campos escalares separados;
+  - uma mistura de campos vetoriais e escalares;
+  - um único campo tensorial.
+
+Campos escalares e vetoriais voltam na aula 21 (isolinhas, mapas de calor, glifos e linhas de fluxo).
+
+## Semântica temporal
+
+::: {.secao-livro}
+Munzner §2.6.2
+:::
+
+- Um **atributo temporal** é qualquer informação relacionada ao tempo.
+- O tempo é difícil de tratar por dois motivos:
+  - tem uma **hierarquia rica e multiescala**, de nanossegundos a milênios;
+  - pode ter **estrutura periódica**.
+- As escalas não formam uma hierarquia perfeita: **semanas não cabem certinho em meses**. Por isso, transformar e agregar dados temporais é especialmente complicado.
+- Tarefas típicas: achar ou confirmar **periodicidade**, numa escala conhecida ou não.
+- Dados que mudam com o tempo **não precisam** ser mostrados como animação: essa é só uma das opções (e a comparação "olhos acima da memória" é tema da aula 17).
+- Atributos temporais podem ser **valor** (a duração de algo, a data de uma compra) ou **chave** (o *t* em x, y, z, *t* de um exame que varia no tempo).
+- Como chave, o tempo costuma ser **quantitativo**, ou ordinal quando o intervalo entre eventos não importa.
+
+## Dados que variam no tempo
+
+::: {.secao-livro}
+Munzner §2.6.2.1
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+**Varia no tempo** (tempo é **chave**)
+
+- Sensores registram a posição de cada animal de um rebanho a cada segundo.
+- Cada animal tem uma nova posição em cada instante. O tempo é central para entender os dados.
+:::
+::: {.column width="50%"}
+**Tem tempo, mas não varia no tempo** (tempo é **valor**)
+
+- Um ano de corridas de cavalo, com horário de largada e duração de cada corrida.
+- Há informação temporal, mas o dataset não é uma evolução ao longo do tempo.
+:::
+::::
+
+- Decidir se o tempo é chave ou valor exige **conhecimento externo** sobre os dados.
+- Caso comum: a **série temporal**, uma sequência ordenada de pares (tempo, valor). É um caso especial de tabela em que o tempo é a chave. Tarefas típicas: tendências, correlações e variações por hora, dia, semana ou estação.
+
+::: {.callout-warning}
+## Cuidado com "dinâmico"
+A palavra é usada em dois sentidos: (1) dados que **variam no tempo**, com o tempo como chave, como neste slide; (2) dados que chegam em **fluxo**, como na §2.4.6. O livro separa os dois com cuidado, e nós também.
+:::
+
+# Leituras complementares
+
+::: {.secao-livro}
+Munzner §2.7
+:::
+
+## Para ir além
+
+::: {.secao-livro}
+Munzner §2.7
+:::
+
+::: {style="font-size: 0.8em;"}
+| Tema | Leituras indicadas no capítulo |
+|---|---|
+| Panorama geral | Card, Mackinlay e Shneiderman (1999); Tory e Möller (2004); Shneiderman (1996) |
+| Campos | Telea (2007), na nossa bibliografia complementar em 2. ed. (2015); Ward, Grinstein e Keim (2010); Hansen e Johnson (2005); Schroeder, Martin e Lorensen (2006), o livro do VTK |
+| Tipos de atributo | Stevens (1946), escalas de medida; Wilkinson (2005), *The Grammar of Graphics*; Card e Mackinlay (1997) |
+| Chave e valor | Stolte, Tang e Hanrahan (2002), o sistema Polaris, que deu origem ao Tableau |
+| Semântica temporal | Aigner et al. (2011), *Visualization of Time-Oriented Data* |
+:::
+
+**Vídeo da autora sobre o capítulo:** [VAD Ch 2. What: Data Abstraction](https://youtu.be/tBWMOSrASkE) (inglês).
+
+## Onde cada seção volta no semestre
+
+::: {style="font-size: 0.8em;"}
+| Seção | Assunto | Aula em que é retomada |
+|---|---|---|
+| §2.4.1, §2.6.1.1–2.6.1.2 | Tabelas, chaves e valores | 15 · Arranjo de tabelas I |
+| §2.4.2, §2.4.2.1, §2.4.5 | Redes, árvores, caminhos e redes compostas | 25 · Redes e árvores |
+| §2.4.3, §2.6.1.3–2.6.1.7 | Campos, grades, campos escalares, vetoriais e tensoriais | 21 · Campos espaciais |
+| §2.4.4 | Geometria | 20 · Dados espaciais: mapas |
+| §2.5.2.1–2.5.2.2 | Sequencial, divergente e cíclico | 18 · Cor I |
+| §2.5.3, §2.6.2 | Atributos hierárquicos e semântica temporal | 12 · EDA II: relações (séries temporais) |
+:::
+
+## Para a próxima aula
+
+- Exercício no papel: pegue uma tabela do seu dia a dia (por exemplo, as disciplinas do curso com período e carga horária) e classifique o tipo de dataset, os itens, a chave e o tipo de cada atributo.
+- Diga se algum atributo é temporal e, se for, se é chave ou valor.
+- Leia os capítulos 3 e 4 (tarefas e validação), tema da aula 04.
+
+## Referência e créditos
+
+:::: {.columns}
+::: {.column width="78%"}
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Capítulo 2: What: Data Abstraction.
+- Figuras 2.1, 2.2, 2.3, 2.4, 2.6 e 2.7: Tamara Munzner, *Visualization Analysis and Design*, A K Peters Visualization Series, CRC Press. Ilustrações de Eamonn Maguire. Licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Reproduzidas sem alterações, convertidas de PDF para SVG. Fonte: [cs.ubc.ca/~tmm/vadbook](https://www.cs.ubc.ca/~tmm/vadbook/).
+- As tabelas de exemplo (pessoas, frutas e municípios) foram feitas para esta disciplina. As Figs. 2.5, 2.8 e 2.9 do livro são citadas, mas não reproduzidas.
+- O texto destes slides é um resumo próprio do capítulo. As citações curtas foram traduzidas livremente e indicam a página do original.
+- Capa do livro: © CRC Press / Taylor & Francis, usada apenas para identificar a obra. A imagem não fica no repositório: é carregada da [página do livro mantida pela autora](https://www.cs.ubc.ca/~tmm/vadbook/). Livro na [editora](https://www.routledge.com/Visualization-Analysis-and-Design/Munzner/p/book/9781466508910).
+:::
+::: {.column width="22%"}
+[![](https://www.cs.ubc.ca/~tmm/vadbook/vadcover.med.png){.capa-livro fig-alt="Capa do livro Visualization Analysis and Design, de Tamara Munzner"}](https://www.routledge.com/Visualization-Analysis-and-Design/Munzner/p/book/9781466508910)
+:::
+::::

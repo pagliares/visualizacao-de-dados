@@ -18,6 +18,7 @@ format:
 
 ## Roteiro da aula
 
+- Retomada: chaves e valores
 - Barras
 - Pontos
 - Heatmap
@@ -25,6 +26,20 @@ format:
 - Prática em Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Retomada: chaves e valores
+
+::: {.secao-livro}
+Munzner §2.6.1
+:::
+
+- Numa **tabela plana**, cada linha é um item e há **uma chave**, implícita (o número da linha) ou explícita (uma coluna sem repetições) (§2.4.1, §2.6.1.1).
+- Numa **tabela multidimensional**, a **combinação** de várias chaves é que identifica a célula, como município e ano (§2.6.1.2).
+- Chaves costumam ser categóricas ou ordinais; valores podem ser de qualquer tipo.
+- Os idiomas de tabela do cap. 7 são organizados pelo **número de chaves**: nenhuma (dispersão), uma (barras), duas (heatmap). Por isso a abstração da aula 03 é o ponto de partida de hoje.
+
+Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
+
 
 ## Barras
 

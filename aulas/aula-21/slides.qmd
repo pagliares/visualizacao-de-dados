@@ -18,12 +18,29 @@ format:
 
 ## Roteiro da aula
 
+- Retomada: campos
 - Campos escalares e vetoriais
 - Isolinhas e mapas de calor
 - Glifos e linhas de fluxo
 - De onde vêm esses dados: simulações e sensores
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Retomada: campos
+
+::: {.secao-livro}
+Munzner §2.4.3, §2.6.1.3–2.6.1.7
+:::
+
+- Um **campo** guarda medidas de um domínio **contínuo** em células de uma **grade**; a posição espacial é uma **chave quantitativa**.
+- Questões centrais: **amostragem** e **interpolação** sem enganar.
+- Grades: uniforme, retilínea, estruturada, não estruturada (§2.4.3.2).
+- **Escalar** (um valor por ponto), **vetorial** (uma seta) e **tensorial** (uma forma mais complexa) (§2.6.1.4–2.6.1.6).
+- O tipo sozinho não diz qual é qual: nove valores por ponto podem ser nove escalares ou um tensor (§2.6.1.7).
+- Essa é a fronteira entre **scivis** e **infovis** (§2.4.3.1).
+
+Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
+
 
 ## Campos escalares e vetoriais
 

@@ -18,12 +18,27 @@ format:
 
 ## Roteiro da aula
 
+- Retomada: redes e árvores
 - Nó-aresta
 - Matriz de adjacência
 - Treemaps e sunburst
 - NetworkX com Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+
+## Retomada: redes e árvores
+
+::: {.secao-livro}
+Munzner §2.4.2, §2.4.5
+:::
+
+- Numa **rede**, os itens são **nós** e as relações são **ligações**; ambos podem ter atributos (§2.4.2).
+- Uma **árvore** é uma rede hierárquica **sem ciclos**: cada filho tem um único pai (§2.4.2.1).
+- Estruturas sobre redes: **caminho** (sequência de ligações) e **rede composta** (rede com uma árvore cujas folhas são os nós) (§2.4.5).
+- A rede abstrata é diferente do seu desenho: hoje veremos as formas de dispô-la na tela (cap. 9).
+
+Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
+
 
 ## Nó-aresta
 
