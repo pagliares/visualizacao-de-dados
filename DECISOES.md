@@ -367,6 +367,14 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 
 **Decidido.** A imagem da caixa d'água de Varginha à noite, com o carro voador, sai do fim da página inicial e vai para a página "Professor", logo abaixo de uma nova linha de pesquisa: mobilidade urbana e gestão do tráfego aéreo urbano com eVTOLs. No lugar dela, a página inicial passa a mostrar o Prédio D à Van Gogh (`imagens/icsa-noite.jpg`), com a mesma legenda usada no site de Introdução à Ciência de Dados. A página "Professor" dos dois sites recebe a mesma mudança.
 
+## 2026-12-21 · Mais quatro livros na página "Professor"
+
+**Decidido.** A tabela de livros lidos em 2026 passa de seis para dez, com *Viagem ao fim da noite*, *A ilha de coral*, *Eram os deuses astronautas?* e *Devoradores de estrelas*, nos sites das duas disciplinas.
+
+- Os livros foram sorteados da lista de leituras do professor, entre os de 2026 que têm nota e ainda não estavam na página. Os sem nota ficaram fora do sorteio, porque podem ainda não ter sido lidos.
+- *Macabéa: Flor de Mulungu* também foi sorteado, mas não tem capa no Open Library. *Devoradores de estrelas*, o seguinte no sorteio, entrou no lugar.
+- As capas continuam vindo do Open Library. As de *Viagem ao fim da noite* e *A ilha de coral* são de edições em inglês, porque o Open Library não tem capa das edições em português.
+
 ## 2026-12-21 · Faixa do professor nas páginas internas
 
 **Decidido.** A capa completa (foto e dados do curso) fica só na página inicial. Todas as outras páginas do site ganham, logo abaixo do menu, uma faixa compacta de uma linha no mesmo roxo-noite do menu: foto pequena do professor e "Prof. Rodrigo Pagliares · ICSA/UNIFAL-MG · 2027/01". É a mesma faixa do site de Introdução à Ciência de Dados, que lá é azul.
