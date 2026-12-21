@@ -352,3 +352,12 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - As aulas que não trazem o Estudo da semana ganham um link para a página da aula que o traz.
 - A mesma regra vale para o site de Introdução à Ciência de Dados.
 - Os slides também deixam de ter o slide "Leituras" (25 decks), como já foi feito em Introdução à Ciência de Dados. O slide de cronograma da aula 1 passa a dizer que as leituras estão no Estudo da semana.
+
+## 2026-12-21 · Página "Professor" no site
+
+**Decidido.** O menu ganha o item "Professor", depois de "Referências", com uma página curta de apresentação: foto, formação, interesses de pesquisa, disciplinas, contato, Currículo Lattes e hobbies.
+
+- Os dados vêm do plano de trabalho trienal do professor (novembro de 2026). Ficam de fora, de propósito, o processo de remoção do ICEx para o ICSA, os motivos pessoais e os cargos de gestão.
+- Sem sala nem horário de atendimento por enquanto (ainda não definidos) e sem chamada para iniciação científica (não há vagas).
+- Os hobbies incluem o canal do YouTube com covers acústicos e seis livros lidos em 2026, com capa.
+- As capas são carregadas do Open Library (covers.openlibrary.org) pelo navegador do aluno e não ficam no repositório, que é público.
