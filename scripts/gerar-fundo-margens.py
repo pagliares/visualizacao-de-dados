@@ -14,8 +14,8 @@ import random
 from pathlib import Path
 
 LARGURA, ALTURA = 420, 1400
-# Paletas: a do modo escuro é a da capa; a do modo claro usa tons mais
-# fechados das mesmas cores, para aparecerem de leve sobre o fundo branco.
+# Paletas: a do modo escuro é a da capa; a do modo claro usa tons de roxo
+# mais fechados, para aparecerem de leve sobre o fundo branco.
 PALETAS = {
     "escuro": {
         "cores": ["#cfe3ff"] * 5 + ["#8ecae6"] * 3 + ["#2ec4b6"] * 3 + ["#ff6b6b", "#ffb703"],
@@ -27,8 +27,8 @@ PALETAS = {
         "solta": "#ecdfff", "linha": "#d1b3ff", "linha_op": 0.22, "opacidade": 0.55,
     },
     "claro": {
-        "cores": ["#3d6a9e"] * 5 + ["#5a9ec4"] * 3 + ["#1f9e92"] * 3 + ["#e05a5a", "#e0a000"],
-        "solta": "#5b7fa8", "linha": "#5b7fa8", "linha_op": 0.3, "opacidade": 0.55,
+        "cores": ["#6a4a9e"] * 5 + ["#9a7cc4"] * 3 + ["#1f9e92"] * 3 + ["#e05a5a", "#e0a000"],
+        "solta": "#7f62a8", "linha": "#7f62a8", "linha_op": 0.3, "opacidade": 0.55,
     },
 }
 CORES = PALETAS["escuro"]["cores"]
