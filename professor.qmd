@@ -27,8 +27,6 @@ Sou professor da UNIFAL-MG desde 2010. Trabalho com Engenharia de Software e de 
 - **Inteligência Artificial na Engenharia de Software**: como assistentes de IA mudam a forma de projetar, programar e testar software.
 - **Simulação e modelagem de processos**.
 
-Desde 2018, orientei 19 Trabalhos de Conclusão de Curso, vários deles com dados abertos e geoespaciais.
-
 ## Disciplinas
 
 - Visualização de Dados · Bacharelado em Ciência de Dados · 2027/01 ([este site](index.qmd))
