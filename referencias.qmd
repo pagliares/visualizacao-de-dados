@@ -4,17 +4,58 @@ title: "Referências"
 
 ## Básicas
 
-- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. 404 p. (A K Peters Visualization Series). ISBN 978-1466508910.
-- WARE, Colin. *Information visualization: perception for design*. 3. ed. San Francisco (CA): Morgan Kaufmann/Elsevier, 2013. 512 p. ISBN 978-0-12-381464-7.
-- MURRAY, Scott. *Interactive data visualization for the web: an introduction to designing with D3*. 2. ed. Sebastopol: O'Reilly Media, 2017. 474 p. ISBN 9781491921289.
+::: {.livro}
+![](https://learning.oreilly.com/library/cover/9781466508910/400w/){.capa-livro width="84" fig-alt="Capa do livro Visualization analysis and design, de Tamara Munzner." loading="lazy"}
+
+MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. 404 p. (A K Peters Visualization Series). ISBN 978-1466508910.
+:::
+
+::: {.livro}
+![](https://learning.oreilly.com/library/cover/9780123814647/400w/){.capa-livro width="84" fig-alt="Capa do livro Information visualization: perception for design, terceira edição, de Colin Ware." loading="lazy"}
+
+WARE, Colin. *Information visualization: perception for design*. 3. ed. San Francisco (CA): Morgan Kaufmann/Elsevier, 2013. 512 p. ISBN 978-0-12-381464-7.
+:::
+
+::: {.livro}
+![](https://books.google.com/books/content?id=39OSDAEACAAJ&printsec=frontcover&img=1&zoom=1&fife=w360&f=.jpg){.capa-livro width="84" fig-alt="Capa do livro Interactive data visualization for the web, segunda edição, de Scott Murray." loading="lazy"}
+
+MURRAY, Scott. *Interactive data visualization for the web: an introduction to designing with D3*. 2. ed. Sebastopol: O'Reilly Media, 2017. 474 p. ISBN 9781491921289.
+:::
+
 
 ## Complementares
 
-- CAIRO, Alberto. *The functional art: an introduction to information graphics and visualization*. Berkeley: New Riders, 2012.
-- KNAFLIC, Cole Nussbaumer. *Storytelling com dados: um guia de visualização de dados para profissionais de negócios*. Tradução de Bruno Contro. 1. ed. Rio de Janeiro: Alta Books, 2019. ISBN 978-855080468.
-- TELEA, Alexandru C. *Data visualization: principles and practice*. 2. ed. A K Peters, 2015.
-- DUARTE, Nancy. *Data story: explique dados e inspire ações por meio de histórias*. Rio de Janeiro: Alta Books, 2021.
-- STRACHNYI, Kate. *A cor dos dados: um guia para o uso de cores em storytelling de dados*. 1. ed. São Paulo: Novatec, 2023.
+::: {.livro}
+![](https://books.google.com/books/content?id=BiT1ugAACAAJ&printsec=frontcover&img=1&zoom=1&fife=w360&f=.jpg){.capa-livro width="84" fig-alt="Capa do livro The functional art, de Alberto Cairo." loading="lazy"}
+
+CAIRO, Alberto. *The functional art: an introduction to information graphics and visualization*. Berkeley: New Riders, 2012.
+:::
+
+::: {.livro}
+![](https://covers.openlibrary.org/b/id/15147626-M.jpg){.capa-livro width="84" fig-alt="Capa do livro Storytelling com dados, de Cole Nussbaumer Knaflic." loading="lazy"}
+
+KNAFLIC, Cole Nussbaumer. *Storytelling com dados: um guia de visualização de dados para profissionais de negócios*. Tradução de Bruno Contro. 1. ed. Rio de Janeiro: Alta Books, 2019. ISBN 978-855080468.
+:::
+
+::: {.livro}
+![](https://learning.oreilly.com/library/cover/9781466585263/400w/){.capa-livro width="84" fig-alt="Capa do livro Data visualization: principles and practice, segunda edição, de Alexandru C. Telea." loading="lazy"}
+
+TELEA, Alexandru C. *Data visualization: principles and practice*. 2. ed. A K Peters, 2015.
+:::
+
+::: {.livro}
+![](https://books.google.com/books/content?id=vv9kEAAAQBAJ&printsec=frontcover&img=1&zoom=1&fife=w360&f=.jpg){.capa-livro width="84" fig-alt="Capa do livro Data story, de Nancy Duarte." loading="lazy"}
+
+DUARTE, Nancy. *Data story: explique dados e inspire ações por meio de histórias*. Rio de Janeiro: Alta Books, 2021.
+:::
+
+::: {.livro}
+![](https://books.google.com/books/content?id=rVkOEQAAQBAJ&printsec=frontcover&img=1&zoom=1&fife=w360&f=.jpg){.capa-livro width="84" fig-alt="Capa do livro A cor dos dados, de Kate Strachnyi." loading="lazy"}
+
+STRACHNYI, Kate. *A cor dos dados: um guia para o uso de cores em storytelling de dados*. 1. ed. São Paulo: Novatec, 2023.
+:::
+
+Capas: Google Livros, Open Library e O'Reilly.
 
 ## Material de apoio gratuito
 

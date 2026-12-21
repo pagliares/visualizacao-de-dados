@@ -390,3 +390,9 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Assim o conteúdo de Cronograma, aulas e Exercícios começa logo abaixo do menu, e a identificação fica onde o aluno espera achar autoria e instituição.
 - Tamanho, forma e arranjo do rodapé vão no atributo `style` do próprio `_quarto.yml`, para não depender de um `site.css` antigo no cache do navegador.
 - Sai o arquivo `recursos/faixa-professor.html`. A foto `recursos/capa/professor-mini.jpg` continua, agora no rodapé. A mesma mudança foi feita no site de Introdução à Ciência de Dados.
+
+## 2026-12-21 · Capas dos livros na página de referências
+
+**Decidido.** Na página "Referências", cada livro das bibliografias básica e complementar aparece com a miniatura da capa à esquerda e a referência completa à direita, como no site de Introdução à Ciência de Dados.
+
+- As capas são carregadas pelo navegador (Google Livros, O'Reilly e Open Library) e não ficam no repositório, que é público, como na página "Professor".
