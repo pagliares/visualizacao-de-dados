@@ -47,49 +47,15 @@ Gosto de literatura clássica e de música. Toco e gravo covers acústicos, que 
 
 ### Alguns livros que li em 2026
 
-:::: {.livros}
-::: {.livro}
-![](https://covers.openlibrary.org/b/id/12370540-M.jpg){fig-alt="Capa de O Idiota, de Fiódor Dostoiévski." loading="lazy"}
+| Capa | Título | Autor | Ano |
+|:-:|---|---|:-:|
+| ![](https://covers.openlibrary.org/b/id/12370540-M.jpg){.capa-livro fig-alt="Capa de O Idiota, de Fiódor Dostoiévski." loading="lazy"} | *O Idiota* | Fiódor Dostoiévski | 1869 |
+| ![](https://covers.openlibrary.org/b/id/103691-M.jpg){.capa-livro fig-alt="Capa de A dama de espadas, de Aleksandr Púchkin." loading="lazy"} | *A dama de espadas* | Aleksandr Púchkin | 1834 |
+| ![](https://covers.openlibrary.org/b/id/8310729-M.jpg){.capa-livro fig-alt="Capa de Stoner, de John Williams." loading="lazy"} | *Stoner* | John Williams | 1965 |
+| ![](https://covers.openlibrary.org/b/id/14566809-M.jpg){.capa-livro fig-alt="Capa de A terceira margem do rio, de João Guimarães Rosa." loading="lazy"} | *A terceira margem do rio* | João Guimarães Rosa | 1962 |
+| ![](https://covers.openlibrary.org/b/id/5404762-M.jpg){.capa-livro fig-alt="Capa de O pagador de promessas, de Dias Gomes." loading="lazy"} | *O pagador de promessas* | Dias Gomes | 1960 |
+| ![](https://covers.openlibrary.org/b/id/15621609-M.jpg){.capa-livro fig-alt="Capa de Agosto, de Rubem Fonseca." loading="lazy"} | *Agosto* | Rubem Fonseca | 1990 |
 
-*O Idiota*  
-Fiódor Dostoiévski (1869)
-:::
-
-::: {.livro}
-![](https://covers.openlibrary.org/b/id/103691-M.jpg){fig-alt="Capa de A dama de espadas, de Aleksandr Púchkin." loading="lazy"}
-
-*A dama de espadas*  
-Aleksandr Púchkin (1834)
-:::
-
-::: {.livro}
-![](https://covers.openlibrary.org/b/id/8310729-M.jpg){fig-alt="Capa de Stoner, de John Williams." loading="lazy"}
-
-*Stoner*  
-John Williams (1965)
-:::
-
-::: {.livro}
-![](https://covers.openlibrary.org/b/id/14566809-M.jpg){fig-alt="Capa de A terceira margem do rio, de João Guimarães Rosa." loading="lazy"}
-
-*A terceira margem do rio*  
-João Guimarães Rosa (1962)
-:::
-
-::: {.livro}
-![](https://covers.openlibrary.org/b/id/5404762-M.jpg){fig-alt="Capa de O pagador de promessas, de Dias Gomes." loading="lazy"}
-
-*O pagador de promessas*  
-Dias Gomes (1960)
-:::
-
-::: {.livro}
-![](https://covers.openlibrary.org/b/id/15621609-M.jpg){fig-alt="Capa de Agosto, de Rubem Fonseca." loading="lazy"}
-
-*Agosto*  
-Rubem Fonseca (1990)
-:::
-
-::::
+: {.tabela-livros tbl-colwidths="[14,40,32,14]"}
 
 Capas: [Open Library](https://openlibrary.org). "A terceira margem do rio" é um conto de *Primeiras estórias*, e a capa é a do livro.
