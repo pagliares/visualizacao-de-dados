@@ -19,7 +19,7 @@ website:
   repo-actions: [source, issue]
   page-navigation: true
   navbar:
-    background: "#0a1830"
+    background: "#1c0f33"
     foreground: "#e8eef7"
     left:
       - text: "Início"
