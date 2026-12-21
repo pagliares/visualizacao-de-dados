@@ -366,3 +366,11 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 ## 2026-12-21 · Imagem de Varginha à noite vai para a página "Professor"
 
 **Decidido.** A imagem da caixa d'água de Varginha à noite, com o carro voador, sai do fim da página inicial e vai para a página "Professor", logo abaixo de uma nova linha de pesquisa: mobilidade urbana e gestão do tráfego aéreo urbano com eVTOLs. No lugar dela, a página inicial passa a mostrar o Prédio D à Van Gogh (`imagens/icsa-noite.jpg`), com a mesma legenda usada no site de Introdução à Ciência de Dados. A página "Professor" dos dois sites recebe a mesma mudança.
+
+## 2026-12-21 · Faixa do professor nas páginas internas
+
+**Decidido.** A capa completa (foto e dados do curso) fica só na página inicial. Todas as outras páginas do site ganham, logo abaixo do menu, uma faixa compacta de uma linha no mesmo roxo-noite do menu: foto pequena do professor e "Prof. Rodrigo Pagliares · ICSA/UNIFAL-MG · 2027/01". É a mesma faixa do site de Introdução à Ciência de Dados, que lá é azul.
+
+- A foto e o nome levam à página "Professor". No celular, "ICSA/UNIFAL-MG" sai para o semestre não ser cortado.
+- Os slides não têm a faixa: a identificação já está na capa de cada deck.
+- Arquivos: `recursos/faixa-professor.html` (incluído pelo `_quarto.yml`), com os estilos dentro dele, para não depender de um `site.css` guardado no cache do navegador, e a foto `recursos/capa/professor-mini.jpg`, recortada de `professor.png`.
