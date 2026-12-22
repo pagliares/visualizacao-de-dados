@@ -58,9 +58,25 @@ Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
 
 *Em construção.*
 
-## Foco da atenção
+## Foco da atenção: um destaque por vez {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §5.5.4
+:::
+
+Na aula 06 vimos que um item diferente salta aos olhos. Numa apresentação, use isso de propósito:
+
+1. Escolha **o** ponto da mensagem: um município, um ano, uma barra.
+2. Deixe todo o resto em **cinza**.
+3. Dê ao ponto escolhido **um** canal de contraste, em geral o matiz.
+4. Olhe o gráfico por um segundo e desvie. O que você lembra é o que o público vai ver primeiro.
+
+| Fraco | Forte |
+|------|------|
+| seis barras em seis cores | cinco cinzas e uma laranja |
+| cor, negrito, seta e moldura disputando a atenção | uma cor e um rótulo na mesma cor |
+
+Se tudo está destacado, nada está. O efeito some quando muitos itens diferem entre si.
 
 ## Títulos e anotações
 

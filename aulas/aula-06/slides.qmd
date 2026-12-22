@@ -18,25 +18,229 @@ format:
 
 ## Roteiro da aula
 
-- Processamento pré-atentivo
-- Leis da Gestalt
-- Lei de Weber
+- Discriminabilidade: quantos níveis cabem num canal
 - Separabilidade de canais
+- Destaque imediato (*popout*) e processamento pré-atentivo
+- Agrupamento perceptual e leis da Gestalt
+- Lei de Weber: julgamos por comparação
+- Exercício: diagnóstico de um gráfico
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+## Discriminabilidade: os níveis {.smaller}
 
-## Processamento pré-atentivo
+::: {.secao-livro}
+Munzner §5.5.2
+:::
 
-*Em construção.*
+:::: {.columns}
+::: {.column width="56%"}
+- Todo canal tem um número limitado de **níveis** (*bins*) que conseguimos distinguir.
+- A **largura de linha** tem poucos. Três ou quatro funcionam bem. Com muitos, não dá mais para saber qual é qual, e a linha grossa demais passa a parecer uma área.
+- **A conta a fazer:** o atributo tem mais valores do que o canal tem níveis?
+
+Se tiver, há duas saídas:
+
+1. **agregar** os valores em poucas faixas com sentido;
+2. **trocar** de canal.
+
+Um bom uso de larguras está na Fig. 5.9 do livro (p. 107).
+:::
+::: {.column width="44%"}
+![](figuras/larguras-de-linha.svg){fig-alt="À esquerda, quatro linhas de larguras bem diferentes. À direita, doze linhas de larguras difíceis de distinguir" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_percepcao.py`.
+:::
+
+Tente ordenar as doze da direita, da mais fina à mais grossa.
+:::
+::::
+
+## Separabilidade de canais {.smaller}
+
+::: {.secao-livro}
+Munzner §5.5.3
+:::
+
+![](figuras/munzner-fig5-10.svg){fig-alt="Quatro pares de canais: posição e matiz, totalmente separáveis; tamanho e matiz, alguma interferência; largura e altura, interferência significativa; vermelho e verde, grande interferência" style="width: 74%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.10 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+| Par | O que se vê |
+|---|------|
+| Posição e matiz | dois agrupamentos independentes: dá para olhar um e ignorar o outro |
+| Tamanho e matiz | a cor fica difícil de ler nas marcas pequenas |
+| Largura e altura | os dois se fundem em **área**: vemos pequenos, achatados e grandes |
+| Vermelho e verde (RGB) | vemos quatro cores, e não dois valores |
+
+Os extremos se chamam canais **separáveis** (*separable*) e **integrais** (*integral*). Entre eles há uma escala contínua.
+
+## Integral não é defeito
+
+::: {.secao-livro}
+Munzner §5.5.3
+:::
+
+O que importa é combinar o par de canais com o que se quer mostrar:
+
+| Quero mostrar | Par indicado | Exemplo nosso |
+|------|---|------|
+| **dois atributos**, para ler um de cada vez | separável: posição e matiz | rendimento na posição, microrregião na cor |
+| **um atributo** com poucas categorias | integral também serve: largura e altura | porte do município em três tamanhos de símbolo |
+
+- Antes de juntar dois canais, pergunte: "a pessoa precisa ler cada atributo **sozinho**?".
+- A autora não oferece uma lista fechada de pares, porque ainda há questões em aberto. Na dúvida, teste com alguém.
+
+## Destaque imediato (*popout*) {.smaller}
+
+::: {.secao-livro}
+Munzner §5.5.4
+:::
+
+:::: {.columns}
+::: {.column width="47%"}
+Procure o **círculo vermelho** em cada quadro.
+
+- Quando só a **cor** muda (à esquerda), ele salta aos olhos. Com 15 ou com 50 distratores, o tempo é quase o mesmo.
+- O sistema visual processa a cena inteira em paralelo, antes de prestarmos atenção em cada item. Daí o outro nome: **processamento pré-atentivo**.
+- Quando só a **forma** muda (no centro), também funciona, mas um pouco mais devagar.
+- Com cor **e** forma misturadas (à direita), o alvo some no quadro cheio. Resta a **busca serial**, item por item, e o tempo cresce com o número de itens.
+:::
+::: {.column width="53%"}
+![](figuras/munzner-fig5-11.svg){fig-alt="Seis quadros com um círculo vermelho entre distratores: por cor, por forma e por combinação de cor e forma, com poucos e com muitos itens" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.11 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+A partir de C. G. Healey.
+:::
+::::
+
+## Quais canais se destacam? {.smaller}
+
+::: {.secao-livro}
+Munzner §5.5.4
+:::
+
+:::: {.columns}
+::: {.column width="47%"}
+- **Quase todos** os canais usuais: inclinação, tamanho, forma, proximidade, movimento e até a direção da sombra.
+- **Exceção:** o paralelismo. No último quadro, o par paralelo só aparece com busca item a item.
+- Depende também de **quanto** o alvo difere do resto.
+- Os efeitos **não se somam**. Poucos pares de canais mantêm o destaque, como espaço e cor. Com três ou mais, ele não acontece.
+
+::: {.callout-important}
+## Regra prática
+Conte com o destaque de **um canal por vez**.
+:::
+:::
+::: {.column width="53%"}
+![](figuras/munzner-fig5-12.svg){fig-alt="Seis quadros: inclinação, tamanho, forma, proximidade e direção da sombra produzem destaque; linhas paralelas entre pares inclinados não" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.12 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+A partir de C. G. Healey.
+:::
+::::
+
+## Agrupamento: o que parece estar junto {.smaller}
+
+::: {.secao-livro}
+Munzner §5.5.5
+:::
+
+Da pista mais forte para a mais fraca:
+
+| Pista | Como se faz | Exemplo nosso |
+|:-:|------|------|
+| 1. **Contenção** | uma área envolve os itens | contorno em volta de uma microrregião |
+| 2. **Conexão** | linhas ligam os itens | linha que une os anos de um município |
+| 3. **Proximidade** | itens na mesma região do espaço | barras separadas em blocos, um por curso |
+| 4. **Semelhança** | mesmo matiz, movimento ou forma | pontos da mesma cor |
+
+- Contenção e conexão acrescentam desenho à tela. Proximidade e semelhança agrupam **sem acrescentar nada**.
+- A proximidade explica por que a **região do espaço** lidera o ranking dos canais categóricos.
+- **Cuidado com a forma:** círculo e estrela formam grupos; um "C" e um "C" espelhado, não.
+- **Cuidado com o movimento:** um grupo que se move sobre fundo parado chama atenção; vários movimentos ao mesmo tempo confundem.
 
 ## Leis da Gestalt
 
-*Em construção.*
+*Em construção.* O capítulo 5 da Munzner não trata das leis da Gestalt e indica o Ware para isso. Proximidade, semelhança, conexão e contenção, do slide anterior, são o ponto de contato.
 
-## Lei de Weber
+## Lei de Weber: julgamos por comparação {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §5.6
+:::
 
-## Separabilidade de canais
+:::: {.columns}
+::: {.column width="50%"}
+- Nossa percepção é **relativa**. A menor diferença que notamos é uma **porcentagem** do tamanho do objeto, e não um valor fixo (lei de Weber).
+- Um centímetro a mais se nota numa barra de 5 cm, mas passa despercebido numa de 2 m.
+- **Na figura**, A e B têm quase a mesma altura.
+  - **Soltas**, são difíceis de comparar.
+  - Com **moldura**, comparamos as partes vazias, que são bem diferentes entre si.
+  - **Alinhadas**, a diferença aparece logo.
+:::
+::: {.column width="50%"}
+![](figuras/munzner-fig5-13.svg){fig-alt="Duas barras, A e B, em três situações: soltas, com moldura e alinhadas" width="100%"}
 
-*Em construção.*
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.13 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+A partir de Cleveland e McGill (1984).
+:::
+::::
+
+## Weber explica o topo do ranking
+
+::: {.secao-livro}
+Munzner §5.6
+:::
+
+- **Posição em escala comum** ganha do **comprimento** sozinho porque a escala oferece algo com que comparar.
+- É o que você já faz ao desenhar um gráfico:
+
+| Escolha | Que referência ela cria |
+|---|------|
+| barras com a mesma linha de base | alinhamento |
+| linhas de grade discretas | distância até a linha mais próxima |
+| ordenar as barras | os valores parecidos ficam vizinhos |
+
+- Dois itens **lado a lado** são comparados com mais precisão do que dois itens distantes, com outros no meio.
+- A cor também é percebida em relação ao que está em volta. Isso fica para a aula 18.
+
+## Exercício: diagnóstico de um gráfico {.smaller}
+
+::: {.secao-livro}
+Munzner §5.5–5.6
+:::
+
+Em duplas, 10 minutos. Para cada caso, diga **qual critério** foi violado e proponha uma correção.
+
+1. Um mapa usa 14 espessuras de estrada, uma para cada faixa de tráfego.
+2. Cada município é uma elipse: a largura é a população e a altura é o PIB.
+3. Um gráfico de dispersão pede para achar "os triângulos laranja" entre círculos e triângulos, laranja e azuis.
+4. Barras empilhadas, e a pergunta é sobre a camada do meio, que começa numa altura diferente em cada barra.
+5. Círculos minúsculos, coloridos em dez matizes conforme a microrregião.
+
+## Exercício: respostas possíveis {.smaller}
+
+::: {.secao-livro}
+Munzner §5.5–5.6
+:::
+
+| Caso | Critério | Correção possível |
+|:--:|----------|----------|
+| 1 | discriminabilidade: níveis demais para largura de linha | agregar em 3 ou 4 faixas |
+| 2 | separabilidade: largura e altura viram área | dispersão, com os dois atributos na posição |
+| 3 | destaque: combinação de cor e forma exige busca serial | dar um matiz só para o grupo procurado |
+| 4 | julgamento relativo: não há linha de base comum | pôr a camada de interesse embaixo ou separar em painéis |
+| 5 | separabilidade: tamanho atrapalha o matiz | aumentar os círculos, usar menos matizes ou dividir em painéis |
+
+Outras correções podem servir. O importante é dizer **qual limite da percepção** está em jogo.
