@@ -501,3 +501,26 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Do pacote de figuras com licença aberta, só há uma deste capítulo. O arquivo se chama `fig6.1.pdf`, mas no livro impresso é a **Fig. 6.2**, e assim está citada.
 - As outras figuras são de outros autores e não entram no repositório: os slides indicam a página do livro. A comparação entre barras 3D e 2D foi refeita com dados do IBGE, por `scripts/gerar_figuras_regras.py`.
 - Ficam fora: o segundo exemplo da §6.3.8 (osciloscópio), os detalhes dos experimentos da §6.3.9 e a pista de visão estéreo da §6.3.5.
+
+## 2026-12-22 · Cor: Munzner cap. 10 e Wilke cap. 4
+
+**Decidido.** Os dois capítulos entram principalmente nas aulas 18 e 19, com selo da seção em cada slide. A §10.4 da Munzner, sobre os outros canais, vai para as aulas em que cada canal é usado.
+
+| Seção | Aula | Slide |
+|---|:-:|---|
+| Wilke cap. 4 (abertura) | 18 | Para que serve a cor? |
+| Wilke §4.1 e 4.2 | 18 | Mapas de cor categóricos; Ordenados: um lado ou dois?; Sequencial; Divergente |
+| Wilke §4.3 | 19 | Cor para destacar |
+| Munzner §10.2.2 | 18 | Claridade: máquina e olho |
+| Munzner §10.2.3 | 18 | Cor são três canais; Luminância; Cor e tamanho da marca |
+| Munzner §10.3 a 10.3.3 | 18 | O mapa de cor segue o tipo do dado; Quantas cores cabem?; O problema do arco-íris |
+| Munzner §10.2.1 e 10.3.4 | 19 | Além do verde e do vermelho |
+| Munzner §10.4 | 6 | Quantos níveis em cada canal? |
+| Munzner §10.4.2 | 21 | Inclinação: um canal, três ordens |
+| Munzner §10.4.5 | 26 | Movimento: destaque forte, uso raro |
+| Munzner §6.9 | 18 | O teste do preto e branco |
+
+- Ficam fora: transparência (§10.2.4; a aula 12 já usa `alpha`), a curva de sensibilidade do olho (Fig. 10.4) e a precisão de comprimento, área e volume (§10.4.1), que a aula 5 já cobre.
+- As Figs. 10.3, 10.5, 10.6 e 10.14 vêm do pacote de diagramas da autora (CC BY 4.0). As de outros autores (10.7 a 10.13) não entram no site: as que ajudam a aula são citadas com a página do livro.
+- Os textos são resumos próprios. A licença do Wilke (CC BY-NC-ND) não permite adaptar as figuras, então os gráficos foram feitos com dados do Sul de Minas por `scripts/gerar_figuras_cor.py`.
+- A leitura do cap. 6 na semana 10 passa a ir até a §6.10, com o mesmo tempo.

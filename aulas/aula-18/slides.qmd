@@ -19,13 +19,13 @@ format:
 ## Roteiro da aula
 
 - Retomada: direção da ordem
-- Luminância
-- Saturação e matiz
+- Para que serve a cor?
+- Luminância, saturação e matiz: três canais
 - A cor depende do entorno
-- Mapas de cor categóricos
-- Sequenciais e divergentes
-
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+- Tipos de mapa de cor
+- Categóricos: quantas cores cabem?
+- Sequenciais, divergentes e o problema do arco-íris
+- Prática: qual paleta?
 
 ## Retomada: direção da ordem
 
@@ -43,13 +43,124 @@ Munzner §2.5.2.1–2.5.2.2
 Antes de escolher a paleta, classifique o atributo. Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
 
 
-## Luminância
+## Para que serve a cor? {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Wilke cap. 4
+:::
 
-## Saturação e matiz
+![](figuras/tres-usos-da-cor.svg){fig-alt="Os mesmos municípios em três gráficos de dispersão: coloridos por microrregião, coloridos pela área e em cinza com só Extrema em laranja" .nostretch style="width: 92%; display: block; margin: 0 auto;"}
 
-*Em construção.*
+::: {style="font-size: 0.55em; color: #666;"}
+Municípios das microrregiões de Passos, Pouso Alegre e Varginha. Figura própria, gerada por `scripts/gerar_figuras_cor.py`. Fonte: IBGE.
+:::
+
+| Uso | Pergunta que a cor responde | Paleta |
+|---|----|---|
+| **Distinguir** | de que grupo é este ponto? | categórica |
+| **Representar** | quanto vale este ponto? | sequencial ou divergente |
+| **Destacar** | para onde devo olhar? | cinza e uma cor forte (aula 19) |
+
+Decida o uso **antes** de abrir a lista de paletas.
+
+## Cor são três canais {.smaller}
+
+::: {.secao-livro}
+Munzner §10.2.3
+:::
+
+![](figuras/munzner-fig10-5.svg){fig-alt="Três fileiras de quadrados: luminância, do preto ao branco; saturação, do cinza ao magenta; e matiz, com seis cores diferentes" .nostretch style="width: 50%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 10.5 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+Embaralhe cada fileira e peça a alguém para ordenar. Nas duas primeiras, todos concordam. Na terceira, não.
+
+| Canal | Diz | Serve para | Níveis, em áreas pequenas e separadas |
+|---|---|---|---|
+| **Luminância** | quanto | dado ordenado | 2 a 4, se o fundo varia |
+| **Saturação** | quanto | dado ordenado | cerca de 3 |
+| **Matiz** | qual | dado categórico | 6 ou 7 |
+
+A ordem do semáforo e a do arco-íris são **aprendidas**. O olho não as traz prontas.
+
+## Luminância: sem ela, nada de detalhe {.smaller}
+
+::: {.secao-livro}
+Munzner §10.2.3
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+- Bordas nítidas e detalhes finos dependem do contraste de **luminância**. Diferença só de matiz ou de saturação não basta.
+- O caso mais comum é o **texto**. Referência: 10:1 é bom, e 3:1 é o mínimo.
+- Vale também para linhas finas e pontos pequenos sobre fundo claro. Amarelo em fundo branco some.
+- **O custo:** se a luminância já mostra um atributo, ela não está livre para mostrar outro.
+:::
+::: {.column width="46%"}
+![](figuras/contraste-de-luminancia.svg){fig-alt="O mesmo texto em três combinações: laranja sobre verde, branco sobre amarelo e branco sobre azul-escuro, com a razão de contraste de cada uma" .nostretch style="width: 94%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_cor.py`.
+:::
+:::
+::::
+
+## O teste do preto e branco {.smaller}
+
+::: {.secao-livro}
+Munzner §6.9
+:::
+
+Tire a cor do gráfico. O essencial continua lá? O conselho é de Maureen Stone (2010).
+
+1. Faça uma captura do gráfico e converta para tons de cinza, ou imprima em preto e branco.
+2. Veja o que deixou de ser legível: isso dependia só do matiz ou da saturação.
+3. Se era importante, mude: ponha o atributo **principal** na **luminância** e deixe matiz e saturação para o que é secundário.
+
+::: {.callout-tip}
+## Agora você
+Faça o teste com um gráfico seu das aulas 10 a 14. O que sumiu?
+:::
+
+O teste também antecipa parte dos problemas de quem não distingue algumas cores (aula 19).
+
+## Cor e tamanho da marca {.smaller}
+
+::: {.secao-livro}
+Munzner §10.2.3 e 10.3.1
+:::
+
+Matiz e saturação ficam mais difíceis de ver quando a marca é **pequena**. A mesma paleta não serve para tudo:
+
+| Marca | Cores | Exemplo |
+|---|---|---|
+| **Pequena:** pontos, linhas | vivas, bem saturadas | dispersão dos municípios |
+| **Grande:** áreas, fundos | suaves, pouco saturadas | mapa das microrregiões |
+
+- Num mapa com regiões e estradas, use tons pastel nas regiões. Assim as cores vivas ficam livres para as linhas.
+- Com marcas pequenas, use no máximo **dois** níveis de saturação.
+
+Compare os dois mapas da Fig. 10.7 do livro (p. 227): qual deles cansa a vista?
+
+## Claridade: máquina e olho {.smaller}
+
+::: {.secao-livro}
+Munzner §10.2.2
+:::
+
+![](figuras/munzner-fig10-3.svg){fig-alt="Seis cores e três medidas de claridade em cinza: o L do HSL é igual para todas; a luminância e o L estrela variam do escuro, no azul, ao claro, no amarelo" .nostretch style="width: 50%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 10.3 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+- **RGB** é prático para a máquina, mas não descreve como enxergamos.
+- **HSL** (matiz, saturação, claridade) é intuitivo e está em muitos seletores de cor. Só que o seu L dá o **mesmo** valor ao azul e ao amarelo.
+- **L\*a\*b\*** foi feito para que passos iguais nos números pareçam passos iguais ao olho.
+
+Na prática: não monte uma escala de cor à mão variando números no HSL. Use uma paleta pronta e testada.
 
 ## A cor depende do entorno {.smaller}
 
@@ -79,10 +190,158 @@ Figura própria, gerada por `scripts/gerar_figuras_percepcao.py`.
 :::
 ::::
 
-## Mapas de cor categóricos
+## O mapa de cor segue o tipo do dado {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §10.3 e 10.3.3
+:::
 
-## Sequenciais e divergentes
+:::: {.columns}
+::: {.column width="50%"}
+![](figuras/munzner-fig10-6.svg){fig-alt="Tipos de mapa de cor: binário, categórico, sequencial e divergente nos cantos e, entre eles, as combinações de dois atributos" .nostretch style="width: 100%; display: block; margin: 0 auto;"}
 
-*Em construção.*
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 10.6 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::: {.column width="50%"}
+- Um **mapa de cor** (*colormap*) liga valores a cores. Os tipos repetem os da aula 03.
+- **Contínuo ou em faixas?** O contínuo realça a ordem de um dado quantitativo. As faixas servem ao categórico, e no ordinal deixam claro que há degraus.
+- **Bivariado:** dois atributos numa cor só, como os quadros do meio da figura. É seguro quando um deles tem apenas **dois** níveis.
+- Com vários níveis nos dois, muita gente não consegue ler. Prefira outro canal ou dois gráficos lado a lado.
+:::
+::::
+
+## Mapas de cor categóricos {.smaller}
+
+::: {.secao-livro}
+Wilke §4.1
+:::
+
+![](figuras/paleta-categorica.svg){fig-alt="O mesmo gráfico de dispersão com três paletas: uma com vermelho vivo entre cores apagadas, uma do azul-claro ao azul-escuro e uma com roxo, laranja e azul" .nostretch style="width: 90%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_cor.py`. Fonte: IBGE.
+:::
+
+Microrregião não tem ordem, e a paleta não pode inventar uma. Confira dois pontos:
+
+1. **Distintas:** dá para dizer de que grupo é cada ponto sem voltar à legenda a toda hora?
+2. **Equivalentes:** nenhum grupo parece mais importante, nem "maior", do que os outros?
+
+Não é preciso criar a paleta do zero. O [ColorBrewer](https://colorbrewer2.org) e a de Okabe e Ito são bons pontos de partida.
+
+## Categóricos: quantas cores cabem? {.smaller}
+
+::: {.secao-livro}
+Munzner §10.3.1
+:::
+
+Em marcas pequenas e separadas, distinguimos de **6 a 12** cores. O fundo, o preto e o cinza dos eixos **entram na conta**.
+
+- Comece por cores que têm **nome** fácil: vermelho, azul, verde, amarelo. Depois, laranja, marrom, rosa, roxo. É mais fácil lembrar e conversar sobre elas.
+- Legenda engana: 20 cores lado a lado, em quadrados grandes, parecem distintas. Espalhadas no gráfico, viram poucos grupos (Fig. 10.8 do livro, p. 228).
+
+**Tem mais categorias do que cores?**
+
+| Saída | No Sul de Minas |
+|---|---|
+| **Agrupar** pela hierarquia | 146 municípios viram 10 microrregiões |
+| **Filtrar** e juntar o resto em "outros" | as 5 maiores funções da despesa e "outras" |
+| **Usar outro canal**, junto ou no lugar | posição, forma, rótulo ou painéis |
+
+Se você não decidir como agrupar, o olho agrupa sozinho, e quase nunca do jeito certo.
+
+## Ordenados: um lado ou dois? {.smaller}
+
+::: {.secao-livro}
+Wilke §4.2
+:::
+
+![](figuras/rampas-de-cor.svg){fig-alt="Seis paletas, três sequenciais e três divergentes, cada uma com a versão em tons de cinza logo abaixo" .nostretch style="width: 84%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+A faixa fina mostra a mesma paleta em tons de cinza. Figura própria, gerada por `scripts/gerar_figuras_cor.py`.
+:::
+
+- **Sequencial:** a faixa cinza vai sempre no mesmo sentido. Por isso a ordem se lê sem legenda.
+- **Divergente:** duas sequências que se encontram num meio claro. Os dois lados precisam escurecer no mesmo ritmo, ou um deles parecerá mais intenso.
+- Nos dois casos, passos iguais no dado devem **parecer** passos iguais na cor.
+
+## Sequencial: do menor ao maior {.smaller}
+
+::: {.secao-livro}
+Wilke §4.2
+:::
+
+:::: {.columns}
+::: {.column width="42%"}
+O mapa que pinta cada área conforme um valor é o **coroplético** (aula 20).
+
+**Leia o mapa:**
+
+1. Onde se concentra o café da região?
+2. O que significa um município cinza?
+
+- A cor mostra bem o **padrão no espaço** e mal o **valor exato**. Para isso, use o rótulo ou o *hover*.
+- Sem dado não é zero. Os 26 municípios sem informação ficam em **cinza**, uma cor que não está na paleta.
+- As faixas são desiguais (25, 50, 100, 200...) porque poucos municípios produzem muito.
+:::
+::: {.column width="58%"}
+![](figuras/mapa-sequencial.svg){fig-alt="Mapa dos 146 municípios do Sul de Minas pelo valor da produção de café em 2024, do amarelo-claro ao marrom, com 26 municípios sem dado em cinza" .nostretch style="width: 97%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_cor.py`. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+:::
+::::
+
+## Divergente: o meio importa {.smaller}
+
+::: {.secao-livro}
+Wilke §4.2
+:::
+
+![](figuras/mapa-divergente.svg){fig-alt="Crescimento da população dos municípios em dois mapas: em tons de azul e em roxo e laranja com o zero em branco" .nostretch style="width: 74%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_cor.py`. Fonte: IBGE, Censos 2010 e 2022. Quatro municípios passam de 2% ao ano.
+:::
+
+- Entre 2010 e 2022, **43 dos 146** municípios perderam população. Em qual mapa você os encontra?
+- O meio nem sempre é zero. Pode ser 50% numa votação, a média do estado ou uma meta.
+- Sem um meio com significado, use a sequencial: a divergente criaria uma fronteira que não existe.
+
+## O problema do arco-íris {.smaller}
+
+::: {.secao-livro}
+Munzner §10.3.2
+:::
+
+![](figuras/arco-iris.svg){fig-alt="A mesma superfície suave pintada com arco-íris e com uma paleta de luminância crescente; embaixo, cada paleta e sua versão em cinza" .nostretch style="width: 58%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Superfície inventada. Embaixo, cada paleta e a sua versão em tons de cinza. Figura própria, gerada por `scripts/gerar_figuras_cor.py`.
+:::
+
+1. **Matiz não tem ordem.** O verde é mais ou menos que o amarelo?
+2. **Os passos são desiguais.** Há trechos em que a cor quase não muda e outros em que ela salta e cria uma borda que não está no dado.
+3. **O detalhe fino some**, porque depende da luminância, que sobe e desce ao longo da paleta.
+
+**Saída:** vários matizes com a luminância sempre crescente, como a `viridis`. Para poucas **categorias**, o arco-íris em faixas serve. Exemplo na Fig. 10.12 do livro (p. 233).
+
+## Prática: qual paleta? {.smaller}
+
+Em duplas: categórica, sequencial, divergente ou nenhuma? Justifiquem pelo **tipo do atributo**.
+
+| | Atributo | Paleta |
+|:-:|------|---|
+| 1 | Função da despesa (saúde, educação, transporte) | ? |
+| 2 | PIB por habitante de cada município | ? |
+| 3 | Diferença entre a receita prevista e a arrecadada | ? |
+| 4 | Faixa etária no óbito | ? |
+| 5 | Os 146 municípios, cada um com seu nome | ? |
+
+::: {.notes}
+1. Categórica. 2. Sequencial. 3. Divergente, com meio em zero. 4. Sequencial, porque a faixa etária é ordenada. 5. Nenhuma: não há 146 cores distinguíveis; usar rótulo, *hover* ou destacar poucos.
+:::

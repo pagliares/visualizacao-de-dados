@@ -50,6 +50,27 @@ Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
 
 *Em construção.*
 
+## Inclinação: um canal, três ordens {.smaller}
+
+::: {.secao-livro}
+Munzner §10.4.2
+:::
+
+![](figuras/munzner-fig10-14.svg){fig-alt="Setas e linhas em leque: um quadrante para dado sequencial, meio círculo para divergente e círculo inteiro para cíclico" .nostretch style="width: 72%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 10.14 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+| Direção do dado | Quanto girar | Exemplo |
+|---|---|---|
+| **Sequencial** | até 90° | intensidade da chuva |
+| **Divergente** | 180°, com a vertical como zero | variação da temperatura |
+| **Cíclico** | 360° | direção do vento, hora do dia |
+
+- A **seta** tem ponta, e a linha não. Uma linha simples volta a parecer a mesma antes de completar a volta, então dado cíclico pede seta.
+- É a base dos glifos de campos vetoriais, no próximo slide.
+
 ## Glifos e linhas de fluxo
 
 *Em construção.*
