@@ -5,7 +5,7 @@ subtitle: "Sex 12/03/2027 · 19h · Unidade 2 · Abstrações"
 
 ## Conteúdo
 
-Ações e alvos (o “porquê”), modelo aninhado em quatro níveis.
+Ações (analisar, buscar, consultar) e alvos, o “porquê” do cap. 3 da Munzner; modelo aninhado em quatro níveis.
 
 ## Materiais
 

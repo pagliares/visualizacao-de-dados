@@ -19,6 +19,7 @@ format:
 ## Roteiro da aula
 
 - Retomada: chaves e valores
+- O como: quatro famílias de escolhas
 - Barras
 - Pontos
 - Heatmap
@@ -39,6 +40,35 @@ Munzner §2.6.1
 - Os idiomas de tabela do cap. 7 são organizados pelo **número de chaves**: nenhuma (dispersão), uma (barras), duas (heatmap). Por isso a abstração da aula 03 é o ponto de partida de hoje.
 
 Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
+
+
+## O como: quatro famílias {.smaller}
+
+::: {.secao-livro}
+Munzner §3.6
+:::
+
+:::: {.columns}
+::: {.column width="47%"}
+Já vimos **o quê** (aula 03) e **por quê** (aula 04). Falta **como** montar o idioma visual:
+
+| Família | Escolhas | Aulas |
+|------|---------|:----:|
+| **Codificar** (*encode*) | arranjar no espaço; mapear para cor, tamanho, forma, movimento | 5, 15–21, 25 |
+| **Manipular** (*manipulate*) | mudar, selecionar, navegar | 26 |
+| **Dividir em visões** (*facet*) | justapor, particionar, sobrepor | 27 |
+| **Reduzir** (*reduce*) | filtrar, agregar, embutir foco e contexto | 28, 29 |
+
+Hoje começamos por **arranjar** tabelas: expressar valores, separar, ordenar e alinhar.
+:::
+::: {.column width="53%"}
+![](figuras/munzner-fig3-7.svg){fig-alt="Quadro do como: codificar, manipular, dividir em visões e reduzir, com as opções de cada família" width="92%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.7 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
 
 
 ## Barras

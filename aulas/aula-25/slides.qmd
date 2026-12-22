@@ -22,6 +22,7 @@ format:
 - Nó-aresta
 - Matriz de adjacência
 - Treemaps e sunburst
+- Mesma tarefa, duas ferramentas de árvore
 - NetworkX com Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
@@ -51,6 +52,24 @@ Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
 ## Treemaps e sunburst
 
 *Em construção.*
+
+## Mesma tarefa, duas ferramentas {.smaller}
+
+::: {.secao-livro}
+Munzner §3.7.1
+:::
+
+![](figuras/munzner-fig3-9.svg){fig-alt="Análise o quê, por quê e como de SpaceTree e TreeJuxtaposer: mesma árvore e mesma tarefa, com escolhas de projeto diferentes" .nostretch width="72%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.9 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+- **O quê** e **por quê** iguais: uma árvore grande, em que se quer localizar, identificar e apresentar o **caminho entre dois nós**.
+- **Como** em comum: nas duas dá para navegar e selecionar um caminho, que fica destacado.
+- **Como** diferente: ao selecionar, o *SpaceTree* filtra e agrega o resto da árvore; no *TreeJuxtaposer*, a pessoa rearranja as áreas para manter visível o que interessa.
+- Fixar o quê e o porquê torna a comparação justa: só o projeto muda. As telas estão na Fig. 3.8 do livro. Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
+
 
 ## NetworkX com Plotly
 

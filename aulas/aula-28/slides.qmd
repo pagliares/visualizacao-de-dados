@@ -19,8 +19,8 @@ format:
 ## Roteiro da aula
 
 - Filtragem e agregação de itens e atributos
-- Filtros dinâmicos no Dash (dropdowns
-- Sliders)
+- Filtrar por um atributo derivado
+- Filtros dinâmicos no Dash: dropdowns e sliders
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
@@ -28,10 +28,24 @@ format:
 
 *Em construção.*
 
-## Filtros dinâmicos no Dash (dropdowns
+## Filtrar por um atributo derivado {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §3.7.2
+:::
 
-## Sliders)
+![](figuras/munzner-fig3-11.svg){fig-alt="Sequência de duas tarefas: derivar um atributo quantitativo para os nós de uma árvore e usá-lo para filtrar as partes sem importância" .nostretch width="60%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.11 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+- **Problema:** resumir a topologia de uma árvore grande demais para caber na tela.
+- **Tarefa 1:** derivar a **importância** de cada nó. O livro usa o **número de Strahler**, criado para descrever a ramificação de rios: alto nos nós centrais, baixo na periferia.
+- **Tarefa 2:** filtrar pelos nós mais importantes. Com 5 mil nós, de mais de meio milhão, o esqueleto da árvore continua reconhecível (Fig. 3.10 do livro). Com 5 mil nós sorteados, não continuaria.
+- Vale para tabelas: antes de filtrar, pergunte **qual atributo diz o que importa** e se ele precisa ser derivado. Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
+
+
+## Filtros dinâmicos no Dash: dropdowns e sliders
 
 *Em construção.*
