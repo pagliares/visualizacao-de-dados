@@ -1,0 +1,143 @@
+---
+title: "Oficina do projeto"
+subtitle: "Visualização de Dados · Aula 30"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+## Roteiro da aula
+
+- Validar antes e depois
+- Testar a abstração: a pessoa certa, na tarefa dela
+- Testar o idioma: justificar, analisar, medir
+- Testar o algoritmo: lento ou errado?
+- Conferir se o teste combina com o que se afirma
+- Oficina: retorno sobre os protótipos
+
+## Validar antes e depois {.smaller}
+
+::: {.secao-livro}
+Munzner §4.6
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+- Validação **imediata**: feita antes de o sistema existir. Dá só evidência parcial.
+- Validação **posterior** (*downstream*): depende dos níveis de dentro prontos.
+- Cuidado ao interpretar: num teste ruim, a culpa pode ser de **outro nível**. Um gráfico confuso faz parecer errada uma abstração que estava certa.
+- Não é preciso terminar tudo para testar. **Protótipos de papel** mostram cedo se a abstração e o desenho fazem sentido. Em *Wizard of Oz*, uma pessoa finge ser o sistema e responde por ele.
+- Nenhum projeto usa todos esses métodos.
+:::
+::: {.column width="48%"}
+![](figuras/munzner-fig4-5.svg){fig-alt="Ameaças e validações de cada nível. No centro, implementar o sistema separa o que se valida antes do que se valida depois" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.5 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
+
+## Testar a abstração {.smaller}
+
+::: {.secao-livro}
+Munzner §4.6.1, §4.6.2
+:::
+
+**Ameaça:** o que o dashboard mostra não resolve o problema do público.
+
+| Método | Como é | O que diz |
+|----|--------|------|
+| Teste com alguém **do público** | a pessoa usa a ferramenta para uma pergunta **dela** | relatos de utilidade: o que descobriu, o que confirmou |
+| **Estudo de campo** | observar o uso no dia a dia, depois da entrega | se o modo de trabalhar **mudou** |
+| **Adoção** (nível do domínio) | ver quantos usam por vontade própria | sinal útil, mas incompleto: ferramenta boa pode não pegar, e ruim pode vencer |
+
+- Não dite a tarefa. Se você diz o que fazer, testa o gráfico, e não a abstração.
+- Uma descoberta feita **pelo público** convence mais do que uma feita por você.
+
+## Testar o idioma {.smaller}
+
+::: {.secao-livro}
+Munzner §4.6.3
+:::
+
+**Ameaça:** o modo de mostrar não comunica o que deveria.
+
+- **Justificar** (antes): ligar cada escolha a um princípio de percepção ou de projeto. Um colega com a lista de regras na mão acha muita violação.
+- **Analisar as imagens** (depois): dizer com palavras o que a figura revela, sem esperar que o leitor descubra sozinho. Também há medidas, como o número de cruzamentos de arestas numa rede.
+- **Estudo de laboratório** (depois): medir tempo e erro, como na aula 05.
+
+::: {.callout-important}
+## Teste de usabilidade não é validação
+Ele mostra se dá para **usar** a ferramenta, e não se ela é **útil** ou melhor que outra. Serve qualquer pessoa que não seja do grupo. Faça-o **primeiro**: com a ferramenta travando, nenhum outro teste vale.
+:::
+
+## Testar o algoritmo {.smaller}
+
+::: {.secao-livro}
+Munzner §4.6.4
+:::
+
+**Ameaças:** o programa é **lento** ou gasta memória demais; ou está **errado** e não desenha o que foi especificado.
+
+| | Antes | Depois |
+|---|------|------|
+| Lento | estimar como o custo cresce com o número de itens (ou de pixels) | cronometrar com dados de **vários tamanhos** |
+| Errado | | conferir as imagens com casos de resposta conhecida |
+
+No projeto de vocês:
+
+- Teste com **todos** os municípios e anos, e não só com a amostra.
+- Agregue os dados **antes** de iniciar o app, e não a cada clique.
+- Escolha um número do gráfico e confira na tabela original.
+
+## O teste combina com o que se afirma? {.smaller}
+
+::: {.secao-livro}
+Munzner §4.6.5
+:::
+
+O erro mais comum em projetos fracos é validar um nível e tirar conclusão sobre outro.
+
+| O grupo afirma | O grupo testou | Combina? |
+|-----|-----|:--:|
+| "O mapa facilita a comparação" (idioma) | o app abre em 1 segundo (algoritmo) | não |
+| "A cooperativa precisa disso" (domínio) | colegas acertaram tarefas que o grupo criou (idioma) | não |
+| "O mapa facilita a comparação" (idioma) | colegas compararam municípios no mapa e na tabela, com tempo e erros anotados (idioma) | sim |
+| "O painel responde às perguntas do público" (abstração) | uma servidora o usou para a pergunta dela (abstração) | sim |
+
+Escolha **poucas** afirmações e valide bem cada uma, no nível dela.
+
+## Oficina: roteiro para o retorno {.smaller}
+
+::: {.secao-livro}
+Munzner §4.5–4.6
+:::
+
+Em cada grupo, com outro grupo no papel de avaliador:
+
+1. **Domínio:** quem é o público? Com quem vocês conversaram?
+2. **Abstração:** que pergunta cada visão responde? Falta derivar algum dado?
+3. **Idioma:** por que este gráfico, e não outro? Que princípio justifica a escolha?
+4. **Algoritmo:** quanto demora a resposta a um filtro? Os números conferem com a tabela?
+5. **Teste rápido:** o avaliador usa o protótipo por 5 minutos, em silêncio, enquanto o grupo anota onde ele trava.
+
+Saída: uma lista de até cinco ajustes, cada um com o **nível** a que pertence. Comecem pelos níveis de cima.
+
+## Referência e créditos
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Capítulo 4: Analysis: Four Levels for Validation.
+- Figura 4.5: Tamara Munzner, com ilustrações de Eamonn Maguire. Licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Convertida de PDF para SVG. Fonte: [cs.ubc.ca/~tmm/vadbook](https://www.cs.ubc.ca/~tmm/vadbook/).
+- O texto é um resumo próprio do capítulo. Os exemplos de afirmações e o roteiro da oficina foram feitos para esta disciplina.

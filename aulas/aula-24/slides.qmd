@@ -21,6 +21,7 @@ format:
 - Formação de grupos
 - Escolha dos dados
 - Abstração de dados e de tarefas
+- Partir do problema ou da técnica
 - Público e contexto do projeto
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
@@ -37,6 +38,40 @@ format:
 
 *Em construção.*
 
-## Público e contexto do projeto
+## Partir do problema ou da técnica? {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §4.4
+:::
+
+| | **Do problema** (de cima para baixo) | **Da técnica** (de baixo para cima) |
+|---|------|------|
+| Começa em | situação do domínio | idioma ou algoritmo |
+| Pergunta | "do que estas pessoas precisam?" | "o que dá para fazer com esta ideia nova?" |
+| Resultado comum | solução com idiomas que **já existem** | idioma ou algoritmo novo |
+| Maior dificuldade | acertar a **abstração** | explicar para que a ideia serve |
+
+- O projeto final parte do **problema**: primeiro o público e as perguntas, depois os gráficos.
+- **Armadilha:** pular o domínio, aceitar a primeira abstração que vier à cabeça e ir direto escolher gráficos.
+- Voltar atrás é normal. Se a abstração não se resolve, talvez falte entender melhor o público.
+
+Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
+
+## Público e contexto do projeto {.smaller}
+
+::: {.secao-livro}
+Munzner §4.3.1, §4.6.1
+:::
+
+**O risco:** o público não ter o problema que o grupo imaginou. Conferir isso custa uma conversa, e não uma linha de código.
+
+- **Entreviste** com perguntas abertas: "como você descobre isso hoje?".
+- **Observe**, se puder. O que a pessoa conta que faz e o que ela faz de fato costumam ser diferentes.
+- Na **investigação contextual** (*contextual inquiry*), você acompanha a pessoa trabalhando e interrompe para perguntar. Funciona melhor que observar em silêncio, porque o raciocínio não aparece na tela.
+
+::: {.callout-tip}
+## Para a proposta (aula 26)
+1. Quem é o público? Cite uma pessoa real com quem o grupo conversou.
+2. Três perguntas específicas que ela faria aos dados.
+3. A abstração de cada pergunta: ação, alvo e tipo de dados.
+:::

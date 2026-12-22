@@ -21,6 +21,7 @@ format:
 - Retomada: geometria
 - Mapas geográficos
 - Coropléticos
+- Mapas de fluxo
 - Projeções
 - Mapas no Plotly
 
@@ -48,6 +49,32 @@ Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
 ## Coropléticos
 
 *Em construção.*
+
+## Mapas de fluxo por dentro {.smaller}
+
+::: {.secao-livro}
+Munzner §4.7.3
+:::
+
+:::: {.columns}
+::: {.column width="57%"}
+- Um **mapa de fluxo** mostra o que se move entre lugares: migrantes, mercadorias, dados. Linhas com o mesmo destino se **juntam**, o que reduz a poluição visual.
+- Quase todos eram feitos à mão. Phan e colegas (2005) estudaram esses mapas e tiraram deles três regras: **distorcer posições** com critério, **unir** linhas e **desviá-las** dos lugares.
+- A distorção mantém quem está à esquerda, à direita, acima e abaixo.
+- O foco é o **algoritmo**, validado por complexidade, tempo e análise das imagens. Quem usa esses mapas, e para quê, o artigo quase não discute.
+:::
+::: {.column width="43%"}
+![](figuras/munzner-fig4-11.svg){fig-alt="Validação dos mapas de fluxo: justificar o projeto do idioma, analisar complexidade, medir tempo e memória, analisar imagens qualitativamente" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.11 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+Os mapas de migração nos EUA estão na Fig. 4.10 do livro (p. 86).
+:::
+::::
+
+Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
 
 ## Projeções
 

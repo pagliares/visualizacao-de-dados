@@ -5,7 +5,7 @@ subtitle: "Sex 12/03/2027 · 19h · Unidade 2 · Abstrações"
 
 ## Conteúdo
 
-Ações (analisar, buscar, consultar) e alvos, o “porquê” do cap. 3 da Munzner; modelo aninhado em quatro níveis.
+Ações (analisar, buscar, consultar) e alvos, o “porquê” do cap. 3 da Munzner; modelo aninhado em quatro níveis e validação, do cap. 4.
 
 ## Materiais
 
@@ -24,7 +24,7 @@ Nesta semana não há nada para me entregar. As atividades do Estudo da semana s
 |---|:-:|
 | Ler Munzner cap. 2 (§2.1 a 2.6) acompanhando o [roteiro de estudo do capítulo 2](../aula-03/munzner-cap2.qmd) | 1h10 |
 | Ler Munzner cap. 3 (§3.1 a 3.5) | 50 min |
-| Ler Munzner cap. 4 (§4.1 a 4.3) | 30 min |
+| Ler Munzner cap. 4 (§4.1 a 4.3 e §4.5) | 30 min |
 | Exercício no papel: pegar uma tabela do seu dia a dia (por exemplo, as disciplinas do curso com período e carga horária) e classificar o tipo de dataset, os itens e cada atributo (categórico, ordinal ou quantitativo) | 30 min |
 | Escrita: descrever duas tarefas que alguém faria com essa tabela, usando o vocabulário de ações e alvos do cap. 3 | 20 min |
 | **Total** | **3h20** |

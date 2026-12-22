@@ -24,9 +24,8 @@ format:
 - Por que descrever tarefas de forma abstrata
 - Ações: analisar, buscar e consultar
 - Alvos: o que a pessoa procura nos dados
-- Modelo aninhado em quatro níveis
-
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+- Modelo aninhado: quatro níveis de projeto
+- Validação: em qual nível está o erro?
 
 ## Retomada: do "o quê?" ao "por quê?"
 
@@ -312,12 +311,231 @@ Munzner cap. 3
 | §3.7.2 | Derivar um atributo para filtrar uma árvore | 28 · Redução de dados |
 | §3.4.1.2 | Apresentar: comunicar o que já se sabe | 31 · Storytelling I |
 
+## Por que validar, e quando?
+
+::: {.secao-livro}
+Munzner §4.2
+:::
+
+- Na aula 02 vimos que as opções de projeto são muitas e que a maioria não funciona bem. Por isso, é preciso **validar**: ter evidência de que a visualização serve ao que se propõe.
+- Validação não é a última etapa. Pense nela **desde o começo**: "como vou saber se esta escolha deu certo?".
+- "Ficou bom?" é uma pergunta grande demais. O livro a divide em quatro níveis e pergunta de cada um, em separado, se foi bem resolvido.
+- Dois desses níveis você já conhece: o **o quê/por quê** (aulas 03 e 04) e o **como** (a partir da aula 05). Hoje entram um nível acima deles e um abaixo.
+
 ## Modelo aninhado em quatro níveis
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §4.1, §4.3
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+| Nível | O que se decide | Pergunta |
+|----|------|:--:|
+| **Situação do domínio** | quem são as pessoas e do que precisam | para quem? |
+| **Abstração** de dados e tarefas | como descrever isso sem o vocabulário da área | o quê? por quê? |
+| **Idioma** visual e de interação | como mostrar e como manipular | como? |
+| **Algoritmo** | como o computador produz isso com eficiência | |
+
+- São **aninhados**: o que sai de um nível é a entrada do nível de dentro.
+- O resultado de cada nível se chama **bloco**.
+:::
+::: {.column width="42%"}
+![](figuras/munzner-fig4-2.svg){fig-alt="Quatro retângulos, um dentro do outro. De fora para dentro: situação do domínio, abstração de dados e tarefas, idioma de codificação visual e interação, algoritmo" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.2 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## O erro de cima desce para os outros níveis
+
+::: {.secao-livro}
+Munzner §4.3
+:::
+
+Exemplo nosso: a Secretaria de Saúde quer saber **em quais bairros** a espera por consulta é maior.
+
+| Nível | O que foi feito | Está certo? |
+|----|--------|:--:|
+| Domínio | conversa com a equipe da secretaria | sim |
+| Abstração | tabela com a espera média **da cidade** em cada mês | **não** |
+| Idioma | gráfico de linhas claro e bem rotulado | sim |
+| Algoritmo | resposta imediata | sim |
+
+- O gráfico é bom e rápido, mas não responde à pergunta. Acertar embaixo não conserta um erro de cima.
+- Os níveis servem para **analisar**, não para ditar a ordem do trabalho. Na prática o projeto é **iterativo**: o que se aprende num nível faz rever os outros.
+
+## Nível 1: situação do domínio
+
+::: {.secao-livro}
+Munzner §4.3.1
+:::
+
+- Um bloco deste nível reúne quatro coisas: **as pessoas**, **a área** delas, **as perguntas** e **os dados**.
+- O grupo pode ser pequeno (a equipe de uma cooperativa) ou enorme (qualquer pessoa que precise decidir sobre a própria saúde).
+- Este bloco é **identificado**, não inventado: vem de entrevista, observação e pesquisa. O tropeço comum é **supor** o que as pessoas precisam sem falar com elas.
+- O resultado são perguntas **específicas**:
+
+| Vaga demais | Dá para trabalhar |
+|-----|--------|
+| "Como anda o café na região?" | "Quais municípios perderam área plantada entre 2015 e 2024?" |
+| "A saúde está boa?" | "Em que meses faltam vagas de pediatria em cada posto?" |
+
+Como fazer isso com o público do projeto: aula 24.
+
+## Nível 2: abstração de dados e tarefas
+
+::: {.secao-livro}
+Munzner §4.3.2
+:::
+
+Aqui as perguntas da área viram o vocabulário geral dos capítulos 2 e 3. Os dois tipos de bloco nascem de modos diferentes:
+
+| | **Tarefa** | **Dados** |
+|---|------|------|
+| Como surge | é **identificada** a partir da situação | é **projetada**: uma escolha criativa |
+| Exemplo | "quem perdeu área?" vira *comparar valores e localizar extremos* | derivar "variação da área, 2015 a 2024", em vez de usar as duas colunas originais |
+
+- Usar os dados como chegaram é uma opção entre outras. Muitas vezes, **transformá-los** resolve melhor.
+- Deixe a abstração **explícita e justificada**. O livro lembra os primeiros mapas da web: para ajudar quem se perdia entre páginas, desenhavam toda a rede de links. Só que ninguém precisa conhecer essa rede para achar uma página, e o desenho só dava mais trabalho.
+
+## Nível 3: idioma visual e de interação
+
+::: {.secao-livro}
+Munzner §4.3.3
+:::
+
+Um **idioma** (*idiom*) é um modo específico de criar e manipular a representação dos dados.
+
+| | **Codificação visual** | **Interação** |
+|---|------|------|
+| Controla | o que a pessoa **vê** | como a pessoa **muda** o que vê |
+| Exemplo do livro: *Word Tree* | palavras em árvore horizontal, com o contexto em que aparecem no texto | navegar escolhendo uma palavra |
+| Exemplo nosso | mapa colorido pela produção de café | controle deslizante para trocar o ano |
+
+- Às vezes os dois são tão ligados que vale tratá-los como um idioma só.
+- As opções são inúmeras. A **tarefa** e os **dados** abstratos servem para descartar a maioria delas; o que sabemos de **percepção e memória** (aulas 05 e 06) ajuda a escolher entre as que sobram.
+- A tela do *Word Tree* está na Fig. 4.3 do livro (p. 72).
+
+## Nível 4: algoritmo
+
+::: {.secao-livro}
+Munzner §4.3.4
+:::
+
+Um **algoritmo** é o passo a passo que o computador segue para produzir o idioma escolhido.
+
+- O mesmo idioma pode ter **vários algoritmos**. Eles diferem em velocidade, em memória e em quão fiel é a imagem ao que foi pedido.
+- Vale separar as preocupações: no **idioma**, a questão é a percepção humana; no **algoritmo**, é a computação.
+- Os níveis conversam: um gráfico que deveria reagir ao mouse não funciona se cada resposta leva minutos. Um algoritmo melhor, com parte da conta feita antes, pode salvar a ideia.
+
+::: {.callout-tip}
+## Nesta disciplina
+O seaborn e o Plotly já trazem os algoritmos prontos. Seu trabalho fica nos três níveis de cima, e é neles que o projeto final será discutido.
+:::
+
+## Quatro níveis, quatro maneiras de errar
+
+::: {.secao-livro}
+Munzner §4.5
+:::
+
+:::: {.columns}
+::: {.column width="57%"}
+Cada nível tem a própria **ameaça à validade**, um motivo diferente para o projeto falhar:
+
+| Nível | O que deu errado |
+|----|--------|
+| Domínio | **Problema errado**: as pessoas não precisavam disso |
+| Abstração | **Abstração errada**: você mostra a coisa errada |
+| Idioma | **Idioma errado**: o modo de mostrar não funciona |
+| Algoritmo | **Algoritmo errado**: o programa é lento demais |
+
+Diante de uma visualização ruim, a primeira pergunta é: **em qual nível está o problema?**
+:::
+::: {.column width="43%"}
+![](figuras/munzner-fig4-4.svg){fig-alt="Os quatro níveis aninhados com a ameaça de cada um: necessidades mal compreendidas, mostrar a coisa errada, o modo de mostrar não funciona, código lento demais" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.4 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Cada nível pede a própria validação
+
+::: {.secao-livro}
+Munzner §4.1, §4.6
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+| Nível | Antes de construir | Depois de construir |
+|---|-----|-----|
+| Domínio | observar e entrevistar | medir a adoção |
+| Abstração | | observar o uso no trabalho real |
+| Idioma | justificar frente às alternativas | analisar as imagens; teste em laboratório |
+| Algoritmo | analisar a complexidade | medir tempo e memória |
+
+- Quase tudo o que valida os níveis de fora só pode ser feito **depois** que os de dentro estão prontos. Leia a figura de cima para baixo, como uma linha do tempo.
+- Um projeto só usa **alguns** desses métodos. Detalhes na aula 30, com os protótipos em mãos.
+:::
+::: {.column width="42%"}
+![](figuras/munzner-fig4-1.svg){fig-alt="Os quatro níveis aninhados com métodos de validação de cada um, antes e depois da implementação" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Exercício: em qual nível está o erro?
+
+::: {.secao-livro}
+Munzner §4.5
+:::
+
+Em duplas, 5 minutos. Diga o nível em que está o problema de cada caso.
+
+1. O mapa interativo da prefeitura leva 40 segundos para responder a cada filtro.
+2. Um app mostra a rota dos ônibus em tempo real. Ninguém falou com os passageiros, que só queriam saber o preço da passagem.
+3. Um gráfico de pizza tem 27 fatias, uma por estado, e ninguém consegue dizer qual de três fatias é a maior.
+4. O secretário quer comparar bairros. O painel mostra só o total da cidade.
+
+## Exercício: respostas
+
+::: {.secao-livro}
+Munzner §4.5
+:::
+
+| Caso | Nível | Por quê | Primeiro passo |
+|:--:|---|------|------|
+| 1 | Algoritmo | o programa é lento demais | medir o tempo e calcular parte antes |
+| 2 | Domínio | o problema resolvido não era o das pessoas | conversar com os passageiros |
+| 3 | Idioma | o modo de mostrar dificulta a comparação | trocar por barras ordenadas |
+| 4 | Abstração | os dados mostrados não respondem à pergunta | trazer os dados por bairro |
+
+Trocar as cores do painel do caso 4, ou deixá-lo mais rápido, não ajudaria: seria mexer no nível errado.
+
+## Onde o capítulo 4 volta no semestre
+
+::: {.secao-livro}
+Munzner cap. 4
+:::
+
+| Seção | Assunto | Aula |
+|---|---|---|
+| §4.6.3, §4.7.6 | Estudo de laboratório: medir tempo e erro | 05 · Marcas e canais |
+| §4.7.3 | Mapas de fluxo | 20 · Dados espaciais: mapas |
+| §4.4, §4.6.1 | Partir do problema; conhecer o público | 24 · Lançamento do projeto final |
+| §4.7.1, §4.7.2, §4.7.5 | Três projetos com redes, analisados por nível | 25 · Redes e árvores |
+| §4.7.4 | *LiveRAC*: zoom semântico em uso real | 29 · Foco+contexto |
+| §4.6 | Como validar cada nível | 30 · Oficina do projeto |
 
 ## Referência e créditos
 
-- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Capítulo 3: Why: Task Abstraction.
-- Figuras 3.1, 3.2 e 3.6: Tamara Munzner, com ilustrações de Eamonn Maguire. Licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Convertidas de PDF para SVG; a Fig. 3.2 também aparece em recortes. Fonte: [cs.ubc.ca/~tmm/vadbook](https://www.cs.ubc.ca/~tmm/vadbook/).
-- O texto é um resumo próprio do capítulo. Os exemplos sobre o Sul de Minas, a eleição brasileira e o exercício foram feitos para esta disciplina.
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Capítulo 3: Why: Task Abstraction; capítulo 4: Analysis: Four Levels for Validation.
+- Figuras 3.1, 3.2, 3.6, 4.1, 4.2 e 4.4: Tamara Munzner, com ilustrações de Eamonn Maguire. Licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Convertidas de PDF para SVG; a Fig. 3.2 também aparece em recortes. Fonte: [cs.ubc.ca/~tmm/vadbook](https://www.cs.ubc.ca/~tmm/vadbook/).
+- O texto é um resumo próprio dos dois capítulos. Os exemplos marcados como nossos, os do Sul de Minas, os da eleição brasileira e os exercícios foram feitos para esta disciplina.

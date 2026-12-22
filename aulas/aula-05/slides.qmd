@@ -20,6 +20,7 @@ format:
 
 - Expressividade e efetividade
 - Ranking de canais
+- Como se testa um idioma visual: estudo de laboratório
 - Experimentos de Cleveland e McGill
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
@@ -31,6 +32,31 @@ format:
 ## Ranking de canais
 
 *Em construção.*
+
+## Como se testa um idioma visual? {.smaller}
+
+::: {.secao-livro}
+Munzner §4.6.3, §4.7.6
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+- Num **estudo de laboratório**, pessoas fazem tarefas abstratas em condições controladas. Quem conduz mede principalmente **tempo** e **erros**.
+- É a validação certa para o nível do **idioma**, porque isola o efeito de uma escolha de projeto. Também se pode perguntar a preferência ou a estratégia de cada um.
+- **Exemplo do livro:** Heer e colegas (2009) compararam gráficos de linha com *horizon graphs*, que dobram o gráfico em faixas de cor para gastar menos altura. Reduziram a altura aos poucos até achar o ponto em que a leitura **piora de repente**.
+:::
+::: {.column width="42%"}
+![](figuras/munzner-fig4-17.svg){fig-alt="Modelo aninhado com um único método de validação, no nível do idioma: estudo de laboratório que mede tempo e erros" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.17 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+As versões testadas estão na Fig. 4.16 do livro (p. 91).
+:::
+::::
+
+Os experimentos a seguir são desse tipo. Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
 
 ## Experimentos de Cleveland e McGill
 

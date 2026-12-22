@@ -20,7 +20,7 @@ format:
 
 - Fisheye
 - Distorção
-- Zoom semântico
+- Zoom semântico e um caso de uso real
 - Range slider e zoom no Plotly
 - Demonstração de D3
 
@@ -37,6 +37,35 @@ format:
 ## Zoom semântico
 
 *Em construção.*
+
+## LiveRAC: o zoom na prática {.smaller}
+
+::: {.secao-livro}
+Munzner §4.7.4
+:::
+
+:::: {.columns}
+::: {.column width="57%"}
+- O *LiveRAC* (McLachlan e colegas, 2008) mostra a situação de muitos servidores ao longo do tempo, numa **matriz de gráficos** que se pode reordenar.
+- Esticar uma linha comprime as outras. O desenho **muda conforme o espaço**:
+  - caixa pequena: só uma **cor**;
+  - caixa média: uma **linha** simples;
+  - caixa grande: gráfico completo, com **eixos e rótulos**.
+- Foi testado com quem opera os servidores, num **estudo de campo** dentro da empresa.
+- Parte das entrevistas só aconteceu **depois do protótipo**, porque o acesso a essas pessoas dependia da aprovação da gerência.
+:::
+::: {.column width="43%"}
+![](figuras/munzner-fig4-13.svg){fig-alt="Validação do LiveRAC: entrevistar usuários, justificar o projeto, analisar imagens e fazer estudo de campo" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.13 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+As telas estão na Fig. 4.12 do livro (p. 87).
+:::
+::::
+
+Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
 
 ## Range slider e zoom no Plotly
 
