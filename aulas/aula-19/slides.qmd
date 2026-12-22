@@ -19,8 +19,9 @@ format:
 ## Roteiro da aula
 
 - Daltonismo e acessibilidade
-- Além do verde e do vermelho
-- Repetir o atributo em dois canais
+- Além do verde e do vermelho; uma paleta segura
+- Repetir o atributo em dois canais; legendas e rótulos
+- Cores demais
 - Cor com propósito: destaque, parcimônia, consistência e tom
 - Paletas no Plotly e no seaborn
 
@@ -67,10 +68,43 @@ A visão separa a cor em três sinais: **claro e escuro**, **vermelho e verde**,
 - Evite principalmente a escala **divergente** do vermelho ao verde.
 - Se a área exige vermelho e verde, faça um bem mais escuro que o outro.
 
-## Repetir o atributo em dois canais {.smaller}
+## Daltonismo e tipo de paleta {.smaller}
 
 ::: {.secao-livro}
-Munzner §5.3
+Wilke §19.3
+:::
+
+![](figuras/paletas-e-daltonismo.svg){fig-alt="Cinco paletas vistas com visão típica, deuteranopia, protanopia e tritanopia. A divergente de vermelho a verde e o par verde e vermelho perdem o contraste nas duas primeiras simulações" .nostretch style="width: 78%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_legendas.py`. Simulação com as matrizes de Machado, Oliveira e Fernandes (2009).
+:::
+
+- **Sequencial:** costuma ser segura. As cores mudam, mas o caminho do claro ao escuro continua lá.
+- **Divergente:** é onde o par escolhido pesa. Vermelho e verde se confundem na deuteranopia e na protanopia. Na tritanopia, mais rara, o par difícil é azul e verde.
+- **Categórica:** é o caso mais difícil, porque **todas** as cores precisam ser distintas entre si.
+
+## Uma paleta pronta: Okabe e Ito {.smaller}
+
+::: {.secao-livro}
+Wilke §19.3
+:::
+
+![](figuras/okabe-ito.svg){fig-alt="As oito cores da paleta de Okabe e Ito, com nome e código, em bloco, linha grossa, linha fina e pontos, com visão típica e com deuteranopia simulada" .nostretch style="width: 80%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_legendas.py`. Paleta de Okabe e Ito (2008).
+:::
+
+- Oito cores escolhidas para continuar distintas com qualquer tipo de daltonismo. Basta copiar os códigos.
+- **Paleta segura não garante gráfico seguro.** Compare as colunas: no bloco, dá para separar as cores. Na linha fina e nos pontos pequenos, fica bem mais difícil.
+- Então aumente as marcas e **teste o gráfico pronto** num simulador, não só a paleta.
+
+## Repetir o atributo em dois canais {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Munzner §5.3
+| Wilke §20.1
 :::
 
 Um atributo pode ir para mais de um canal ao mesmo tempo. É a **codificação redundante**.
@@ -88,6 +122,48 @@ sns.scatterplot(data=df, x="area", y="producao",
 ```
 
 A mesma coluna em `hue` e em `style`: cada microrregião ganha uma cor **e** uma forma.
+
+## A legenda na ordem das linhas {.smaller}
+
+::: {.secao-livro}
+Wilke §20.1 e 20.2
+:::
+
+![](figuras/ordem-da-legenda.svg){fig-alt="Valor da produção de café de cinco municípios em três versões: com legenda alfabética, com legenda na ordem das linhas em 2024 e com o nome de cada município na ponta da linha" .nostretch style="width: 78%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_legendas.py`. Valores correntes. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+**Teste:** em cada gráfico, qual município é a linha mais baixa em 2024? Quanto tempo você levou?
+
+- O programa costuma pôr a legenda em ordem alfabética. Troque pela ordem em que o olho encontra as linhas. No Plotly: `category_orders={"municipio": [...]}`.
+- Ordem também é **redundância**: ajuda quem não distingue duas das cores.
+- Melhor ainda é dispensar a legenda e rotular direto, como na [aula 17](../aula-17/slides.qmd). Texto colorido pede um tom mais escuro: letras são finas.
+- Em linhas, evite tracejados como segundo canal: poluem e são difíceis de casar com a legenda.
+
+## Cores demais {.smaller}
+
+::: {.secao-livro}
+Wilke §19.1
+:::
+
+![](figuras/cores-demais.svg){fig-alt="População e PIB por habitante dos 16 municípios da microrregião de Varginha: com uma cor por município e legenda, e em azul com o nome de cinco deles" .nostretch style="width: 70%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_legendas.py`. Microrregião de Varginha. Fonte: IBGE.
+:::
+
+**Tente à esquerda:** qual ponto é Guapé? A cor devia ajudar, mas virou trabalho.
+
+| Categorias | O que fazer |
+|---|-----|
+| **3 a 5** | a cor funciona bem |
+| até **8** | ainda dá, com cuidado |
+| **mais de 8** | rótulo direto; use a cor, se precisar, para um grupo maior |
+
+- Não é preciso rotular todos: escolha os que aparecem na sua conversa e deixe o resto no *hover* ou numa tabela.
+- **Cor sem função** também atrapalha: uma cor por barra, quando o nome já está no eixo.
 
 ## Cor para destacar {.smaller}
 

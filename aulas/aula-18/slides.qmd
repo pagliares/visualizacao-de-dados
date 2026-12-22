@@ -128,8 +128,9 @@ O teste também antecipa parte dos problemas de quem não distingue algumas core
 
 ## Cor e tamanho da marca {.smaller}
 
-::: {.secao-livro}
-Munzner §10.2.3 e 10.3.1
+::: {.secao-livro .selo-longo}
+| Munzner §10.2.3 e 10.3.1
+| Wilke §19.1
 :::
 
 Matiz e saturação ficam mais difíceis de ver quando a marca é **pequena**. A mesma paleta não serve para tudo:
@@ -314,8 +315,9 @@ Figura própria, gerada por `scripts/gerar_figuras_cor.py`. Fonte: IBGE, Censos 
 
 ## O problema do arco-íris {.smaller}
 
-::: {.secao-livro}
-Munzner §10.3.2
+::: {.secao-livro .selo-longo}
+| Munzner §10.3.2
+| Wilke §19.2
 :::
 
 ![](figuras/arco-iris.svg){fig-alt="A mesma superfície suave pintada com arco-íris e com uma paleta de luminância crescente; embaixo, cada paleta e sua versão em cinza" .nostretch style="width: 58%; display: block; margin: 0 auto;"}

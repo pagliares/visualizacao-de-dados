@@ -554,3 +554,27 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Das figuras do livro, entram só a 7.1 e a 7.9, que são CC BY 4.0. As de outros autores (streamgraph e *cluster heatmap*) são citadas com o número e a página.
 - Os exemplos usam dados do Sul de Minas (café, óbitos de 2020 e despesas de 2024 por habitante). O notebook usa o gapminder.
 - `scripts/gerar_figuras_plotly.py` passa a receber o número da aula e escolhe, para cada gráfico, o menor pacote do plotly.js que o desenha. O pacote "cartesian" (1,5 MB) entra em `recursos/plotly/` por causa do heatmap.
+
+## 2026-12-22 · Mapas, campos e armadilhas da cor: Munzner cap. 8 e Wilke caps. 15, 19 e 20
+
+**Decidido.** Os quatro capítulos entram nas aulas 19, 20 e 21, com selo da seção em cada slide. As aulas 20 e 21 ganham os slides completos.
+
+| Seção | Aula | Slides |
+|---|:-:|---|
+| Wilke §19.1 | 19 | Cores demais |
+| Wilke §19.1 (cores saturadas) e §19.2 | 18 | Cor e tamanho da marca; O problema do arco-íris (já existiam; só ganharam o selo) |
+| Wilke §19.3 | 19 | Daltonismo e tipo de paleta; Uma paleta pronta: Okabe e Ito |
+| Wilke §20.1 e 20.2 | 19 | Repetir o atributo em dois canais (já existia); A legenda na ordem das linhas |
+| Munzner §8.1 a 8.3 | 20 | Geometria ou campo?; Por que usar a posição dada?; Um mapa é uma abstração; Coroplético |
+| Wilke §15.1 | 20 | A Terra não cabe no papel; Qual projeção usar? |
+| Wilke §15.2 | 20 | Mapas são feitos de camadas |
+| Wilke §15.3 e 15.4 | 20 | Total ou densidade?; Contínua ou em faixas?; Área grande não é importância |
+| Munzner §8.4 | 21 | De onde vêm esses dados; Um campo, três desenhos; Como ler as isolinhas; Do plano ao volume |
+| Munzner §8.5 | 21 | Campos vetoriais; Quatro jeitos de ver o fluxo; Glifos: a seta; Linhas de fluxo; Textura e feições |
+| Munzner §8.6 | 21 | Uma palavra sobre tensores |
+
+- Ficam fora, por serem avançados para o 1º período: isosuperfícies flexíveis, funções de transferência multidimensionais e linhas de fluxo agrupadas por semelhança.
+- Do capítulo 8, só a Fig. 8.1 está no pacote CC BY 4.0. As outras são de outros autores e são citadas com a página. A licença do Wilke (CC BY-NC-ND) não permite adaptar as figuras. Os textos são resumos próprios e os gráficos são nossos: `scripts/gerar_figuras_mapas.py`, `gerar_figuras_campos.py` e `gerar_figuras_legendas.py`.
+- Fonte e sumidouro: a p. 189 do livro associa "attracting" a fontes e "repelling" a sumidouros, o contrário do uso corrente. O slide segue o uso corrente, com aviso nas notas.
+- A malha dos municípios foi regravada no sentido horário, exigido pelo `px.choropleth`. Sem isso, o mapa do exercício 2 sairia errado.
+- Os mapas interativos não dependem de internet. As leituras da semana 11 não mudam.

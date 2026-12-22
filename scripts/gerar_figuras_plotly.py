@@ -13,6 +13,7 @@ Uso: pip install -r requirements.txt && python3 scripts/gerar_figuras_plotly.py 
 """
 import re
 import sys
+import urllib.request
 from pathlib import Path
 
 import matplotlib
@@ -38,6 +39,7 @@ MARGENS = {
     "parcoords": dict(l=45, r=30, t=70, b=20),
     "parcats": dict(l=60, r=70, t=40, b=20),
     "barpolar": dict(l=40, r=20, t=40, b=40),
+    "choropleth": dict(l=0, r=0, t=10, b=10),
 }
 
 PAGINA = """<!DOCTYPE html>
@@ -51,6 +53,9 @@ PAGINA = """<!DOCTYPE html>
 <body>
 <div id="grafico"></div>
 <script>
+// Os mapas usam só a malha que vem na figura. Sem esta base vazia, o plotly.js
+// buscaria o mapa-múndi na internet e, sem conexão, não desenharia nada.
+window.PlotlyGeoAssets = { topojson: { world_110m: { type: "Topology", objects: {}, arcs: [] } } };
 const figura = %(json)s;
 const alvo = document.getElementById("grafico");
 let desenhado = false;
@@ -81,11 +86,18 @@ document.addEventListener("keydown", (e) => {
 """
 
 ler_csv = pd.read_csv
+abrir_url = urllib.request.urlopen
 
 
 def ler_local(caminho, *args, **kwargs):
     """Troca a URL do repositório pela cópia local do mesmo arquivo."""
     return ler_csv(str(caminho).replace(URL, f"{RAIZ}/"), *args, **kwargs)
+
+
+def abrir_local(url, *args, **kwargs):
+    """O mesmo para arquivos abertos com urlopen, como a malha dos municípios."""
+    local = str(url).replace(URL, f"{RAIZ}/")
+    return open(local, "rb") if local != str(url) else abrir_url(url, *args, **kwargs)
 
 
 def escolher_pacote(fig):
@@ -117,6 +129,7 @@ def main():
     texto = (aula / "slides.qmd").read_text(encoding="utf-8")
     partes = re.findall(r"```python\n(.*?)```|figuras/(px-[\w-]+)\.html", texto, flags=re.S)
     pd.read_csv = ler_local
+    urllib.request.urlopen = abrir_local
     go.Figure.show = lambda self, *args, **kwargs: None      # não abre o navegador
     go.Figure.write_html = lambda self, *args, **kwargs: None    # nem grava o exemplo do slide
     ambiente, salvas = {}, set()

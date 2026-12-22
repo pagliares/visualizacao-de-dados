@@ -3,7 +3,7 @@ project:
   output-dir: _site
   resources:
     - programa-de-ensino.pdf
-    # plotly.js usado pelos gráficos interativos dos slides (aulas 14 a 16)
+    # plotly.js usado pelos gráficos interativos dos slides (aulas 14 a 16, 20 e 21)
     - recursos/plotly/*
   render:
     - "*.qmd"

@@ -5,7 +5,7 @@ subtitle: "Sex 14/05/2027 · 19h · Unidade 4 · Encoding e design"
 
 ## Conteúdo
 
-Mapas geográficos, coropléticos, projeções; mapas no Plotly.
+Mapas geográficos, coropléticos, projeções, cartogramas; mapas no Plotly.
 
 ## Materiais
 
@@ -21,9 +21,9 @@ Lançamento do [exercício 2](../../exercicios/exercicio-02.qmd) (mapa coroplét
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler Wilke caps. 19 e 20 | 40 min |
+| Ler Wilke [cap. 19](https://clauswilke.com/dataviz/color-pitfalls.html) (armadilhas da cor) e [cap. 20](https://clauswilke.com/dataviz/redundant-coding.html) (codificação redundante) | 40 min |
 | Ler Munzner cap. 8 (§8.1 a 8.3) | 40 min |
-| Ler Wilke cap. 15 | 20 min |
+| Ler Wilke [cap. 15](https://clauswilke.com/dataviz/geospatial-data.html) (mapas) | 20 min |
 | Prática: passar uma figura sua por um simulador de daltonismo e ajustar a paleta se for preciso | 40 min |
 | Prática: reproduzir o exemplo de mapa coroplético da documentação do Plotly e trocar o mapa de cor | 1h |
 | **Total** | **3h20** |
