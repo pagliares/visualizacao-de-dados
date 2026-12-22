@@ -396,3 +396,13 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 **Decidido.** Na página "Referências", cada livro das bibliografias básica e complementar aparece com a miniatura da capa à esquerda e a referência completa à direita, como no site de Introdução à Ciência de Dados.
 
 - As capas são carregadas pelo navegador (Google Livros, O'Reilly e Open Library) e não ficam no repositório, que é público, como na página "Professor".
+
+## 2026-12-22 · Texto justificado nos slides
+
+**Decidido.** O texto dos slides de conteúdo passa a ser justificado, em todas as aulas, na tela e no PDF. A mesma regra vale no site de Introdução à Ciência de Dados.
+
+- Ficam à esquerda: títulos, tabelas (que mantêm o alinhamento definido em cada coluna), código, citações em destaque, slides de frase única, legendas de figura, créditos de capa, indicação da seção do livro, capa e aberturas de seção.
+- Um parágrafo ou item volta sozinho para a esquerda quando justificar abriria vãos grandes entre as palavras, o que é comum em colunas estreitas. Se isso acontece com pelo menos metade dos textos de uma coluna, a coluna inteira fica à esquerda.
+- Sem hifenização: o Chromium que gera o PDF não separa sílabas em português, e a tela e o PDF ficariam diferentes. Palavras inteiras também são mais fáceis de ler na projeção.
+- Para usar outro alinhamento num trecho: `::: {style="text-align: center;"}`.
+- Arquivos: `recursos/slides-alinhamento.html` (estilo e script) e `recursos/slides-alinhamento.lua`, ligado em `filters` no `_quarto.yml`. O filtro inclui a regra dentro de cada deck, inclusive nos futuros, sem depender de um `slides.css` antigo no cache do navegador.
