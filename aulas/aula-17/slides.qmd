@@ -58,7 +58,7 @@ Quem conhece o **motivo** da regra sabe também quando ela não se aplica.
 Munzner §6.3.1–6.3.2
 :::
 
-![](figuras/munzner-fig6-1.svg){fig-alt="À esquerda, os eixos de cima e baixo, esquerda e direita, e perto e longe em relação a uma pessoa. À direita, os raios que saem do olho encontram milhares de pontos no plano, mas um só ponto em cada raio" .nostretch style="width: 66%; display: block; margin: 0 auto;"}
+![](figuras/munzner-fig6-1.svg){fig-alt="À esquerda, os eixos de cima e baixo, esquerda e direita, e perto e longe em relação a uma pessoa. À direita, os raios que saem do olho encontram milhares de pontos no plano, mas um só ponto em cada raio" .nostretch style="width: 60%; display: block; margin: 0 auto;"}
 
 ::: {style="font-size: 0.55em; color: #666;"}
 Fig. 6.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
