@@ -484,3 +484,20 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O plotly.js (versão "basic", licença MIT, 1,2 MB) fica em `recursos/plotly/`, para os slides funcionarem sem internet. Essa versão só tem dispersão, linhas, barras e pizza: outros tipos de gráfico pedem a versão completa.
 - No PDF os gráficos aparecem parados. `scripts/slides-pdf.js` espera cada um ser desenhado antes de imprimir.
 - O notebook continua com o gapminder e ganha células de `hover_data` e de facetas e dois exercícios.
+
+## 2026-12-22 · Capítulo 6 da Munzner nos slides
+
+**Decidido.** O capítulo 6 (regras práticas) entra em cinco aulas, sem repetição:
+
+| Aula | Seções | Slides |
+|:-:|---|---|
+| 14 | §6.5, §6.7 | Primeiro o todo, depois o detalhe; Os olhos vencem a memória (já existiam) |
+| 17 | §6.1 a §6.3, §6.5, §6.6, §6.10 | Regras práticas; 3D sem justificativa (cinco slides); Olhos acima da memória; Resolução antes de imersão; Função primeiro, forma depois |
+| 18 | §6.9 | Preto e branco, junto com os slides de cor |
+| 25 | §6.4 | A rede precisa ser desenhada? |
+| 26 | §6.8 | Quanto o leitor pode esperar; Ver detalhes: gesto e lugar |
+
+- O texto é um resumo com palavras próprias, conferido com o capítulo.
+- Do pacote de figuras com licença aberta, só há uma deste capítulo. O arquivo se chama `fig6.1.pdf`, mas no livro impresso é a **Fig. 6.2**, e assim está citada.
+- As outras figuras são de outros autores e não entram no repositório: os slides indicam a página do livro. A comparação entre barras 3D e 2D foi refeita com dados do IBGE, por `scripts/gerar_figuras_regras.py`.
+- Ficam fora: o segundo exemplo da §6.3.8 (osciloscópio), os detalhes dos experimentos da §6.3.9 e a pista de visão estéreo da §6.3.5.

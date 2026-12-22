@@ -21,6 +21,8 @@ format:
 - Mudar
 - Selecionar
 - Navegar
+- Quanto o leitor pode esperar
+- Ver detalhes: gesto e lugar
 - Primeiro app em Dash: layout
 - Componentes e callbacks
 
@@ -37,6 +39,58 @@ format:
 ## Navegar
 
 *Em construção.*
+
+## Quanto o leitor pode esperar {.smaller}
+
+::: {.secao-livro}
+Munzner §6.8, §6.8.1, §6.8.3
+:::
+
+A irritação com a demora não cresce aos poucos: ela muda em **degraus**.
+
+| Tempo | Categoria | Vale para |
+|:-:|---|------|
+| **0,1 s** | processamento perceptivo | atualizar a tela |
+| **1 s** | resposta imediata | mostrar o que foi clicado; duração de uma transição animada |
+| **10 s** | tarefa breve | cada passo de uma tarefa maior |
+
+::: {style="font-size: 0.55em; color: #666;"}
+Adaptado da Tabela 6.1 do livro (p. 137), que se baseia em Card e colegas (1991).
+:::
+
+- **Confirme a ação.** Destacar o item clicado, em cerca de 1 segundo, mostra que o clique funcionou.
+- **Avise se for demorar.** Quando a espera passa de um degrau para outro, mostre o progresso.
+- **Interagir custa** tempo e atenção. Se é preciso testar todas as opções para achar algo, o gráfico deveria destacar isso sozinho.
+
+## Ver detalhes: gesto e lugar {.smaller}
+
+::: {.secao-livro}
+Munzner §6.8.2
+:::
+
+:::: {.columns}
+::: {.column width="42%"}
+**O gesto, do mais lento ao mais rápido**
+
+1. **clicar**: ir até o ponto, parar e apertar;
+2. **parar** o mouse em cima por um instante;
+3. só **passar** o mouse.
+:::
+::: {.column width="58%"}
+**O lugar da resposta**
+
+| Onde | Vantagem | Custo |
+|---|---|---|
+| painel ao lado | cabe muito detalhe, não cobre nada | os olhos saem do ponto |
+| caixa junto ao mouse | rápida de ler | pode cobrir outros dados |
+| destaque no gráfico | mostra na hora os itens relacionados | usa um canal, como a cor |
+:::
+::::
+
+- Falta somar o tempo do **sistema**: redesenhar tudo, ou buscar dados num servidor, pode levar segundos.
+- Quando gesto, resposta e sistema têm ritmos parecidos, a pessoa pensa nos **dados**. Quando um atrasa, ela perde o fio.
+
+**No Dash,** cada *callback* vai ao servidor e volta. Calcule os resumos antes de abrir o app e deixe nele só o que muda com o gesto.
 
 ## Primeiro app em Dash: layout
 

@@ -20,6 +20,7 @@ format:
 
 - Retomada: redes e árvores
 - Ligações também são marcas
+- A rede precisa ser desenhada?
 - Nó-aresta
 - Matriz de adjacência
 - Treemaps e sunburst
@@ -70,6 +71,26 @@ Fig. 5.5 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pres
 :::
 :::
 ::::
+
+## A rede precisa ser desenhada? {.smaller}
+
+::: {.secao-livro}
+Munzner §6.4
+:::
+
+O 2D também precisa de justificativa. A alternativa mais simples é uma **lista**, em uma dimensão.
+
+| Tarefa | Boa escolha |
+|-----|-----|
+| Achar um nome conhecido, ler rótulos | **lista**, em ordem alfabética |
+| Entender a **estrutura**: caminhos, grupos, quem liga quem | **desenho da rede** |
+
+- Uma lista mostra o máximo de texto no mínimo de espaço. O desenho nó-aresta precisa de bem mais espaço para o mesmo número de rótulos.
+- No desenho, achar um nome pode exigir percorrer a tela toda, a não ser que haja um campo de busca.
+- Quando a tarefa depende da estrutura, mostrar as ligações compensa o espaço gasto.
+- **Dados em rede não obrigam a desenhar a rede.** Quem decide é a tarefa.
+
+É a mesma pergunta do [3D sem justificativa](../aula-17/slides.qmd), aula 17, com uma dimensão a menos.
 
 ## Nó-aresta
 
