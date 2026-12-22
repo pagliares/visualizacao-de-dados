@@ -65,13 +65,14 @@ As figuras `aulas/aula-06/figuras/larguras-de-linha.svg` e `aulas/aula-18/figura
 
 ## Capítulo 13
 
-Os arquivos `munzner-fig13-*.svg`, na pasta `figuras/` da aula 28, têm a mesma autoria, licença, fonte e conversão. Só os recortes da Fig. 13.1 têm alteração (a área visível).
+Os arquivos `munzner-fig13-*.svg`, nas pastas `figuras/` das aulas 11 e 28, têm a mesma autoria, licença, fonte e conversão. Só os recortes da Fig. 13.1 e as margens da Fig. 13.5 têm alteração (a área visível).
 
 | Arquivo | Origem no pacote | Figura do livro | Aula |
 |---|---|---|:-:|
 | munzner-fig13-1-filtrar.svg, -agregar.svg | fig13.1.pdf | Fig. 13.1 (recortes) | 28 |
+| munzner-fig13-5.svg | fig13.5.pdf | Fig. 13.5 | 11 |
 | munzner-fig13-13.svg | fig13.13.pdf | Fig. 13.13 | 28 |
 
-As Figs. 13.2 a 13.4 e 13.6 a 13.12 são imagens de outros autores e não estão no pacote. Os slides indicam a página do livro das que interessam, sem reproduzi-las. A Fig. 13.5 (histograma) está no pacote e fica para a aula 11.
+As Figs. 13.2 a 13.4 e 13.6 a 13.12 são imagens de outros autores e não estão no pacote. Os slides indicam a página do livro das que interessam, sem reproduzi-las.
 
 As figuras `filtro-com-pista.svg` e `dispersao-agregada.svg`, da aula 28, e `agregacao-espacial.svg`, da aula 20, são próprias, geradas por `scripts/gerar_figuras_reducao.py` com os dados da pasta `dados/`.

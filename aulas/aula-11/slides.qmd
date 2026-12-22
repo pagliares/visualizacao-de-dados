@@ -415,6 +415,38 @@ Fonte: IBGE, Produção Agrícola Municipal, 2024.
 :::
 ::::
 
+## Resumir é agregar {.smaller}
+
+::: {.secao-livro}
+Munzner §13.4.1
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+- Histograma e boxplot **não desenham a tabela original**. Desenham uma tabela **derivada**, bem menor.
+
+| Gráfico | O que é calculado |
+|---|------|
+| Histograma | uma contagem por faixa |
+| Boxplot | cinco números por grupo |
+
+- Trocar muitos itens por poucos valores que os representam é **agregar**.
+- O desenho não cresce com os dados: cabem 100 ou 1 milhão de óbitos.
+- O histograma lembra um gráfico de barras, mas aqui o eixo x é um atributo quantitativo **cortado em faixas**.
+:::
+::: {.column width="48%"}
+![](figuras/munzner-fig13-5.svg){fig-alt="Histograma do peso de gatos, em faixas de 5 libras; a faixa mais cheia é a de 15 a 20" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 13.5 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), margens recortadas.
+:::
+
+Peso dos gatos de um bairro, em faixas de 5 libras (cerca de 2,3 kg).
+:::
+::::
+
+A agregação volta na [redução de dados](../aula-28/slides.qmd), aula 28.
+
 ## Qual gráfico usar? {.smaller}
 
 | Situação | Gráfico | Função |
