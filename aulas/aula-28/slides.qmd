@@ -18,15 +18,114 @@ format:
 
 ## Roteiro da aula
 
-- Filtragem e agregação de itens e atributos
+- Dados demais para a tela
+- Filtrar itens e atributos
 - Filtrar por um atributo derivado
+- Agregar itens
+- Agregar atributos: redução de dimensionalidade
+- Exercício: filtrar ou agregar?
 - Filtros dinâmicos no Dash: dropdowns e sliders
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+## Dados demais para a tela {.smaller}
 
-## Filtragem e agregação de itens e atributos
+::: {.secao-livro}
+Munzner §13.1, §13.2
+:::
 
-*Em construção.*
+Reduzir é uma de quatro formas de lidar com um dataset complexo demais para um gráfico só:
+
+| Estratégia | O que faz | Onde vimos |
+|---|------|:-:|
+| **Derivar** | cria atributos que respondem melhor à pergunta | aula 13 |
+| **Manipular** | muda a visão ao longo do tempo | aula 26 |
+| **Dividir em visões** | espalha os dados por vários gráficos | aula 27 |
+| **Reduzir** | mostra menos coisas no mesmo gráfico | hoje |
+
+- As quatro se combinam: um dashboard costuma usar todas.
+- Reduzir tem um caminho de volta. Quem tira itens da tela também precisa poder **trazê-los de volta**, e as mesmas técnicas servem para os dois sentidos.
+- São dois jeitos de reduzir, **filtrar** e **agregar**, e cada um vale para **itens** (linhas) ou **atributos** (colunas).
+
+## Filtrar: tirar da tela {.smaller}
+
+::: {.secao-livro}
+Munzner §13.3
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+- **Filtrar** é eliminar elementos: o que não passa na regra não é desenhado.
+- A regra pode ser qualquer uma que separe os dados em dois grupos, o que fica e o que sai. Em geral, é uma faixa de valores de um atributo.
+- **Vantagem:** é fácil de entender e de calcular.
+- **Risco:** o que sai da tela sai também da cabeça. A pessoa esquece que há um filtro ligado e conclui sobre o todo olhando só uma parte.
+- **Cuidado prático:** deixe escrito no gráfico o que foi filtrado, como em "só municípios com mais de 20 mil habitantes".
+:::
+::: {.column width="42%"}
+![](figuras/munzner-fig13-1-filtrar.svg){fig-alt="Filtrar itens remove linhas da tabela; filtrar atributos remove colunas" width="88%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 13.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), recorte.
+:::
+:::
+::::
+
+## Filtrar itens na hora {.smaller}
+
+::: {.secao-livro}
+Munzner §13.3.1
+:::
+
+Filtrar itens muda **quantas marcas** aparecem. Os atributos continuam os mesmos.
+
+- Na **consulta dinâmica** (*dynamic query*), a pessoa mexe num controle e o gráfico responde na hora. Ela não escreve a consulta: explora, vê o efeito e ajusta.
+- O exemplo clássico é o *FilmFinder* (Ahlberg e Shneiderman, 1994): filmes num gráfico de dispersão, com controles para gênero, duração, elenco e outros atributos. Quando sobram poucos filmes, aparecem os títulos.
+
+| Ponto de partida | A pessoa... | Combina com |
+|---|---|---|
+| tela cheia | vai **tirando** itens | datasets pequenos ou médios |
+| tela vazia | vai **pedindo** itens | datasets grandes demais para desenhar inteiros |
+
+O atributo do filtro não precisa estar no gráfico: dá para filtrar por microrregião num gráfico de população por PIB.
+
+## Controles com pista {.smaller}
+
+::: {.secao-livro}
+Munzner §13.3.1
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+- Um controle deslizante comum só mostra o mínimo e o máximo. Quem mexe nele está no escuro.
+- Um **controle com pista** (*scented widget*; Willett, Heer e Agrawala, 2007) traz um pequeno gráfico junto e mostra **onde há dados** antes do clique.
+- Na figura, o filtro de 60 a 79 anos guarda 8.308 dos 19.926 óbitos. O histograma avisa que a faixa seguinte, de 80 a 84, é a mais cheia de todas e ficou de fora.
+- O custo é pequeno: o controle já ocupa aquele espaço.
+:::
+::: {.column width="50%"}
+![](figuras/filtro-com-pista.svg){fig-alt="Acima, um controle deslizante comum de idade. Abaixo, o mesmo controle com um histograma dos óbitos por idade; a faixa selecionada, de 60 a 79 anos, está em azul" width="92%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria. Óbitos de residentes no Sul de Minas, 2020 (SIM/DATASUS). Código em `scripts/gerar_figuras_reducao.py`.
+:::
+:::
+::::
+
+## Filtrar atributos {.smaller}
+
+::: {.secao-livro}
+Munzner §13.3.2
+:::
+
+Aqui saem **colunas**, e todos os itens continuam na tela. É útil quando há atributos demais para um gráfico só, como na matriz de dispersão (aula 12) e nas coordenadas paralelas (aula 16).
+
+Exemplo nosso: a tabela de despesas tem uma coluna para cada função da prefeitura. Quais mostrar?
+
+| Regra para escolher | Nas despesas municipais |
+|---|------|
+| tirar colunas **quase vazias** | Defesa Nacional, que quase nenhum município declara |
+| tirar colunas **que variam pouco** entre os itens | não ajudam a distinguir um município do outro |
+| manter **uma** de cada grupo de colunas parecidas | se duas sobem e descem juntas, uma já conta a história |
+
+- As duas últimas regras pedem uma **medida** calculada para cada atributo ou par de atributos: variância, correlação.
+- A mesma medida serve para **ordenar** os atributos, e a ordem ajuda a ver padrões mesmo sem tirar nada.
 
 ## Filtrar por um atributo derivado {.smaller}
 
@@ -61,6 +160,154 @@ Figura própria, com uma árvore simulada, inspirada na ideia da Fig. 3.10 do li
 - As versões filtrada e sorteada têm **607 nós** cada. Só a primeira resume a **topologia**.
 - O filtro mantém os ramos ligados: nenhum nó tem Strahler menor que o de um filho.
 - No sorteio, quase todo nó perde o pai, e as ligações somem.
+
+## Agregar: representar o grupo {.smaller}
+
+::: {.secao-livro}
+Munzner §13.4
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+- **Agregar** é trocar um grupo de elementos por um **elemento novo**, derivado, que representa todos eles. É o que o `groupby` faz (aula 13).
+- **Vantagem:** ninguém some por completo. O resumo fala do conjunto inteiro.
+- **Risco:** o resumo pode apagar justamente o que interessava. O quarteto de Anscombe (aula 02) tem quatro conjuntos com as mesmas médias e desenhos bem diferentes.
+- A decisão difícil é **como resumir**: contagem, soma, média, mínimo e máximo contam histórias diferentes sobre o mesmo grupo.
+- Um meio-termo é mostrar o resumo e deixar a pessoa abrir o grupo para ver o detalhe.
+:::
+::: {.column width="42%"}
+![](figuras/munzner-fig13-1-agregar.svg){fig-alt="Agregar itens junta linhas da tabela em linhas novas; agregar atributos junta colunas em colunas novas" width="82%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 13.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), recorte.
+:::
+:::
+::::
+
+## Agregar itens: contar pontos {.smaller}
+
+::: {.secao-livro}
+Munzner §13.4.1
+:::
+
+![](figuras/dispersao-agregada.svg){fig-alt="Dois gráficos de população por despesa, em escala logarítmica. À esquerda, 23.356 pontos sobrepostos formam uma mancha azul. À direita, células coloridas pela contagem mostram a concentração entre 5 mil e 20 mil habitantes" .nostretch width="70%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria. Inspirada na ideia da dispersão contínua. Despesas por função, 2015 a 2024 (FINBRA/SICONFI). Código em `scripts/gerar_figuras_reducao.py`.
+:::
+
+- Com pontos demais, a dispersão vira mancha: há dois ou duzentos no mesmo lugar?
+- **Saída:** dividir o plano em células e mostrar a contagem pela **luminância**. Na **dispersão contínua** (*continuous scatterplot*) do livro, a célula é o pixel.
+- O número de células não cresce com o de linhas. O preço: não dá mais para apontar um município.
+- Histograma e boxplot (aula 11) são a mesma ideia, com uma variável só.
+
+## Agregar em níveis {.smaller}
+
+::: {.secao-livro}
+Munzner §13.4.1
+:::
+
+Histograma e boxplot fazem uma agregação **fixa**. Numa interface, a pessoa pode escolher o **nível** de detalhe, descendo e subindo por uma hierarquia.
+
+| Nível | Exemplo nosso | Marcas na tela |
+|---|---|:-:|
+| todo o conjunto | Sul/Sudoeste de Minas | 1 |
+| grupos | microrregiões | 10 |
+| itens | municípios | 146 |
+
+- Às vezes a hierarquia **já existe** nos dados, como município e microrregião.
+- Quando não existe, pode ser **derivada**: um algoritmo de **agrupamento** (*clustering*) junta os itens mais parecidos, depois junta os grupos parecidos, até sobrar um só.
+- Um grupo de itens parecidos tem um resumo mais honesto do que o conjunto todo: a média representa melhor quem está perto dela.
+- Nas **coordenadas paralelas hierárquicas** (Fua e colegas, 1999), cada grupo vira uma faixa: a linha central é a média, e a largura vai do mínimo ao máximo.
+
+Agregar por área tem um risco próprio, que vimos nos [mapas](../aula-20/slides.qmd), aula 20.
+
+## Agregar atributos {.smaller}
+
+::: {.secao-livro}
+Munzner §13.4.3
+:::
+
+- Agregar atributos é trocar muitas colunas por **poucas colunas novas**. A técnica mais usada é a **redução de dimensionalidade** (*dimensionality reduction*).
+- Diferença para o filtro: ao filtrar, sobram colunas **originais**. Aqui, cada coluna nova **mistura** várias das antigas.
+- **Quando faz sentido:** quando se suspeita que muitas medidas são reflexos de poucos fatores que ninguém mediu diretamente.
+- **Exemplo nosso:** notas em vinte questões de matemática e português talvez reflitam só duas habilidades.
+- **Quando não faz:** se cada coluna conta algo diferente, reduzir joga informação fora.
+
+| Forma | Como nasce a coluna nova |
+|---|---|
+| **linear**, como a análise de componentes principais (PCA) | soma das colunas originais, cada uma com um peso |
+| **não linear** | conta mais complexa, sem uma receita simples de volta às colunas originais |
+
+O cálculo fica para outras disciplinas. Aqui importa saber **ler** o resultado.
+
+## Um caso: milhares de textos {.smaller}
+
+::: {.secao-livro}
+Munzner §13.4.3
+:::
+
+![](figuras/munzner-fig13-13.svg){fig-alt="Sequência de três tarefas: reduzir dados de muitas dimensões a duas; mostrar as duas dimensões numa dispersão e identificar grupos; dar um rótulo a cada grupo" .nostretch width="60%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 13.13 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+Cada texto é um item, e cada palavra do vocabulário é um atributo: são milhares de colunas.
+
+1. **Derivar:** milhares de colunas viram duas. Textos com palavras parecidas ficam próximos.
+2. **Descobrir:** a dispersão das duas colunas mostra se há **grupos** de textos.
+3. **Anotar:** a pessoa lê alguns textos de cada grupo e escreve um **rótulo** para ele.
+
+## Ler dimensões reduzidas {.smaller}
+
+::: {.secao-livro}
+Munzner §13.4.3
+:::
+
+O mais comum é uma dispersão das duas colunas novas. Ela parece com a da aula 12, mas a leitura é outra:
+
+| Pergunta | Dispersão comum | Dimensões reduzidas |
+|---|------|------|
+| O que é o eixo x? | um atributo com nome e unidade | uma mistura, muitas vezes sem nome |
+| O que procurar? | tendência, correlação | **grupos** e itens isolados |
+| Dois pontos próximos? | valores próximos nos dois atributos | itens **parecidos no geral** |
+| Posso confiar em detalhes? | sim, a posição é exata | não: a redução distorce distâncias pequenas |
+
+- Colorir os pontos por uma categoria conhecida ajuda a conferir se os grupos fazem sentido.
+- Com mais de duas colunas novas, use uma **matriz de dispersão** em vez de um gráfico 3D.
+
+## Exercício: filtrar ou agregar? {.smaller}
+
+::: {.secao-livro}
+Munzner §13.2–13.4
+:::
+
+Em duplas, 10 minutos. Para cada caso, diga se você **filtraria** ou **agregaria**, se a redução é de **itens** ou de **atributos**, e o que a pessoa deixaria de ver.
+
+1. Um mapa com os 19.926 óbitos de 2020, um ponto para cada um.
+2. Um painel para a prefeitura de Varginha comparar seus gastos só com os de cidades de porte parecido.
+3. Uma matriz de dispersão com as 27 funções de despesa.
+4. A produção de café dos 146 municípios, de 2000 a 2024, num gráfico de linhas.
+5. Um questionário com 40 perguntas sobre satisfação com a universidade.
+
+## Exercício: respostas possíveis {.smaller}
+
+::: {.secao-livro}
+Munzner §13.2–13.4
+:::
+
+| Caso | Redução | O que se perde |
+|:--:|------|------|
+| 1 | agregar itens: taxa de óbitos por município | diferenças dentro do município |
+| 2 | filtrar itens por faixa de população | a posição de Varginha na região toda |
+| 3 | filtrar atributos: as cinco maiores funções | as funções pequenas |
+| 4 | agregar itens por microrregião, com a opção de abrir | municípios que fogem do padrão do grupo |
+| 5 | agregar atributos: poucas notas por tema | a resposta a cada pergunta |
+
+Outras escolhas podem servir, e combinar as duas costuma ser o melhor caminho. O importante é dizer **o que sai da tela** e avisar quem lê.
+
+<!-- Em construção: prática no Dash. -->
 
 ## Filtros dinâmicos no Dash: dropdowns e sliders
 
