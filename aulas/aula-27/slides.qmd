@@ -21,6 +21,7 @@ format:
 - Justaposição
 - Small multiples
 - Brushing e linking
+- Derivar atributos e ligar visões
 - Callbacks encadeados e crossfilter no Dash
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
@@ -36,6 +37,31 @@ format:
 ## Brushing e linking
 
 *Em construção.*
+
+## Derivar atributos e ligar visões {.smaller}
+
+::: {.secao-livro}
+Munzner §3.7.3
+:::
+
+![](figuras/munzner-fig3-13.svg){fig-alt="Sequência de duas tarefas: derivar muitos atributos de um campo espacial e explorá-los em gráficos justapostos com cores ligadas" .nostretch width="66%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.13 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+- **Tarefa 1:** a partir do escoamento de ar em torno de uma asa (campo espacial), **derivar** muitos atributos quantitativos.
+- **Tarefa 2:** desenhar pares de atributos em gráficos lado a lado, com a **mesma cor** para os mesmos pontos em todas as visões.
+
+## O que a ligação entre visões revela {.smaller}
+
+::: {.secao-livro}
+Munzner §3.7.3
+:::
+
+- Duas regiões atrás da asa se confundem no espaço físico, mas se separam nos gráficos derivados: seleciona-se ali e vê-se onde os pontos caem nas outras visões (Fig. 3.12 do livro, p. 63).
+- É o mesmo princípio do crossfilter que faremos no Dash. Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
+
 
 ## Callbacks encadeados e crossfilter no Dash
 

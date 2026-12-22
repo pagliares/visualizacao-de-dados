@@ -20,6 +20,7 @@ format:
 
 - Dados faltantes
 - Outliers
+- Derivar dados novos
 - Escala logarítmica
 - Groupby e agregação
 - Viés de seleção
@@ -33,6 +34,55 @@ format:
 ## Outliers
 
 *Em construção.*
+
+## Derivar dados novos {.smaller}
+
+::: {.secao-livro}
+Munzner §3.4.2.3
+:::
+
+> "Não desenhe simplesmente o que lhe deram."
+>
+> Munzner (2015, p. 51, tradução nossa)
+
+Diante de um dataset, a pergunta é: uso como está ou transformo? **Derivar** (ou transformar) é criar atributos, ou até outro tipo de dataset, a partir do que já existe.
+
+| Como derivar | Exemplo nosso |
+|---|---|
+| Mudar o tipo do atributo | idade em anos → faixa etária (quantitativo → ordinal), com perda de detalhe |
+| Buscar informação de fora | nome do município → latitude e longitude |
+| Fazer conta entre atributos | despesa ÷ população = despesa por habitante |
+| Fazer conta com a coluna toda | média, desvio em relação à média, correlação |
+| Mudar o tipo do dataset | tabela → rede que liga os itens mais parecidos |
+
+A escolha é de quem projeta e depende da **tarefa**. Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
+
+## Derivar para facilitar a leitura {.smaller}
+
+::: {.secao-livro}
+Munzner §3.4.2.3
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figuras/munzner-fig3-5a.svg){fig-alt="Dados originais: curvas de exportações e importações" width="82%"}
+
+**Original.** Para saber o saldo, é preciso estimar a distância entre as duas curvas em cada instante.
+:::
+::: {.column width="50%"}
+![](figuras/munzner-fig3-5b.svg){fig-alt="Dado derivado: curva da balança comercial, exportações menos importações" width="82%"}
+
+**Derivado.** O saldo (exportações − importações) vira uma curva só, lida direto no eixo.
+:::
+::::
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.5 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+- Se a tarefa é entender a **diferença**, a segunda versão é melhor. Se é acompanhar cada série, a primeira continua útil.
+- No pandas: `df["saldo"] = df["exportacoes"] - df["importacoes"]`.
+
 
 ## Escala logarítmica
 

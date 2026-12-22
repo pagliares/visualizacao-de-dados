@@ -12,6 +12,8 @@ format:
   revealjs:
     slide-number: true
     history: false
+    smaller: true
+    scrollable: true
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
 ---
@@ -19,7 +21,9 @@ format:
 ## Roteiro da aula
 
 - Retomada: do "o quê?" ao "por quê?"
-- Ações e alvos (o “porquê”)
+- Por que descrever tarefas de forma abstrata
+- Ações: analisar, buscar e consultar
+- Alvos: o que a pessoa procura nos dados
 - Modelo aninhado em quatro níveis
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
@@ -40,10 +44,280 @@ Munzner §2.1
 Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
 
 
-## Ações e alvos (o “porquê”)
+## O porquê numa figura só
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §3.1
+:::
+
+:::: {.columns}
+::: {.column width="42%"}
+- Uma **tarefa** é um par: uma **ação** (verbo) sobre um **alvo** (substantivo).
+- As ações vêm em três níveis:
+  - **analisar**: para que a visualização é usada;
+  - **buscar**: o que já se sabe sobre o alvo e o lugar dele;
+  - **consultar**: quantos alvos entram na pergunta.
+- Os alvos dependem dos dados: há alvos para qualquer dado, para atributos, para redes e para dados espaciais.
+- Exemplo: *comparar* (ação) a *distribuição* (alvo) das notas de duas turmas.
+:::
+::: {.column width="58%"}
+![](figuras/munzner-fig3-1.svg){fig-alt="Quadro geral do porquê. Ações: analisar (consumir e produzir), buscar e consultar. Alvos: todos os dados, atributos, redes e dados espaciais" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Pedidos diferentes, tarefa igual
+
+::: {.secao-livro}
+Munzner §3.2
+:::
+
+Cada área descreve o que quer com o próprio vocabulário:
+
+| Quem pede | Como pede | Tarefa abstrata |
+|----|----------|-----|
+| Secretária de saúde | "O tempo de espera do posto do centro está pior que o dos bairros?" | comparar valores entre dois grupos |
+| Produtor de café | "A lavoura irrigada rendeu mais que a de sequeiro?" | comparar valores entre dois grupos |
+| Professor | "Quem fez a monitoria foi melhor na prova?" | comparar valores entre dois grupos |
+
+- Sem a tradução, os três problemas parecem não ter nada em comum. Com ela, a mesma solução visual pode servir aos três.
+- O livro mostra o mesmo com uma epidemiologista e um biólogo: as palavras mudam, a tarefa é a mesma (p. 44).
+
+## Como escrever uma tarefa abstrata
+
+::: {.secao-livro}
+Munzner §3.2
+:::
+
+- Use o vocabulário pequeno do arcabouço: **verbos** para ações, **substantivos** para alvos. Se faltar palavra, escolha a mais genérica possível.
+- Analise **um objetivo por vez**, mesmo que a ferramenta sirva para vários.
+- Atividade complexa vira uma **sequência de tarefas**: a saída de uma é a entrada da próxima.
+- A tarefa também orienta os dados: ela mostra se é preciso **derivar** dados novos a partir dos originais.
+
+::: {.callout-tip}
+## Exemplo de sequência
+Calcular a produtividade de café de cada município (**derivar**), achar os municípios fora do padrão (**explorar** outliers) e mostrar o resultado à cooperativa (**apresentar**).
+:::
+
+## Quem decide: o projetista ou o usuário?
+
+::: {.secao-livro}
+Munzner §3.3
+:::
+
+Vale registrar de quem é o objetivo e quem faz cada escolha de projeto. As ferramentas ficam entre dois extremos:
+
+| | **Específica** | **Geral** |
+|---|------|------|
+| Quem escolhe | o projetista, de antemão | o usuário, durante o uso |
+| Dados e tarefas | poucos tipos, bem definidos | muitos tipos |
+| Ponto forte | não sobrecarrega a pessoa com opções | flexibilidade |
+| Risco | não serve para outra pergunta | escolhas ruins de quem não conhece visualização |
+| Exemplo nosso | painel de uma prefeitura sobre vacinação | planilha, seaborn, Plotly |
+
+No projeto final, você será o projetista de uma ferramenta específica.
+
+## Ações em três níveis
+
+::: {.secao-livro}
+Munzner §3.4
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+| Nível | Pergunta | Opções |
+|---|---|---|
+| **Analisar** (alto) | Só consumir informação ou também produzir? | descobrir, apresentar, desfrutar; anotar, registrar, derivar |
+| **Buscar** (médio) | O alvo e o lugar dele são conhecidos? | *lookup*, *locate*, *browse*, *explore* |
+| **Consultar** (baixo) | Quantos alvos? | identificar, comparar, resumir |
+
+- A escolha num nível não determina a dos outros.
+- Uma boa descrição costuma citar os três.
+:::
+::: {.column width="44%"}
+![](figuras/munzner-fig3-2.svg){fig-alt="Três níveis de ações: analisar, buscar e consultar" style="max-height: 500px; width: auto; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.2 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Analisar: consumir informação
+
+::: {.secao-livro}
+Munzner §3.4.1
+:::
+
+| Objetivo | O que acontece | Exemplo nosso |
+|-----|---------|-------|
+| **Descobrir** (*discover*) [§3.4.1.1]{.secao-inline} | A pessoa procura conhecimento novo: **gera** uma hipótese ou **verifica** uma que já tem | Explorar os óbitos da região sem saber o que vai aparecer |
+| **Apresentar** (*present*) [§3.4.1.2]{.secao-inline} | Alguém comunica a um público algo que **já entendeu** | Gráfico no relatório anual da prefeitura |
+| **Desfrutar** (*enjoy*) [§3.4.1.3]{.secao-inline} | A pessoa olha por curiosidade, sem necessidade prévia | Mapa interativo de sobrenomes visto numa rede social |
+
+- O objetivo real pode não ser o imaginado pelo projetista. O *Name Voyager* mostrava a popularidade de nomes para pais à espera de um bebê e acabou atraindo muita gente sem filhos, por diversão (Fig. 3.3 do livro, p. 49).
+- **O porquê não dita o como**: apresentar não obriga a usar gráfico estático, e descobrir não obriga a usar um interativo.
+
+## Analisar: produzir informação
+
+::: {.secao-livro}
+Munzner §3.4.2
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+- **Anotar** (*annotate*): acrescentar texto ou marca a elementos que já estão na tela. Dar nome a um grupo de pontos equivale a criar um atributo novo. [§3.4.2.1]{.secao-inline}
+- **Registrar** (*record*): guardar algo que permanece, como capturas de tela, parâmetros ou o histórico da análise. Ajuda a refazer o caminho até uma conclusão (Fig. 3.4 do livro, p. 50). [§3.4.2.2]{.secao-inline}
+- **Derivar** (*derive*): criar dados novos a partir dos existentes. É parte central do projeto e volta na aula 13. [§3.4.2.3]{.secao-inline}
+
+O que se produz costuma alimentar a tarefa seguinte. Seu notebook no Colab é um registro: guarda código, gráficos e comentários na ordem em que você trabalhou.
+:::
+::: {.column width="46%"}
+![](figuras/munzner-fig3-2-analisar.svg){fig-alt="Analisar: consumir (descobrir, apresentar, desfrutar) e produzir (anotar, registrar, derivar)" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.2 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), recorte.
+:::
+:::
+::::
+
+## Buscar: o que já se sabe?
+
+::: {.secao-livro}
+Munzner §3.4.3
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+Exemplo nosso, num mapa dos municípios do Sul de Minas:
+
+| Busca | Alvo | Lugar | Exemplo |
+|-----|:---:|:---:|---------|
+| ***Lookup*** [§3.4.3.1]{.secao-inline} | sabe | sabe | Ver o valor de Varginha, que você já sabe onde fica |
+| ***Locate*** [§3.4.3.2]{.secao-inline} | sabe | não sabe | Encontrar Cristina no mapa |
+| ***Browse*** [§3.4.3.3]{.secao-inline} | não sabe | sabe | Entre os vizinhos de Varginha, ver qual produz mais café |
+| ***Explore*** [§3.4.3.4]{.secao-inline} | não sabe | não sabe | Procurar qualquer município fora do padrão |
+:::
+::: {.column width="45%"}
+![](figuras/munzner-fig3-2-buscar.svg){fig-alt="Quadro da busca: alvo conhecido ou não, lugar conhecido ou não, com lookup, browse, locate e explore" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.2 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), recorte.
+:::
+
+Em *browse* e *explore*, a pessoa conhece uma **característica** do alvo, e não a identidade dele. A exploração costuma começar por uma visão geral.
+:::
+::::
+
+## Consultar: um, alguns ou todos
+
+::: {.secao-livro}
+Munzner §3.4.4
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+| Consulta | Alvos | No mapa de uma eleição |
+|------|:---:|---------|
+| **Identificar** [§3.4.4.1]{.secao-inline} | um | Quem venceu em Minas Gerais? |
+| **Comparar** [§3.4.4.2]{.secao-inline} | alguns | A vantagem foi maior em Minas ou na Bahia? |
+| **Resumir** [§3.4.4.3]{.secao-inline} | todos | Em quantos estados cada candidato venceu? |
+
+- Identificar depende da busca. Com alvo conhecido, devolve **características** (quem venceu em Minas). Com alvo desconhecido, devolve **qual é** (o estado de maior vantagem).
+- Comparar costuma ser mais difícil do que identificar e pede mais do idioma visual.
+- Resumir também se chama **visão geral** (*overview*).
+:::
+::: {.column width="45%"}
+![](figuras/munzner-fig3-2-consultar.svg){fig-alt="Consultar: identificar, comparar e resumir" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.2 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), recorte.
+:::
+:::
+::::
+
+## Alvos: o que a pessoa procura
+
+::: {.secao-livro}
+Munzner §3.5
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+| Dados | Alvo | O que é |
+|----|-----|----------|
+| **Todos** | Tendência | padrão geral: subida, queda, pico, platô |
+| | Outlier | elemento que foge do padrão |
+| | Característica (*feature*) | estrutura de interesse, definida pela tarefa |
+| **Um atributo** | Valor, extremos | um valor; o mínimo e o máximo |
+| | Distribuição | como todos os valores se espalham |
+| **Vários atributos** | Dependência | os valores de um dependem diretamente dos do outro |
+| | Correlação | os valores de um tendem a acompanhar os do outro |
+| | Similaridade | medida de quanto dois atributos se parecem |
+| **Rede** | Topologia, caminho | a estrutura das ligações; a rota entre dois nós |
+| **Espaciais** | Forma | a geometria do objeto |
+:::
+::: {.column width="42%"}
+![](figuras/munzner-fig3-6.svg){fig-alt="Alvos: todos os dados, atributos, redes e dados espaciais" style="max-height: 520px; width: auto; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 3.6 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Exercício: ação e alvo
+
+::: {.secao-livro}
+Munzner §3.4–3.5
+:::
+
+Em duplas, 5 minutos. Para cada pedido, diga o objetivo de análise, o tipo de busca, a consulta e o alvo.
+
+1. "Quero ver se a produção de café da região vem caindo desde 2000."
+2. "Qual foi a despesa de Alfenas com educação em 2023?"
+3. "Tem algum município gastando muito mais que os outros com saúde?"
+4. "Preciso mostrar aos vereadores que gastamos menos que a cidade vizinha."
+
+## Exercício: uma resposta possível
+
+::: {.secao-livro}
+Munzner §3.4–3.5
+:::
+
+| Pedido | Analisar | Buscar | Consultar | Alvo |
+|:--:|-----|--------|----|----|
+| 1 | descobrir (verificar hipótese) | *browse*: o período é conhecido | resumir | tendência |
+| 2 | descobrir | *lookup*, se você sabe onde está Alfenas; senão, *locate* | identificar | valor |
+| 3 | descobrir | *explore* | identificar | outlier |
+| 4 | apresentar | *lookup* | comparar | valor |
+
+Outras respostas podem estar certas. O que importa é justificar com o vocabulário do capítulo.
+
+## Onde o capítulo 3 volta no semestre
+
+::: {.secao-livro}
+Munzner cap. 3
+:::
+
+| Seção | Assunto | Aula |
+|---|---|---|
+| §3.4.2.3 | Derivar dados novos | 13 · EDA III: qualidade e transformação |
+| §3.6 | O como: quatro famílias de escolhas | 15 · Arranjo de tabelas I |
+| §3.7.1 | Comparar duas ferramentas de árvore | 25 · Redes e árvores |
+| §3.7.3 | Derivar muitos atributos e ligar as visões | 27 · Múltiplas visões |
+| §3.7.2 | Derivar um atributo para filtrar uma árvore | 28 · Redução de dados |
+| §3.4.1.2 | Apresentar: comunicar o que já se sabe | 31 · Storytelling I |
 
 ## Modelo aninhado em quatro níveis
 
 *Em construção.*
+
+## Referência e créditos
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Capítulo 3: Why: Task Abstraction.
+- Figuras 3.1, 3.2 e 3.6: Tamara Munzner, com ilustrações de Eamonn Maguire. Licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Convertidas de PDF para SVG; a Fig. 3.2 também aparece em recortes. Fonte: [cs.ubc.ca/~tmm/vadbook](https://www.cs.ubc.ca/~tmm/vadbook/).
+- O texto é um resumo próprio do capítulo. Os exemplos sobre o Sul de Minas, a eleição brasileira e o exercício foram feitos para esta disciplina.

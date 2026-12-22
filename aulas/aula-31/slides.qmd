@@ -19,6 +19,7 @@ format:
 ## Roteiro da aula
 
 - Contexto e público
+- Apresentar não é descobrir
 - Escolha do visual
 - Eliminação de entulho
 - Foco da atenção
@@ -29,6 +30,25 @@ format:
 ## Contexto e público
 
 *Em construção.*
+
+## Apresentar não é descobrir {.smaller}
+
+::: {.secao-livro}
+Munzner §3.4.1.2
+:::
+
+| | **Descobrir** | **Apresentar** |
+|---|---|---|
+| Quem já sabe a resposta | ninguém | quem apresenta |
+| Para quem é | a própria pessoa que analisa | um público |
+| Onde fizemos isso | EDA (aulas 11 a 13) | hoje e no projeto final |
+
+- As duas se encadeiam: o que você **descobriu** na análise vira a entrada da **apresentação**. O público não precisa refazer seu caminho.
+- Antes de escolher o visual, pense na situação: decisão, planejamento, ensino? Público grande ou pequeno? Ao vivo ou gravado? No mesmo lugar ou a distância?
+- Apresentar não exige gráfico estático. Interação e animação também servem, se ajudarem a passar a mensagem.
+
+Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
+
 
 ## Escolha do visual
 
