@@ -5,7 +5,7 @@ subtitle: "Qua 19/05/2027 · 21h · Unidade 4 · Encoding e design"
 
 ## Conteúdo
 
-Campos escalares e vetoriais: isolinhas, mapas de calor, glifos e linhas de fluxo; quando os dados vêm de simulações e sensores.
+Campos escalares e vetoriais: isolinhas, mapas de calor, glifos e linhas de fluxo; quando os dados vêm de simulações e sensores. Uma primeira noção de campos em 3D e de tensores.
 
 ## Materiais
 

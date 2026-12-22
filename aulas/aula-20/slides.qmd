@@ -14,21 +14,25 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+resources:
+  - figuras/*.html
 ---
 
 ## Roteiro da aula
 
-- Retomada: geometria
-- Mapas geográficos
-- Coropléticos
-- O recorte muda o mapa
-- Mapas de fluxo
-- Projeções
-- Mapas no Plotly
+1. Dados espaciais: quando a posição já vem dada
+2. Mapas: o que mostrar, em que camadas e em que projeção
+3. Coropléticos: total ou densidade, contínuo ou em faixas
+4. Quando o tamanho da área engana: cartogramas e recortes
+5. Mapas de fluxo
+6. Mão na massa: mapas no Plotly
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+::: {.notes}
+Base: Munzner, cap. 8, §8.1 a 8.3 (p. 178 a 182), e Wilke, cap. 15. Os campos espaciais (§8.4 a 8.6) ficam na aula 21. Das figuras do capítulo 8, só a 8.1 tem licença aberta; as demais são citadas com a página do livro. Mapas parados: scripts/gerar_figuras_mapas.py. Mapas interativos: scripts/gerar_figuras_plotly.py 20.
+:::
 
-## Retomada: geometria
+## Retomada: geometria {.smaller}
 
 ::: {.secao-livro}
 Munzner §2.4.4
@@ -42,14 +46,188 @@ Munzner §2.4.4
 
 Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
 
+## Geometria ou campo? {.smaller}
 
-## Mapas geográficos
+::: {.secao-livro}
+Munzner §8.1
+:::
 
-*Em construção.*
+:::: {.columns}
+::: {.column width="50%"}
+![](figuras/munzner-fig8-1.svg){fig-alt="Escolhas para dados espaciais: usar a posição dada. Geometria, geográfica ou derivada, e campos espaciais, escalares, vetoriais e tensoriais" width="100%"}
 
-## Coropléticos
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 8.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::: {.column width="50%"}
+Nas tabelas (aulas 15 e 16), **você** decidia o que ia para cada eixo. Em dados espaciais, a posição costuma **já vir dada**.
 
-*Em construção.*
+| | Geometria | Campo espacial |
+|---|---|---|
+| **O que é** | formas: pontos, linhas, regiões | uma medida em cada célula do espaço |
+| **Atributos** | podem nem existir | sempre existem |
+| **Exemplo** | limites dos municípios | temperatura do ar |
+| **Aula** | hoje | aula 21 |
+:::
+::::
+
+## Por que usar a posição dada? {.smaller}
+
+::: {.secao-livro}
+Munzner §8.2
+:::
+
+**Quando a pergunta é sobre o espaço:** o que fica perto do quê, onde se concentra, como se espalha.
+
+- A posição é o canal **mais eficaz** (aula 05). Ela deve ficar com o que mais importa e, nesse caso, o que mais importa é o lugar.
+- O custo: os dois eixos já estão ocupados. Os outros atributos vão para cor, tamanho e forma.
+
+**Ter latitude na tabela não obriga a fazer um mapa.** Compare:
+
+| Pergunta | Melhor escolha |
+|---|---|
+| Os municípios cafeeiros são vizinhos? | mapa |
+| Quais são os dez maiores produtores? | barras ordenadas |
+| Produção e população andam juntas? | dispersão |
+
+## Um mapa é uma abstração {.smaller}
+
+::: {.secao-livro}
+Munzner §8.3.1
+:::
+
+O mapa não copia o território: alguém escolheu o que entra, conforme o uso. Em cartografia, isso se chama **generalização cartográfica**.
+
+| Decisão | Exemplo |
+|---|---|
+| **Filtrar** | mostrar rodovias e deixar de fora as ruas |
+| **Agregar** | juntar municípios em microrregiões |
+| **Nível de detalhe** | Varginha é um **ponto** no mapa do Brasil e uma **área** no mapa da região |
+
+- Pôr dados de uma tabela sobre a base geográfica, como a população no tamanho do ponto, é fazer **cartografia temática**.
+- A malha que usamos também foi simplificada pelo IBGE: tem menos vértices, e por isso o arquivo é leve.
+
+## Mapas são feitos de camadas {.smaller}
+
+::: {.secao-livro}
+Wilke §15.2
+:::
+
+![](figuras/camadas.svg){fig-alt="Sul de Minas em quatro quadros: limites dos municípios; pontos com tamanho proporcional à população; nomes, escala e norte; e as três camadas juntas" .nostretch style="width: 49%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_mapas.py`. Pontos no centro de cada município. Fonte: IBGE, malha municipal e Censo 2022.
+:::
+
+- Cada camada responde a uma parte da pergunta. Relevo e estradas só entram se ajudarem.
+- Os canais são os de sempre: posição, tamanho, cor e forma.
+- Inclua a **escala** e o **norte**, para o leitor saber tamanho e orientação.
+
+## A Terra não cabe no papel {.smaller}
+
+::: {.secao-livro}
+Wilke §15.1
+:::
+
+![](figuras/projecoes.svg){fig-alt="O mundo em duas projeções. Na de Mercator, a Groenlândia aparece muito maior que o Brasil. Na Equal Earth, o Brasil é bem maior que a Groenlândia" .nostretch style="width: 78%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_mapas.py`. Contornos: Natural Earth (domínio público).
+:::
+
+- **Longitude** (leste e oeste) e **latitude** (norte e sul) são ângulos sobre uma esfera. Passar para o plano é uma **projeção**, e toda projeção deforma algo.
+- Dá para preservar **ângulos** ou **áreas**, mas não os dois ao mesmo tempo.
+- O Brasil tem quase **quatro vezes** a área da Groenlândia. No Mercator, parece o contrário.
+
+## Qual projeção usar? {.smaller}
+
+::: {.secao-livro}
+Wilke §15.1
+:::
+
+| Objetivo | Tipo | Exemplo |
+|---|---|---|
+| Comparar **áreas** ou pintar regiões | de área igual | Albers, Goode, Equal Earth |
+| **Navegar**, medir direções | conforme (preserva ângulos) | Mercator |
+| Mapa-múndi equilibrado | de compromisso | Robinson |
+| Mapa on-line com zoom | *web Mercator* | Google Maps |
+
+- Num coroplético do mundo ou do Brasil, prefira **área igual**: a área pintada pesa na leitura.
+- No Sul de Minas, que é pequeno, a diferença entre projeções quase não aparece.
+- **Lugar distante**, como uma ilha oceânica, pode ir para um quadro à parte. Se o quadro mudar a **escala**, avise: sem aviso, o leitor compara tamanhos errados.
+
+## Coroplético {.smaller}
+
+::: {.secao-livro}
+Munzner §8.3.1
+:::
+
+Um **coroplético** pinta cada região conforme o valor de um atributo. Você já viu dois na [aula 18](../aula-18/slides.qmd).
+
+| Ficha | |
+|---|---|
+| **O quê** (dados) | geometria das regiões + tabela com um atributo quantitativo por região |
+| **Como** (codificação) | região: área com a forma dada; valor: cor, em geral sequencial |
+| **Por quê** (tarefa) | achar padrões no espaço, comparar vizinhos |
+
+Sobram duas grandes decisões:
+
+1. **o mapa de cor:** tipo e faixas, nos próximos slides;
+2. **as regiões:** município, microrregião ou estado muda o que se vê.
+
+Veja também a Fig. 8.2 do livro (p. 181), com o desemprego nos condados dos Estados Unidos.
+
+## Total ou densidade? {.smaller}
+
+::: {.secao-livro}
+Wilke §15.3
+:::
+
+![](figuras/total-ou-densidade.svg){fig-alt="Dois mapas do Sul de Minas. No total de habitantes, São Lourenço e Delfinópolis têm tons próximos. Na densidade, São Lourenço é o mais escuro e Delfinópolis, o mais claro" .nostretch style="width: 72%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_mapas.py`. Escala logarítmica. Fonte: IBGE, Censo 2022.
+:::
+
+- Área maior **parece** quantidade maior. Por isso, o coroplético funciona melhor com **densidade**: a quantidade dividida pela área.
+- São Lourenço é o 12º em população e o **1º** em densidade. Delfinópolis tem a **menor**.
+- Outras razões, como o valor por habitante, também servem, se as áreas forem parecidas ou pequenas em relação ao mapa.
+- Para o **total**, use pontos com tamanho, como no mapa em camadas.
+
+## Contínua ou em faixas? {.smaller}
+
+::: {.secao-livro}
+Wilke §15.3
+:::
+
+![](figuras/continua-ou-faixas.svg){fig-alt="PIB por habitante dos municípios em dois mapas: com escala de cor contínua e com cinco faixas" .nostretch style="width: 78%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_mapas.py`. Na contínua, dez municípios passam de 60 mil, e o mais alto, Extrema, tem 327 mil. Fonte: IBGE.
+:::
+
+**Teste:** escolha um município e diga o valor dele em cada mapa. Em qual você acerta?
+
+- A **contínua** guarda mais informação, mas é difícil casar um tom com a legenda.
+- **Quatro a seis faixas** são mais fáceis de ler. O preço é perder diferenças dentro de cada faixa.
+- Os **limites** são uma escolha sua e mudam o mapa. Deixe-os claros na legenda.
+
+## Área grande não é importância {.smaller}
+
+::: {.secao-livro}
+Wilke §15.3 e 15.4
+:::
+
+![](figuras/cartograma-ufs.svg){fig-alt="PIB por habitante dos estados, à esquerda num mapa do Brasil e à direita em quadrados iguais com a sigla, onde o Distrito Federal fica visível" .nostretch style="width: 66%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_mapas.py`. Arranjo próprio dos quadrados. Fonte: IBGE, 2022.
+:::
+
+- Amazonas, Pará e Mato Grosso ocupam **44%** do mapa e têm **8%** da população. O Distrito Federal, com o maior PIB por habitante, quase some.
+- Um **cartograma** troca a precisão geográfica por outra coisa. Em quadrados, cada estado pesa igual. Outro tipo deforma a área até ela ficar proporcional à população.
+- No lugar de cada quadrado também cabe um **gráfico pequeno**, como a evolução de um indicador.
 
 ## O recorte muda o mapa {.smaller}
 
@@ -94,10 +272,141 @@ Os mapas de migração nos EUA estão na Fig. 4.10 do livro (p. 86).
 
 Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
 
-## Projeções
+## No Plotly: a malha e a tabela {.smaller}
 
-*Em construção.*
+Um coroplético precisa de **dois** arquivos: a tabela, com os valores, e a malha, com as formas (GeoJSON).
 
-## Mapas no Plotly
+```python
+import json
+from urllib.request import urlopen
+import pandas as pd
+import plotly.express as px
 
-*Em construção.*
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+
+df = pd.read_csv(pasta + "indicadores_sul_de_minas.csv",
+                 dtype={"cod_ibge": str})
+
+with urlopen(pasta + "malha_sul_de_minas.geojson") as arquivo:
+    malha = json.load(arquivo)
+```
+
+- O que liga os dois é o **código do IBGE**: `cod_ibge` na tabela e `codarea` na malha.
+- Na malha, o código é **texto**. Sem o `dtype`, o pandas leria um número, e nada seria ligado.
+- Nunca ligue pelo **nome**: acento, abreviação e nomes repetidos causam erro.
+
+## No Plotly: o primeiro mapa {.smaller}
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+fig = px.choropleth(
+    df, geojson=malha,
+    locations="cod_ibge",
+    featureidkey="properties.codarea",
+    color="pib_per_capita_2022_reais",
+    color_continuous_scale="YlGnBu",
+    range_color=(10000, 80000),
+    hover_name="municipio",
+    labels={"pib_per_capita_2022_reais":
+            "R$ por hab."},
+)
+fig.update_geos(fitbounds="locations",
+                visible=False)
+fig.show()
+```
+
+- `locations`: a coluna com o código. `featureidkey`: onde ele está na malha.
+- `range_color` evita que Extrema deixe todos os outros quase brancos.
+- `fitbounds` aproxima o mapa da região, e `visible=False` tira o mapa-múndi do fundo.
+:::
+::: {.column width="54%"}
+<iframe src="figuras/px-mapa.html" title="Coroplético interativo do PIB por habitante nos 146 municípios do Sul de Minas" width="100%" height="470" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, PIB dos Municípios e Censo 2022.
+:::
+:::
+::::
+
+## No Plotly: densidade em faixas {.smaller}
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+df["densidade"] = (df["populacao_2022"]
+                   / df["area_km2"]).round(1)
+nomes = ["até 20", "20 a 40", "40 a 80",
+         "80 a 160", "mais de 160"]
+df["faixa"] = pd.cut(
+    df["densidade"],
+    bins=[0, 20, 40, 80, 160, 1000],
+    labels=nomes).astype(str)
+
+fig = px.choropleth(
+    df, geojson=malha,
+    locations="cod_ibge",
+    featureidkey="properties.codarea",
+    color="faixa",
+    category_orders={"faixa": nomes},
+    color_discrete_sequence=
+        px.colors.sequential.YlGnBu[::2],
+    hover_name="municipio",
+    hover_data=["densidade"],
+    labels={"faixa": "hab. por km²"},
+)
+fig.update_geos(fitbounds="locations",
+                visible=False)
+fig.show()
+```
+:::
+::: {.column width="54%"}
+<iframe src="figuras/px-faixas.html" title="Coroplético interativo da densidade demográfica em cinco faixas nos 146 municípios do Sul de Minas" width="100%" height="390" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Censo 2022.
+:::
+
+- `pd.cut` troca cada número pela sua faixa.
+- `category_orders` mantém a legenda em ordem.
+- O *hover* devolve o valor exato.
+:::
+::::
+
+## Em duplas: ache o problema {.smaller}
+
+Cada mapa abaixo tem um problema. Qual é, e como resolver?
+
+| | Mapa |
+|:-:|------|
+| 1 | Coroplético com o **número** de óbitos de 2020 em cada município |
+| 2 | Crescimento da população, que tem valores negativos, numa escala de azul-claro a azul-escuro |
+| 3 | Mapa-múndi em Mercator, pintado pela área de floresta de cada país |
+| 4 | Os dez maiores produtores de café, num mapa, para saber quem é o 4º |
+| 5 | Receita por habitante com 146 tons de verde e sem *hover* |
+
+. . .
+
+**Caminhos possíveis:** (1) óbitos por mil habitantes, ou pontos com tamanho; (2) escala divergente, com o zero no meio; (3) projeção de área igual; (4) barras ordenadas; (5) de quatro a seis faixas, com o valor no *hover*.
+
+## Resumo {.smaller}
+
+- **Mapa** é para perguntas sobre o espaço. Para ranking, barras.
+- Todo mapa **escolhe**: o que entra, em que camadas e em que projeção.
+- **Coroplético:** prefira densidade ou razão, e de quatro a seis faixas.
+- **Área grande chama atenção** sem merecer. O cartograma ajuda.
+- O **recorte** das regiões muda o padrão que aparece.
+- No Plotly: tabela, malha e um **código em comum**.
+
+**Exercício 2:** o enunciado já está [no site](../../exercicios/exercicio-02.qmd). É um coroplético do Sul de Minas, e a base é o código de hoje.
+
+**Próxima aula:** campos espaciais, quando há uma medida em cada ponto do espaço.
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: §8.1 a 8.3, p. 178 a 182.
+- WILKE, C. O. *Fundamentals of Data Visualization*. O'Reilly, 2019: [cap. 15](https://clauswilke.com/dataviz/geospatial-data.html) (dados geoespaciais), gratuito, em inglês.
+- Documentação do Plotly, em inglês: [coropléticos](https://plotly.com/python/choropleth-maps/) e [mapas com ruas ao fundo](https://plotly.com/python/tile-county-choropleth/), que precisam de internet.
+
+Os mapas próprios desta aula usam dados do IBGE. As ideias seguem os dois livros, mas as figuras do Wilke não foram copiadas nem adaptadas.

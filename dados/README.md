@@ -15,9 +15,14 @@ Todos os arquivos abaixo cobrem os **146 municípios da mesorregião Sul/Sudoest
 | `despesas_funcao_sul_de_minas_2023.csv` | Despesa empenhada por função de governo, um município por linha | 146 × 31 | 36 KB | Exercício 1 | Tesouro Nacional, SICONFI, DCA Anexo I-E ([API](https://apidatalake.tesouro.gov.br/docs/siconfi/)) | 18/12/2026 |
 | `obitos_sul_de_minas_2020.csv` | Óbitos de residentes, um óbito por linha | 19.926 × 14 | 2,2 MB | Exercício 1 | Ministério da Saúde, SIM, microdados do OpenDataSUS | 18/12/2026 |
 | `cafe_sul_de_minas_2000_2024.csv` | Café em grão: área colhida, quantidade, rendimento e valor da produção, por município e ano | 3.650 × 8 | 212 KB | Exercício 1 | IBGE, Produção Agrícola Municipal, [SIDRA 1613](https://sidra.ibge.gov.br/tabela/1613) | 18/12/2026 |
-| `malha_sul_de_minas.geojson` | Polígonos dos 146 municípios (propriedade `codarea` = código IBGE) | 146 feições | 206 KB | Exercício 2 | IBGE, [API de malhas](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3), qualidade intermediária | 18/12/2026 |
+| `malha_sul_de_minas.geojson` | Polígonos dos 146 municípios (propriedade `codarea` = código IBGE) | 146 feições | 206 KB | Aula 20 e exercício 2 | IBGE, [API de malhas](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3), qualidade intermediária | 18/12/2026 |
 | `indicadores_sul_de_minas.csv` | Indicadores por município (lista abaixo) | 146 × 11 | 16 KB | Exercício 2 | IBGE (SIDRA 4709, 4714, 5938, 1613) e Tesouro Nacional (SICONFI, DCA Anexo I-C) | 18/12/2026 |
 | `despesas_funcao_sul_de_minas_2015_2024.csv` | Despesa empenhada por município, função e ano, formato longo | 23.357 × 8 | 1,7 MB | Exercício 3 e projeto | Tesouro Nacional, SICONFI, DCA Anexo I-E | 18/12/2026 |
+| `indicadores_ufs_2022.csv` | População, área, PIB e PIB por habitante das 27 unidades da federação | 27 × 7 | 2 KB | Aula 20 | IBGE (SIDRA 4709, 4714 e 5938) | 22/12/2026 |
+| `malha_ufs_brasil.geojson` | Polígonos das 27 unidades da federação (`codarea` = código IBGE) | 27 feições | 98 KB | Aula 20 | IBGE, API de malhas, qualidade mínima | 22/12/2026 |
+| `paises_110m.geojson` | Contornos dos países, escala 1:110 milhões | 177 feições | 171 KB | Aula 20 | [Natural Earth](https://www.naturalearthdata.com/), pelo pacote `world-atlas` 2.0.2 | 22/12/2026 |
+
+Os três últimos fogem do recorte regional: servem para as projeções e para o cartograma da aula 20.
 
 ## Licença
 
@@ -25,7 +30,13 @@ Todos são dados públicos de órgãos federais, publicados como dados abertos n
 
 Os dados de segurança pública da SEJUSP-MG (tema 4 do projeto) aparecem no portal de Minas Gerais como "Nenhuma licença fornecida". Por isso não são copiados para cá: o notebook do grupo deve ler os arquivos direto de [dados.mg.gov.br](https://dados.mg.gov.br/dataset/crimes-violentos).
 
+Os contornos do Natural Earth estão em domínio público.
+
 ## Observações por arquivo
+
+### Malhas (GeoJSON)
+
+- O contorno externo de cada polígono segue o **sentido horário**, que é o que o Plotly espera em `px.choropleth`. As malhas do IBGE vêm no sentido contrário e foram invertidas. Sem isso, o Plotly pinta o mundo inteiro, e não o município. Ao baixar outra malha, faça a mesma correção.
 
 ### Despesas por função (FINBRA/SICONFI)
 

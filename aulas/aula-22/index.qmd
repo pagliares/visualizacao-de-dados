@@ -29,6 +29,6 @@ Semana de prova: as 3h20 vão para a revisão da Prova 1 (quarta, 26/05, às 21h
 | Reescrever de memória o ranking de canais do Munzner cap. 5 e conferir | 20 min |
 | **Total** | **3h20** |
 
-**Para ir além (opcional):** Telea (visualização escalar e vetorial).
+**Para ir além (opcional):** Munzner cap. 8, §8.4 a 8.6 (campos espaciais, aula 21); Telea (visualização escalar e vetorial).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

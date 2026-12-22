@@ -14,17 +14,23 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+resources:
+  - figuras/*.html
 ---
 
 ## Roteiro da aula
 
-- Retomada: campos
-- Campos escalares e vetoriais
-- Isolinhas e mapas de calor
-- Glifos e linhas de fluxo
-- De onde vêm esses dados: simulações e sensores
+1. Retomada: campos
+2. De onde vêm esses dados: simulações e sensores
+3. Campos escalares: mapas de calor e isolinhas
+4. Do plano ao volume
+5. Campos vetoriais: glifos e linhas de fluxo
+6. Uma palavra sobre tensores
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+::: {.notes}
+Base: Munzner, cap. 8, §8.4 a 8.6 (p. 182 a 197). Ficam fora: isosuperfícies flexíveis, funções de transferência multidimensionais e linhas agrupadas por semelhança, que são avançadas para o 1º período. As figuras 8.2 a 8.12 do livro são de outros autores e não têm licença aberta: os slides indicam a página. Os gráficos são próprios (scripts/gerar_figuras_campos.py).
+:::
 
 ## Retomada: campos
 
@@ -41,14 +47,183 @@ Munzner §2.4.3, §2.6.1.3–2.6.1.7
 
 Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
 
+## De onde vêm esses dados: simulações e sensores {.smaller}
 
-## Campos escalares e vetoriais
+::: {.secao-livro}
+Munzner §8.4 a 8.6
+:::
 
-*Em construção.*
+| Fonte | O que mede ou calcula | Tipo de campo |
+|---|---|---|
+| **Tomografia** | quanto cada ponto do corpo barra os raios X | escalar, 3D |
+| **Ressonância magnética** | densidade de prótons no tecido | escalar, 3D |
+| **Satélite e levantamento topográfico** | altitude do terreno | escalar, 2D |
+| **Simulação de fluidos** | velocidade do ar ou da água | vetorial |
+| **Ressonância de difusão** | para onde a água se espalha no tecido | tensorial |
 
-## Isolinhas e mapas de calor
+- O fenômeno é contínuo, mas os dados são **amostras**: cada célula da grade guarda uma medida.
+- Entre uma amostra e outra, o programa **interpola**. O que se vê ali é estimado, e não medido.
 
-*Em construção.*
+**No dia a dia:** a previsão do tempo junta os dois. Estações e satélites medem, e uma simulação calcula o resto.
+
+## Um campo, três desenhos {.smaller}
+
+::: {.secao-livro}
+Munzner §8.4.1
+:::
+
+![](figuras/tres-jeitos.svg){fig-alt="O mesmo relevo com dois morros em três versões: mapa de calor, isolinhas e isolinhas com faixas de cor" .nostretch style="width: 92%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_campos.py`. Relevo inventado.
+:::
+
+| | Bom para | Cuidado |
+|---|---|---|
+| **Mapa de calor** | a visão geral | difícil ler o valor exato |
+| **Isolinhas** | forma e valor; deixa o fundo livre | é preciso aprender a ler |
+| **Isolinhas com faixas** | as duas coisas | a cor ocupa o fundo |
+
+- **Isolinha:** liga os pontos que têm o mesmo valor. Também se chama **curva de nível**.
+- A cor é **sequencial**, com luminância sempre crescente (aula 18). Arco-íris, não.
+
+## Como ler as isolinhas {.smaller}
+
+::: {.secao-livro}
+Munzner §8.4.1
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figuras/perfil.svg){fig-alt="Curvas de nível de dois morros, vistas de cima, e o perfil do terreno no corte de A a B: o morro da esquerda é mais alto e mais íngreme" .nostretch style="width: 94%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_campos.py`. Relevo inventado.
+:::
+:::
+::: {.column width="50%"}
+**Antes de olhar o perfil:** qual morro é mais alto? Qual é mais difícil de subir?
+
+- Linhas **juntas**: o valor muda rápido. No terreno, é a subida íngreme.
+- Linhas **afastadas**: o valor muda devagar.
+- Curva **pequena e fechada**: em geral, um pico.
+- Elas **nunca se cruzam**, porque um lugar não tem duas altitudes. Por isso cabem muitos níveis sem virar confusão.
+
+O mapa topográfico é o exemplo mais conhecido. Veja a Fig. 8.4 do livro (p. 184), com curvas a cada 10 metros.
+:::
+::::
+
+## Isolinhas no Plotly {.smaller}
+
+:::: {.columns}
+::: {.column width="47%"}
+```python
+import numpy as np
+import plotly.graph_objects as go
+
+x = np.linspace(0, 6, 61)
+y = np.linspace(0, 4, 41)
+X, Y = np.meshgrid(x, y)
+morro1 = 330 * np.exp(
+    -((X - 1.7)**2 + (Y - 2.1)**2) / 0.5)
+morro2 = 212 * np.exp(
+    -((X - 4.2)**2 / 1.9
+      + (Y - 1.9)**2 / 1.1))
+Z = (820 + morro1 + morro2).round(1)
+
+fig = go.Figure(go.Contour(
+    x=x, y=y, z=Z,
+    colorscale="YlOrBr",
+    contours=dict(start=850, end=1150,
+                  size=50),
+    colorbar_title="Altitude (m)",
+))
+fig.show()
+```
+:::
+::: {.column width="53%"}
+<iframe src="figuras/px-contorno.html" title="Curvas de nível interativas do relevo inventado, com faixas de cor" width="100%" height="330" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Relevo inventado, calculado pelo código ao lado.
+:::
+
+- `z` é uma **matriz**: um valor para cada par de `x` e `y`.
+- **Agora você:** troque `size` por 100 e por 10. O que se ganha e o que se perde?
+- Com `px.imshow(Z)`, a mesma matriz vira um mapa de calor.
+:::
+::::
+
+## Do plano ao volume {.smaller}
+
+::: {.secao-livro}
+Munzner §8.4 a 8.4.2
+:::
+
+Numa tomografia, há um valor em cada ponto de um **volume**. O que está na frente esconde o que está atrás. Há três saídas:
+
+| | Ideia | Limite |
+|---|---|---|
+| **Fatiar** | mostrar um corte 2D por vez | é preciso juntar os cortes na cabeça |
+| **Isosuperfície** | a isolinha em 3D: uma casca de mesmo valor | poucas cascas por vez, porque a de fora cobre as de dentro |
+| **Volume direto** | cada valor ganha cor e **opacidade**, e o volume inteiro vira imagem | achar uma boa combinação dá trabalho |
+
+- Na isosuperfície, um **controle deslizante** ajuda a procurar o valor que mostra algo útil.
+- No volume direto, a regra que leva valor a cor e opacidade é a **função de transferência**. Exemplo: ar transparente, pele quase transparente, osso opaco.
+- Nos três casos, girar e aproximar faz parte da leitura.
+
+Veja as três na Fig. 8.3 do livro (p. 182). Aqui o 3D se justifica: a **forma** do objeto é a pergunta (aula 17).
+
+## Campos vetoriais {.smaller}
+
+::: {.secao-livro}
+Munzner §8.5
+:::
+
+Cada célula guarda **direção** e **intensidade**, como o vento. Se o escoamento muda com o tempo, é **variável**; se não muda, é **estacionário**.
+
+![](figuras/pontos-criticos.svg){fig-alt="Cinco tipos de ponto crítico com linhas de fluxo: sela, fonte, fonte com giro, sumidouro e sumidouro com giro" .nostretch style="width: 94%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_campos.py`.
+:::
+
+Nos **pontos críticos**, a velocidade é zero. Eles organizam tudo o que está em volta:
+
+- **Fonte:** o fluxo sai dali. **Sumidouro:** o fluxo chega ali. Os dois podem ter **giro**.
+- **Sela:** o fluxo chega por uma direção e sai por outra.
+
+Encontrar esses pontos é uma das tarefas mais comuns com esse tipo de dado.
+
+::: {.notes}
+A definição do livro (p. 189) associa "attracting" a sources e "repelling" a sinks, o contrário do uso corrente em dinâmica dos fluidos. O slide segue o uso corrente: da fonte o fluxo sai, no sumidouro ele chega. Se um aluno comparar com o livro, vale comentar.
+:::
+
+## Quatro jeitos de ver o fluxo {.smaller}
+
+::: {.secao-livro}
+Munzner §8.5
+:::
+
+:::: {.columns}
+::: {.column width="60%"}
+![](figuras/quatro-familias.svg){fig-alt="O mesmo escoamento em quatro versões: setas em grade, seis linhas de fluxo, textura densa e pontos críticos marcados" .nostretch style="width: 100%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_campos.py`. Escoamento inventado, o mesmo nos quatro.
+:::
+:::
+::: {.column width="40%"}
+1. **Glifos:** informação local, lugar por lugar.
+2. **Geometria:** o caminho de algumas partículas, soltas em **sementes**.
+3. **Textura:** a mesma ideia, com sementes no campo todo.
+4. **Feições:** o programa **calcula** onde estão os pontos especiais e mostra só o resultado.
+
+**Compare:** em qual delas você acha primeiro os dois redemoinhos? E a velocidade?
+
+Outra saída é reduzir o vetor a um número, como a velocidade, e usar um mapa de calor.
+:::
+::::
 
 ## Inclinação: um canal, três ordens {.smaller}
 
@@ -71,10 +246,126 @@ Fig. 10.14 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pr
 - A **seta** tem ponta, e a linha não. Uma linha simples volta a parecer a mesma antes de completar a volta, então dado cíclico pede seta.
 - É a base dos glifos de campos vetoriais, no próximo slide.
 
-## Glifos e linhas de fluxo
+## Glifos: a seta {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §8.5 e 8.5.1
+:::
 
-## De onde vêm esses dados: simulações e sensores
+Um **glifo** é um pequeno desenho com partes, e cada parte mostra um atributo. Na seta:
 
-*Em construção.*
+| Parte da seta | O que mostra |
+|---|---|
+| comprimento da haste | intensidade |
+| inclinação | direção |
+| ponta | sentido |
+
+- **Quantas setas?** Uma por célula polui. Poucas podem pular justamente o ponto importante.
+- Em **3D**, umas cobrem as outras.
+
+**O que diz a pesquisa:** Laidlaw e colegas (2005) compararam seis desenhos em três tarefas: achar pontos críticos, dizer o tipo de cada um e prever para onde vai uma partícula. Nenhum ganhou em tudo, mas os dois com **setas simples** foram os piores. Os seis estão na Fig. 8.8 do livro (p. 190).
+
+## Linhas de fluxo: siga a partícula {.smaller}
+
+::: {.secao-livro}
+Munzner §8.5.2
+:::
+
+Os nomes vêm de experimentos de verdade, como os de túnel de vento:
+
+| Linha | Imagine |
+|---|----|
+| **Linha de corrente** (*streamline*) | o caminho de uma bolinha, num fluxo que não muda |
+| **Trajetória** (*pathline*) | o caminho de uma bolinha, num fluxo que muda com o tempo |
+| **Linha de emissão** (*streakline*) | a fumaça que sai sem parar de uma chaminé |
+| **Linha de tempo** (*timeline*) | várias bolinhas soltas juntas, lado a lado, e ligadas um pouco depois |
+
+- A escolha mais importante é **onde pôr as sementes**. Se forem mal escolhidas, as linhas se amontoam ou deixam regiões vazias.
+- Os mapas animados de vento na internet usam a mesma ideia: partículas que seguem o campo.
+
+## Textura e feições {.smaller}
+
+::: {.secao-livro}
+Munzner §8.5.3 e 8.5.4
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+**Textura**
+
+- Parte de um ruído em preto e branco e o **borra** na direção do fluxo. A técnica clássica é a LIC (*Line Integral Convolution*).
+- Cobre o campo inteiro: nenhum redemoinho escapa por falta de semente.
+- Funciona melhor em 2D ou sobre uma superfície.
+- Parada, mostra a direção, mas **não o sentido**.
+:::
+::: {.column width="50%"}
+**Feições**
+
+- Um algoritmo procura no campo todo: pontos críticos, vórtices, ondas de choque.
+- O que ele acha é um dado **derivado** (aula 04), desenhado depois com glifos ou linhas.
+- O leitor não precisa **deduzir** onde estão: eles já vêm marcados.
+- O difícil é o algoritmo: achar tudo, sem erro e sem demora.
+:::
+::::
+
+Volte ao slide dos quatro jeitos e compare a 3 com a 4.
+
+## Uma palavra sobre tensores {.smaller}
+
+::: {.secao-livro}
+Munzner §8.6
+:::
+
+Pingue água num **guardanapo** e numa folha de **jornal**. No primeiro, a mancha cresce igual para todos os lados. No segundo, corre mais numa direção.
+
+![](figuras/elipsoides.svg){fig-alt="Três formas em azul: esfera, disco e charuto" .nostretch style="width: 52%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_campos.py`.
+:::
+
+| Forma | A água se espalha |
+|---|---|
+| **Esfera** | igual em todas as direções |
+| **Disco** | bem em um plano, pouco fora dele |
+| **Charuto** | quase só em uma direção |
+
+- Um **tensor** guarda isso em cada ponto: uma pequena **matriz**, e não um número ou uma seta.
+- No cérebro, o "charuto" indica a direção das fibras. É assim que se estudam as conexões entre regiões (Fig. 8.12 do livro, p. 196).
+
+## Em duplas: que campo, que desenho? {.smaller}
+
+Digam o **tipo** do campo (escalar, vetorial ou nenhum) e um bom desenho.
+
+| | Dados |
+|:-:|------|
+| 1 | Temperatura do ar em cada ponto do Sul de Minas, às 15h |
+| 2 | Velocidade e direção do vento em volta de um prédio |
+| 3 | Profundidade da represa de Furnas |
+| 4 | População de cada município |
+| 5 | Tomografia de um joelho |
+
+. . .
+
+**Caminhos possíveis:** (1) escalar, mapa de calor com isolinhas; (2) vetorial, linhas de fluxo; (3) escalar, isolinhas; (4) nenhum: é um valor por **região**, e o desenho é o coroplético ou o mapa de pontos (aula 20); (5) escalar em 3D, cortes ou isosuperfície.
+
+## Resumo {.smaller}
+
+| Campo | Em cada ponto | Desenhos |
+|---|---|---|
+| **Escalar, 2D** | um número | mapa de calor, isolinhas |
+| **Escalar, 3D** | um número | cortes, isosuperfície, volume direto |
+| **Vetorial** | direção e intensidade | glifos, linhas de fluxo, textura, feições |
+| **Tensorial** | uma matriz | glifos em forma de elipsoide |
+
+- Isolinhas **juntas**: mudança rápida.
+- Setas são fáceis de fazer, mas nem sempre fáceis de ler.
+- Entre as amostras, o desenho **estima**.
+
+**Próxima aula:** revisão para a Prova 1, na quarta, 26/05. Traga suas dúvidas das aulas 2 a 21.
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: §8.4 a 8.6, p. 182 a 197.
+- LAIDLAW, D. H. e colegas. Comparing 2D vector field visualization methods: a user study. *IEEE Transactions on Visualization and Computer Graphics*, 2005.
+- Documentação do Plotly, em inglês: [isolinhas](https://plotly.com/python/contour-plots/), [mapas de calor](https://plotly.com/python/heatmaps/) e [setas](https://plotly.com/python/quiver-plots/).
