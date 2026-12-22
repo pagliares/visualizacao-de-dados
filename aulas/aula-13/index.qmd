@@ -21,12 +21,14 @@ Lançamento do [exercício 1](../../exercicios/exercicio-01.qmd) (EDA de um data
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler Wilke caps. 12 a 14 | 50 min |
-| Ler Wilke cap. 18 | 20 min |
+| Ler Wilke [§12.1 e 12.2](https://clauswilke.com/dataviz/visualizing-associations.html) (dispersão e correlogramas) e [§13.1 e 13.2](https://clauswilke.com/dataviz/time-series.html) (séries temporais) | 40 min |
+| Ler Wilke [§14.1 e a parte da reta na §14.2](https://clauswilke.com/dataviz/visualizing-trends.html) (tendência) e [§18.1 e 18.2](https://clauswilke.com/dataviz/overlapping-points.html) (pontos sobrepostos) | 30 min |
 | Ler a introdução do Munzner cap. 13 (§13.1 e 13.2) | 20 min |
 | Prática: um gráfico de dispersão, o cálculo de uma correlação e um `groupby` com agregação no dataset das semanas anteriores | 1h |
 | Escrita: descrever uma relação que você encontrou e um viés que poderia enganar quem lê o gráfico | 30 min |
 | Ler o enunciado do [exercício 1](../../exercicios/exercicio-01.qmd) e anotar as dúvidas | 20 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** Wilke §12.3 (redução de dimensão), §12.4 (dados pareados), §13.3 (séries de duas variáveis), §14.3 (decomposição de séries) e §18.3 (curvas de nível).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

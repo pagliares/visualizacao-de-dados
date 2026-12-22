@@ -439,3 +439,22 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O `range` fica só para a leitura em casa. As seções 4.8 e 4.9.1 usam `while`, que não é apresentado nas aulas, e a página da aula 9 explica em uma frase o que ele faz.
 - Ficam fora: `break`, `continue`, `match`, `lambda`, tuplas, conjuntos e compreensão de listas. A disciplina quase não os usa, e parte cabe melhor em Fundamentos de Programação.
 - Os notebooks das aulas 7 e 8 ganham células curtas e um exercício para praticar os assuntos dos slides novos: textos, fatias e troca de itens (aula 7); alteração de dicionários, argumentos e `elif` (aula 8).
+
+## 2026-12-22 · Slides das aulas 12 e 13
+
+**Decidido.** As aulas 12 (EDA II) e 13 (EDA III) ganham os slides completos. A leitura em casa do Wilke passa dos capítulos 12, 13, 14 e 18 inteiros só para as seções vistas em aula, com o mesmo tempo de 1h10.
+
+| Assunto | Aula | Fonte |
+|---|:-:|---|
+| Dispersão, terceiro atributo, matriz de dispersão, correlação e correlograma | 12 | Wilke §12.1 e 12.2 |
+| Pontos sobrepostos e histograma 2D | 12 | Wilke §18.1 e 18.2 |
+| Tendência e média móvel | 12 | Wilke §14.1 e a reta da §14.2 |
+| Séries temporais | 12 | Munzner §2.6.2; Wilke §13.1 e 13.2 |
+| Paradoxo de Simpson | 12 | Pinguins de Palmer; Bickel, Hammel e O'Connell (1975) |
+| Faltantes, outliers, escala logarítmica, `groupby` e viés de seleção | 13 | Dados do Sul de Minas; documentação do pandas; Wickham (2011); Mangel e Samaniego (1984) |
+| Derivar dados | 13 | Munzner §3.4.2.3 (já existia) |
+
+- Ficam como leitura opcional: Wilke §12.3 (redução de dimensão), §12.4, §13.3, §14.3 e §18.3.
+- A licença do livro do Wilke (CC BY-NC-ND) não permite adaptar as figuras. Os gráficos são próprios, gerados por `scripts/gerar_figuras_relacoes.py`, com o mesmo selo discreto ("Wilke §x.y").
+- O erro de declaração de Varginha no SICONFI é o caso central de outliers da aula 13. Extrema é o exemplo de valor extremo verdadeiro.
+- A regra de 1,5 × IIQ fica na aula 11, e a leitura do eixo logarítmico, na aula 10. A aula 13 usa as duas.
