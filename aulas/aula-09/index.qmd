@@ -22,7 +22,7 @@ Nesta semana não há nada para me entregar. As atividades do Estudo da semana s
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler e testar os exemplos das seções 4 e 5 do Tutorial oficial do Python (`if`, `for`, funções, listas e dicionários) | 1h |
+| Ler e testar os exemplos de partes do Tutorial oficial do Python (em português): [seções 4.1 a 4.3](https://docs.python.org/pt-br/3/tutorial/controlflow.html#if-statements) (`if`, `for` e `range`); [4.8](https://docs.python.org/pt-br/3/tutorial/controlflow.html#defining-functions), [4.9.1](https://docs.python.org/pt-br/3/tutorial/controlflow.html#default-argument-values) e [4.9.2](https://docs.python.org/pt-br/3/tutorial/controlflow.html#keyword-arguments) (funções, argumentos com valor padrão e com nome); [5.5](https://docs.python.org/pt-br/3/tutorial/datastructures.html#dictionaries) (dicionários). Alguns exemplos usam `while`, que não vimos em aula: ele repete um trecho enquanto a condição for verdadeira. Pode pular o que for além disso | 1h |
 | Refazer os notebooks das aulas 8 e 9 | 50 min |
 | Ler as primeiras partes de *10 minutos para o pandas* (criar, ver e selecionar dados) | 40 min |
 | Prática: carregar o CSV do notebook da aula 9 e responder a três perguntas suas usando seleção e filtragem | 50 min |
