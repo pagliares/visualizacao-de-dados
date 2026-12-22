@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.collections import PolyCollection
 from matplotlib.colors import Normalize, TwoSlopeNorm
-from matplotlib.patches import Circle, Rectangle
+from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
 
 RAIZ = Path(__file__).resolve().parent.parent
 DADOS = RAIZ / "dados"
@@ -118,7 +118,7 @@ def agrupamento():
     salvar(fig, "agrupamento")
 
 
-# Questão 11: que histograma corresponde a que boxplot?
+# Questão 12: que histograma corresponde a que boxplot?
 def formas():
     g = np.random.default_rng(22)
     grupos = {
@@ -148,7 +148,7 @@ def formas():
     salvar(fig, "formas")
 
 
-# Questão 16: barras com eixo truncado e a correção em pontos
+# Questão 17: barras com eixo truncado e a correção em pontos
 def barras():
     nomes = ["Três Pontas", "Machado", "Campos Gerais", "Alfenas", "Varginha"]
     d = cafe[(cafe["ano"] == 2024) & cafe["municipio"].isin(nomes)]
@@ -176,7 +176,7 @@ def barras():
     salvar(fig, "barra-corrigida")
 
 
-# Questão 17: três eixos paralelos com dados inventados
+# Questão 18: três eixos paralelos com dados inventados
 def paralelas():
     g = np.random.default_rng(7)
     faltas = np.linspace(0.05, 0.95, 16)
@@ -197,7 +197,58 @@ def paralelas():
     salvar(fig, "paralelas")
 
 
-# Questão 19: crescimento da população em arco-íris e em paleta divergente
+# Questão 20: ônibus 1,5 vez maior nos dois lados e barras a partir de 150
+def onibus(ax, x, lado, rotulo):
+    ax.add_patch(FancyBboxPatch((x, 0.18 * lado), 1.6 * lado, lado, color=AZUL, lw=0,
+                                boxstyle=f"round,pad=0,rounding_size={0.12 * lado}"))
+    for i in range(4):
+        ax.add_patch(Rectangle((x + (0.13 + 0.36 * i) * lado, 0.68 * lado),
+                               0.27 * lado, 0.32 * lado, color="white"))
+    for i in (0.35, 1.25):
+        ax.add_patch(Circle((x + i * lado, 0.18 * lado), 0.17 * lado, color=TEXTO))
+    ax.text(x + 0.8 * lado, -0.3, rotulo, ha="center", va="top")
+
+
+def cartaz():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.6), layout="constrained",
+                               width_ratios=[1.35, 1])
+    onibus(a, 0, 1, "200 mil")
+    onibus(a, 2.1, 1.5, "250 mil")
+    a.set(xlim=(-0.1, 4.6), ylim=(-0.75, 2), aspect="equal")
+    a.axis("off")
+    titulo(a, "Versão X")
+    b.bar(["Antes", "Depois"], [200, 250], color=AZUL, width=0.6)
+    b.set_ylim(150, 260)
+    b.set_yticks([150, 200, 250])
+    b.set_ylabel("Mil passageiros")
+    titulo(b, "Versão Y")
+    salvar(fig, "cartaz")
+
+
+# Questão 21: gráfico com base truncada, anos desiguais e sem fonte, e a versão refeita
+def critica():
+    anos, v = [2000, 2010, 2020, 2022, 2024], [400, 430, 460, 490, 520]
+    fig, ax = plt.subplots(figsize=(6.4, 4), layout="constrained")
+    ax.fill_between(range(5), v, 380, color=LARANJA, alpha=0.75, lw=0)
+    ax.plot(range(5), v, color="#b84a10", lw=2.5)
+    ax.set_xticks(range(5), anos)
+    ax.set(ylim=(380, 530), xlim=(0, 4))
+    titulo(ax, "Matrículas disparam em ritmo constante!")
+    salvar(fig, "critica")
+
+    fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+    ax.plot(anos, v, color=AZUL, lw=2.5, marker="o", ms=7)
+    for x, y in zip(anos, v):
+        ax.annotate(str(y), (x, y), xytext=(-6, 6), textcoords="offset points", ha="right")
+    ax.set(ylim=(380, 535), xlim=(1997.5, 2025), ylabel="Matrículas na escola (alunos)")
+    ax.set_xticks([2000, 2010, 2020, 2024])
+    titulo(ax, "Matrículas crescem mais rápido desde 2020")
+    ax.text(0, -0.17, "Fonte: secretaria da escola (dados inventados)", transform=ax.transAxes,
+            fontsize=10, color="#6b7280")
+    salvar(fig, "critica-refeita")
+
+
+# Questão 22: crescimento da população em arco-íris e em paleta divergente
 def mapa(nome, cmap, norma):
     aneis, codigos = [], []
     for f in malha["features"]:
@@ -217,7 +268,7 @@ def mapa(nome, cmap, norma):
     salvar(fig, nome)
 
 
-# Questão 21: curvas de nível de um relevo inventado e duas trilhas
+# Questão 24: curvas de nível de um relevo inventado e duas trilhas
 def isolinhas():
     x, y = np.meshgrid(np.linspace(-0.4, 9, 301), np.linspace(0, 6, 181))
 
@@ -253,6 +304,8 @@ if __name__ == "__main__":
     formas()
     barras()
     paralelas()
+    cartaz()
+    critica()
     mapa("mapa-arco-iris", "jet", Normalize(-2, 2))
     mapa("mapa-divergente", "PuOr", TwoSlopeNorm(0, -2, 2))
     isolinhas()

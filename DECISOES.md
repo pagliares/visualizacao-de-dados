@@ -555,6 +555,15 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Os exemplos usam dados do Sul de Minas (café, óbitos de 2020 e despesas de 2024 por habitante). O notebook usa o gapminder.
 - `scripts/gerar_figuras_plotly.py` passa a receber o número da aula e escolhe, para cada gráfico, o menor pacote do plotly.js que o desenha. O pacote "cartesian" (1,5 MB) entra em `recursos/plotly/` por causa do heatmap.
 
+## 2026-12-22 · Aula 22: questões comentadas para a Prova 1
+
+**Decidido.** A Prova 1 será de múltipla escolha, com uma questão discursiva. A revisão segue esse formato: 21 questões de múltipla escolha e 3 discursivas (5, 15 e 21), com resposta comentada, sobre as aulas 2 a 21. São 18 em sala e 6 para casa, para caber nos 100 minutos. Todas foram escritas para esta aula, a partir dos slides publicados.
+
+- As questões ficam num arquivo só, `aulas/aula-22/_questoes.qmd`, que alimenta os slides e a página `questoes.qmd`. O filtro `respostas.lua` põe cada resposta num slide próprio e, na página, num quadro fechado.
+- A prova e o gabarito não serão publicados: nada deles entra neste repositório.
+- As questões 8, 20 e 21 cobrem as leis da Gestalt (aula 6) e a integridade gráfica (aula 17): lie factor, razão dados-tinta, tinta proporcional, eixos truncados e crítica.
+- As figuras são próprias, geradas por `scripts/gerar_figuras_revisao.py`.
+
 ## 2026-12-22 · Mapas, campos e armadilhas da cor: Munzner cap. 8 e Wilke caps. 15, 19 e 20
 
 **Decidido.** Os quatro capítulos entram nas aulas 19, 20 e 21, com selo da seção em cada slide. As aulas 20 e 21 ganham os slides completos.
@@ -578,12 +587,3 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Fonte e sumidouro: a p. 189 do livro associa "attracting" a fontes e "repelling" a sumidouros, o contrário do uso corrente. O slide segue o uso corrente, com aviso nas notas.
 - A malha dos municípios foi regravada no sentido horário, exigido pelo `px.choropleth`. Sem isso, o mapa do exercício 2 sairia errado.
 - Os mapas interativos não dependem de internet. As leituras da semana 11 não mudam.
-
-## 2026-12-22 · Aula 22: questões comentadas para a Prova 1
-
-**Decidido.** A revisão tem 21 questões discursivas curtas, com resposta comentada, sobre as aulas 2 a 21. Todas foram escritas para esta aula, a partir dos slides publicados.
-
-- As questões ficam num arquivo só, `aulas/aula-22/_questoes.qmd`, que alimenta os slides e a página `questoes.qmd`. O filtro `respostas.lua` põe cada resposta num slide próprio e, na página, num quadro fechado.
-- Como o repositório é público, nenhuma questão reservada para a prova entra aqui.
-- Os temas ainda em construção nas aulas 6 (leis da Gestalt) e 17 (lie factor, razão dados-tinta, tinta proporcional, eixos truncados e crítica) não têm questão própria. A questão 16 trata do eixo truncado em barras só com o que está na aula 15.
-- As figuras são próprias, geradas por `scripts/gerar_figuras_revisao.py`.

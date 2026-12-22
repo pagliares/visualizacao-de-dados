@@ -13,7 +13,9 @@ format:
     slide-number: true
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
-    css: ../../recursos/slides.css
+    css:
+      - ../../recursos/slides.css
+      - questoes.css
     code-line-numbers: false
     scrollable: true
 filters:
@@ -22,23 +24,24 @@ filters:
 
 ## Roteiro da aula {.smaller}
 
-| Parte | Aulas | Questões | Tempo |
-|---|:-:|:-:|:-:|
-| Fundamentos e percepção | 2 a 6 | 1 a 7 | 30 min |
-| Python e análise exploratória | 7 a 14 | 8 a 15 | 35 min |
-| Visual encoding e design | 15 a 21 | 16 a 21 | 30 min |
-| Dúvidas e orientações | | | 5 min |
+| Parte | Aulas | Em sala | Para casa | Tempo |
+|---|:-:|:-:|:-:|:-:|
+| Abertura | | | | 4 min |
+| Fundamentos e percepção | 2 a 6 | 2, 3, 4, **5**, 7, 8 | 1, 6 | 28 min |
+| Python e análise exploratória | 7 a 14 | 9, 10, 12, 14, **15** | 11, 13, 16 | 24 min |
+| Visual encoding e design | 15 a 21 | 17, 18, 20, **21**, 22, 23, 24 | 19 | 32 min |
+| Dúvidas e orientações | | | | 12 min |
 
 **Como vamos trabalhar**
 
-1. Em duplas, leiam a questão e respondam no papel, em cerca de dois minutos.
-2. Uma dupla responde em voz alta. Depois, mostro a resposta comentada.
+1. Leia a questão e escolha sozinho, em cerca de um minuto. A turma vota com a mão.
+2. Discuta com a dupla ao lado e vote de novo. Depois, mostro a resposta comentada.
 3. Marque o número das questões que você **errou** ou acertou no chute: são elas que você vai refazer em casa.
 
-Se o tempo acabar antes das questões, o resto fica para o [Estudo da semana](index.qmd#estudo-da-semana).
+São 24 questões: 21 de múltipla escolha e 3 **discursivas** (em negrito). O que não couber na aula também fica para o [Estudo da semana](index.qmd#estudo-da-semana).
 
 ::: {.notes}
-São cerca de 4 a 5 minutos por questão. Se a turma travar numa delas, vale ficar mais tempo e pular outra da mesma parte. Todas estão na página de questões, com a resposta escondida. As que melhor cobrem o conteúdo, se for preciso escolher: 2, 3, 5, 7, 9, 11, 13, 16, 19 e 20.
+São 15 questões de múltipla escolha, a cerca de 4 minutos cada (60 min), e 3 discursivas, a cerca de 8 minutos cada (24 min). Com 16 minutos de abertura e fechamento, são 100. Nas discursivas, as duplas escrevem por uns 4 minutos antes da resposta. As 6 de casa (1, 6, 11, 13, 16 e 19) estão no mesmo lugar da sequência: pule os dois slides de cada uma. Se a aula atrasar, deixe também a 4, a 18 e a 24 para casa. Todas estão na página de questões, com a resposta escondida.
 :::
 
 {{< include _questoes.qmd >}}
@@ -53,24 +56,24 @@ São cerca de 4 a 5 minutos por questão. Se a turma travar numa delas, vale fic
 | 2 | tipos de atributo, chave e valor | aula 3 |
 | 3, 4 | tarefas e modelo aninhado | aula 4 |
 | 5, 6 | marcas, canais e lei de Stevens | aula 5 |
-| 7 | destaque e agrupamento | aula 6 |
-| 8, 9 | Python e pandas | aulas 7 a 9 |
-| 10, 11 | seaborn, escalas e distribuições | aulas 10 e 11 |
-| 12, 13, 14 | outliers, Simpson, faltantes e viés | aulas 11 a 13 |
-| 15 | Plotly, *hover* e animação | aula 14 |
-| 16, 17 | arranjo de tabelas e proporções | aulas 15 e 16 |
-| 18 | 3D e regras de design | aula 17 |
-| 19 | cor | aulas 18 e 19 |
-| 20, 21 | mapas e campos | aulas 20 e 21 |
+| 7, 8 | destaque, agrupamento e Gestalt | aula 6 |
+| 9, 10 | Python e pandas | aulas 7 a 9 |
+| 11, 12 | seaborn, escalas e distribuições | aulas 10 e 11 |
+| 13, 14, 15 | outliers, Simpson, faltantes e viés | aulas 11 a 13 |
+| 16 | Plotly, *hover* e animação | aula 14 |
+| 17, 18 | arranjo de tabelas e proporções | aulas 15 e 16 |
+| 19, 20, 21 | 3D, integridade gráfica e crítica | aula 17 |
+| 22 | cor | aulas 18 e 19 |
+| 23, 24 | mapas e campos | aulas 20 e 21 |
 
 As questões não esgotam o conteúdo. A prova cobre **tudo** o que vimos nas aulas 2 a 21.
 
 ## Até a prova
 
-**Prova 1:** quarta, 26/05, às 21h, na aula 23. Vale 30% da nota.
+**Prova 1:** quarta, 26/05, às 21h, na aula 23. Vale 30% da nota. As questões são de múltipla escolha, com uma discursiva.
 
 1. Faça um resumo de uma página para cada unidade (2, 3 e 4).
-2. Refaça as questões que você marcou, na [página de questões](questoes.qmd). Tente **antes** de abrir a resposta.
+2. Faça as seis questões de casa e refaça as que você marcou, na [página de questões](questoes.qmd). Tente **antes** de abrir a resposta.
 3. Escreva de memória o ranking de canais e confira na [aula 5](../aula-05/slides.qmd).
 
 O plano completo, com os tempos, está no [Estudo da semana](index.qmd#estudo-da-semana).
