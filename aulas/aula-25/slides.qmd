@@ -23,6 +23,7 @@ format:
 - Matriz de adjacência
 - Treemaps e sunburst
 - Mesma tarefa, duas ferramentas de árvore
+- Três projetos com redes, analisados por nível
 - NetworkX com Plotly
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
@@ -70,6 +71,83 @@ Fig. 3.9 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pres
 - **Como** diferente: ao selecionar, o *SpaceTree* filtra e agrega o resto da árvore; no *TreeJuxtaposer*, a pessoa rearranja as áreas para manter visível o que interessa.
 - Fixar o quê e o porquê torna a comparação justa: só o projeto muda. As telas estão na Fig. 3.8 do livro (p. 59). Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
 
+
+## Árvore genealógica é árvore? {.smaller}
+
+::: {.secao-livro}
+Munzner §4.7.1
+:::
+
+:::: {.columns}
+::: {.column width="57%"}
+- O nome engana. Numa **árvore**, cada nó tem um só pai; numa família, cada pessoa tem **dois**, e primos podem se casar. No caso geral, é um **grafo** com restrições.
+- McGuffin e Balakrishnan (2005) partiram dessa **abstração**: em que condições os dados são mesmo uma árvore?
+- "Reconhecer a família nuclear" virou uma tarefa geral: **encontrar uma parte da estrutura** da rede.
+- Daí saiu o idioma, a *dual-tree*, que une duas árvores: a dos antepassados e a dos descendentes.
+- O artigo trata dos **quatro níveis** e valida dois deles.
+:::
+::: {.column width="43%"}
+![](figuras/munzner-fig4-7.svg){fig-alt="Validação do projeto de genealogia: justificar o projeto, analisar imagens e testar com usuários do público" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.7 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+As telas estão na Fig. 4.6 do livro (p. 82).
+:::
+::::
+
+Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
+
+## Nó-aresta ou matriz? As duas {.smaller}
+
+::: {.secao-livro}
+Munzner §4.7.2
+:::
+
+:::: {.columns}
+::: {.column width="57%"}
+- O *MatrixExplorer* (Henry e Fekete, 2006) nasceu de entrevistas e oficinas com **cientistas sociais** que estudam redes.
+- Mostra a mesma rede de duas formas:
+  - **matriz**, para redes grandes e densas, porque as linhas não se cruzam;
+  - **nó-aresta**, mais intuitivo, para redes menores.
+- A pessoa pode reordenar a matriz e agrupar os nós, em busca de padrões.
+- É validado em três níveis: domínio, idioma e, de leve, algoritmo.
+:::
+::: {.column width="43%"}
+![](figuras/munzner-fig4-9.svg){fig-alt="Validação do MatrixExplorer: observar e entrevistar, justificar o projeto, medir tempo e memória, analisar imagens" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.9 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+A tela está na Fig. 4.8 do livro (p. 84).
+:::
+::::
+
+## Fazer os grupos aparecerem {.smaller}
+
+::: {.secao-livro}
+Munzner §4.7.5
+:::
+
+:::: {.columns}
+::: {.column width="57%"}
+- Nos métodos **de forças**, a posição dos nós vem de um modelo de energia. Muitos tentam deixar todas as arestas com **tamanho parecido**.
+- Noack (2003) notou o problema: para separar grupos, as arestas **entre** eles precisam ser **longas**. Seu modelo, o *LinLog*, faz isso.
+- Parece um artigo de algoritmo, mas a contribuição é de **idioma**: decide o que a **posição** significa. O algoritmo usado já existia.
+- A validação acompanha: análise das imagens e prova matemática, e não medição de tempo.
+:::
+::: {.column width="43%"}
+![](figuras/munzner-fig4-15.svg){fig-alt="Validação do LinLog: análise qualitativa e quantitativa das imagens, no nível do idioma" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.15 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+A comparação entre os dois modelos está na Fig. 4.14 do livro (p. 89).
+:::
+::::
 
 ## NetworkX com Plotly
 
