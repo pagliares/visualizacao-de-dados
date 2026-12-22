@@ -5,7 +5,7 @@ subtitle: "Sex 23/04/2027 · 19h · Unidade 3 · Ferramental e EDA"
 
 ## Conteúdo
 
-Gráficos interativos em uma linha: barras, dispersão, linhas; hover e zoom nativos.
+Do seaborn ao Plotly Express: barras, dispersão e linhas interativas; detalhes ao passar o mouse, zoom e legenda; facetas e animação; como publicar o gráfico e quando usar cada biblioteca.
 
 ## Materiais
 
@@ -24,10 +24,12 @@ Esta semana tem uma aula só. Use a folga para pôr em dia o que ficou para trá
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler a página inicial da documentação do Plotly Express | 30 min |
+| Percorrer a [página inicial do Plotly Express](https://plotly.com/python/plotly-express/) (em inglês): ler a seção *Overview*, escolher na *Gallery* um gráfico que não vimos em aula e escrever, em duas ou três frases, que tipo de atributo vai em cada canal e que pergunta ele ajuda a responder | 30 min |
 | Refazer o notebook da aula 14 | 50 min |
 | Prática: refazer em Plotly Express três gráficos que você fez em seaborn nas semanas 6 e 7 | 1h10 |
 | Pôr em dia: refazer o que ficou pendente das semanas 4 a 7 | 50 min |
 | **Total** | **3h20** |
+
+**Para ir além (opcional):** documentação do Plotly sobre [a caixa do mouse](https://plotly.com/python/hover-text-and-formatting/), [facetas](https://plotly.com/python/facet-plots/) e [animações](https://plotly.com/python/animations/) (em inglês).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

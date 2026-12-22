@@ -33,6 +33,10 @@ for (const html of decks) {
     // O reveal.js monta as páginas de impressão (.pdf-page) depois de carregar.
     await page.waitForSelector('.reveal .pdf-page', { timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
+    // Gráficos interativos do Plotly (iframes figuras/px-*.html): espera cada um ser desenhado.
+    for (const quadro of page.frames().filter((f) => f.url().includes('/figuras/px-'))) {
+      await quadro.waitForFunction(() => window.graficoPronto === true, null, { timeout: 30000 });
+    }
     await page.waitForTimeout(500);
     // Slides com scroll (scrollable: true) passam da altura da página no PDF.
     // Reduz só esses slides para caberem inteiros em uma página.
