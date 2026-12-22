@@ -417,13 +417,13 @@ Com dez vezes mais óbitos, a conclusão errada continuaria a mesma, só que com
 
 | Tipo | O que acontece | Exemplo |
 |---|------|------|
-| **Sobrevivência** | só vemos quem "voltou" | na Segunda Guerra, Abraham Wald recomendou reforçar os aviões onde os que **voltavam** não tinham furos: os atingidos ali não voltavam |
+| **Sobrevivência** | só vemos quem "voltou" | na Segunda Guerra, só se contavam os furos dos aviões que **voltavam**; Abraham Wald calculou a parte mais vulnerável levando em conta os que caíram |
 | **Quem responde** | só participa quem quer | pesquisa de satisfação respondida pelos muito contentes e pelos muito irritados |
 | **Quem tem acesso** | o meio de coleta exclui gente | formulário na internet sobre acesso à internet |
 | **Recorte de quem analisa** | o filtro ou o `dropna` tira um grupo | analisar só municípios com todas as despesas preenchidas |
 
 ::: {style="font-size: 0.55em; color: #666;"}
-Sobre Wald: Mangel e Samaniego, *Journal of the American Statistical Association*, 1984.
+Sobre Wald: Mangel e Samaniego, *Journal of the American Statistical Association*, 1984. A versão popular, em que ele manda blindar onde não há furos, [não está documentada](https://www.ams.org/samplings/feature-column/fc-2016-06).
 :::
 
 Três perguntas para todo dataset: **quem está aqui? quem ficou de fora? isso muda a conclusão?**
