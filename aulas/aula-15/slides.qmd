@@ -14,19 +14,46 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+resources:
+  - figuras/*.html
 ---
 
 ## Roteiro da aula
 
-- Retomada: chaves e valores
-- O como: quatro famílias de escolhas
-- Barras
-- Pontos
-- Heatmap
-- Barras empilhadas
-- Prática em Plotly
+1. Arranjar: usar o espaço para mostrar a tabela
+2. Uma chave: barras, pontos e linhas
+3. Duas chaves: barras empilhadas e heatmap
+4. Mão na massa: que arranjo para cada pergunta?
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+Os gráficos feitos em Plotly são **interativos**. Abra a apresentação no navegador e mexa neles. No PDF, eles aparecem parados.
+
+::: {.notes}
+Base: Munzner, cap. 7, §7.1 a §7.5.2 (p. 145 a 160), e Wilke, cap. 6. A aula 16 continua com proporções, coordenadas paralelas e layouts radiais (§7.5.4, §7.6 e §7.7). O gráfico de cada slide é gerado pelo código que está no próprio slide: python3 scripts/gerar_figuras_plotly.py 15.
+:::
+
+## Os dados de hoje {.smaller}
+
+```python
+import pandas as pd
+import plotly.express as px
+
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+cafe = pd.read_csv(pasta + "cafe_sul_de_minas_2000_2024.csv")
+cafe = cafe.dropna(subset=["quantidade_t"])
+cafe24 = cafe[cafe["ano"] == 2024]
+
+nomes = {"municipio": "", "microrregiao": "", "ano": "", "quantidade_t": "Produção (t)",
+         "area_colhida_ha": "Área colhida (ha)", "rendimento": "Rendimento (kg/ha)",
+         "rendimento_kg_ha": "Rendimento (kg/ha)", "por_habitante": "R$ por habitante",
+         "funcao": "Função"}
+```
+
+- É a mesma tabela de café das aulas 10 a 14. Mais adiante entram os óbitos de 2020 e as despesas dos municípios.
+- `nomes` guarda os rótulos dos eixos. Em cada gráfico, basta escrever `labels=nomes`. O texto vazio (`""`) tira o título do eixo quando as próprias categorias já dizem o que são.
+
+# Arranjar no espaço {background-color="#2c3e50"}
 
 ## Retomada: chaves e valores
 
@@ -70,23 +97,645 @@ Fig. 3.7 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pres
 :::
 ::::
 
+## Por que começar pelo espaço? {.smaller}
 
-## Barras
+::: {.secao-livro}
+Munzner §7.2
+:::
 
-*Em construção.*
+**Arranjar** é decidir como o espaço da tela é usado. Para a Munzner, é a escolha de codificação mais importante, porque o uso do espaço domina a imagem mental que o leitor forma dos dados.
 
-## Pontos
+Lembra do ranking de canais (aula 05)? O espaço ocupa o topo das duas listas:
 
-*Em construção.*
+| Tipo de atributo | Canais mais efetivos |
+|---|---|
+| **Ordenado** (inclui o quantitativo) | 1º posição em escala comum · 2º posição em escalas não alinhadas · 3º comprimento |
+| **Categórico** | 1º região do espaço |
 
-## Heatmap
+- Nenhum canal **fora do espaço** funciona bem para todos os tipos de atributo. Cor em tons serve para ordem; matiz, para categoria.
+- Consequência prática: dê o espaço ao que **mais importa** na pergunta. O resto vai para a cor, o tamanho e a forma.
 
-*Em construção.*
+## As escolhas de arranjo {.smaller}
 
-## Barras empilhadas
+::: {.secao-livro}
+Munzner §7.1
+:::
 
-*Em construção.*
 
-## Prática em Plotly
+:::: {.columns}
+::: {.column width="44%"}
+| Escolha | O que faz |
+|---|---|
+| **Expressar** | põe um **valor** numa posição do eixo |
+| **Separar** | dá uma região a cada **categoria** |
+| **Ordenar** | decide a sequência das regiões |
+| **Alinhar** | faz as regiões partirem da mesma base |
 
-*Em construção.*
+Além delas, há a **orientação** dos eixos (retos, paralelos, radiais) e a **densidade** do layout.
+
+Hoje ficamos nos eixos retos, com uma e duas chaves. O resto da figura é assunto da aula 16.
+:::
+::: {.column width="56%"}
+![](figuras/munzner-fig7-1.svg){fig-alt="Quadro das escolhas de arranjo de tabelas: expressar valores; separar, ordenar e alinhar regiões, com uma, duas, três ou muitas chaves; orientação dos eixos; densidade do layout" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 7.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Conte chaves e valores {.smaller}
+
+::: {.secao-livro}
+Munzner §7.3
+:::
+
+A pergunta que organiza o capítulo: **quantas chaves e quantos valores** quero mostrar?
+
+| Chaves | Valores | Exemplo com o café | Gráficos |
+|:-:|:-:|---|---|
+| 0 | 2 | área e rendimento de cada município | dispersão |
+| 1 | 1 | produção de cada **município** | barras, pontos |
+| 1, ordenada | 1 | rendimento em cada **ano** | linhas |
+| 2 | 1 | rendimento por **microrregião** e **ano** | heatmap, barras empilhadas |
+| muitas | muitos | | matriz de dispersão (aula 12), aula 16 |
+
+- A chave define **as regiões**; o valor é desenhado **dentro** de cada uma.
+- Os diferentes valores de uma chave se chamam **níveis**. A chave `ano` do nosso arquivo tem 25 níveis, de 2000 a 2024.
+
+## Zero chaves: só expressar {.smaller}
+
+::: {.secao-livro}
+Munzner §7.4
+:::
+
+
+:::: {.columns}
+::: {.column width="44%"}
+```python
+fig = px.scatter(
+    cafe24,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    hover_name="municipio",
+    labels=nomes,
+)
+fig.show()
+```
+
+- Os dois atributos são **valores**, e cada um vai para uma posição.
+- O município é a chave da tabela, mas **não aparece** no desenho: só com o mouse.
+- Serve para tendência, outliers, distribuição, correlação e grupos, com até **centenas** de itens.
+
+E se a pergunta for "quanto produz **cada município**?" Aí a chave precisa de espaço.
+:::
+::: {.column width="56%"}
+<iframe src="figuras/px-dispersao.html" title="Dispersão interativa: rendimento por área colhida, um ponto por município" width="100%" height="430" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+# Uma chave: a lista {background-color="#2c3e50"}
+
+## Separar, ordenar, alinhar {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5
+:::
+
+Um município não é maior nem menor que outro: é só **diferente**. Se eu der a Varginha a posição 7 e a Passos a posição 3, o que isso quer dizer? Nada.
+
+A solução é dar a cada categoria uma **região** e decidir três coisas:
+
+| Operação | Que atributo comanda | Obrigatória? |
+|---|---|:-:|
+| **Separar** em regiões | o **categórico** (a chave) | sim |
+| **Ordenar** as regiões | outro atributo, que tenha **ordem** | sim |
+| **Alinhar** as regiões | um atributo com **ordem**, muitas vezes o próprio valor desenhado | não |
+
+- As regiões sempre saem em **alguma** sequência. Se você não escolher, o programa escolhe por você.
+- A ordem alfabética também é um atributo derivado: vem do nome, não dos dados.
+
+## Barras {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.1
+:::
+
+
+:::: {.columns}
+::: {.column width="44%"}
+```python
+varginha = cafe24[
+    cafe24["microrregiao"] == "Varginha"]
+
+fig = px.bar(
+    varginha,
+    x="quantidade_t",
+    y="municipio",
+    labels=nomes,
+)
+fig.update_yaxes(autorange="reversed")
+fig.show()
+```
+
+- **Separar:** uma faixa para cada município.
+- **Alinhar:** todas partem do zero, e por isso o olho compara **posições** numa escala comum.
+- **Ordenar:** ninguém pediu nada, e saiu a ordem do arquivo, alfabética.
+
+Quem é o **quarto** maior produtor? Marque quanto tempo você leva.
+:::
+::: {.column width="56%"}
+<iframe src="figuras/px-barras-alfabetica.html" title="Barras com a produção dos 16 municípios da microrregião de Varginha, em ordem alfabética" width="100%" height="470" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+## Barras em ordem de valor {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.1
+:::
+
+
+:::: {.columns}
+::: {.column width="44%"}
+```python
+fig = px.bar(
+    varginha,
+    x="quantidade_t",
+    y="municipio",
+    labels=nomes,
+)
+fig.update_yaxes(
+    categoryorder="total ascending")
+fig.show()
+```
+
+- Agora a ordem vem do **mesmo valor** que está no comprimento. O quarto lugar se lê direto.
+- Aparece o que estava escondido: dois municípios se destacam, e depois a queda é suave.
+- `"total ascending"` põe o maior em cima.
+
+| Ordem | Boa para |
+|---|---|
+| alfabética | **achar** um nome |
+| por valor | **ver** o padrão, comparar vizinhos |
+:::
+::: {.column width="56%"}
+<iframe src="figuras/px-barras-valor.html" title="As mesmas barras, do maior para o menor produtor" width="100%" height="470" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+::: {.notes}
+Resposta: o quarto é Carmo da Cachoeira (17.280 t), pouco atrás de Elói Mendes (17.830 t).
+:::
+
+## Quando não reordenar {.smaller}
+
+::: {.secao-livro}
+Wilke §6.1
+:::
+
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+obitos = pd.read_csv(
+    pasta + "obitos_sul_de_minas_2020.csv")
+niveis = ["Nenhuma", "1 a 3 anos",
+          "4 a 7 anos", "8 a 11 anos",
+          "12 anos ou mais"]
+conta = obitos["escolaridade"].value_counts()
+conta = conta.reset_index()
+
+fig = px.bar(
+    conta,
+    x="escolaridade",
+    y="count",
+    category_orders={"escolaridade": niveis},
+    labels={"escolaridade": "Anos de estudo",
+            "count": "Óbitos em 2020"},
+)
+fig.show()
+```
+
+- O `value_counts` devolve do mais frequente para o menos frequente. Mas escolaridade é uma chave **ordinal**: já tem a sua ordem.
+- `category_orders` recebe a lista de níveis na ordem certa.
+:::
+::: {.column width="54%"}
+<iframe src="figuras/px-ordem-natural.html" title="Barras de óbitos por anos de estudo, na ordem natural da escolaridade" width="100%" height="400" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM, 2020. Sem os 4.800 registros com escolaridade não informada.
+:::
+
+**Regra:** categoria sem ordem própria, ordene pelo valor. Categoria com ordem própria (idade, escolaridade, mês), respeite a ordem.
+:::
+::::
+
+## Pontos no lugar das barras {.smaller}
+
+::: {.secao-livro}
+Wilke §6.3
+:::
+
+```python
+doze = cafe24.nlargest(12, "area_colhida_ha").sort_values("rendimento_kg_ha")
+```
+
+:::: {.columns}
+::: {.column width="50%"}
+```python
+fig = px.bar(
+    doze, x="rendimento_kg_ha",
+    y="municipio", labels=nomes)
+fig.update_yaxes(dtick=1)
+```
+
+<iframe src="figuras/px-pontos-barras.html" title="Barras do rendimento dos doze municípios com maior área de café" width="100%" height="265" style="border:0; display:block"></iframe>
+:::
+::: {.column width="50%"}
+```python
+fig = px.scatter(
+    doze, x="rendimento_kg_ha",
+    y="municipio", labels=nomes)
+fig.update_yaxes(dtick=1)
+```
+
+<iframe src="figuras/px-pontos.html" title="Os mesmos doze valores, com pontos e eixo de 1.200 a 2.000" width="100%" height="265" style="border:0; display:block"></iframe>
+:::
+::::
+
+- A barra mostra o valor no **comprimento** e **tem de começar no zero**. O olho fica no miolo da barra.
+- O ponto só usa a **posição**: o eixo pode começar perto do menor valor. Avise o leitor.
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024. `dtick=1` escreve o nome de todas as categorias.
+:::
+
+## Linhas: pontos ligados {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.1
+:::
+
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+reg = cafe[cafe["ano"] >= 2010]
+reg = reg.groupby(
+    ["microrregiao", "ano"], as_index=False
+)[["quantidade_t", "area_colhida_ha"]].sum()
+reg["rendimento"] = (1000 *
+    reg["quantidade_t"] / reg["area_colhida_ha"])
+
+passos = reg[reg["microrregiao"] == "Passos"]
+fig = px.line(
+    passos, x="ano", y="rendimento",
+    markers=True, labels=nomes,
+)
+fig.show()
+```
+
+- O gráfico de linhas é o de pontos com uma marca a mais: a **ligação** entre um item e o seguinte.
+- A ligação diz "este vem **depois** daquele". Por isso a linha é melhor para **tendência**.
+- O rendimento é derivado: soma da produção dividida pela soma da área (aula 13).
+:::
+::: {.column width="52%"}
+**Clique e arraste** para ver só um trecho; duplo clique volta.
+
+<iframe src="figuras/px-linhas.html" title="Linha do rendimento do café na microrregião de Passos, 2010 a 2024" width="100%" height="400" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2010 a 2024.
+:::
+:::
+::::
+
+## Linha pede chave com ordem {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.1
+:::
+
+
+:::: {.columns}
+::: {.column width="52%"}
+Zacks e Tversky (1999) mostraram os mesmos dados em barras e em linhas e pediram que as pessoas os descrevessem.
+
+| Gráfico | O que as pessoas disseram |
+|---|---|
+| Barras por idade | "Quem tem 12 anos é mais alto que quem tem 10." |
+| Linha por idade | "A altura aumenta com a idade." |
+| Linha por **sexo** | "Quanto **mais homem** a pessoa é, mais alta ela é." |
+
+- A última frase não faz sentido, mas é o que a linha **sugere**: há algo no meio do caminho.
+- Entre Varginha e Passos não há "meio do caminho". Ligar municípios com linha viola a **expressividade** (aula 05).
+:::
+::: {.column width="48%"}
+![](figuras/munzner-fig7-9.svg){fig-alt="Quatro gráficos: altura por sexo e altura por idade, cada par em barras e em linha. A linha por sexo é a combinação inadequada" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 7.9 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press), a partir de Zacks e Tversky (1999). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+::: {style="font-size: 0.7em;"}
+*Female* e *male*: mulher e homem. *Height*: altura, em polegadas. Frases em tradução nossa.
+:::
+:::
+::::
+
+## A moldura muda o que se vê {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.1
+:::
+
+O gráfico é o mesmo, da microrregião de Passos. Só mudou a **razão de aspecto**, a largura dividida pela altura.
+
+
+:::: {.columns}
+::: {.column width="26%"}
+<iframe src="figuras/px-linhas.html" title="A linha de Passos numa moldura estreita" width="100%" height="300" style="border:0; display:block"></iframe>
+:::
+::: {.column width="74%"}
+<iframe src="figuras/px-linhas.html" title="A linha de Passos numa moldura larga e baixa" width="100%" height="170" style="border:0; display:block"></iframe>
+
+- Julgamos melhor os ângulos perto da **diagonal** (45°). Percebemos que 43° não é 45°, mas não separamos 20° de 22°.
+- Na moldura estreita, tudo vira pico, e as inclinações ficam parecidas. Na larga, dá para comparar **subidas e descidas**.
+- Na larga demais, tudo vira uma linha reta.
+:::
+::::
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2010 a 2024.
+:::
+
+**Na prática:** em séries longas, comece mais largo que alto e ajuste. O método que calcula isso se chama *banking to 45°*.
+
+# Duas chaves: empilhar ou cruzar {background-color="#2c3e50"}
+
+## Barras empilhadas {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.1
+:::
+
+
+:::: {.columns}
+::: {.column width="47%"}
+```python
+desp = pd.read_csv(pasta +
+    "despesas_funcao_sul_de_minas_2015_2024.csv")
+quatro = ["Saúde", "Educação",
+          "Administração", "Urbanismo"]
+desp = desp[(desp["ano"] == 2024) &
+            (desp["populacao"] > 50000) &
+            desp["funcao"].isin(quatro)].copy()
+desp["por_habitante"] = (
+    desp["despesa_empenhada_reais"]
+    / desp["populacao"])
+
+fig = px.bar(
+    desp, x="por_habitante", y="municipio",
+    color="funcao", labels=nomes,
+    category_orders={"funcao": quatro},
+)
+fig.update_yaxes(categoryorder="total ascending")
+fig.show()
+```
+
+A chave **principal** (município) separa as barras. A **secundária** (função) empilha e colore os pedaços.
+:::
+::: {.column width="53%"}
+<iframe src="figuras/px-empilhadas.html" title="Barras empilhadas da despesa por habitante em quatro funções, em onze municípios" width="100%" height="415" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Tesouro Nacional, SICONFI, 2024. Municípios da região com mais de 50 mil habitantes.
+:::
+
+Só empilhe se a **soma fizer sentido**. Gasto nas quatro funções faz. Soma de rendimentos (kg/ha), não.
+:::
+::::
+
+## Que pedaço dá para comparar? {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.1
+:::
+
+
+:::: {.columns}
+::: {.column width="42%"}
+Responda olhando o gráfico, **sem passar o mouse**:
+
+1. Quem gasta mais por habitante, no total das quatro?
+2. Quem gasta menos em **saúde**?
+3. Quem gasta mais em **administração**, Itajubá ou Passos?
+
+O **total** e o **primeiro pedaço** partem da mesma base. Os outros começam cada um num lugar, e sobra comparar só comprimentos.
+
+**Agora clique em "Saúde" na legenda.** A saúde sai, e a educação desce para a base. A ordem de empilhar decide qual comparação é fácil.
+:::
+::: {.column width="58%"}
+<iframe src="figuras/px-empilhadas.html" title="As mesmas barras empilhadas, para experimentar a legenda" width="100%" height="450" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Tesouro Nacional, SICONFI, 2024. Municípios da região com mais de 50 mil habitantes.
+:::
+:::
+::::
+
+::: {.notes}
+Respostas: (1) Extrema, cerca de R$ 8.677; (2) Três Corações, cerca de R$ 1.562; (3) Itajubá, R$ 573 contra R$ 525 de Passos, difícil de ver sem o mouse. Depois de tirar a saúde, a ordem dos municípios também muda, porque o eixo está ordenado pelo total visível.
+:::
+
+## Empilhar, agrupar ou separar? {.smaller}
+
+::: {.secao-livro}
+Wilke §6.2
+:::
+
+```python
+total = desp.groupby("municipio")["por_habitante"].sum().sort_values(ascending=False)
+fig = px.bar(desp, x="por_habitante", y="municipio", facet_col="funcao", labels=nomes,
+             category_orders={"funcao": quatro, "municipio": list(total.index)})
+fig.update_yaxes(dtick=1)
+fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[1]))
+```
+
+<iframe src="figuras/px-separadas.html" title="Quatro painéis de barras, um por função, com os mesmos municípios nas linhas" width="100%" height="300" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Tesouro Nacional, SICONFI, 2024. Municípios da região com mais de 50 mil habitantes.
+:::
+
+| Se a pergunta é sobre… | Use | No Plotly |
+|---|---|---|
+| o total e o primeiro pedaço | empilhadas | `px.bar(..., color=)` |
+| as funções **dentro** de cada município | agrupadas | `barmode="group"` |
+| os municípios **em cada** função | separadas | `facet_col=` |
+
+## Heatmap {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.2
+:::
+
+```python
+tabela = reg.pivot(index="microrregiao", columns="ano", values="rendimento")
+
+fig = px.imshow(tabela, color_continuous_scale="Greens", aspect="auto",
+                labels={"x": "", "y": "", "color": "kg/ha"})
+fig.show()
+```
+
+<iframe src="figuras/px-heatmap.html" title="Heatmap do rendimento do café por microrregião e ano, em ordem alfabética" width="100%" height="275" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2010 a 2024.
+:::
+
+- Uma chave nas **linhas**, outra nas **colunas**. O valor vai para a **cor** da célula.
+- Que **colunas** se destacam? As safras altas de 2016, 2018 e 2020 viram faixas verticais.
+- E que **linhas** se destacam? Em ordem alfabética, é difícil dizer.
+
+## Reordenar a matriz {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.2
+:::
+
+```python
+ordem = tabela.mean(axis=1).sort_values(ascending=False).index     # média de cada linha
+
+fig = px.imshow(tabela.loc[ordem], color_continuous_scale="Greens", aspect="auto",
+                labels={"x": "", "y": "", "color": "kg/ha"})
+fig.show()
+```
+
+<iframe src="figuras/px-heatmap-ordenado.html" title="O mesmo heatmap, com as microrregiões da maior para a menor média" width="100%" height="275" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2010 a 2024.
+:::
+
+- Da maior média para a menor, as linhas parecidas ficam **juntas**. Os anos já têm a sua ordem.
+- As exceções saltam: em 2022, ruim para quase todas, **Andrelândia** teve o maior rendimento.
+- Um algoritmo pode reordenar linhas **e** colunas: é o *cluster heatmap* (livro, Fig. 7.11, p. 159).
+
+## O preço do heatmap {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.2
+:::
+
+
+:::: {.columns}
+::: {.column width="46%"}
+| | Heatmap |
+|---|---|
+| **Ganha** | muito compacto: centenas de linhas por centenas de colunas |
+| **Perde** | a cor distingue poucos degraus do valor: de **3 a 11** |
+| **Bom para** | visão geral, grupos, outliers |
+| **Ruim para** | dizer quanto vale uma célula |
+
+Com poucas células, dá para escrever o número dentro:
+
+```python
+fig = px.imshow(
+    tabela.loc[ordem, 2020:2024],
+    text_auto=".0f", aspect="auto",
+    color_continuous_scale="Greens",
+    labels={"x": "", "y": "", "color": "kg/ha"},
+)
+fig.show()
+```
+:::
+::: {.column width="54%"}
+<iframe src="figuras/px-heatmap-numeros.html" title="Heatmap de 2020 a 2024 com o rendimento escrito em cada célula" width="100%" height="400" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2020 a 2024.
+:::
+
+Do pouco ao muito, use **uma cor só**, do claro ao escuro. Mais sobre cor na aula 19.
+:::
+::::
+
+# Mão na massa {background-color="#2c3e50"}
+
+## Ficha dos gráficos de hoje {.smaller}
+
+::: {.secao-livro}
+Munzner §7.4–7.5
+:::
+
+| Gráfico | O quê: dados | Como: arranjo e marca | Por quê: tarefa | Até quanto |
+|---|---|---|---|---|
+| **Dispersão** | 2 valores | expressar nos dois eixos; pontos | tendência, outliers, correlação | centenas de itens |
+| **Barras** | 1 chave categórica, 1 valor | separar e alinhar; linhas grossas | consultar e comparar | dezenas a centenas de níveis |
+| **Pontos** | 1 chave, 1 valor | separar e alinhar; pontos | comparar valores próximos | como as barras |
+| **Linhas** | 1 chave **ordenada**, 1 valor | pontos com ligação | tendência | centenas de níveis |
+| **Empilhadas** | 2 chaves, 1 valor | barras com pedaços coloridos | parte e todo, consultar | até uma dúzia de pedaços |
+| **Heatmap** | 2 chaves, 1 valor | matriz; áreas coloridas | visão geral, grupos, outliers | centenas por centenas |
+
+- Para a Munzner, a marca da barra é uma **linha**: só o comprimento carrega dado, a largura não.
+- Na linha dos pontos, a tarefa e o limite são leitura nossa: a ficha do livro não os traz.
+- Há uma versão contínua das empilhadas, o *streamgraph*, para muitas séries no tempo (livro, Fig. 7.6, p. 153).
+
+## Em duplas: que arranjo? {.smaller}
+
+Dez minutos, no papel. Para cada pergunta, diga quantas **chaves** e **valores** há, escolha o gráfico e a **ordem**. Depois desenhe um esboço do caso 3.
+
+1. Quais dos 146 municípios da região tiveram o maior PIB por habitante em 2022? Mostre os quinze primeiros.
+2. Como variou a produção de café de Três Pontas de 2000 a 2024?
+3. Em que meses de 2020 cada causa de morte foi mais frequente?
+4. Quanto cada município gastou em saúde e educação, somadas?
+
+. . .
+
+| Caso | Chaves e valores | Gráfico | Ordem |
+|:-:|---|---|---|
+| 1 | município · PIB por habitante | barras | do maior para o menor |
+| 2 | ano · produção | linhas | do tempo |
+| 3 | causa e mês · número de óbitos | heatmap | meses no tempo; causas pelo total |
+| 4 | município e função · despesa | empilhadas, com duas funções | municípios pelo total |
+
+## Notebook da aula
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-15/notebook.ipynb)
+
+O notebook usa os mesmos gráficos com outra tabela, a do gapminder.
+
+1. Rode as células e compare cada par de gráficos.
+2. Faça os exercícios do fim: reordenar, trocar barras por pontos e montar um heatmap.
+3. Em cada gráfico, diga em uma frase **por que** escolheu aquela ordem.
+
+## Resumo {.smaller}
+
+- **Conte as chaves e os valores**: isso já elimina quase todos os gráficos errados.
+- Valor se **expressa** numa posição. Categoria se **separa** em regiões, que você precisa **ordenar**.
+- Barra começa no zero. Ponto, não. Linha, só com chave **ordenada**.
+- Empilhar mostra bem o total e o primeiro pedaço. Para os outros, separe em painéis.
+- Heatmap troca precisão por **visão geral**, e a ordem das linhas revela o padrão.
+
+**Próxima aula:** e se a pergunta for a **proporção**, e não a quantidade? E se forem dez atributos de uma vez?
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: cap. 7, §7.1 a §7.5.
+- WILKE, C. *Fundamentals of Data Visualization*. O'Reilly, 2019: [cap. 6, *Visualizing amounts*](https://clauswilke.com/dataviz/visualizing-amounts.html) (gratuito, em inglês).
+- ZACKS, J.; TVERSKY, B. Bars and lines: a study of graphic communication. *Memory & Cognition*, 27(6), 1999.
+- Documentação do Plotly, em inglês: [barras](https://plotly.com/python/bar-charts/), [pontos](https://plotly.com/python/dot-plots/) e [heatmaps](https://plotly.com/python/heatmaps/).

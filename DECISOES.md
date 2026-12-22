@@ -541,3 +541,16 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - As Figs. 10.3, 10.5, 10.6 e 10.14 vêm do pacote de diagramas da autora (CC BY 4.0). As de outros autores (10.7 a 10.13) não entram no site: as que ajudam a aula são citadas com a página do livro.
 - Os textos são resumos próprios. A licença do Wilke (CC BY-NC-ND) não permite adaptar as figuras, então os gráficos foram feitos com dados do Sul de Minas por `scripts/gerar_figuras_cor.py`.
 - A leitura do cap. 6 na semana 10 passa a ir até a §6.10, com o mesmo tempo.
+
+## 2026-12-22 · Slides da aula 15 e divisão do capítulo 7
+
+**Decidido.** O capítulo 7 da Munzner fica dividido entre as aulas 15 e 16. A aula 15 ganha os slides completos e um notebook.
+
+| Aula | Seções da Munzner | Wilke |
+|:-:|---|---|
+| 15 | §7.1 a §7.5.2: chaves e valores, barras, pontos, linhas, barras empilhadas em valores absolutos, heatmap | cap. 6 |
+| 16 | §7.5.3 a §7.7: proporções, coordenadas paralelas, layouts radiais, densidade | caps. 10 e 11 |
+
+- Das figuras do livro, entram só a 7.1 e a 7.9, que são CC BY 4.0. As de outros autores (streamgraph e *cluster heatmap*) são citadas com o número e a página.
+- Os exemplos usam dados do Sul de Minas (café, óbitos de 2020 e despesas de 2024 por habitante). O notebook usa o gapminder.
+- `scripts/gerar_figuras_plotly.py` passa a receber o número da aula e escolhe, para cada gráfico, o menor pacote do plotly.js que o desenha. O pacote "cartesian" (1,5 MB) entra em `recursos/plotly/` por causa do heatmap.
