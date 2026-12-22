@@ -474,6 +474,23 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O erro de declaração de Varginha no SICONFI é o caso central de outliers da aula 13. Extrema é o exemplo de valor extremo verdadeiro.
 - A regra de 1,5 × IIQ fica na aula 11, e a leitura do eixo logarítmico, na aula 10. A aula 13 usa as duas.
 
+## 2026-12-22 · Slides da aula 16 (Arranjo de tabelas II)
+
+**Decidido.** A aula 16 ganha os slides completos e um notebook. O capítulo 7 da Munzner fica dividido: a aula 15 vai da §7.1 à §7.5.2, e a 16, da §7.5.3 à §7.7.
+
+| Assunto | Fonte |
+|---|---|
+| Pizza, barra em 100%, barras lado a lado, percentual e total | Munzner §7.6.3; Wilke §10.1 a 10.4 e §11.1 |
+| Subdivisão recursiva, treemap, layouts densos e que preenchem o espaço | Munzner §7.5.3, §7.5.4 e §7.7; Wilke §11.2 |
+| Coordenadas paralelas; conjuntos paralelos | Munzner §7.6.2; Wilke §11.4 |
+| Coordenadas polares, barras radiais, rosa dos ventos e radar | Munzner §7.6.3; documentação do Plotly |
+
+- Os dados são do Sul de Minas (café, óbitos, despesas de 2024 e indicadores). A rosa dos ventos usa os dados de exemplo do Plotly, porque a região não tem, no repositório, um atributo cíclico.
+- A licença do Wilke (CC BY-NC-ND) não permite adaptar as figuras: os gráficos são próprios, gerados por `scripts/gerar_figuras_proporcoes.py`. Da Munzner entram só as figuras do pacote CC BY 4.0.
+- Coordenadas paralelas, treemap e gráficos polares pedem a versão completa do plotly.js (`recursos/plotly/plotly.min.js`, licença MIT, 4,8 MB). Só os gráficos que precisam dela a carregam.
+- O notebook usa o gapminder: o aluno aplica as mesmas funções a outra tabela.
+- O Estudo da semana 9 não muda: as 3h20 continuam no exercício 1.
+
 ## 2026-12-22 · Slides da aula 14 com gráficos interativos
 
 **Decidido.** A aula 14 (Plotly Express) ganha os slides completos, com os gráficos interativos dentro do próprio slide. A leitura da página inicial do Plotly Express continua com 30 min, agora com uma tarefa: escolher na galeria um gráfico que não foi visto em aula e dizer que tipo de atributo ele pede.
@@ -501,6 +518,29 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Do pacote de figuras com licença aberta, só há uma deste capítulo. O arquivo se chama `fig6.1.pdf`, mas no livro impresso é a **Fig. 6.2**, e assim está citada.
 - As outras figuras são de outros autores e não entram no repositório: os slides indicam a página do livro. A comparação entre barras 3D e 2D foi refeita com dados do IBGE, por `scripts/gerar_figuras_regras.py`.
 - Ficam fora: o segundo exemplo da §6.3.8 (osciloscópio), os detalhes dos experimentos da §6.3.9 e a pista de visão estéreo da §6.3.5.
+
+## 2026-12-22 · Cor: Munzner cap. 10 e Wilke cap. 4
+
+**Decidido.** Os dois capítulos entram principalmente nas aulas 18 e 19, com selo da seção em cada slide. A §10.4 da Munzner, sobre os outros canais, vai para as aulas em que cada canal é usado.
+
+| Seção | Aula | Slide |
+|---|:-:|---|
+| Wilke cap. 4 (abertura) | 18 | Para que serve a cor? |
+| Wilke §4.1 e 4.2 | 18 | Mapas de cor categóricos; Ordenados: um lado ou dois?; Sequencial; Divergente |
+| Wilke §4.3 | 19 | Cor para destacar |
+| Munzner §10.2.2 | 18 | Claridade: máquina e olho |
+| Munzner §10.2.3 | 18 | Cor são três canais; Luminância; Cor e tamanho da marca |
+| Munzner §10.3 a 10.3.3 | 18 | O mapa de cor segue o tipo do dado; Quantas cores cabem?; O problema do arco-íris |
+| Munzner §10.2.1 e 10.3.4 | 19 | Além do verde e do vermelho |
+| Munzner §10.4 | 6 | Quantos níveis em cada canal? |
+| Munzner §10.4.2 | 21 | Inclinação: um canal, três ordens |
+| Munzner §10.4.5 | 26 | Movimento: destaque forte, uso raro |
+| Munzner §6.9 | 18 | O teste do preto e branco |
+
+- Ficam fora: transparência (§10.2.4; a aula 12 já usa `alpha`), a curva de sensibilidade do olho (Fig. 10.4) e a precisão de comprimento, área e volume (§10.4.1), que a aula 5 já cobre.
+- As Figs. 10.3, 10.5, 10.6 e 10.14 vêm do pacote de diagramas da autora (CC BY 4.0). As de outros autores (10.7 a 10.13) não entram no site: as que ajudam a aula são citadas com a página do livro.
+- Os textos são resumos próprios. A licença do Wilke (CC BY-NC-ND) não permite adaptar as figuras, então os gráficos foram feitos com dados do Sul de Minas por `scripts/gerar_figuras_cor.py`.
+- A leitura do cap. 6 na semana 10 passa a ir até a §6.10, com o mesmo tempo.
 
 ## 2026-12-22 · Slides da aula 15 e divisão do capítulo 7
 

@@ -14,29 +14,690 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+resources:
+  - figuras/*.html
 ---
 
 ## Roteiro da aula
 
-- Proporções
-- Coordenadas paralelas
-- Layouts radiais
-- Prática em Plotly
+1. Proporções: pizza, barra em 100% e barras lado a lado
+2. Partes dentro de partes: treemap
+3. Muitos atributos de uma vez: coordenadas paralelas
+4. Layouts radiais: quando o círculo ajuda
+5. Mão na massa: notebook da aula
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+Na aula 15, todos os gráficos tinham dois eixos perpendiculares. Hoje os eixos ficam **paralelos** ou dão a volta num **círculo**. A pergunta é sempre a mesma: o que o leitor ganha e o que ele perde?
 
-## Proporções
+::: {.notes}
+Base: Munzner, cap. 7, §7.5.3, §7.5.4, §7.6 e §7.7 (p. 161 a 175), e Wilke, caps. 10 e 11. As seções anteriores da Munzner estão na aula 15. Gráficos interativos: scripts/gerar_figuras_plotly.py. Figuras paradas: scripts/gerar_figuras_proporcoes.py. Tempo sugerido: proporções 35 min, paralelas 25 min, radiais 15 min, atividade e notebook 25 min.
+:::
 
-*Em construção.*
+## Os dados de hoje {.smaller}
 
-## Coordenadas paralelas
+```python
+import pandas as pd
+import plotly.express as px
 
-*Em construção.*
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+cafe = pd.read_csv(pasta + "cafe_sul_de_minas_2000_2024.csv")
+cafe24 = cafe[cafe["ano"] == 2024].dropna(subset=["quantidade_t"])
 
-## Layouts radiais
+despesas = pd.read_csv(pasta + "despesas_funcao_sul_de_minas_2015_2024.csv")
+desp24 = despesas[despesas["ano"] == 2024]
 
-*Em construção.*
+indicadores = pd.read_csv(pasta + "indicadores_sul_de_minas.csv")
+```
 
-## Prática em Plotly
+| Tabela | Cada linha é | Vamos perguntar |
+|---|---|---|
+| `cafe24` | um município | que parte do café vem de cada microrregião? |
+| `desp24` | uma função de governo **em** um município | como cada prefeitura divide o gasto? |
+| `indicadores` | um município | que perfis de município existem? |
 
-*Em construção.*
+# Proporções {background-color="#2c3e50"}
+
+## Três jeitos de ver as partes {.smaller}
+
+::: {.secao-livro}
+Wilke §10.1
+:::
+
+![](figuras/tres-jeitos.svg){fig-alt="Participação das microrregiões no café de 2024 em pizza, em uma barra de 100% e em barras lado a lado" width="94%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Produção de café do Sul de Minas em 2024, por microrregião. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+São os mesmos quatro números. Em qual dos três é mais fácil ver que:
+
+1. Varginha produz cerca de **um quarto** do café?
+2. São Sebastião do Paraíso produz **mais** que Alfenas?
+3. as quatro partes **somam 100%**?
+
+::: {.notes}
+Valores: Varginha 26,4%; São Sebastião do Paraíso 20,2%; Alfenas 17,7%; outras sete 35,7%. Respostas esperadas: (1) pizza; (2) barras lado a lado; (3) pizza ou barra em 100%. Não há vencedor geral: depende da pergunta. É a tese do Wilke na §10.1.
+:::
+
+## Ordene as fatias {.smaller}
+
+::: {.secao-livro}
+Munzner §7.6.3
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+Da maior para a menor. Você tem 15 segundos.
+
+![](figuras/fatias-pizza.svg){fig-alt="Pizza com cinco fatias de tamanhos parecidos, de A a E" width="56%"}
+:::
+::: {.column width="50%"}
+::: {.fragment}
+E agora?
+
+![](figuras/fatias-barras.svg){fig-alt="Os mesmos valores em barras: A 19%, B 22%, C 18%, D 21% e E 20%" width="61%"}
+:::
+:::
+::::
+
+::: {style="font-size: 0.55em; color: #666;"}
+Números inventados.
+:::
+
+- A pizza pede julgamento de **ângulo** e de **área**, menos precisos que o de comprimento (aula 05).
+- A fatia ainda muda de largura: fina no centro, larga na borda. Isso atrapalha a leitura da área.
+- Nas barras, basta comparar **posições numa mesma escala**, o canal mais preciso.
+
+## Quando a pizza funciona {.smaller}
+
+::: {.secao-livro}
+Wilke §10.1
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+```python
+partes = cafe24.groupby("microrregiao",
+    as_index=False)["quantidade_t"].sum()
+
+maiores = ["Varginha", "Alfenas",
+           "São Sebastião do Paraíso"]
+partes["grupo"] = partes["microrregiao"].where(
+    partes["microrregiao"].isin(maiores),
+    "Outras sete")
+
+fig = px.pie(partes, names="grupo",
+             values="quantidade_t")
+fig.update_traces(textinfo="label+percent",
+                  showlegend=False)
+fig.update_layout(separators=",.")
+fig.show()
+```
+
+O `where` mantém o nome das três maiores e troca o das demais por "Outras sete".
+:::
+::: {.column width="50%"}
+<iframe src="figuras/px-pizza.html" title="Pizza interativa com a participação das microrregiões no café de 2024" width="100%" height="330" style="border:0; display:block"></iframe>
+
+Use pizza quando:
+
+- há **poucas** partes, com nome e valor escritos;
+- a mensagem é uma **fração simples**: metade, um terço, um quarto;
+- a pergunta é sobre a parte e o todo, e não sobre qual fatia é maior.
+:::
+::::
+
+## As partes somam 100%? {.smaller}
+
+::: {.secao-livro}
+Wilke §11.1
+:::
+
+Alguém quer pôr estes três números numa pizza. O que dá errado?
+
+| Óbitos no Sul de Minas, 2020 | Percentual |
+|---|--:|
+| Ocorreram em hospital | 70% |
+| Eram mulheres | 44% |
+| Tinham 80 anos ou mais | 33% |
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM.
+:::
+
+. . .
+
+- A soma dá **147%**. Uma mulher de 85 anos que morreu no hospital foi contada **três vezes**.
+- Pizza e barra em 100% só valem para partes que **não se sobrepõem** e que **completam o todo**.
+- Aqui são três atributos diferentes. Cada um pede o próprio gráfico.
+
+**Antes de fazer uma pizza, some.**
+
+## Barra em 100% {.smaller}
+
+::: {.secao-livro}
+Munzner §7.6.3
+:::
+
+:::: {.columns}
+::: {.column width="45%"}
+```python
+funcoes = ["Saúde", "Educação",
+           "Administração", "Urbanismo"]
+nomes = ["Alfenas", "Extrema", "Passos",
+         "Pouso Alegre", "Varginha"]
+valor = "despesa_empenhada_reais"
+
+cinco = desp24[
+    desp24["municipio"].isin(nomes)].copy()
+cinco["grupo"] = cinco["funcao"].where(
+    cinco["funcao"].isin(funcoes), "Outras")
+cinco = cinco.groupby(
+    ["municipio", "grupo"],
+    as_index=False)[valor].sum()
+
+ordem = {"grupo": funcoes + ["Outras"]}
+fig = px.bar(cinco, x="municipio", y=valor,
+             color="grupo",
+             category_orders=ordem,
+             labels={valor: "% da despesa"})
+fig.update_layout(barnorm="percent")
+fig.show()
+```
+
+`barnorm="percent"` **normaliza**: estica cada barra até 100%. Sem isso, a barra empilhada fica em reais, como na aula 15.
+:::
+::: {.column width="55%"}
+<iframe src="figuras/px-cem.html" title="Barras em 100% com a divisão do gasto de cinco municípios por função" width="100%" height="320" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Despesa empenhada em 2024. Fonte: Tesouro Nacional, SICONFI.
+:::
+
+- Cada barra vale por **uma pizza inteira**, com um canal mais preciso: o comprimento.
+- Só a parte de **baixo** está alinhada. Ponha ali a que mais interessa.
+- Limite de pizza e barra em 100%: cerca de **12 categorias**.
+:::
+::::
+
+## O que o percentual esconde {.smaller}
+
+::: {.secao-livro}
+Wilke §10.3, §10.4
+:::
+
+![](figuras/percentual-e-total.svg){fig-alt="À esquerda, percentual de mulheres entre os óbitos em cada faixa de idade, com linha em 50%; à direita, os óbitos de mulheres dentro do total de óbitos de cada faixa" width="96%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Óbitos de residentes no Sul de Minas em 2020, até 99 anos. Fonte: Ministério da Saúde, SIM.
+:::
+
+- Com só **duas** partes, a barra em 100% é fácil de ler: uma começa embaixo, a outra em cima. A linha em **50%** mostra quando a maioria muda: a partir dos 80 anos.
+- O percentual **esconde o tamanho**. A barra de 0 a 9 anos (350 óbitos) tem a mesma altura que a de 80 a 89 (4.637).
+- À direita, cada parte aparece **dentro do total**. Perde-se a leitura do percentual exato, ganha-se a quantidade.
+
+## Proporções ao longo do tempo {.smaller}
+
+::: {.secao-livro}
+Wilke §10.2
+:::
+
+Que microrregiões **ganharam** participação no café da região?
+
+![](figuras/pizzas-no-tempo.svg){fig-alt="Três pizzas com a participação das microrregiões em 2000, 2012 e 2024 e, ao lado, as mesmas participações em linhas, com Passos subindo de 8% para 13%" width="98%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Participação na quantidade produzida. "Outras" reúne cinco microrregiões. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- Nas pizzas, é preciso guardar cada fatia na memória e procurar a mesma cor na seguinte.
+- Nas linhas, a **inclinação** responde: **São Sebastião do Paraíso** e **Passos** ganharam 5 pontos percentuais cada. Alfenas caiu e se recuperou em parte.
+- O preço: as linhas não mostram que tudo soma 100%. Diga isso no título ou no eixo.
+
+::: {.notes}
+De 2000 a 2024: São Sebastião do Paraíso foi de 15,2% a 20,2% (com 23,9% em 2012); Passos, de 8,1% a 13,1%; Alfenas, de 20,3% a 17,7%; Poços de Caldas, de 14,6% a 9,6%. São só três anos: a safra do café oscila, e três pontos não descrevem o caminho entre eles.
+:::
+
+# Partes dentro de partes {background-color="#2c3e50"}
+
+## E com mais chaves? {.smaller}
+
+::: {.secao-livro}
+Munzner §7.5.3, §7.5.4
+:::
+
+| Chaves | Como arranjar as regiões | Exemplo |
+|:-:|---|---|
+| 1 | **lista** | barras: uma por município |
+| 2 | **matriz** | heatmap: município × ano |
+| 3 | **volume** (cubo) | não recomendado para dados abstratos |
+| várias | **subdivisão recursiva** | dividir cada região de novo, por outra chave |
+
+- No cubo, a frente **esconde** o fundo, e a perspectiva **distorce** os tamanhos. O 3D volta na aula 17.
+- **Subdividir** é repetir a mesma operação: separo o retângulo por microrregião e, dentro de cada pedaço, separo por município.
+- A relação "faz parte de" aparece por **contenção**: um retângulo dentro do outro.
+
+## Treemap {.smaller}
+
+::: {.secao-livro}
+Wilke §11.2
+:::
+
+:::: {.columns}
+::: {.column width="37%"}
+```python
+fig = px.treemap(
+    cafe24,
+    path=["microrregiao",
+          "municipio"],
+    values="quantidade_t",
+)
+fig.update_traces(
+    textinfo="label+percent root")
+fig.show()
+```
+
+- `path` dá a **hierarquia**, do grupo para a parte.
+- `values` dá a **área**.
+- `percent root`: parte do total geral.
+
+**Clique** numa microrregião para entrar nela e no nome dela, no alto, para voltar.
+
+Qual microrregião depende mais de **um só** município?
+:::
+::: {.column width="63%"}
+<iframe src="figuras/px-treemap.html" title="Treemap interativo da produção de café de 2024, por microrregião e município" width="100%" height="500" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+::: {.notes}
+Entre as microrregiões grandes, Passos: Ibiraci tem 34% da produção dela. Entre as pequenas, Andrelândia (o município de Andrelândia tem 62%) e Pouso Alegre (Bueno Brandão tem 56%), quase invisíveis no treemap. Boa deixa para a limitação do slide seguinte: o que é pequeno some.
+:::
+
+## Preencher todo o espaço {.smaller}
+
+::: {.secao-livro}
+Munzner §7.7
+:::
+
+O treemap é um layout que **preenche o espaço** (*space-filling*): não sobra área vazia.
+
+| Ganha | Perde |
+|---|---|
+| áreas grandes, em que a **cor** se destaca | o espaço em branco, que ajuda a separar, dar ênfase e ler |
+| lugar para o **rótulo dentro** da região | comparação precisa: é julgamento de **área**, sem linha de base comum |
+
+- Preencher o espaço **não garante** usá-lo bem. No treemap do café, Andrelândia e Itajubá quase somem.
+- Outra escolha é a **densidade**: num layout **denso**, cada item ocupa poucos pixels, ou um só. Cabe muita coisa, mas sobram apenas dois canais: **posição e cor**.
+- Exemplo do livro: o Tarantula mostra milhares de linhas de código, uma por linha de pixels, coloridas pelo resultado dos testes (Fig. 7.20, p. 173).
+
+**Regra prática:** escreva o valor no retângulo. Para comparar com precisão, volte às barras.
+
+# Coordenadas paralelas {background-color="#2c3e50"}
+
+## Três orientações para os eixos {.smaller}
+
+::: {.secao-livro}
+Munzner §7.6
+:::
+
+![](figuras/munzner-fig7-1-eixos.svg){fig-alt="Orientação dos eixos: retilínea, paralela e radial" .nostretch style="width: 66%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 7.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), recorte.
+:::
+
+| Orientação | Eixos | Onde já apareceu |
+|---|---|---|
+| **Retilínea** (*rectilinear*) | dois, perpendiculares | dispersão, barras, linhas, heatmap |
+| **Paralela** (*parallel*) | vários, lado a lado | é a novidade de agora |
+| **Radial** (*radial*) | ângulo e distância até o centro | pizza |
+
+**O problema:** com dois eixos perpendiculares, a posição mostra só **dois** atributos. Nossas tabelas têm dez, vinte. E agora?
+
+## Um item, uma linha {.smaller}
+
+::: {.secao-livro}
+Munzner §7.6.2
+:::
+
+![](figuras/munzner-fig7-12.svg){fig-alt="A mesma tabela de notas de cinco alunos em quatro disciplinas, em tabela, matriz de dispersão e coordenadas paralelas" .nostretch style="width: 74%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 7.12 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press), baseada em McGuffin (2014). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+- Cada **atributo** vira um eixo vertical. Cada **item** vira uma **linha quebrada** que cruza cada eixo uma única vez, na altura do seu valor.
+- Siga a linha laranja: 85 em Matemática, 95 em Física, 70 em Dança, 65 em Teatro.
+- Na **matriz de dispersão** (aula 12), o mesmo aluno está espalhado por vários quadros. Aqui, ele é uma linha só.
+
+## Lendo a relação entre dois eixos {.smaller}
+
+::: {.secao-livro}
+Munzner §7.6.2
+:::
+
+![](figuras/paralelas-padroes.svg){fig-alt="Correlação positiva, ausente e negativa em dispersão e em dois eixos paralelos: linhas paralelas, cruzamentos variados e cruzamento num só ponto" .nostretch style="width: 74%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, com dados simulados. A ideia é a da Fig. 7.13 do livro (p. 164), de Wegman (1990).
+:::
+
+| Entre eixos **vizinhos** | O que indica |
+|---|---|
+| linhas quase paralelas | correlação positiva |
+| linhas que se cruzam perto de um mesmo ponto | correlação negativa |
+| cruzamentos de todo tipo | sem correlação |
+
+Só para achar correlação, a matriz de dispersão costuma ser **mais fácil**. As paralelas brilham em outras tarefas.
+
+## Coordenadas paralelas no Plotly {.smaller}
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+tabela = desp24.pivot_table(
+    index="municipio", columns="funcao",
+    values="despesa_empenhada_reais",
+    aggfunc="sum")
+total = tabela.sum(axis=1)
+perfil = tabela.div(total, axis=0) * 100
+perfil = perfil.round(1)
+
+fig = px.parallel_coordinates(
+    perfil,
+    dimensions=funcoes,
+    color="Saúde",
+    color_continuous_scale="Viridis",
+)
+fig.show()
+```
+
+- `pivot_table` põe **um município por linha** e uma função por coluna.
+- `div(total, axis=0)` divide cada linha pelo seu total.
+- `dimensions` escolhe os eixos **e a ordem** deles. `color` precisa ser uma coluna numérica.
+:::
+::: {.column width="54%"}
+<iframe src="figuras/px-paralelas.html" title="Coordenadas paralelas com o percentual do gasto em saúde, educação, administração e urbanismo de 146 municípios" width="100%" height="430" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Percentual da despesa empenhada em 2024, 146 municípios. Fonte: Tesouro Nacional, SICONFI.
+:::
+:::
+::::
+
+## Experimente: filtrar e mover eixos {.smaller}
+
+:::: {.columns}
+::: {.column width="40%"}
+| Gesto | O que faz |
+|---|---|
+| Arrastar **sobre um eixo** | destaca só as linhas daquele intervalo |
+| Clicar no eixo, fora do intervalo | desfaz o filtro |
+| Arrastar o **nome** do eixo | muda a ordem dos eixos |
+
+**Descubra no gráfico:**
+
+1. Quem gasta mais de 45% em saúde gasta muito ou pouco em educação?
+2. Que valor fica **isolado** no alto do eixo de urbanismo? Quanto é?
+
+As linhas **não dizem o nome**. Para saber, filtre a tabela:
+
+```python
+perfil.loc[perfil["Saúde"] > 45,
+           funcoes]
+```
+:::
+::: {.column width="60%"}
+<iframe src="figuras/px-paralelas.html" title="As mesmas coordenadas paralelas, para experimentar filtros e ordem dos eixos" width="100%" height="470" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Tesouro Nacional, SICONFI, 2024.
+:::
+:::
+::::
+
+::: {.notes}
+Respostas: (1) pouco. São três municípios (Itanhandu, São Sebastião do Paraíso e Alfenas), com 15% a 20% em educação; a mediana da região é 23%. (2) São João da Mata, com 28,8%; o segundo, Bom Repouso, tem 22,6%. Para achar o nome: perfil["Urbanismo"].nlargest(2). Mostre como a cor (saúde) acompanha a linha pelos outros eixos.
+:::
+
+## A ordem dos eixos importa {.smaller}
+
+::: {.secao-livro}
+Munzner §7.6.2
+:::
+
+![](figuras/ordem-dos-eixos.svg){fig-alt="Os mesmos 120 municípios em coordenadas paralelas com duas ordens de eixos; só com área e quantidade lado a lado as linhas ficam paralelas" width="96%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+120 municípios produtores, 2024. Área, quantidade e PIB per capita em escala logarítmica. Fonte: IBGE, Produção Agrícola Municipal, PIB dos Municípios e Censo 2022.
+:::
+
+- São os **mesmos** municípios. Área e quantidade andam juntas, mas isso só aparece quando os dois eixos são **vizinhos**.
+- Com 4 eixos há 24 ordens possíveis. Com 10, mais de 3 milhões. Ninguém testa todas.
+- Comece pela pergunta: ponha lado a lado os atributos que você quer comparar.
+
+## Até onde vai {.smaller}
+
+::: {.secao-livro}
+Munzner §7.6.2
+:::
+
+| | Coordenadas paralelas |
+|---|---|
+| **O quê** | tabela com muitos atributos quantitativos |
+| **Como** | posição horizontal separa os eixos; posição vertical mostra o valor; linhas ligam os valores do mesmo item |
+| **Por quê** | visão geral, faixa de valores de cada atributo, extremos e *outliers*, seleção de um intervalo |
+| **Escala** | dezenas de atributos, **centenas** de itens |
+
+- Com **milhares** de itens, as linhas se cobrem, e só dá para ler o mínimo e o máximo de cada eixo.
+- Cada eixo tem a **própria escala**. A altura só se compara dentro do mesmo eixo.
+- Quem nunca viu **não sabe ler**. Explique o gráfico ou ponha ao lado algo conhecido, como uma dispersão.
+
+## E com atributos categóricos? {.smaller}
+
+::: {.secao-livro}
+Wilke §11.4
+:::
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+ind = indicadores.sort_values("populacao_2022")
+ind["porte"] = pd.cut(
+    ind["populacao_2022"],
+    [0, 10000, 30000, 200000],
+    labels=["até 10 mil", "10 a 30 mil",
+            "mais de 30 mil"]).astype(str)
+
+cafe_ok = ind[
+    "valor_producao_cafe_2024_mil_reais"].notna()
+ind["cafe"] = cafe_ok.map(
+    {True: "produz", False: "sem dado"})
+cresceu = ind["cresc_pop_2010_2022_pct_aa"] > 0
+ind["populacao"] = cresceu.map(
+    {True: "cresceu", False: "não cresceu"})
+
+fig = px.parallel_categories(ind,
+    dimensions=["porte", "cafe", "populacao"])
+fig.show()
+```
+
+- `pd.cut` transforma número em faixa: de quantitativo para **ordinal** (aula 13).
+- `map` troca verdadeiro e falso por palavras.
+:::
+::: {.column width="54%"}
+<iframe src="figuras/px-categorias.html" title="Conjuntos paralelos: porte, produção de café e crescimento da população de 146 municípios" width="100%" height="390" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+146 municípios. Fonte: IBGE, Censos 2010 e 2022 e Produção Agrícola Municipal 2024.
+:::
+
+São os **conjuntos paralelos** (*parallel sets*): a **espessura** da faixa é a contagem. Passe o mouse. Que porte tem a maior parte dos que não cresceram?
+:::
+::::
+
+::: {.notes}
+Dos 45 municípios que não cresceram, 24 têm até 10 mil habitantes, 20 têm de 10 a 30 mil e só 1 passa de 30 mil. Em proporção: 24 de 71 (34%), 20 de 58 (34%) e 1 de 17 (6%). Ou seja, o contraste está nos municípios grandes, e não entre pequenos e médios.
+:::
+
+# Layouts radiais {background-color="#2c3e50"}
+
+## Do retângulo ao círculo {.smaller}
+
+::: {.secao-livro}
+Munzner §7.6.3
+:::
+
+![](figuras/munzner-fig7-15.svg){fig-alt="Coordenadas polares, coordenadas retilíneas e a transformação de barras retilíneas em radiais" .nostretch style="width: 80%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 7.15 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press); as duas primeiras partes, baseadas em Wickham (2010). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+- Em **coordenadas polares**, um atributo vira **ângulo** e o outro vira **distância até o centro**.
+- À direita: a linha de base (vermelha) encolhe até virar o ponto central, e o topo (azul) dá a volta e se fecha.
+- Para a matemática, os dois desenhos se equivalem. Para os **olhos**, não.
+
+## O que muda para os olhos {.smaller}
+
+::: {.secao-livro}
+Munzner §7.6.3
+:::
+
+![](figuras/munzner-fig7-16.svg){fig-alt="Os mesmos seis valores em barras retas e em barras radiais" .nostretch style="width: 62%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 7.16 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press), baseada em Booshehrian e colegas (2011). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+1. O **ângulo** é percebido com menos precisão que a posição num eixo reto.
+2. O ângulo é **cíclico**: o fim encosta no começo. A posição num eixo reto é linear.
+
+Daí a regra: o círculo pode ser melhor para mostrar um padrão que **se repete**. Para dados sem ciclo, pode **enganar**, porque sugere uma volta que não existe.
+
+Variante: no gráfico de **área polar**, ou rosa, as fatias têm o mesmo ângulo, e muda o **comprimento**. Florence Nightingale o popularizou no século XIX, com dados da Guerra da Crimeia.
+
+## Um bom caso: direção do vento {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+```python
+vento = px.data.wind()
+
+fig = px.bar_polar(
+    vento,
+    r="frequency",
+    theta="direction",
+    color="strength",
+    color_discrete_sequence=
+        px.colors.sequential.Plasma_r,
+)
+fig.show()
+```
+
+- `theta` é o ângulo, e `r`, a distância até o centro.
+- A direção **é** um ângulo: depois de NNW vem N de novo.
+- `strength` é ordinal, por isso as cores formam uma sequência.
+
+Outros ciclos: horas do dia, dias da semana, meses do ano.
+:::
+::: {.column width="58%"}
+<iframe src="figuras/px-vento.html" title="Rosa dos ventos interativa, com frequência por direção e força do vento" width="100%" height="470" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Dados de exemplo que vêm com o Plotly (`px.data.wind`).
+:::
+:::
+::::
+
+::: {.notes}
+A legenda traz a faixa "4-4", um erro de digitação dos dados de exemplo do próprio Plotly (deveria ser 3-4 ou 4-5). Se alguém notar, é uma boa lembrança da aula 13.
+:::
+
+## Cuidado com o radar {.smaller}
+
+![](figuras/radar-ordem.svg){fig-alt="O mesmo perfil de gasto de Pouso Alegre em dois radares com ordem diferente de eixos, com formas diferentes, e em barras" width="94%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Pouso Alegre, percentual da despesa empenhada em 2024 em seis funções. Fonte: Tesouro Nacional, SICONFI.
+:::
+
+O **radar** é um gráfico de coordenadas paralelas com os eixos em círculo. Os dois primeiros desenhos têm **os mesmos números**. Só a ordem dos eixos mudou.
+
+- A **forma** e a **área** mudam com a ordem: aqui, a área azul é 26% maior que a laranja.
+- Funções de governo **não formam um ciclo**. Nada justifica Assistência ao lado de Saúde.
+- No Plotly, ele é feito com `px.line_polar(..., line_close=True)`. Antes de usar, pergunte se barras não respondem melhor. Quase sempre respondem.
+
+# Escolher e praticar {background-color="#2c3e50"}
+
+## Qual usar? {.smaller}
+
+| Pergunta | Primeira escolha | No Plotly |
+|---|---|---|
+| A parte é metade, um terço, um quarto do todo? | pizza com poucas fatias | `px.pie` |
+| Qual parte é maior? | barras lado a lado, ordenadas | `px.bar` |
+| Como a divisão varia entre muitos grupos? | barra em 100% | `px.bar` com `barnorm="percent"` |
+| Como a divisão muda no tempo? | linhas | `px.line` |
+| Quais são as partes de cada parte? | treemap, com valores escritos | `px.treemap` |
+| Que itens são extremos em vários atributos? | coordenadas paralelas | `px.parallel_coordinates` |
+| Como várias categorias se combinam? | conjuntos paralelos | `px.parallel_categories` |
+| Em que ponto do ciclo está o pico? | layout radial, ou linhas | `px.bar_polar`, `px.line_polar` |
+
+É um ponto de partida, e não uma lei. Teste duas opções e veja qual responde mais rápido.
+
+## Em duplas: no papel {.smaller}
+
+Dez minutos, sem computador. Percentual do gasto em 2024:
+
+| Município | Saúde | Educação | Administração | Urbanismo |
+|---|--:|--:|--:|--:|
+| Alfenas | 48 | 20 | 11 | 6 |
+| Extrema | 29 | 27 | 8 | 13 |
+| Itajubá | 37 | 20 | 10 | 17 |
+| Pouso Alegre | 33 | 18 | 13 | 16 |
+
+::: {style="font-size: 0.55em; color: #666;"}
+Valores arredondados. Fonte: Tesouro Nacional, SICONFI.
+:::
+
+1. Desenhe quatro eixos paralelos, todos de 0 a 50, e uma linha por município.
+2. Troque a ordem de dois eixos e desenhe de novo. O que ficou mais fácil de ver? E mais difícil?
+3. Estes números podem ir para uma **pizza** por município? O que falta?
+
+. . .
+
+**Resposta da 3:** as quatro funções não completam o todo. Em Alfenas, somam 85%. Falta a fatia "Outras".
+
+## Notebook da aula
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-16/notebook.ipynb)
+
+O notebook usa as mesmas funções com a tabela do gapminder.
+
+1. Rode as células e mexa no treemap e nas coordenadas paralelas.
+2. Faça os exercícios do fim do notebook.
+3. Escolha um gráfico e escreva, em duas frases, que pergunta ele responde melhor que uma barra.
+
+**Exercício 1:** a entrega é na próxima aula, quarta, 05/05, às 21h. Se for mostrar proporções, some as partes antes.
+
+## Resumo
+
+- **Pizza:** poucas fatias, frações simples, soma de 100%. Para comparar partes, barras.
+- **Percentual** esconde o tamanho do todo: informe também o total.
+- **Treemap:** mostra partes dentro de partes, com leitura aproximada.
+- **Coordenadas paralelas:** muitos atributos, centenas de itens, e a ordem dos eixos decide o que aparece.
+- **Círculo** é para dados com ciclo. No resto, prefira eixos retos.
+
+**Próxima aula:** regras práticas de design, como evitar 3D sem motivo e não truncar eixos.
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: §7.5.3 a §7.7, p. 161 a 175. A leitura do capítulo entra no estudo da semana 12.
+- WILKE, C. O. *Fundamentals of Data Visualization*. O'Reilly, 2019: [cap. 10](https://clauswilke.com/dataviz/visualizing-proportions.html) (proporções) e [cap. 11](https://clauswilke.com/dataviz/nested-proportions.html) (proporções dentro de proporções).
+- Documentação do Plotly, em inglês: [pizza](https://plotly.com/python/pie-charts/), [treemap](https://plotly.com/python/treemaps/), [coordenadas paralelas](https://plotly.com/python/parallel-coordinates-plot/), [gráficos polares](https://plotly.com/python/polar-chart/) e [radar](https://plotly.com/python/radar-chart/).

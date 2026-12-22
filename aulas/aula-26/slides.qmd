@@ -36,6 +36,22 @@ format:
 
 *Em construção.*
 
+## Movimento: destaque forte, uso raro {.smaller}
+
+::: {.secao-livro}
+Munzner §10.4.5
+:::
+
+Movimento e pisca-pisca chamam atenção mais do que qualquer canal parado. Isso é a qualidade e o defeito deles.
+
+| Funciona | Atrapalha |
+|---|---|
+| realce **passageiro**, ao passar o mouse ou clicar | animação contínua ao lado de algo que se quer ler |
+| **dois** estados: mexe ou não mexe | várias velocidades, cada uma com um significado |
+| avisar que itens novos entraram na tela | piscar sem parar |
+
+No Dash, uma mudança de cor ou de contorno costuma bastar para a seleção.
+
 ## Navegar
 
 *Em construção.*
