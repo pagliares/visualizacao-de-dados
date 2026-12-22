@@ -14,29 +14,531 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+resources:
+  - figuras/*.html
 ---
 
 ## Roteiro da aula
 
-- Gráficos interativos em uma linha: barras
-- Dispersão
-- Linhas
-- Hover e zoom nativos
+1. Do seaborn ao Plotly Express
+2. Barras, dispersão e linhas
+3. Interação: detalhes, zoom e legenda
+4. Facetas e animação
+5. Preparar e publicar o gráfico
+6. Mão na massa: notebook da aula
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+Os gráficos destes slides são **interativos**. Abra a apresentação no navegador e mexa neles enquanto conversamos. No PDF, eles aparecem parados.
 
-## Gráficos interativos em uma linha: barras
+::: {.notes}
+Base: documentação do Plotly Express (plotly.com/python/plotly-express) e das páginas de hover, facetas e animação. O gráfico de cada slide é gerado pelo código que está no próprio slide (scripts/gerar_figuras_plotly.py). As setas do teclado continuam trocando de slide mesmo depois de clicar num gráfico.
+:::
 
-*Em construção.*
+## Os dados de hoje {.smaller}
 
-## Dispersão
+```python
+import pandas as pd
+import seaborn as sns
+import plotly.express as px     # px é o apelido de costume
 
-*Em construção.*
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+cafe = pd.read_csv(pasta + "cafe_sul_de_minas_2000_2024.csv")
+cafe = cafe.dropna(subset=["quantidade_t"])     # só quem tem dado de café
 
-## Linhas
+cafe24 = cafe[cafe["ano"] == 2024]              # um município por linha
+regioes = ["Varginha", "Passos", "Pouso Alegre"]
+tres_reg = cafe24[cafe24["microrregiao"].isin(regioes)]
+```
 
-*Em construção.*
+- É a tabela de café das aulas 10 a 13, da Produção Agrícola Municipal (IBGE).
+- O `dropna` tira os municípios sem dado de café, 26 deles em 2024. Ele é necessário hoje: o Plotly dá **erro** se a coluna usada em `size` tiver um valor vazio.
+- No Colab, o Plotly já vem instalado.
 
-## Hover e zoom nativos
+# Do seaborn ao Plotly {background-color="#2c3e50"}
 
-*Em construção.*
+## O mesmo gráfico nas duas bibliotecas {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+```python
+sns.scatterplot(
+    data=tres_reg,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    hue="microrregiao",
+)
+```
+
+![](../aula-10/figuras/sb-cor.svg){fig-alt="Dispersão feita no seaborn: rendimento por área colhida, com cor por microrregião" width="84%"}
+:::
+::: {.column width="50%"}
+```python
+fig = px.scatter(
+    tres_reg,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    color="microrregiao",
+)
+fig.show()
+```
+
+<iframe src="figuras/px-dispersao.html" title="A mesma dispersão no Plotly Express, interativa" width="100%" height="320" style="border:0; display:block"></iframe>
+:::
+::::
+
+A ideia é a mesma: uma tabela e um nome de coluna para cada canal. **Passe o mouse** nos pontos da direita. Que município é cada um? Ainda não dá para saber.
+
+## Os canais mudam pouco de nome {.smaller}
+
+| Canal | seaborn | Plotly Express |
+|---|---|---|
+| Posição | `x=`, `y=` | `x=`, `y=` |
+| Cor | `hue=` | `color=` |
+| Tamanho | `size=`, com `sizes=(20, 400)` | `size=`, com `size_max=30` |
+| Forma | `style=` | `symbol=` |
+| Facetas | `col=`, `row=`, `col_wrap=` | `facet_col=`, `facet_row=`, `facet_col_wrap=` |
+| Transparência (não é canal) | `alpha=` | `opacity=` |
+
+| Gráfico | seaborn | Plotly Express |
+|---|---|---|
+| Dispersão, linhas, barras | `scatterplot`, `lineplot`, `barplot` | `scatter`, `line`, `bar` |
+| Histograma, boxplot, violino | `histplot`, `boxplot`, `violinplot` | `histogram`, `box`, `violin` |
+
+- Toda função do Plotly Express devolve uma **figura**. Por isso guardamos em `fig`: dá para ajustar depois.
+- O que você aprendeu sobre escolher canais (aulas 5 e 10) vale igual aqui.
+
+# Três gráficos {background-color="#2c3e50"}
+
+## Barras {.smaller}
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+maiores = cafe24.nlargest(8, "quantidade_t")
+
+fig = px.bar(
+    maiores,
+    x="quantidade_t",
+    y="municipio",
+)
+fig.update_yaxes(autorange="reversed")
+fig.show()
+```
+
+- Com o texto em `y`, as barras ficam deitadas.
+- O Plotly põe a primeira linha da tabela **embaixo**. A linha do `update_yaxes` inverte o eixo e deixa o maior em cima.
+
+::: {.callout-warning}
+Se uma categoria tiver várias linhas, o `barplot` do seaborn desenha a **média**. O `px.bar` **empilha** as linhas, e o comprimento é a **soma**.
+:::
+:::
+::: {.column width="54%"}
+<iframe src="figuras/px-barras.html" title="Barras interativas com os oito municípios que mais produziram café em 2024" width="100%" height="430" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+## Dispersão, com quatro colunas {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+```python
+fig = px.scatter(
+    tres_reg,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    color="microrregiao",
+    size="valor_producao_mil_reais",
+    size_max=30,
+    hover_name="municipio",
+)
+fig.show()
+```
+
+- `size` liga o valor à **área** do círculo. `size_max` dá o tamanho do maior.
+- `hover_name` põe o nome do município no alto da caixa que aparece com o mouse.
+
+Agora dá para responder: que município de Passos tem rendimento alto **e** área grande?
+:::
+::: {.column width="58%"}
+<iframe src="figuras/px-bolhas.html" title="Dispersão interativa: cor por microrregião, tamanho pelo valor da produção e nome do município ao passar o mouse" width="100%" height="470" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024. O tamanho não aparece na legenda do Plotly: diga no texto o que ele representa.
+:::
+:::
+::::
+
+## Linhas {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+```python
+nomes = ["Três Pontas", "Varginha",
+         "Guaxupé"]
+tres = cafe[cafe["municipio"].isin(nomes)]
+tres = tres.sort_values("ano")
+
+fig = px.line(
+    tres,
+    x="ano",
+    y="quantidade_t",
+    color="municipio",
+    markers=True,
+)
+fig.show()
+```
+
+- O `px.line` liga os pontos **na ordem da tabela**. Se os anos estiverem fora de ordem, a linha vai e volta. Por isso o `sort_values`.
+- `markers=True` marca cada ano e facilita acertar o ponto com o mouse.
+:::
+::: {.column width="58%"}
+<iframe src="figuras/px-linhas.html" title="Linhas interativas da produção de café em Três Pontas, Varginha e Guaxupé, 2000 a 2024" width="100%" height="470" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2000 a 2024.
+:::
+:::
+::::
+
+# Interação {background-color="#2c3e50"}
+
+## Primeiro o todo, depois o detalhe {.smaller}
+
+::: {.secao-livro}
+Munzner §6.7
+:::
+
+> "Visão geral primeiro, zoom e filtro, depois detalhes sob demanda."
+>
+> Shneiderman (1996), citado por Munzner (tradução nossa)
+
+O Plotly já traz os três passos prontos, sem código a mais:
+
+| Passo | O que o leitor quer | No Plotly |
+|---|---|---|
+| **Visão geral** | ver o padrão do conjunto | o gráfico, como abre na tela |
+| **Zoom e filtro** | olhar só uma parte | arrastar o mouse; clicar na legenda |
+| **Detalhes sob demanda** | saber quem é e quanto vale | parar o mouse em cima do ponto |
+
+O papel de quem projeta é escolher **o que aparece em cada passo**.
+
+## Experimente: zoom e legenda {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+| Gesto | O que faz |
+|---|---|
+| Arrastar no gráfico | aproxima a região marcada |
+| Duplo clique no gráfico | volta à visão geral |
+| Clicar na legenda | esconde ou mostra o grupo |
+| Duplo clique na legenda | mostra só aquele grupo |
+| Botões no alto, à direita | mover, aproximar, baixar como imagem |
+
+**Descubra no gráfico ao lado:**
+
+1. Qual município de Pouso Alegre tem a maior área de café?
+2. Quantos municípios de Varginha passam de 10 mil hectares?
+
+É a mesma dispersão com `size` e `hover_name` que fizemos há pouco.
+:::
+::: {.column width="58%"}
+<iframe src="figuras/px-bolhas.html" title="A dispersão interativa, para experimentar zoom e legenda" width="100%" height="470" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+::: {.notes}
+Respostas: (1) Bueno Brandão, com 2.040 ha; (2) quatro: Campos Gerais, Três Pontas, Elói Mendes e Carmo da Cachoeira. No slide da dispersão, a resposta é Ibiraci (15.800 ha e 1.978 kg/ha).
+:::
+
+## O que mostrar ao passar o mouse {.smaller}
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+fig = px.scatter(
+    tres_reg,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    color="microrregiao",
+    hover_name="municipio",
+    hover_data={
+        "microrregiao": False,
+        "area_colhida_ha": ":,.0f",
+        "rendimento_kg_ha": ":,.0f",
+        "quantidade_t": ":,.0f",
+    },
+)
+fig.update_layout(separators=",.")
+fig.show()
+```
+
+No dicionário `hover_data`:
+
+- `False` **tira** a coluna da caixa.
+- `":,.0f"` **formata** o número: milhar separado, sem decimais.
+- `quantidade_t`, que não está no gráfico, **entra** na caixa.
+:::
+::: {.column width="54%"}
+<iframe src="figuras/px-hover.html" title="Dispersão interativa com a caixa de detalhes configurada" width="100%" height="380" style="border:0; display:block"></iframe>
+
+::: {.callout-warning}
+Sem formato, o Plotly escreve à americana: `17.571k` quer dizer 17.571, e não 17 milhões. `separators=",."` põe vírgula no decimal e ponto no milhar.
+:::
+:::
+::::
+
+## Comparar no mesmo ano {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+```python
+fig = px.line(
+    tres,
+    x="ano",
+    y="quantidade_t",
+    color="municipio",
+)
+fig.update_traces(hovertemplate=None)
+fig.update_layout(hovermode="x unified")
+fig.show()
+```
+
+- `hovermode="x unified"` junta numa caixa só os valores de **todas** as linhas naquele ano.
+- `hovertemplate=None` deixa a caixa curta: só o nome e o valor.
+
+Use quando a tarefa é **comparar** séries. Para identificar um ponto, o modo comum é melhor.
+:::
+::: {.column width="58%"}
+<iframe src="figuras/px-unificado.html" title="Linhas interativas com uma única caixa para os três municípios em cada ano" width="100%" height="470" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2000 a 2024.
+:::
+:::
+::::
+
+## O que está no mouse está escondido {.smaller}
+
+O leitor só vê a caixa se souber que ela existe, e um ponto de cada vez.
+
+| Fica **sempre visível** | Pode ficar **no mouse** |
+|---|---|
+| título com a mensagem | nome de cada um dos 120 municípios |
+| nomes dos eixos e unidades | valor exato |
+| rótulo dos pontos que contam a história | atributos secundários |
+| fonte dos dados | |
+
+- No papel, no PDF e numa foto do slide, **não há mouse**.
+- No celular, o toque abre a caixa, mas um ponto pequeno é difícil de acertar.
+
+**Teste:** o gráfico ainda faz sentido para quem não encostar nele? Se não faz, falta algo na parte visível.
+
+# Facetas e animação {background-color="#2c3e50"}
+
+## Facetas {.smaller}
+
+```python
+fig = px.scatter(
+    cafe24, x="area_colhida_ha", y="rendimento_kg_ha",
+    facet_col="microrregiao", facet_col_wrap=5, hover_name="municipio",
+    labels={"area_colhida_ha": "Área (ha)", "rendimento_kg_ha": "kg/ha"},     # nomes curtos nos eixos
+)
+fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[1]))   # só o nome no título
+fig.show()
+```
+
+<iframe src="figuras/px-facetas.html" title="Dez gráficos de dispersão pequenos, um por microrregião, com zoom ligado" width="100%" height="275" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+
+- Os eixos são **ligados**: aproxime um painel e todos acompanham.
+- O `for_each_annotation` troca "microrregiao=Alfenas" por "Alfenas". Pode copiar sem decorar.
+
+## Animação {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+```python
+decada = cafe[(cafe["ano"] >= 2015) &
+    cafe["microrregiao"].isin(regioes)]
+
+fig = px.scatter(
+    decada,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    color="microrregiao",
+    hover_name="municipio",
+    animation_frame="ano",
+    animation_group="municipio",
+    range_x=[-1000, 24000],
+    range_y=[0, 3600],
+)
+fig.show()
+```
+
+- `animation_frame`: a coluna que muda de um quadro para o outro.
+- `animation_group`: quem é o mesmo ponto em todos os quadros.
+- `range_x`, `range_y`: **fixe sempre**, senão pontos podem sair da tela.
+:::
+::: {.column width="58%"}
+<iframe src="figuras/px-animacao.html" title="Dispersão animada de 2015 a 2024, com botão de tocar e controle de ano" width="100%" height="500" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2015 a 2024.
+:::
+:::
+::::
+
+## Os olhos vencem a memória {.smaller}
+
+::: {.secao-livro}
+Munzner §6.5
+:::
+
+A animação mostrou os anos de safra alta e baixa? Agora veja quatro anos **lado a lado**:
+
+```python
+fig = px.scatter(
+    decada[decada["ano"] >= 2021], x="area_colhida_ha", y="rendimento_kg_ha",
+    color="microrregiao", facet_col="ano", hover_name="municipio",
+)
+fig.show()
+```
+
+<iframe src="figuras/px-anos.html" title="Quatro painéis, de 2021 a 2024, com a mesma dispersão" width="100%" height="250" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2021 a 2024.
+:::
+
+- Lado a lado, basta mover os **olhos**. Na animação, é preciso **lembrar** do quadro que passou.
+- Animação **serve** para contar uma história ao vivo ou ligar dois estados. **Não serve** para comparar muitos quadros.
+
+# Preparar e publicar {background-color="#2c3e50"}
+
+## Nomes, unidades e título {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+```python
+fig = px.scatter(
+    tres_reg,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    color="microrregiao",
+    hover_name="municipio",
+    labels={
+        "area_colhida_ha": "Área colhida (ha)",
+        "rendimento_kg_ha": "Rendimento (kg/ha)",
+        "microrregiao": "Microrregião",
+    },
+    title="Café no Sul de Minas, 2024",
+    template="plotly_white",
+)
+fig.update_layout(separators=",.")
+fig.show()
+```
+
+- `labels` troca o nome da coluna em **todo lugar**: eixo, legenda e caixa do mouse.
+- `template` muda a aparência geral. O `"plotly_white"` tem fundo branco e grade leve.
+:::
+::: {.column width="50%"}
+<iframe src="figuras/px-rotulos.html" title="Dispersão com título, eixos com unidade e legenda em português" width="100%" height="460" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+## Salvar e enviar {.smaller}
+
+```python
+fig.write_html("cafe.html", include_plotlyjs="cdn")
+```
+
+- O arquivo abre em **qualquer navegador**, com a interação funcionando. Quem recebe não precisa de Python.
+- Com `include_plotlyjs="cdn"`, o arquivo fica pequeno, mas precisa de internet para abrir. Sem esse argumento, ele leva o Plotly inteiro junto (alguns MB) e abre sem internet.
+- No Colab, o arquivo aparece na pasta de arquivos, à esquerda. Baixe antes de fechar: ela é apagada quando a sessão termina.
+- Para imprimir ou pôr num texto, use o botão da câmera no alto do gráfico, que baixa uma imagem parada.
+
+Estes slides funcionam assim: cada gráfico é um arquivo HTML feito com o código que você viu.
+
+## Qual biblioteca usar? {.smaller}
+
+| Situação | Sugestão | Por quê |
+|---|---|---|
+| Explorar uma distribuição ou várias relações de uma vez | seaborn | `pairplot` e densidade prontos |
+| Descobrir **quem** é um ponto estranho | Plotly | basta passar o mouse |
+| Relatório impresso ou PDF | seaborn | imagem parada, nada escondido |
+| Página na internet ou painel | Plotly | o leitor explora sozinho; é a base do Dash (aula 26) |
+| Média com barra de erro | seaborn | `barplot` calcula sozinho |
+
+Não há biblioteca certa para tudo. As duas partem da mesma tabela, então trocar custa poucas linhas.
+
+# Mão na massa {background-color="#2c3e50"}
+
+## Em duplas: ache o problema {.smaller}
+
+Dez minutos, sem computador. O que dá errado em cada caso, e como resolver?
+
+1. `px.bar(cafe, x="municipio", y="quantidade_t")`, para mostrar a produção de 2024.
+2. `px.line(tres, x="ano", y="quantidade_t")`, com os três municípios.
+3. Um gráfico para um cartaz impresso, com o nome dos municípios em `hover_name`.
+4. Uma animação de 25 anos para responder "em que ano a produção foi maior?".
+
+. . .
+
+| Caso | Problema | Solução |
+|:-:|---|---|
+| 1 | a tabela tem 25 anos: a barra **soma** todos | usar `cafe24` |
+| 2 | sem `color`, uma linha só costura os três municípios | acrescentar `color="municipio"` |
+| 3 | no papel não há mouse | escrever o nome ao lado dos pontos importantes |
+| 4 | o leitor precisa guardar 25 quadros na memória | `px.line` com o ano em `x` |
+
+## Notebook da aula
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-14/notebook.ipynb)
+
+O notebook usa as mesmas funções com outra tabela, a do gapminder.
+
+1. Rode as células e **mexa** em cada gráfico: mouse, zoom e legenda.
+2. Faça os exercícios do fim do notebook.
+3. Escolha um dos gráficos e escreva `labels` e `title` em português.
+
+## Leitura da semana: a galeria {.smaller}
+
+A [página inicial do Plotly Express](https://plotly.com/python/plotly-express/) é, na maior parte, uma **galeria de exemplos** em inglês. Não é para ler linha por linha:
+
+1. Leia a primeira seção, *Overview*, com a lista de funções. São mais de 30.
+2. Percorra a *Gallery* e escolha **um gráfico que não vimos em aula**.
+3. Escreva duas ou três frases: que **tipo de atributo** vai em cada canal e que **pergunta** o gráfico ajuda a responder.
+
+Exemplos para começar a procurar: `treemap`, `parallel_coordinates`, `density_heatmap`, `scatter_polar`. Vários deles voltam nas próximas unidades.
+
+## Resumo
+
+- Mudou o nome, não a ideia: `hue` virou `color`, `col` virou `facet_col`.
+- `hover_name` e `hover_data` escolhem os **detalhes**; zoom e legenda já vêm prontos.
+- O que está no mouse está **escondido**: a mensagem fica na parte visível.
+- Para comparar momentos, prefira facetas ou linhas à animação.
+- `labels`, `title` e `write_html` deixam o gráfico pronto para outra pessoa.
+
+**Próxima aula:** começa a unidade 4, com barras, pontos e heatmaps vistos como arranjos de tabela.
+
+## Para saber mais {.smaller}
+
+- Documentação do Plotly, em inglês: [Plotly Express](https://plotly.com/python/plotly-express/), [caixa do mouse](https://plotly.com/python/hover-text-and-formatting/), [facetas](https://plotly.com/python/facet-plots/) e [animações](https://plotly.com/python/animations/).
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: §6.5 (olhos e memória) e §6.7 (visão geral, zoom e filtro, detalhes).
+- SHNEIDERMAN, B. The eyes have it: a task by data type taxonomy for information visualizations. *IEEE Symposium on Visual Languages*, 1996.
