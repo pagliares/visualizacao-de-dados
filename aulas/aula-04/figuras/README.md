@@ -1,4 +1,4 @@
-# Figuras dos capítulos 3, 4, 5 e 13 da Munzner
+# Figuras dos capítulos 3, 4, 5, 7 e 13 da Munzner
 
 ## Capítulo 3
 
@@ -62,6 +62,19 @@ Os arquivos `munzner-fig5-*.svg`, nas pastas `figuras/` das aulas 05, 06 e 25, t
 A Fig. 5.1 é igual à 5.6. As Figs. 5.9, 5.14 e 5.15 não estão no pacote; os slides indicam a página do livro.
 
 As figuras `aulas/aula-06/figuras/larguras-de-linha.svg` e `aulas/aula-18/figuras/contraste-simultaneo.svg` são próprias, geradas por `scripts/gerar_figuras_percepcao.py`, e mostram as ideias das §5.5.2 e §5.6.
+
+## Capítulo 7 (aula 16)
+
+Os arquivos `munzner-fig7-*.svg` da pasta `figuras/` da aula 16 têm a mesma autoria, licença, fonte e conversão. Só o recorte da Fig. 7.1 tem alteração (a área visível).
+
+| Arquivo | Origem no pacote | Figura do livro | Aula |
+|---|---|---|:-:|
+| munzner-fig7-1-eixos.svg | fig7.1.pdf | Fig. 7.1 (recorte) | 16 |
+| munzner-fig7-12.svg | fig7.12.pdf | Fig. 7.12 | 16 |
+| munzner-fig7-15.svg | fig7.15.pdf | Fig. 7.15 | 16 |
+| munzner-fig7-16.svg | fig7.16.pdf | Fig. 7.16 | 16 |
+
+As Figs. 7.13, 7.14 e 7.17 a 7.20 são imagens de outros autores e não estão no pacote. As demais figuras da aula 16 são próprias, geradas por `scripts/gerar_figuras_proporcoes.py` e `scripts/gerar_figuras_plotly.py`.
 
 ## Capítulo 13
 
