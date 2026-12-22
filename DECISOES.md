@@ -474,17 +474,6 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O erro de declaração de Varginha no SICONFI é o caso central de outliers da aula 13. Extrema é o exemplo de valor extremo verdadeiro.
 - A regra de 1,5 × IIQ fica na aula 11, e a leitura do eixo logarítmico, na aula 10. A aula 13 usa as duas.
 
-## 2026-12-22 · Slides da aula 14 com gráficos interativos
-
-**Decidido.** A aula 14 (Plotly Express) ganha os slides completos, com os gráficos interativos dentro do próprio slide. A leitura da página inicial do Plotly Express continua com 30 min, agora com uma tarefa: escolher na galeria um gráfico que não foi visto em aula e dizer que tipo de atributo ele pede.
-
-- A página é, na maior parte, uma galeria de exemplos. Os slides não a resumem: mostram os mesmos gráficos de café da aula 10 no Plotly e o que a interação acrescenta.
-- Fontes: documentação do Plotly (Plotly Express, hover, facetas e animações) e Munzner §6.5 (olhos acima da memória) e §6.7 (visão geral, zoom e filtro, detalhes). A §6.5 volta na aula 17.
-- Os gráficos são gerados por `scripts/gerar_figuras_plotly.py`, que executa o código que está em `slides.qmd`. Ao mudar um código, rode o script de novo.
-- O plotly.js (versão "basic", licença MIT, 1,2 MB) fica em `recursos/plotly/`, para os slides funcionarem sem internet. Essa versão só tem dispersão, linhas, barras e pizza: outros tipos de gráfico pedem a versão completa.
-- No PDF os gráficos aparecem parados. `scripts/slides-pdf.js` espera cada um ser desenhado antes de imprimir.
-- O notebook continua com o gapminder e ganha células de `hover_data` e de facetas e dois exercícios.
-
 ## 2026-12-22 · Slides da aula 16 (Arranjo de tabelas II)
 
 **Decidido.** A aula 16 ganha os slides completos e um notebook. O capítulo 7 da Munzner fica dividido: a aula 15 vai da §7.1 à §7.5.2, e a 16, da §7.5.3 à §7.7.
@@ -501,3 +490,14 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Coordenadas paralelas, treemap e gráficos polares pedem a versão completa do plotly.js (`recursos/plotly/plotly.min.js`, licença MIT, 4,8 MB). Só os gráficos que precisam dela a carregam.
 - O notebook usa o gapminder: o aluno aplica as mesmas funções a outra tabela.
 - O Estudo da semana 9 não muda: as 3h20 continuam no exercício 1.
+
+## 2026-12-22 · Slides da aula 14 com gráficos interativos
+
+**Decidido.** A aula 14 (Plotly Express) ganha os slides completos, com os gráficos interativos dentro do próprio slide. A leitura da página inicial do Plotly Express continua com 30 min, agora com uma tarefa: escolher na galeria um gráfico que não foi visto em aula e dizer que tipo de atributo ele pede.
+
+- A página é, na maior parte, uma galeria de exemplos. Os slides não a resumem: mostram os mesmos gráficos de café da aula 10 no Plotly e o que a interação acrescenta.
+- Fontes: documentação do Plotly (Plotly Express, hover, facetas e animações) e Munzner §6.5 (olhos acima da memória) e §6.7 (visão geral, zoom e filtro, detalhes). A §6.5 volta na aula 17.
+- Os gráficos são gerados por `scripts/gerar_figuras_plotly.py`, que executa o código que está em `slides.qmd`. Ao mudar um código, rode o script de novo.
+- O plotly.js (versão "basic", licença MIT, 1,2 MB) fica em `recursos/plotly/`, para os slides funcionarem sem internet. Essa versão só tem dispersão, linhas, barras e pizza: outros tipos de gráfico pedem a versão completa.
+- No PDF os gráficos aparecem parados. `scripts/slides-pdf.js` espera cada um ser desenhado antes de imprimir.
+- O notebook continua com o gapminder e ganha células de `hover_data` e de facetas e dois exercícios.
