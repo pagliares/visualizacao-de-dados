@@ -22,7 +22,7 @@ format:
 - Outliers: erro ou achado?
 - Derivar dados novos
 - Escala logarítmica como transformação
-- Groupby e agregação
+- Filtrar ou agregar; groupby
 - Viés de seleção
 - Lançamento do exercício 1
 
@@ -264,6 +264,39 @@ Fonte: gapminder, 142 países.
 - **Não use** com zero ou negativos (o logaritmo não existe) nem em barras (a barra precisa começar no zero).
 - **Avise no eixo:** muita gente lê como se fosse linear.
 - O *r* da direita é o do atributo **derivado**: `np.log10(df["gdpPercap"]).corr(df["lifeExp"])`.
+
+## Filtrar ou agregar? {.smaller}
+
+::: {.secao-livro}
+Munzner §13.1, §13.2
+:::
+
+:::: {.columns}
+::: {.column width="66%"}
+Dados demais num gráfico só? Há dois jeitos de **reduzir**, e os dois valem para itens (linhas) e para atributos (colunas).
+
+| | Filtrar | Agregar |
+|---|------|------|
+| O que faz | tira elementos | troca vários por **um novo**, que os representa |
+| Ponto forte | fácil de entender e de calcular | o resumo fala do grupo todo |
+| Ponto fraco | quem lê esquece o que saiu | parte da informação se perde |
+| No pandas | `query` | `groupby` |
+
+**Exemplo:** a produção de café em 2024, com 146 municípios.
+
+- **Filtrar** os que colheram 10 mil toneladas ou mais: sobram 25, com 59% da produção. Os outros 121 somem.
+- **Agregar** por microrregião: viram 10 linhas. Todos contam, mas nenhum município aparece.
+
+A escolha depende da **tarefa**, e dá para combinar as duas.
+:::
+::: {.column width="34%"}
+![](figuras/munzner-fig13-1.svg){fig-alt="Filtrar remove linhas ou colunas da tabela; agregar junta linhas ou colunas em outras novas" width="74%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 13.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), recorte.
+:::
+:::
+::::
 
 ## Groupby: dividir, aplicar, combinar {.smaller}
 
