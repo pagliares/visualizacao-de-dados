@@ -65,10 +65,11 @@ As figuras `aulas/aula-06/figuras/larguras-de-linha.svg` e `aulas/aula-18/figura
 
 ## Capítulo 13
 
-Os arquivos `munzner-fig13-*.svg`, nas pastas `figuras/` das aulas 11 e 28, têm a mesma autoria, licença, fonte e conversão. Só os recortes da Fig. 13.1 e as margens da Fig. 13.5 têm alteração (a área visível).
+Os arquivos `munzner-fig13-*.svg`, nas pastas `figuras/` das aulas 11, 13 e 28, têm a mesma autoria, licença, fonte e conversão. Só os recortes da Fig. 13.1 e as margens da Fig. 13.5 têm alteração (a área visível).
 
 | Arquivo | Origem no pacote | Figura do livro | Aula |
 |---|---|---|:-:|
+| munzner-fig13-1.svg | fig13.1.pdf | Fig. 13.1 (recorte) | 13 |
 | munzner-fig13-1-filtrar.svg, -agregar.svg | fig13.1.pdf | Fig. 13.1 (recortes) | 28 |
 | munzner-fig13-5.svg | fig13.5.pdf | Fig. 13.5 | 11 |
 | munzner-fig13-13.svg | fig13.13.pdf | Fig. 13.13 | 28 |
