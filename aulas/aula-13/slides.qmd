@@ -18,22 +18,174 @@ format:
 
 ## Roteiro da aula
 
-- Dados faltantes
-- Outliers
+- Dados faltantes: o que o vazio quer dizer e o que fazer
+- Outliers: erro ou achado?
 - Derivar dados novos
-- Escala logarítmica
+- Escala logarítmica como transformação
 - Groupby e agregação
 - Viés de seleção
+- Lançamento do exercício 1
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+Até aqui, confiamos nos dados. Hoje a pergunta vem antes do gráfico: **posso confiar neles, e em que forma devo usá-los?**
 
-## Dados faltantes
+## Os dados de hoje
 
-*Em construção.*
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
 
-## Outliers
+sns.set_theme(style="whitegrid")
 
-*Em construção.*
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+obitos = pd.read_csv(pasta + "obitos_sul_de_minas_2020.csv")
+cafe = pd.read_csv(pasta + "cafe_sul_de_minas_2000_2024.csv")
+despesas = pd.read_csv(pasta + "despesas_funcao_sul_de_minas_2023.csv")
+indicadores = pd.read_csv(pasta + "indicadores_sul_de_minas.csv")
+```
+
+São os arquivos do **exercício 1** e a tabela de indicadores dos municípios. Todos têm problemas reais: nada foi inventado para a aula.
+
+## Dados faltantes: conte primeiro {.smaller}
+
+:::: {.columns}
+::: {.column width="45%"}
+No pandas, a célula vazia aparece como `NaN`.
+
+```python
+obitos.isna().sum()          # quantos
+obitos.isna().mean() * 100   # em %
+```
+
+- `isna()` responde verdadeiro ou falso para cada célula.
+- `mean()`, `sum()` e os gráficos **ignoram** os vazios sem avisar. Um gráfico de escolaridade usaria só três em cada quatro óbitos.
+- Procure também vazios **disfarçados**: 0, 99, "ignorado", "não informado".
+:::
+::: {.column width="55%"}
+![](figuras/faltantes.svg){fig-alt="Percentual de células vazias em sete colunas do arquivo de óbitos, de 94,4% na circunstância da morte não natural a 0% na idade" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+19.926 óbitos, Sul de Minas, 2020. Fonte: Ministério da Saúde, SIM.
+:::
+
+:::
+::::
+
+## O que o vazio quer dizer? {.smaller}
+
+O mesmo `NaN` pode ter três significados, e cada um pede uma decisão:
+
+| Significado | Exemplo nos nossos dados | O que fazer |
+|---|------|------|
+| **Não se aplica** | circunstância da morte **não natural** de quem morreu de doença | nada: o vazio está certo; analise só as mortes por causas externas |
+| **Não foi informado** | escolaridade em branco em 24% dos óbitos | mostrar quantos são e investigar se há padrão |
+| **Não existe** (ou é zero) | 26 municípios sem dado de café em 2024 | ler a documentação antes de trocar por zero |
+
+- A resposta não está na tabela. Está na **documentação** e em quem coletou os dados.
+- Cuidado com o café: produção zero faz sentido, mas **rendimento** zero não. Sem área colhida, não há rendimento.
+
+## Falta ao acaso ou com padrão? {.smaller}
+
+Compare **quem tem** o dado com **quem não tem**:
+
+```python
+obitos["sem_escolaridade"] = obitos["escolaridade"].isna()
+obitos.groupby("local_ocorrencia")["sem_escolaridade"].mean() * 100
+```
+
+| Local do óbito | Sem escolaridade |
+|---|--:|
+| Outro estabelecimento de saúde | 14% |
+| Via pública | 20% |
+| Hospital | 24% |
+| Domicílio | 25% |
+| Outros | 38% |
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM, 2020.
+:::
+
+- Se faltasse ao acaso, os percentuais seriam parecidos.
+- Quando há padrão, apagar as linhas com vazio **muda o perfil** de quem fica na análise.
+
+## O que fazer com os faltantes {.smaller}
+
+| Decisão | No pandas | Quando serve | Risco |
+|---|------|------|------|
+| **Manter e avisar** | `df["x"].isna().sum()` | quase sempre: é o ponto de partida | nenhum, se o número aparecer no texto |
+| **Virar categoria** | `df["x"].fillna("Não informado")` | atributo categórico | a barra "Não informado" precisa aparecer no gráfico |
+| **Apagar linhas** | `df.dropna(subset=["x"])` | poucas linhas, sem padrão | perder um grupo inteiro |
+| **Preencher** | `df["x"].fillna(valor)` | há um valor que faz sentido | inventar dados |
+
+::: {.callout-important}
+## Regra da disciplina
+Escreva no notebook **quantos** faltavam, **o que** você fez e **por quê**.
+:::
+
+Evite `df.dropna()` sem `subset`: ele apaga toda linha com **qualquer** vazio. No arquivo de óbitos, sobrariam só 3% das linhas.
+
+## Preencher com a média tem preço {.smaller}
+
+![](figuras/preencher-com-media.svg){fig-alt="Histogramas do rendimento do café: com os 120 municípios que têm o dado e com 26 vazios trocados pela média, que criam um pico no centro" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- A média não muda, mas o desvio-padrão cai de 227 para 206 kg/ha. Os dados parecem **mais iguais** do que são.
+- Aqui o erro é maior: demos um rendimento a municípios que não têm dado de café.
+
+## Outliers: erro ou achado? {.smaller}
+
+Aplicando a regra de 1,5 × IIQ (aula 11) à despesa por habitante, 11 dos 146 municípios ficam acima do limite.
+
+![](figuras/outliers.svg){fig-alt="À esquerda, despesa por habitante dos 146 municípios, com Varginha isolada em 60 mil reais; à direita, despesa total de Varginha por ano, com salto de 0,6 para 8,3 bilhões em 2022 e 2023" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Tesouro Nacional, SICONFI.
+:::
+
+- **Dez** têm valores **possíveis**: nove têm até cerca de 3 mil habitantes (o gasto fixo se divide por pouca gente), e o outro é Extrema, com o maior PIB per capita da região.
+- **Varginha** pula de 0,6 para 8,3 bilhões e repete o mesmo valor no ano seguinte. É **erro de declaração**.
+- A regra **aponta** candidatos. Quem decide é a investigação.
+
+## Como investigar um outlier {.smaller}
+
+1. **Ache a linha:** quem é? `df.nlargest(5, "por_habitante")`
+2. **Compare no tempo:** o valor do ano anterior é parecido?
+3. **Compare com os iguais:** municípios do mesmo tamanho gastam quanto?
+4. **Confira a unidade:** reais ou mil reais? Vírgula fora do lugar?
+5. **Volte à fonte** e leia a documentação.
+
+| Conclusão | O que fazer |
+|---|------|
+| Erro, e sei o valor certo | corrigir e registrar |
+| Erro, e não sei o valor certo | tratar como faltante e registrar |
+| Valor verdadeiro | **manter**; usar mediana ou escala logarítmica se ele esconder o resto |
+| Não sei | mostrar o resultado **com e sem** o ponto |
+
+## Com e sem Varginha {.smaller}
+
+```python
+funcoes = despesas.columns[4:]   # da quinta coluna em diante, só despesas
+despesas["por_habitante"] = despesas[funcoes].sum(axis=1) / despesas["populacao"]
+
+sem = despesas[despesas["municipio"] != "Varginha"]
+```
+
+| Despesa por habitante, 2023 | Média | Mediana |
+|---|--:|--:|
+| Com Varginha | R$ 6.615 | R$ 5.385 |
+| Sem Varginha | R$ 6.244 | R$ 5.377 |
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Tesouro Nacional, SICONFI.
+:::
+
+- Um só valor errado, entre 146, sobe a **média** em R$ 371. A **mediana** quase não se mexe.
+- Nunca apague um outlier só porque ele "estraga" o gráfico.
 
 ## Derivar dados novos {.smaller}
 
@@ -83,15 +235,219 @@ Fig. 3.5 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pres
 - Se a tarefa é entender a **diferença**, a segunda versão é melhor. Se é acompanhar cada série, a primeira continua útil.
 - No pandas: `df["saldo"] = df["exportacoes"] - df["importacoes"]`.
 
+## Escala logarítmica {.smaller}
 
-## Escala logarítmica
+Na aula 10, a escala logarítmica mudou o eixo de uma dispersão. Ela também muda a leitura de uma **distribuição**:
 
-*Em construção.*
+![](figuras/histograma-log.svg){fig-alt="Histograma da população dos 146 municípios em escala linear, muito assimétrico, e em escala logarítmica, quase simétrico" width="96%"}
 
-## Groupby e agregação
+::: {style="font-size: 0.55em; color: #666;"}
+População dos 146 municípios do Sul de Minas. Fonte: IBGE, Censo 2022.
+:::
 
-*Em construção.*
+```python
+sns.histplot(data=indicadores, x="populacao_2022", log_scale=True)
+```
 
-## Viés de seleção
+- **Linear:** 111 dos 146 municípios ficam abaixo da média, espremidos à esquerda.
+- **Logarítmica:** passos iguais no eixo são **multiplicações** iguais. De 1 mil a 10 mil é a mesma distância que de 10 mil a 100 mil.
 
-*Em construção.*
+## Quando usar o logaritmo {.smaller}
+
+![](figuras/correlacao-log.svg){fig-alt="PIB per capita e expectativa de vida em escala linear, r 0,68, e logarítmica, r 0,81" width="92%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: gapminder, 142 países.
+:::
+
+- **Use** quando os valores vão de unidades a milhares (população, renda, PIB) ou quando a pergunta é "quantas **vezes** maior?".
+- **Não use** com zero ou negativos (o logaritmo não existe) nem em barras (a barra precisa começar no zero).
+- **Avise no eixo:** muita gente lê como se fosse linear.
+- O *r* da direita é o do atributo **derivado**: `np.log10(df["gdpPercap"]).corr(df["lifeExp"])`.
+
+## Groupby: dividir, aplicar, combinar {.smaller}
+
+Pergunta: qual o rendimento médio do café em cada microrregião?
+
+:::: {.columns}
+::: {.column width="33%"}
+**1. Dividir**
+
+As linhas são separadas por microrregião.
+
+| microrregião | kg/ha |
+|---|--:|
+| Alfenas | 1.500 |
+| Alfenas | 1.300 |
+| Passos | 1.800 |
+| Passos | 1.600 |
+:::
+::: {.column width="33%"}
+**2. Aplicar**
+
+Cada grupo passa pela mesma conta.
+
+| grupo | conta |
+|---|---|
+| Alfenas | (1.500 + 1.300) ÷ 2 |
+| Passos | (1.800 + 1.600) ÷ 2 |
+:::
+::: {.column width="33%"}
+**3. Combinar**
+
+Uma linha por grupo.
+
+| microrregião | média |
+|---|--:|
+| Alfenas | 1.400 |
+| Passos | 1.700 |
+:::
+::::
+
+::: {style="font-size: 0.55em; color: #666;"}
+Números inventados, só para mostrar a conta. A ideia de dividir, aplicar e combinar é de Wickham, *Journal of Statistical Software*, 2011.
+:::
+
+```python
+cafe24 = cafe.query("ano == 2024")
+cafe24.groupby("microrregiao")["rendimento_kg_ha"].mean()
+```
+
+O resultado é uma **tabela nova**: o item deixa de ser o município e passa a ser a microrregião.
+
+## Vários resumos de uma vez {.smaller}
+
+```python
+resumo = cafe24.groupby("microrregiao").agg(
+    municipios=("rendimento_kg_ha", "count"),
+    media=("rendimento_kg_ha", "mean"),
+    producao_t=("quantidade_t", "sum"),
+    area_ha=("area_colhida_ha", "sum"))
+resumo.sort_values("media", ascending=False).round(0).head(4)
+```
+
+| microrregiao | municipios | media | producao_t | area_ha |
+|---|--:|--:|--:|--:|
+| Passos | 14 | 1622 | 92441 | 51014 |
+| Andrelândia | 4 | 1576 | 755 | 501 |
+| Santa Rita do Sapucaí | 15 | 1572 | 50886 | 33000 |
+| São Lourenço | 11 | 1546 | 30060 | 19253 |
+
+- Cada argumento segue o modelo `nome_novo=("coluna", "conta")`.
+- **Inclua sempre a contagem.** A média de Andrelândia vem de só 4 municípios e 501 hectares.
+- `count` conta só os preenchidos; `size` conta todas as linhas.
+
+## A média das médias {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+![](figuras/media-das-medias.svg){fig-alt="Rendimento do café por microrregião em duas contas; em Passos, 1.622 na média dos municípios e 1.812 na produção total dividida pela área total" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+:::
+::: {.column width="44%"}
+A média simples dá o mesmo peso a um município de 10 hectares e a um de 10 mil.
+
+```python
+resumo["rendimento"] = (
+    resumo["producao_t"]
+    / resumo["area_ha"] * 1000)
+```
+
+- **Média dos municípios:** como vai o município típico?
+- **Total ÷ total:** quanto rende, em média, um hectare?
+- Em Passos, a diferença é de 190 kg/ha.
+
+As duas contas estão certas. Elas respondem a **perguntas diferentes**. Vale para toda taxa, percentual e valor por habitante.
+:::
+::::
+
+## Agregar esconde
+
+- Todo resumo joga fora detalhe. Na aula 12, o **paradoxo de Simpson** apareceu ao juntar grupos.
+- Depois de um `groupby`, volte aos dados e veja a distribuição dentro de cada grupo:
+
+```python
+sns.boxplot(data=cafe24, x="rendimento_kg_ha", y="microrregiao")
+```
+
+- **Que coluna usar para agrupar** é uma escolha de quem analisa. Teste mais de uma.
+- `groupby` descarta as linhas em que a coluna de agrupamento está **vazia**. Para mantê-las: `groupby("escolaridade", dropna=False)`.
+
+## Estudar encurta a vida? {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+![](figuras/escolaridade-e-idade.svg){fig-alt="Idade média ao morrer por escolaridade: 78,0 anos para nenhuma, 63,1 para 8 a 11 anos e 66,6 para 12 anos ou mais" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Óbitos de pessoas de 25 anos ou mais com escolaridade informada, Sul de Minas, 2020. Fonte: Ministério da Saúde, SIM.
+:::
+
+:::
+::: {.column width="42%"}
+Quem não estudou morreu, em média, aos 78 anos. Quem tem 12 anos ou mais de estudo, aos 67.
+
+**Em duplas, 3 minutos:**
+
+1. Quem está neste arquivo?
+2. Quem **não** está?
+3. O que explica a diferença?
+:::
+::::
+
+## Viés de seleção {.smaller}
+
+**Viés de seleção:** os itens que entraram na tabela não representam o grupo sobre o qual queremos concluir.
+
+- O arquivo só tem **quem morreu** em 2020. As pessoas escolarizadas que seguem vivas não aparecem.
+- Os mais velhos nasceram quando havia **menos escola**. Dos que morreram com 80 anos ou mais, 28% não tinham estudo. Dos que morreram entre 25 e 44, 6%.
+- Portanto, o gráfico compara **gerações**, e não o efeito do estudo.
+- Para falar de risco, falta o denominador: **quantas pessoas** de cada idade e escolaridade estavam vivas.
+
+::: {.callout-important}
+## Mais linhas não corrigem viés
+Com dez vezes mais óbitos, a conclusão errada continuaria a mesma, só que com mais aparência de certeza.
+:::
+
+## Onde o viés costuma se esconder {.smaller}
+
+| Tipo | O que acontece | Exemplo |
+|---|------|------|
+| **Sobrevivência** | só vemos quem "voltou" | na Segunda Guerra, só se contavam os furos dos aviões que **voltavam**; Abraham Wald calculou a parte mais vulnerável levando em conta os que caíram |
+| **Quem responde** | só participa quem quer | pesquisa de satisfação respondida pelos muito contentes e pelos muito irritados |
+| **Quem tem acesso** | o meio de coleta exclui gente | formulário na internet sobre acesso à internet |
+| **Recorte de quem analisa** | o filtro ou o `dropna` tira um grupo | analisar só municípios com todas as despesas preenchidas |
+
+::: {style="font-size: 0.55em; color: #666;"}
+Sobre Wald: Mangel e Samaniego, *Journal of the American Statistical Association*, 1984. A versão popular, em que ele manda blindar onde não há furos, [não está documentada](https://www.ams.org/samplings/feature-column/fc-2016-06).
+:::
+
+Três perguntas para todo dataset: **quem está aqui? quem ficou de fora? isso muda a conclusão?**
+
+## Lançamento do exercício 1
+
+[Enunciado do exercício 1](../../exercicios/exercicio-01.qmd): análise exploratória de um dataset real. Entrega na **aula 17 (05/05)**.
+
+- Escolha um de três: **despesas** dos municípios, **óbitos** ou **café**. São os arquivos de hoje.
+- Duas perguntas, dois atributos analisados, uma relação e o **tratamento de faltantes e outliers** de um atributo.
+- O tempo previsto é de 3h20, na semana 9. Nesta semana, só leia o enunciado e anote as dúvidas.
+
+## Resumo
+
+- **Faltantes:** conte, descubra o que o vazio significa, decida e registre.
+- **Outliers:** a regra aponta, a investigação decide. Na dúvida, mostre com e sem.
+- **Transformar:** derive o atributo que responde à pergunta. Use logaritmo quando a comparação for "quantas vezes".
+- **Agrupar:** mostre a contagem e saiba qual média está calculando.
+- **Viés:** pergunte quem ficou de fora.
+
+**Próxima aula:** Plotly Express, com gráficos interativos em uma linha.
+
+## Para saber mais
+
+- [Dados faltantes no pandas](https://pandas.pydata.org/docs/user_guide/missing_data.html) (documentação, em inglês)
+- [Agrupar no pandas](https://pandas.pydata.org/docs/user_guide/groupby.html) (documentação, em inglês)
+- McKinney, *Python for Data Analysis*, 3. ed., caps. 7 e 10, [gratuito na internet](https://wesmckinney.com/book/) (em inglês)

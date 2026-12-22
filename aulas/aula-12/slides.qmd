@@ -18,14 +18,338 @@ format:
 
 ## Roteiro da aula
 
-- Retomada: tempo como chave
-- Dispersão
-- Correlação
-- Matriz de dispersão
-- Séries temporais
+- Dispersão: a relação entre dois atributos
+- Um terceiro atributo: cor, tamanho ou matriz de dispersão
+- Pontos demais no mesmo lugar
+- Correlação: o que o *r* diz e o que ele esconde
+- Linha de tendência, séries temporais e média móvel
 - Paradoxo de Simpson
+- Exercício: qual gráfico e qual cuidado?
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+Na aula 11 olhamos **um** atributo por vez. Hoje a pergunta é: como dois atributos **variam juntos**?
+
+## Os dados de hoje
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.set_theme(style="whitegrid")
+
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+cafe = pd.read_csv(pasta + "cafe_sul_de_minas_2000_2024.csv")
+obitos = pd.read_csv(pasta + "obitos_sul_de_minas_2020.csv")
+pinguins = sns.load_dataset("penguins")
+```
+
+- `cafe`: produção de café dos 146 municípios do Sul de Minas, um município e um ano por linha.
+- `obitos`: óbitos de residentes em 2020, um por linha.
+- `pinguins`: medidas do corpo de 344 pinguins de três espécies.
+
+## Dispersão {.smaller}
+
+::: {.secao-livro}
+Wilke §12.1
+:::
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+cafe20 = cafe.query("ano == 2020")
+
+sns.scatterplot(
+    data=cafe20,
+    x="area_colhida_ha",
+    y="quantidade_t")
+```
+
+Cada ponto é um município. Leia a nuvem em quatro passos:
+
+1. **Direção:** sobe, desce ou nenhuma das duas?
+2. **Forma:** reta ou curva?
+3. **Força:** pontos juntos ou espalhados?
+4. **Exceções:** alguém foge do padrão?
+:::
+::: {.column width="54%"}
+![](figuras/dispersao.svg){fig-alt="Dispersão da área colhida e da quantidade de café em 2020: os pontos sobem quase em linha reta" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+:::
+::::
+
+Dizemos "y **contra** x": aqui, a quantidade contra a área colhida.
+
+## Um terceiro atributo: cor {.smaller}
+
+::: {.secao-livro}
+Wilke §12.1
+:::
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+dois = cafe[cafe["ano"].isin([2020, 2021])]
+
+sns.scatterplot(
+    data=dois,
+    x="area_colhida_ha",
+    y="quantidade_t",
+    hue="ano",
+    palette="deep")
+```
+
+- Com a cor, uma nuvem vira **duas**: com a mesma área, colheu-se menos em 2021 do que em 2020.
+- A cor serve bem para **poucas categorias**. Com as 10 microrregiões, ficaria difícil separar.
+- `palette="deep"` avisa que os anos são categorias. Sem ela, o seaborn usa um degradê, porque `ano` é número.
+:::
+::: {.column width="54%"}
+![](figuras/dispersao-cor.svg){fig-alt="A mesma dispersão com 2020 em azul e 2021 em laranja; os pontos de 2021 ficam abaixo" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+:::
+::::
+
+## Um terceiro atributo: tamanho {.smaller}
+
+::: {.secao-livro}
+Wilke §12.1
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figuras/bolhas.svg){fig-alt="Gráfico de bolhas: comprimento da nadadeira, massa e, no tamanho do ponto, comprimento do bico" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Dados: pinguins de Palmer (Horst, Hill e Gorman, 2020), CC0.
+:::
+
+:::
+::: {.column width="50%"}
+Este é o **gráfico de bolhas**: nadadeira em x, massa em y e comprimento do **bico** no tamanho.
+
+**Pergunta:** pinguim com nadadeira maior tem bico maior?
+
+- É difícil responder. Os três atributos são quantitativos, mas dois estão na posição e um no tamanho.
+- O tamanho é um canal menos preciso do que a posição (aula 05).
+- As bolhas têm de ser pequenas para caber no gráfico, e a diferença entre elas quase some.
+
+**Saída:** dar uma posição a cada atributo, em vários gráficos.
+:::
+::::
+
+## Matriz de dispersão {.smaller}
+
+::: {.secao-livro}
+Wilke §12.1
+:::
+
+:::: {.columns}
+::: {.column width="60%"}
+![](figuras/matriz-de-dispersao.svg){fig-alt="Matriz de dispersão de quatro medidas dos pinguins, com histogramas na diagonal" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Dados: pinguins de Palmer (Horst, Hill e Gorman, 2020), CC0.
+:::
+
+:::
+::: {.column width="40%"}
+```python
+sns.pairplot(pinguins,
+             corner=True)
+```
+
+- Cada quadro cruza **dois** atributos. Na diagonal, a distribuição de cada um.
+- `corner=True` tira a metade de cima, que repetiria a de baixo.
+- Boa para o **primeiro olhar** sobre os dados. Funciona com 3 ou 4 atributos.
+- Guarde o quadro bico × altura do bico (`bill_length_mm` e `bill_depth_mm`). Voltaremos a ele.
+:::
+::::
+
+## Pontos demais no mesmo lugar {.smaller}
+
+::: {.secao-livro}
+Wilke §18.1
+:::
+
+Óbitos de moradores de Varginha em 2020: 879 pessoas. Mês e idade são números inteiros, e muitos pontos caem **exatamente** no mesmo lugar.
+
+![](figuras/sobreposicao.svg){.nostretch fig-alt="Três versões do mesmo gráfico de mês e idade: pontos opacos, com transparência, e com transparência e deslocamento" width="72%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM.
+:::
+
+- **Transparência** (`alpha`): onde há mais pontos, a cor fica mais forte.
+- **Pequeno deslocamento** (*jitter*): cada ponto anda um pouco ao acaso, e os repetidos aparecem lado a lado.
+
+```python
+varginha = obitos.query("municipio_residencia == 'Varginha'")
+sns.stripplot(data=varginha, x="mes", y="idade_anos", alpha=0.25, jitter=0.3)
+```
+
+## Deslocar sem enganar
+
+::: {.secao-livro}
+Wilke §18.1
+:::
+
+O deslocamento **muda a posição** dos dados. Use com cuidado:
+
+- **Pouco.** Um ponto de março não pode parecer de abril.
+- **No eixo certo.** No gráfico anterior, só o mês foi deslocado. A idade continua exata.
+- **Avise na legenda:** "pontos deslocados na horizontal para evitar sobreposição".
+
+::: {.callout-tip}
+## Regra prática
+Tente primeiro a transparência e pontos menores. Se os valores forem arredondados, some um pequeno deslocamento.
+:::
+
+## Milhares de pontos {.smaller}
+
+::: {.secao-livro}
+Wilke §18.2
+:::
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+sns.histplot(
+    data=obitos,
+    x="mes", y="idade_anos",
+    discrete=(True, False),
+    binwidth=(None, 5),
+    cbar=True)
+```
+
+- Agora são os **19.926** óbitos da região. Nem a transparência resolve: tudo vira uma mancha.
+- A saída é **contar**, com um **histograma 2D**. O plano é dividido em retângulos, e a cor diz quantos pontos há em cada um.
+- É o histograma da aula 11, agora em duas direções.
+:::
+::: {.column width="54%"}
+![](figuras/histograma-2d.svg){fig-alt="Histograma 2D de mês e idade: a cor mais escura fica entre 60 e 90 anos" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM. Faixas de 5 anos de idade.
+:::
+
+:::
+::::
+
+## Coeficiente de correlação {.smaller}
+
+::: {.secao-livro}
+Wilke §12.2
+:::
+
+:::: {.columns}
+::: {.column width="42%"}
+O **coeficiente de correlação** *r* vai de −1 a 1.
+
+- **Sinal:** positivo, sobem juntos; negativo, um sobe e o outro desce.
+- **Tamanho:** quanto mais perto de 1 ou −1, mais os pontos se aproximam de uma **reta**.
+- **Perto de 0:** nenhuma relação *em linha reta*.
+- Trocar x por y ou mudar a unidade não altera o *r*. No café de 2020, ele é 0,985:
+
+```python
+cafe20["area_colhida_ha"].corr(
+    cafe20["quantidade_t"])
+```
+
+:::
+::: {.column width="58%"}
+![](figuras/exemplos-de-r.svg){fig-alt="Seis nuvens de pontos com r de 0,2, 0,6, 0,9 e os mesmos valores negativos" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Dados simulados.
+:::
+
+:::
+::::
+
+## Olhe o gráfico antes de acreditar no *r* {.smaller}
+
+![](figuras/r-e-um-ponto.svg){fig-alt="Dispersão do PIB per capita e do crescimento da população com e sem Extrema: r cai de 0,53 para 0,23" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE.
+:::
+
+- **Um** município entre 146 leva o *r* de 0,23 para 0,53.
+- Extrema não é erro: tem mesmo o maior PIB per capita e o maior crescimento da região. O problema é resumir a nuvem num número só.
+- O que fazer com pontos assim é assunto da aula 13.
+
+## Correlograma {.smaller}
+
+::: {.secao-livro}
+Wilke §12.2
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+![](figuras/correlograma.svg){fig-alt="Matriz triangular colorida com as correlações entre sete despesas por habitante e a população" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Despesas de 2023, em R$ por habitante, em 145 municípios (sem Varginha, por erro de declaração). Fonte: Tesouro Nacional, SICONFI.
+:::
+
+:::
+::: {.column width="44%"}
+Com muitos atributos, mostramos o *r* de cada par em vez dos pontos.
+
+```python
+r = tabela.corr(numeric_only=True)
+sns.heatmap(r, vmin=-1, vmax=1,
+            cmap="RdBu", annot=True)
+```
+
+- Duas cores, com o **zero no meio** (`vmin=-1, vmax=1`), separam positivo de negativo.
+- Quem gasta mais por habitante numa área tende a gastar mais nas outras.
+- Municípios **maiores** gastam um pouco **menos** por habitante.
+- **Limite:** o correlograma esconde os pontos. Achou um *r* interessante? Faça a dispersão.
+:::
+::::
+
+## Correlação não é causa {.smaller}
+
+**Municípios que gastam mais com educação têm mais mortes. Educação mata?**
+
+![](figuras/correlacao-e-populacao.svg){fig-alt="À esquerda, óbitos e despesa com educação em totais, r 0,94; à direita, por habitante, r 0,09" width="96%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Óbitos de 2020 e despesas de 2023, em 145 municípios (sem Varginha). Fontes: Ministério da Saúde, SIM; Tesouro Nacional, SICONFI.
+:::
+
+- Há um terceiro atributo por trás: a **população**. Cidade maior gasta mais e também tem mais óbitos.
+- Dividindo os dois pela população, a relação praticamente **some**.
+- Diante de um *r* alto, pergunte: **o que mais** poderia explicar isso?
+
+## Linha de tendência {.smaller}
+
+::: {.secao-livro}
+Wilke §14.1–14.2
+:::
+
+![](figuras/tendencias.svg){.nostretch fig-alt="À esquerda, uma reta de tendência para cada ano na dispersão do café; à direita, curva suavizada na dispersão de PIB per capita e expectativa de vida" width="68%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fontes: IBGE, Produção Agrícola Municipal; gapminder.
+:::
+
+- **Reta:** boa quando a nuvem é reta. A inclinação tem significado: quantas toneladas a mais por hectare.
+- **Suavização:** uma curva que acompanha os pontos, sem forma escolhida antes. Boa para **descobrir** o formato.
+- Curvas diferentes podem sair dos mesmos dados. Deixe os pontos visíveis ao fundo.
+
+```python
+sns.lmplot(data=dois, x="area_colhida_ha", y="quantidade_t", hue="ano", ci=None)
+```
 
 ## Retomada: tempo como chave
 
@@ -40,23 +364,175 @@ Munzner §2.6.2
 
 Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
 
+## Uma série temporal {.smaller}
 
-## Dispersão
+::: {.secao-livro}
+Wilke §13.1
+:::
 
-*Em construção.*
+Uma série também é uma dispersão, mas os pontos têm **ordem**: cada ano tem um antes e um depois. A linha mostra essa ordem.
 
-## Correlação
+![](figuras/serie-tres-versoes.svg){.nostretch fig-alt="Produção de café do Sul de Minas de 2000 a 2024 em três versões: pontos, pontos com linha e só linha" width="82%"}
 
-*Em construção.*
+::: {style="font-size: 0.55em; color: #666;"}
+Sul de Minas, 2000 a 2024. Fonte: IBGE, Produção Agrícola Municipal.
+:::
 
-## Matriz de dispersão
+- A linha entre dois pontos **não é dado**, é um guia para o olho.
+- **Poucos** pontos ou intervalos irregulares: mantenha os pontos. **Muitos:** só a linha.
+- Se preencher a área embaixo da linha, o eixo y **precisa** começar no zero.
 
-*Em construção.*
+```python
+producao = cafe.groupby("ano")["quantidade_t"].sum()
+producao.plot()
+```
 
-## Séries temporais
+## Várias séries temporais {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Wilke §13.2
+:::
 
-## Paradoxo de Simpson
+![](figuras/varias-series.svg){.nostretch fig-alt="Produção de quatro microrregiões: à esquerda só pontos com legenda, à direita linhas com o nome ao lado" width="72%"}
 
-*Em construção.*
+::: {style="font-size: 0.55em; color: #666;"}
+As quatro microrregiões com maior produção em 2024. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- Só com pontos, as séries se misturam. A linha ajuda a seguir cada uma.
+- O nome ao lado da linha evita o vaivém entre a legenda e o gráfico.
+- Com muitas séries, destaque uma ou duas e deixe as outras em cinza, ou use facetas (aula 10).
+
+```python
+por_micro = cafe.groupby(["ano", "microrregiao"], as_index=False)["quantidade_t"].sum()
+sns.lineplot(data=por_micro, x="ano", y="quantidade_t", hue="microrregiao")
+```
+
+## Média móvel {.smaller}
+
+::: {.secao-livro}
+Wilke §14.1
+:::
+
+:::: {.columns}
+::: {.column width="45%"}
+O café alterna um ano de safra alta e um de baixa: é a **bienalidade**. O sobe e desce esconde a tendência.
+
+A **média móvel** troca cada valor pela média dos vizinhos:
+
+```python
+producao.rolling(2, center=True).mean()
+```
+
+- **Janela maior**, curva mais lisa, mas some detalhe. Com 6 anos, a queda de 2021 e 2022 quase não aparece.
+- A curva fica **mais curta** que a série: nas pontas faltam vizinhos.
+- Diga sempre o **tamanho da janela** e mostre os dados originais ao fundo.
+:::
+::: {.column width="55%"}
+![](figuras/media-movel.svg){fig-alt="Produção anual em cinza, média móvel de 2 anos em azul e de 6 anos em laranja" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Sul de Minas, 2000 a 2024. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+:::
+::::
+
+## Bico comprido é bico mais baixo? {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+![](figuras/simpson-1.svg){fig-alt="Dispersão do comprimento e da altura do bico de todos os pinguins, com reta descendente e r de menos 0,24" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Dados: pinguins de Palmer (Horst, Hill e Gorman, 2020), CC0.
+:::
+
+:::
+::: {.column width="40%"}
+É o quadro que guardamos da matriz de dispersão.
+
+A reta **desce**: quanto mais comprido o bico, menor a altura dele.
+
+**Antes de concluir:** o que falta neste gráfico?
+:::
+::::
+
+## Paradoxo de Simpson {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+![](figuras/simpson-2.svg){fig-alt="A mesma dispersão com uma cor e uma reta por espécie; as três retas sobem" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Dados: pinguins de Palmer (Horst, Hill e Gorman, 2020), CC0.
+:::
+
+:::
+::: {.column width="40%"}
+Dentro de **cada espécie**, a reta **sobe**.
+
+**Paradoxo de Simpson:** a relação vista no total enfraquece, some ou se **inverte** quando os dados são separados em grupos.
+
+```python
+sns.lmplot(data=pinguins,
+           x="bill_length_mm",
+           y="bill_depth_mm",
+           hue="species", ci=None)
+```
+:::
+::::
+
+## Um caso famoso: Berkeley, 1973 {.smaller}
+
+A universidade admitiu 45% dos homens e 30% das mulheres nos seis maiores departamentos. Discriminação?
+
+| Departamento | Homens: candidatos | Homens: admitidos | Mulheres: candidatas | Mulheres: admitidas |
+|:-:|--:|--:|--:|--:|
+| A | 825 | 62% | 108 | **82%** |
+| B | 560 | 63% | 25 | **68%** |
+| C | 325 | **37%** | 593 | 34% |
+| D | 417 | 33% | 375 | **35%** |
+| E | 191 | **28%** | 393 | 24% |
+| F | 373 | 6% | 341 | **7%** |
+| **Total** | **2.691** | **45%** | **1.835** | **30%** |
+
+::: {style="font-size: 0.55em; color: #666;"}
+Dados: Bickel, Hammel e O'Connell, *Science*, 1975 (conjunto <code>UCBAdmissions</code> do R).
+:::
+
+- Em quatro dos seis departamentos, a taxa das mulheres é **maior**.
+- Elas se candidataram mais aos departamentos **difíceis** (C a F), que recusam quase todo mundo.
+- **Total ou por grupo?** Depende da pergunta. O gráfico não decide sozinho: é preciso saber como os dados surgiram.
+
+## Exercício: qual gráfico e qual cuidado? {.smaller}
+
+Em duplas, 10 minutos. Para cada caso, diga **que gráfico** você faria e **um cuidado**.
+
+1. Nota da prova (0 a 10, sem decimais) e horas de estudo (inteiras) de 600 alunos.
+2. A receita mensal de uma loja, de 2015 a 2024, com pico em todo dezembro.
+3. Oito indicadores de 146 municípios, para achar quais andam juntos.
+4. "Cidades com mais farmácias têm mais doentes."
+5. Um remédio parece pior no total de pacientes, mas os casos graves receberam mais esse remédio.
+
+## Exercício: respostas possíveis {.smaller}
+
+| Caso | Gráfico | Cuidado |
+|:-:|------|------|
+| 1 | dispersão com transparência e pequeno deslocamento | valores inteiros se sobrepõem; avisar do deslocamento |
+| 2 | linha, com média móvel de 12 meses | mostrar os dados originais e dizer o tamanho da janela |
+| 3 | correlograma e, depois, a dispersão dos pares mais fortes | o *r* esconde curvas e pontos isolados |
+| 4 | dispersão por mil habitantes | a população explica os dois totais; correlação não é causa |
+| 5 | comparar os remédios separando casos leves e graves | paradoxo de Simpson |
+
+Outras respostas podem servir, desde que você justifique.
+
+## Resumo
+
+- **Dispersão primeiro**, número depois.
+- Pontos sobrepostos: transparência, pequeno deslocamento ou histograma 2D.
+- O *r* mede só relação **em linha reta**, e um ponto pode mudá-lo.
+- Séries: linha para a ordem, nome ao lado, média móvel com a janela informada.
+- Antes de concluir: há um **terceiro atributo** por trás? E **por grupo**, o padrão se mantém?
+
+**Próxima aula:** dados faltantes, outliers, transformações e viés de seleção.
