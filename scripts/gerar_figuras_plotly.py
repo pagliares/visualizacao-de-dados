@@ -1,16 +1,18 @@
-"""Gera os gráficos interativos dos slides da aula 14 (Plotly Express).
+"""Gera os gráficos interativos em Plotly dos slides de uma aula.
 
 O script lê os blocos ```python de slides.qmd, executa na ordem e salva o objeto
 `fig` do bloco que vem antes de cada <iframe src="figuras/px-*.html">. Assim,
 código e gráfico nunca divergem. Ao mudar um código, rode o script de novo.
 
-Cada gráfico vira uma página pequena, que usa a cópia do plotly.js guardada em
-recursos/plotly/ (versão "basic": barras, dispersão, linhas e pizza). Os slides
-funcionam sem internet. O script só acrescenta tamanho de letra e margens.
+Cada gráfico vira uma página pequena, que usa uma cópia do plotly.js guardada em
+recursos/plotly/, a menor que tenha todos os tipos de traço do gráfico (ver
+PACOTES). Os slides funcionam sem internet. O script só acrescenta tamanho de
+letra e margens.
 
-Uso: pip install -r requirements.txt && python3 scripts/gerar_figuras_plotly.py
+Uso: pip install -r requirements.txt && python3 scripts/gerar_figuras_plotly.py 14
 """
 import re
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -19,8 +21,16 @@ import pandas as pd
 import plotly.graph_objects as go
 
 RAIZ = Path(__file__).resolve().parent.parent
-AULA = RAIZ / "aulas" / "aula-14"
 URL = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/"
+
+# Do menor para o maior: cada gráfico usa o primeiro que tem os tipos de que precisa.
+# None = todos os tipos.
+PACOTES = [
+    ("plotly-basic.min.js", {"bar", "pie", "scatter"}),
+    ("plotly-cartesian.min.js", {"bar", "box", "contour", "heatmap", "histogram",
+                                 "histogram2d", "histogram2dcontour", "image", "pie",
+                                 "scatter", "violin"}),
+]
 
 PAGINA = """<!DOCTYPE html>
 <html lang="pt-BR">
@@ -28,7 +38,7 @@ PAGINA = """<!DOCTYPE html>
 <meta charset="utf-8">
 <title>%(nome)s</title>
 <style>html, body, #grafico { margin: 0; width: 100%%; height: 100%%; overflow: hidden; background: #fff; }</style>
-<script src="../../../recursos/plotly/plotly-basic.min.js"></script>
+<script src="../../../recursos/plotly/%(pacote)s"></script>
 </head>
 <body>
 <div id="grafico"></div>
@@ -70,19 +80,32 @@ def ler_local(caminho, *args, **kwargs):
     return ler_csv(str(caminho).replace(URL, f"{RAIZ}/"), *args, **kwargs)
 
 
-def salvar(nome, fig):
+def escolher_pacote(fig):
+    tipos = {traco.type for traco in fig.data}
+    for quadro in fig.frames:
+        tipos |= {traco.type for traco in quadro.data}
+    for pacote, suportados in PACOTES:
+        if suportados is None or tipos <= suportados:
+            return pacote
+    raise SystemExit(f"Nenhum pacote de recursos/plotly/ desenha {sorted(tipos)}")
+
+
+def salvar(aula, nome, fig):
     fig = go.Figure(fig)
     fig.update_layout(autosize=True, font_size=14, hoverlabel_font_size=15,
                       margin=dict(l=10, r=10, t=60 if fig.layout.title.text else 40, b=10))
-    destino = AULA / "figuras" / f"{nome}.html"
+    destino = aula / "figuras" / f"{nome}.html"
     destino.parent.mkdir(exist_ok=True)
     json = fig.to_json().replace("</", "<\\/")
-    destino.write_text(PAGINA % {"nome": nome, "json": json}, encoding="utf-8")
+    destino.write_text(PAGINA % {"nome": nome, "json": json, "pacote": escolher_pacote(fig)}, encoding="utf-8")
     print(destino.relative_to(RAIZ))
 
 
 def main():
-    texto = (AULA / "slides.qmd").read_text(encoding="utf-8")
+    if len(sys.argv) != 2 or not sys.argv[1].isdigit():
+        raise SystemExit("Uso: python3 scripts/gerar_figuras_plotly.py NN   (número da aula)")
+    aula = RAIZ / "aulas" / f"aula-{int(sys.argv[1]):02d}"
+    texto = (aula / "slides.qmd").read_text(encoding="utf-8")
     partes = re.findall(r"```python\n(.*?)```|figuras/(px-[\w-]+)\.html", texto, flags=re.S)
     pd.read_csv = ler_local
     go.Figure.show = lambda self, *args, **kwargs: None      # não abre o navegador
@@ -92,7 +115,7 @@ def main():
         if codigo:
             exec(codigo, ambiente)
         elif nome not in salvas:    # um gráfico repetido vale o da primeira vez
-            salvar(nome, ambiente["fig"])
+            salvar(aula, nome, ambiente["fig"])
             salvas.add(nome)
 
 
