@@ -59,7 +59,7 @@ Fig. 3.13 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pre
 Munzner §3.7.3
 :::
 
-- Duas regiões atrás da asa se confundem no espaço físico, mas se separam nos gráficos derivados: seleciona-se ali e vê-se onde os pontos caem nas outras visões (Fig. 3.12 do livro).
+- Duas regiões atrás da asa se confundem no espaço físico, mas se separam nos gráficos derivados: seleciona-se ali e vê-se onde os pontos caem nas outras visões (Fig. 3.12 do livro, p. 63).
 - É o mesmo princípio do crossfilter que faremos no Dash. Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
 
 

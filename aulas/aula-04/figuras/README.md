@@ -17,3 +17,5 @@ Fonte: pacote de diagramas da página do livro, https://www.cs.ubc.ca/~tmm/vadbo
 | munzner-fig3-11.svg | fig3.11.pdf | Fig. 3.11 | 28 |
 
 As Figs. 3.3, 3.4, 3.8, 3.10 e 3.12 são telas de sistemas de outros autores e não estão no pacote. Os slides citam as que interessam, sem reproduzi-las.
+
+A figura `aulas/aula-28/figuras/arvore-strahler.png` é própria, com uma árvore simulada, e mostra a mesma ideia da Fig. 3.10. É gerada por `scripts/gerar_arvore_strahler.py`.

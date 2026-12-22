@@ -42,9 +42,25 @@ Fig. 3.11 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pre
 
 - **Problema:** resumir a topologia de uma árvore grande demais para caber na tela.
 - **Tarefa 1:** derivar a **importância** de cada nó. O livro usa o **número de Strahler**, criado para descrever a ramificação de rios: alto nos nós centrais, baixo na periferia.
-- **Tarefa 2:** filtrar pelos nós mais importantes. Com 5 mil nós, de mais de meio milhão, o esqueleto da árvore continua reconhecível (Fig. 3.10 do livro). Com 5 mil nós sorteados, não continuaria.
+- **Tarefa 2:** filtrar pelos nós mais importantes. Com 5 mil nós, de mais de meio milhão, o esqueleto da árvore continua reconhecível (Fig. 3.10 do livro, p. 61).
 - Vale para tabelas: antes de filtrar, pergunte **qual atributo diz o que importa** e se ele precisa ser derivado. Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
 
+
+## Filtrar não é sortear {.smaller}
+
+::: {.secao-livro}
+Munzner §3.7.2
+:::
+
+![](figuras/arvore-strahler.png){fig-alt="Três versões de uma árvore simulada. Completa, com 8.000 nós, é um emaranhado. Filtrada pelos 607 nós com Strahler 3 ou mais, mantém os ramos principais. Com 607 nós sorteados, restam pontos soltos, sem estrutura" .nostretch width="96%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, com uma árvore simulada, inspirada na ideia da Fig. 3.10 do livro. Código em `scripts/gerar_arvore_strahler.py`.
+:::
+
+- As versões filtrada e sorteada têm **607 nós** cada. Só a primeira resume a **topologia**.
+- O filtro mantém os ramos ligados: nenhum nó tem Strahler menor que o de um filho.
+- No sorteio, quase todo nó perde o pai, e as ligações somem.
 
 ## Filtros dinâmicos no Dash: dropdowns e sliders
 

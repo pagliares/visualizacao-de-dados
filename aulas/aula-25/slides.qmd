@@ -68,7 +68,7 @@ Fig. 3.9 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pres
 - **O quê** e **por quê** iguais: uma árvore grande, em que se quer localizar, identificar e apresentar o **caminho entre dois nós**.
 - **Como** em comum: nas duas dá para navegar e selecionar um caminho, que fica destacado.
 - **Como** diferente: ao selecionar, o *SpaceTree* filtra e agrega o resto da árvore; no *TreeJuxtaposer*, a pessoa rearranja as áreas para manter visível o que interessa.
-- Fixar o quê e o porquê torna a comparação justa: só o projeto muda. As telas estão na Fig. 3.8 do livro. Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
+- Fixar o quê e o porquê torna a comparação justa: só o projeto muda. As telas estão na Fig. 3.8 do livro (p. 59). Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
 
 
 ## NetworkX com Plotly
