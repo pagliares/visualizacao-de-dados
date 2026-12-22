@@ -484,3 +484,20 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O plotly.js (versão "basic", licença MIT, 1,2 MB) fica em `recursos/plotly/`, para os slides funcionarem sem internet. Essa versão só tem dispersão, linhas, barras e pizza: outros tipos de gráfico pedem a versão completa.
 - No PDF os gráficos aparecem parados. `scripts/slides-pdf.js` espera cada um ser desenhado antes de imprimir.
 - O notebook continua com o gapminder e ganha células de `hover_data` e de facetas e dois exercícios.
+
+## 2026-12-22 · Slides da aula 16 (Arranjo de tabelas II)
+
+**Decidido.** A aula 16 ganha os slides completos e um notebook. O capítulo 7 da Munzner fica dividido: a aula 15 vai da §7.1 à §7.5.2, e a 16, da §7.5.3 à §7.7.
+
+| Assunto | Fonte |
+|---|---|
+| Pizza, barra em 100%, barras lado a lado, percentual e total | Munzner §7.6.3; Wilke §10.1 a 10.4 e §11.1 |
+| Subdivisão recursiva, treemap, layouts densos e que preenchem o espaço | Munzner §7.5.3, §7.5.4 e §7.7; Wilke §11.2 |
+| Coordenadas paralelas; conjuntos paralelos | Munzner §7.6.2; Wilke §11.4 |
+| Coordenadas polares, barras radiais, rosa dos ventos e radar | Munzner §7.6.3; documentação do Plotly |
+
+- Os dados são do Sul de Minas (café, óbitos, despesas de 2024 e indicadores). A rosa dos ventos usa os dados de exemplo do Plotly, porque a região não tem, no repositório, um atributo cíclico.
+- A licença do Wilke (CC BY-NC-ND) não permite adaptar as figuras: os gráficos são próprios, gerados por `scripts/gerar_figuras_proporcoes.py`. Da Munzner entram só as figuras do pacote CC BY 4.0.
+- Coordenadas paralelas, treemap e gráficos polares pedem a versão completa do plotly.js (`recursos/plotly/plotly.min.js`, licença MIT, 4,8 MB). Só os gráficos que precisam dela a carregam.
+- O notebook usa o gapminder: o aluno aplica as mesmas funções a outra tabela.
+- O Estudo da semana 9 não muda: as 3h20 continuam no exercício 1.

@@ -30,7 +30,15 @@ PACOTES = [
     ("plotly-cartesian.min.js", {"bar", "box", "contour", "heatmap", "histogram",
                                  "histogram2d", "histogram2dcontour", "image", "pie",
                                  "scatter", "violin"}),
+    ("plotly.min.js", None),
 ]
+
+# Estes tipos escrevem nomes fora da área do gráfico e pedem mais margem.
+MARGENS = {
+    "parcoords": dict(l=45, r=30, t=70, b=20),
+    "parcats": dict(l=60, r=70, t=40, b=20),
+    "barpolar": dict(l=40, r=20, t=40, b=40),
+}
 
 PAGINA = """<!DOCTYPE html>
 <html lang="pt-BR">
@@ -92,8 +100,9 @@ def escolher_pacote(fig):
 
 def salvar(aula, nome, fig):
     fig = go.Figure(fig)
-    fig.update_layout(autosize=True, font_size=14, hoverlabel_font_size=15,
-                      margin=dict(l=10, r=10, t=60 if fig.layout.title.text else 40, b=10))
+    margem = dict(l=10, r=10, t=60 if fig.layout.title.text else 40, b=10)
+    margem.update(MARGENS.get(fig.data[0].type, {}))
+    fig.update_layout(autosize=True, font_size=14, hoverlabel_font_size=15, margin=margem)
     destino = aula / "figuras" / f"{nome}.html"
     destino.parent.mkdir(exist_ok=True)
     json = fig.to_json().replace("</", "<\\/")
