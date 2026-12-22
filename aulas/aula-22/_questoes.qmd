@@ -1,0 +1,703 @@
+# Fundamentos e percepção {background-color="#2c3e50"}
+
+Unidades 1 e 2 · aulas 2 a 6 · questões 1 a 7
+
+## Questão 1 · Quando visualizar? {.smaller}
+
+1. Em qual destas situações a visualização **não** é a solução principal? Nas outras duas, ela serve para **análise** ou para **comunicação**?
+
+| | Situação |
+|:-:|------------------------------|
+| A | Um banco bloqueia, em milésimos de segundo, compras que fogem de uma regra já testada |
+| B | Uma cooperativa recebeu dez anos de medições do solo e ainda não sabe o que perguntar |
+| C | A secretária de saúde precisa mostrar à câmara que a cobertura vacinal caiu |
+
+2. Duas turmas têm a mesma média e o mesmo desvio-padrão nas notas. Dá para concluir que as notas se distribuem do mesmo jeito? Que exemplo da aula 2 sustenta a sua resposta?
+
+::: {.resposta}
+
+| | Visualização? | Por quê |
+|:-:|---------|--------------------|
+| A | não é a solução principal | a pergunta está bem definida e uma decisão automática é aceitável |
+| B | sim, para **análise** | o problema é mal especificado, e a pessoa precisa explorar para achar as perguntas |
+| C | sim, para **comunicação** | a secretária já sabe o que quer dizer e precisa explicar a outras pessoas |
+
+**Item 2.** Não. Todo resumo descarta informação. No **quarteto de Anscombe**, quatro conjuntos têm a mesma média, variância, correlação e reta de regressão, e os gráficos são completamente diferentes. É preciso ver as duas distribuições.
+
+**Erro comum:** responder que a visualização nunca ajuda no caso A. Ela pode ajudar a testar a regra antes do uso e a monitorá-la depois. Só não é ela que decide cada compra.
+
+**Reveja:** [aula 2](../aula-02/munzner-cap1.qmd), §1.2 e §1.6.
+:::
+
+## Questão 2 · Tipos de atributo e chave {.smaller}
+
+A empresa de ônibus registra **uma linha por dia e por linha de ônibus**:
+
+| data | linha | dia_semana | lotacao | passageiros | diferenca_meta |
+|---|:-:|---|---|--:|--:|
+| 03/05/2027 | 101 | segunda | cheio | 1.240 | +140 |
+| 03/05/2027 | 205 | segunda | médio | 610 | −90 |
+| 04/05/2027 | 101 | terça | médio | 980 | −120 |
+
+1. Classifique `linha`, `dia_semana`, `lotacao`, `passageiros` e `diferenca_meta`: categórico, ordinal ou quantitativo?
+2. Dos atributos ordenados, qual é **cíclico** e qual é **divergente**?
+3. Qual é a **chave** desta tabela?
+
+::: {.resposta}
+
+| Atributo | Tipo | Direção |
+|---|---|---|
+| `linha` | **categórico** | não tem |
+| `dia_semana` | ordinal | **cíclica**: depois de domingo vem segunda |
+| `lotacao` | ordinal (vazio, médio, cheio) | sequencial |
+| `passageiros` | quantitativo | sequencial |
+| `diferenca_meta` | quantitativo | **divergente**: o zero é cumprir a meta |
+
+**Item 3.** A chave é a **combinação** de `data` e `linha`. Sozinha, cada uma se repete: há dois registros em 03/05 e dois da linha 101. É uma tabela **multidimensional**, com duas chaves.
+
+**Erro comum:** dizer que `linha` é quantitativo porque está escrito com algarismos. Faça o teste da conta: 205 − 101 = 104 não significa nada. O número é só um nome.
+
+**Reveja:** [aula 3](../aula-03/munzner-cap2.qmd), §2.5 e §2.6.1.
+:::
+
+## Questão 3 · Do pedido à tarefa abstrata {.smaller}
+
+Uma cooperativa tem um painel com o mapa dos municípios e a produção de café de cada um. Para cada pedido, diga o objetivo de **análise**, o tipo de **busca**, a **consulta** e o **alvo**.
+
+1. "Quanto Nepomuceno colheu em 2024? Não sei onde fica no mapa."
+2. "Tem algum município com um resultado estranho?"
+3. "Preciso de um gráfico para mostrar aos cooperados que a produção da região vem caindo."
+
+::: {.resposta}
+
+| Pedido | Analisar | Buscar | Consultar | Alvo |
+|:-:|-----|----------|-----|-----|
+| 1 | descobrir | ***locate***: conhece o alvo, não o lugar | identificar | valor |
+| 2 | descobrir | ***explore***: não conhece o alvo nem o lugar | identificar | outlier |
+| 3 | **apresentar** | ***lookup***: já sabe o que mostrar e onde está | resumir | tendência |
+
+- Para a **busca**, faça duas perguntas: sei **quem** procuro? Sei **onde** está?
+- No pedido 3, a conclusão já existe. Quem fala quer comunicar, e não descobrir.
+
+**Erro comum:** trocar *locate* por *browse*. No *browse*, conheço o **lugar** e procuro alguém com certa característica: "entre os vizinhos de Varginha, qual produz mais?".
+
+**Reveja:** [aula 4](../aula-04/slides.qmd), §3.4 e §3.5.
+:::
+
+## Questão 4 · Em qual nível está o erro? {.smaller}
+
+Os alunos do campus reclamam que não acham lugar na biblioteca nos horários de pico. Uma equipe **entrevistou** os alunos, confirmou o problema e criou um painel:
+
+- mostra o **número de livros emprestados por mês**, num gráfico de linhas claro e bem rotulado;
+- abre em um segundo;
+- num teste de laboratório, as pessoas leram os valores com rapidez e sem erros.
+
+Mesmo assim, ninguém usa o painel.
+
+1. Em qual dos quatro níveis do **modelo aninhado** está o erro?
+2. Por que a medida de tempo e o teste de laboratório não acusaram o problema?
+3. O que você mudaria primeiro?
+
+::: {.resposta}
+
+**Item 1.** Na **abstração**. O problema do domínio foi bem entendido, mas os dados mostrados não respondem à pergunta. O aluno quer saber a **ocupação por hora**, e não os empréstimos por mês.
+
+**Item 2.** Cada nível pede a própria validação.
+
+| O que foi feito | Nível que valida |
+|---|---|
+| medir o tempo de abertura | algoritmo |
+| teste de laboratório, com tempo e erros | idioma |
+| **observar o uso no trabalho real** (não foi feito) | **abstração** |
+
+**Item 3.** Trocar os dados: lugares ocupados por hora e por dia da semana. Só depois faz sentido escolher de novo o gráfico, porque um erro de cima **desce** para os níveis de dentro.
+
+**Erro comum:** melhorar as cores ou a velocidade. O gráfico já era bom e rápido. Só mostrava a coisa errada.
+
+**Reveja:** [aula 4](../aula-04/slides.qmd), §4.3, §4.5 e §4.6.
+:::
+
+## Questão 5 · Que canal para cada atributo? {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+A pergunta do leitor é: **quais cidades cresceram mais, e em que microrregião elas ficam?**
+
+1. Que atributo está em cada canal?
+2. Aponte dois erros. Diga se cada um fere a **expressividade** ou a **efetividade**.
+3. Redistribua os canais.
+:::
+::: {.column width="58%"}
+![](figuras/canais-trocados.svg){fig-alt="Dispersão de quinze municípios: área no eixo x, população no eixo y, crescimento em quatro matizes (verde, vermelho, azul e amarelo) e microrregião em três tamanhos de círculo" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Municípios com mais de 15 mil habitantes em três microrregiões. Figura própria. Fonte: IBGE, Censos 2010 e 2022.
+:::
+:::
+::::
+
+::: {.resposta}
+
+:::: {.columns}
+::: {.column width="50%"}
+**Item 1.** Área em x, população em y, crescimento no matiz, microrregião no tamanho.
+
+**Item 2.**
+
+- **Expressividade:** o matiz não tem ordem, mas o crescimento tem. E o tamanho sugere que Varginha é "mais" que Passos, mas microrregião é categórica.
+- **Efetividade:** o crescimento é o mais importante e ficou fora da posição. A área, que ninguém pediu, ocupa um eixo.
+
+**Item 3.** Crescimento em y, população em x, microrregião no matiz.
+:::
+::: {.column width="50%"}
+![](figuras/canais-corrigidos.svg){fig-alt="Os mesmos municípios com população no eixo x, crescimento no eixo y e microrregião em três cores. Extrema aparece isolada no alto" width="100%"}
+:::
+::::
+
+**Erro comum:** corrigir só as cores. O maior ganho vem de dar a **posição** ao atributo principal.
+
+**Reveja:** [aula 5](../aula-05/slides.qmd), §5.4.
+:::
+
+## Questão 6 · Quantas vezes maior? {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+1. Sem medir, responda: a área de B é quantas vezes a de A?
+2. O valor de B é, de fato, **4 vezes** o de A. Pela lei de Stevens, com expoente 0,7 para área, quantas vezes maior ele **parece**? Use 4^0,7^ ≈ 2,6.
+3. E se os mesmos valores fossem mostrados pelo **comprimento** de barras?
+4. Quando, mesmo assim, faz sentido usar o tamanho de um círculo?
+:::
+::: {.column width="45%"}
+![](figuras/circulos.svg){fig-alt="Dois círculos azuis: A, pequeno, e B, com o dobro do diâmetro de A" width="100%"}
+:::
+::::
+
+::: {.resposta}
+
+:::: {.columns}
+::: {.column width="55%"}
+**Itens 1 e 2.** A área de B é 4 vezes a de A, mas *S* = *I*^*n*^ = 4^0,7^ ≈ **2,6**. O expoente menor que 1 **comprime** a diferença.
+
+**Item 3.** O comprimento tem expoente 1: 4¹ = **4**. A barra parece 4 vezes maior, como é.
+
+**Item 4.** Quando as posições já estão ocupadas por atributos mais importantes, como num gráfico de bolhas ou num mapa, e basta uma ideia aproximada do valor.
+:::
+::: {.column width="45%"}
+![](figuras/barras-a-b.svg){fig-alt="Os mesmos valores em barras: B tem quatro vezes o comprimento de A" width="100%"}
+:::
+::::
+
+**Erro comum:** ligar o valor ao **raio**. Com raio 4 vezes maior, a área fica 16 vezes maior, e o gráfico exagera.
+
+**Reveja:** [aula 5](../aula-05/slides.qmd), §5.5.1.
+:::
+
+## Questão 7 · O que o olho vê primeiro {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+1. Na figura, você vê primeiro **três colunas** ou **quatro linhas**? Que pista de agrupamento forma cada uma?
+2. Um gráfico tem 40 pontos cinza e 1 laranja. Outro tem 80 cinza e 1 laranja. Em qual o laranja demora mais a ser achado?
+3. Agora o alvo é um **triângulo laranja**, entre triângulos azuis e círculos laranja. O que muda quando o número de pontos dobra?
+:::
+::: {.column width="45%"}
+![](figuras/agrupamento.svg){fig-alt="Círculos em três pares de colunas bem separados; as linhas alternam entre azul e laranja" width="100%"}
+:::
+::::
+
+::: {.resposta}
+
+**Item 1.** Em geral, as **três colunas**. Elas vêm da **proximidade**. As linhas vêm da **semelhança** de cor, uma pista mais fraca. A ordem de força é: contenção, conexão, proximidade, semelhança.
+
+**Item 2.** Praticamente o **mesmo tempo** nos dois. Quando só a cor muda, há **destaque imediato** (*popout*): a cena inteira é processada em paralelo.
+
+**Item 3.** O tempo **cresce**. O alvo é uma combinação de cor **e** forma, e nenhum dos dois canais o separa sozinho. Resta a **busca serial**, item por item.
+
+**Na prática:** para destacar um grupo, dê a ele **um** canal só dele.
+
+**Erro comum:** achar que dois canais somados destacam mais. Os efeitos não se somam.
+
+**Reveja:** [aula 6](../aula-06/slides.qmd), §5.5.4 e §5.5.5.
+:::
+
+# Python e análise exploratória {background-color="#2c3e50"}
+
+Unidade 3 · aulas 7 a 14 · questões 8 a 15
+
+## Questão 8 · Leia o código {.smaller}
+
+Sem executar, diga o que cada `print` mostra:
+
+```python
+notas = [6.0, 9.0, 4.5, 8.0]
+notas[2] = 7.0
+
+def media(valores, casas=1):
+    return round(sum(valores) / len(valores), casas)
+
+print(notas[1:3])
+print(media(notas))
+print(media(notas[:3], casas=2))
+```
+
+E por que a última linha abaixo dá erro? Como corrigir?
+
+```python
+aluno = {"nome": "Ana", "nota": "8.5"}
+aluno["nota"] + 1
+```
+
+::: {.resposta}
+
+| Comando | Mostra | Por quê |
+|---|---|------|
+| `print(notas[1:3])` | `[9.0, 7.0]` | posições 1 e 2; o fim da fatia fica de fora |
+| `print(media(notas))` | `7.5` | 30 ÷ 4; `casas` vale 1, o padrão |
+| `print(media(notas[:3], casas=2))` | `7.33` | 22 ÷ 3, com duas casas |
+
+A segunda linha trocou o 4.5 por 7.0. As contas usam a lista **já alterada**.
+
+**O erro:** `"8.5"` está entre aspas, então é texto (`str`), e não dá para somar texto com número. Guarde o número sem aspas, `"nota": 8.5`, ou converta: `float(aluno["nota"]) + 1`.
+
+**Erro comum:** contar a partir de 1 e responder `[6.0, 9.0]` ou incluir a posição 3 e responder `[9.0, 7.0, 8.0]`.
+
+**Reveja:** [aula 7](../aula-07/slides.qmd) (listas e tipos) e [aula 8](../aula-08/slides.qmd) (funções e dicionários).
+:::
+
+## Questão 9 · Filtrar e agrupar no pandas {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+A tabela `df`, com números inventados:
+
+| municipio | ano | producao_t |
+|---|:-:|--:|
+| Alfenas | 2023 | 12000 |
+| Alfenas | 2024 | 15000 |
+| Machado | 2023 | 9000 |
+| Machado | 2024 | 8000 |
+| Passos | 2024 | 3000 |
+:::
+::: {.column width="58%"}
+1. Corrija o código para ficar só com as linhas de 2024 com mais de 5.000 t:
+
+```python
+df[df["ano"] == 2024 and df["producao_t"] > 5000]
+```
+
+2. Quantas linhas sobram?
+3. O que este comando devolve? Quantas linhas tem o resultado?
+
+```python
+df.groupby("ano")["producao_t"].mean()
+```
+
+4. A média caiu de 2023 para 2024. A produção piorou?
+:::
+::::
+
+::: {.resposta}
+
+**Item 1.** Use `&` no lugar de `and`, com parênteses em cada condição. Ou escreva a condição como texto, com `query`:
+
+```python
+df[(df["ano"] == 2024) & (df["producao_t"] > 5000)]
+df.query("ano == 2024 and producao_t > 5000")
+```
+
+**Item 2.** Duas: Alfenas (15.000) e Machado (8.000).
+
+**Item 3.** Uma linha **por ano**, com a média da produção: 2023 → 10.500; 2024 → 8.666,67. São duas linhas.
+
+**Item 4.** Não dá para dizer isso. Em 2024 entrou Passos, que é pequeno, e puxou a média para baixo. O **total** subiu, de 21.000 t para 26.000 t. Antes de comparar médias, veja **quantos** itens há em cada grupo.
+
+**Erro comum:** esquecer os parênteses. Sem eles, o Python tenta resolver o `&` antes das comparações.
+
+**Reveja:** [aula 9](../aula-09/slides.qmd) e [aula 13](../aula-13/slides.qmd) (`groupby`).
+:::
+
+## Questão 10 · Do código ao gráfico {.smaller}
+
+A tabela `ind` tem um município por linha. A população vai de 1,5 mil a 164 mil habitantes, e `cod_micro` é o código numérico da microrregião, de 1 a 10.
+
+```python
+sns.scatterplot(data=ind, x="populacao", y="pib_per_capita", hue="cod_micro")
+```
+
+1. Qual é a **marca**? Que canal recebe cada coluna?
+2. O seaborn vai pintar os pontos do claro ao escuro. Por quê? Que princípio da aula 5 isso fere?
+3. Quase todos os pontos ficam espremidos à esquerda. O que fazer?
+4. Mesmo com a cor corrigida, dez microrregiões são demais. Que outra saída há?
+
+::: {.resposta}
+
+**Item 1.** Ponto. População na posição horizontal, PIB por habitante na vertical e microrregião na cor.
+
+**Item 2.** O seaborn olha o **tipo da coluna**, e `cod_micro` é número. Mas o código é **categórico**: a microrregião 8 não é "mais" que a 2. Fere a **expressividade**, porque sugere uma ordem que não existe. Solução: usar a coluna com o **nome** ou converter o código em texto.
+
+**Item 3.** Usar escala **logarítmica** no eixo x, `plt.xscale("log")`, e avisar o leitor. Nela, passos iguais são **multiplicações** iguais.
+
+**Item 4.** Facetas, um painel por microrregião: `sns.relplot(..., col="microrregiao", col_wrap=5)`. A região do espaço substitui a cor.
+
+**Erro comum:** levar a escala logarítmica para gráficos de **barras**. A barra precisa começar no zero, e o zero não existe nessa escala.
+
+**Reveja:** [aula 10](../aula-10/slides.qmd).
+:::
+
+## Questão 11 · Que histograma é de qual boxplot? {.smaller}
+
+![](figuras/formas.svg){fig-alt="Em cima, três histogramas: A com um pico no centro, B com cauda longa à direita e C com dois picos separados. Embaixo, três boxplots: o 1 com caixa muito larga e mediana no meio, o 2 com caixa estreita e mediana no meio, o 3 com caixa à esquerda e muitos pontos à direita" style="width: 88%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Dados simulados, na mesma escala de 0 a 100.
+:::
+
+1. Ligue cada histograma (A, B, C) ao seu boxplot (1, 2, 3).
+2. Em B, a média é maior ou menor que a mediana?
+3. O que o histograma C mostra e o boxplot esconde? Que gráfico você poria no lugar do boxplot?
+
+::: {.resposta}
+
+**Item 1.**
+
+| Histograma | Boxplot | Pista |
+|:-:|:-:|------|
+| A | **2** | valores concentrados: caixa estreita, mediana no meio |
+| B | **3** | cauda à direita: bigode direito longo e muitos pontos desse lado |
+| C | **1** | metade central vai de um pico ao outro: caixa muito larga |
+
+**Item 2.** **Maior.** Os valores altos da cauda puxam a média (cerca de 19), e a mediana quase não se mexe (cerca de 15).
+
+**Item 3.** Os **dois picos**, com quase ninguém no meio. O boxplot 1 põe a mediana em 50, justamente onde não há dados. O **violino** ou o próprio histograma mostram a forma.
+
+**Erro comum:** ler caixa larga como "mais dados". A caixa sempre guarda **metade** dos dados. Larga quer dizer mais espalhados.
+
+**Reveja:** [aula 11](../aula-11/slides.qmd).
+:::
+
+## Questão 12 · Um valor estranho {.smaller}
+
+Tempo de espera de dez pacientes num posto de saúde, em minutos (dados inventados):
+
+**10, 11, 12, 13, 15, 16, 18, 20, 20, 65**
+
+O primeiro quartil é 12, e o terceiro, 20.
+
+1. Pela regra de **1,5 × IIQ**, o 65 é candidato a outlier?
+2. A média é 20, e a mediana, 15,5. Sem o 65, as duas valem 15. O que isso ensina?
+3. Um colega quer apagar o 65 "porque estraga o gráfico". O que você responde? Cite dois passos da investigação.
+
+::: {.resposta}
+
+**Item 1.** Sim.
+
+- IIQ = 20 − 12 = **8**, e 1,5 × 8 = 12.
+- Limites: 12 − 12 = **0** e 20 + 12 = **32**. Como 65 > 32, ele é candidato.
+
+**Item 2.** Um só valor levou a média de 15 para 20. A mediana mudou meio minuto. A mediana é um resumo **resistente**, e a distância entre as duas é um aviso para olhar o gráfico.
+
+**Item 3.** A regra **aponta**, quem decide é a investigação. Por exemplo: ver quem é o paciente e em que dia foi atendido, comparar com outros dias, conferir a unidade ou um erro de digitação, voltar à fonte.
+
+- Se for erro sem valor certo conhecido, trate como faltante e **registre**.
+- Se for verdadeiro, **mantenha**. Uma espera de 65 minutos pode ser o achado mais importante da tabela.
+
+**Reveja:** [aula 11](../aula-11/slides.qmd) (quartis e a regra) e [aula 13](../aula-13/slides.qmd) (investigação).
+:::
+
+## Questão 13 · Qual empresa é mais pontual? {.smaller}
+
+Viagens no horário, por tipo de linha (números inventados):
+
+| Empresa | Linhas urbanas | Linhas intermunicipais | Total |
+|---|:-:|:-:|:-:|
+| **A** | 180 de 200 (90%) | 480 de 800 (60%) | 660 de 1.000 (**66%**) |
+| **B** | 680 de 800 (85%) | 100 de 200 (50%) | 780 de 1.000 (**78%**) |
+
+1. Qual empresa é melhor no total? E dentro de cada tipo de linha?
+2. Como se chama esse fenômeno? O que o explica aqui?
+3. Em outro estudo, cidades com mais sorveterias têm mais casos de dengue, com *r* = 0,9. Sorvete causa dengue? Que gráfico ou que conta você faria?
+
+::: {.resposta}
+
+**Item 1.** No total, **B**. Em cada tipo de linha, **A**: 90% contra 85% e 60% contra 50%.
+
+**Item 2.** **Paradoxo de Simpson:** a relação vista no total se inverte quando os dados são separados em grupos. A empresa A faz a maior parte das viagens nas linhas **intermunicipais**, em que todos atrasam mais. O total mistura o desempenho com o **tipo de viagem**.
+
+**Item 3.** O *r* não mostra causa. O terceiro atributo provável é a **população**: cidade maior tem mais sorveterias e mais casos de tudo. Divida os dois por mil habitantes e refaça a **dispersão**. Se a relação sumir, era só o tamanho da cidade.
+
+**Erro comum:** concluir que o número por grupo é sempre o certo. Depende da pergunta e de como os dados surgiram.
+
+**Reveja:** [aula 12](../aula-12/slides.qmd).
+:::
+
+## Questão 14 · Quem está na tabela? {.smaller}
+
+Dois postos de saúde avaliaram o atendimento, com notas de 0 a 10 (números inventados):
+
+| Posto | Respostas | Nota média |
+|---|--:|:-:|
+| Centro | 10 | 9,0 |
+| Bairro | 90 | 5,0 |
+
+1. Um relatório diz que "a nota média da cidade é 7,0". Como chegaram a esse número? Que outra conta é possível, e quanto dá?
+2. Que pergunta cada conta responde?
+3. As respostas vieram de um formulário na sala de espera. Quem ficou de fora? Dez vezes mais respostas resolveriam o problema?
+4. A idade está vazia em 30% das respostas. O que fazer antes de usar `dropna`?
+
+::: {.resposta}
+
+**Item 1.** É a **média das médias**: (9 + 5) ÷ 2 = 7. A outra conta dá o mesmo peso a cada resposta: (10 × 9 + 90 × 5) ÷ 100 = **5,4**.
+
+**Item 2.** 7,0 responde "como vai o **posto** típico?". 5,4 responde "como foi avaliado o **atendimento** típico?". As duas estão certas, mas o relatório precisa dizer qual usou.
+
+**Item 3.** Ficou de fora quem não estava lá: quem desistiu, quem não conseguiu vaga, quem não quis ou não pôde responder. É **viés de seleção**. Mais respostas do mesmo formulário **não corrigem** o viés, só dão aparência de certeza.
+
+**Item 4.** Contar os vazios e comparar **quem respondeu** com **quem não respondeu** a idade, por posto e por nota. Se houver padrão, apagar as linhas muda o perfil da amostra. Registre quantos faltavam, o que você fez e por quê.
+
+**Reveja:** [aula 13](../aula-13/slides.qmd).
+:::
+
+## Questão 15 · Interativo, mas para quem? {.smaller}
+
+A tabela `cafe` tem um município por linha **e por ano**, de 2000 a 2024. O gráfico vai para um **relatório em PDF** e deve responder: "em que ano Varginha produziu mais café?".
+
+```python
+fig = px.scatter(cafe, x="area_colhida_ha", y="quantidade_t",
+                 hover_name="municipio", animation_frame="ano")
+```
+
+1. Aponte dois motivos para este gráfico não funcionar no relatório.
+2. Que regra da Munzner explica por que a animação não serve para essa pergunta?
+3. Escreva um código melhor.
+
+::: {.resposta}
+
+**Item 1.** No PDF não há mouse, então o nome do município, que só está no *hover*, **some**. E a animação vira um quadro parado, com um ano só.
+
+**Item 2.** **Os olhos vencem a memória** (§6.5). Mesmo na tela, o leitor teria de guardar 25 quadros na cabeça. É mais fácil comparar o que está **lado a lado**.
+
+**Item 3.** Tempo no eixo x, em linha:
+
+```python
+varginha = cafe[cafe["municipio"] == "Varginha"].sort_values("ano")
+fig = px.line(varginha, x="ano", y="quantidade_t", markers=True,
+              title="Produção de café em Varginha, 2000 a 2024",
+              labels={"ano": "Ano", "quantidade_t": "Produção (t)"})
+```
+
+O pico é um ponto no alto da linha: **2018**, com 17.367 t, quase empatado com 2020. Num relatório, escreva isso ao lado do ponto.
+
+**Quando o *hover* serve:** na tela, para detalhes que podem ficar escondidos. A mensagem fica sempre na parte visível.
+
+**Reveja:** [aula 14](../aula-14/slides.qmd).
+:::
+
+# Visual encoding e design {background-color="#2c3e50"}
+
+Unidade 4 · aulas 15 a 21 · questões 16 a 21
+
+## Questão 16 · Barras que enganam {.smaller}
+
+:::: {.columns}
+::: {.column width="44%"}
+1. Quantas **chaves** e quantos **valores** há neste gráfico?
+2. Pelo desenho, o rendimento de Alfenas parece quase dez vezes o de Machado. Quanto é de verdade? O que causa o engano?
+3. Dê **duas** correções diferentes.
+4. Em que ordem você poria os municípios? E se fossem **faixas de idade**?
+:::
+::: {.column width="56%"}
+![](figuras/barra-truncada.svg){fig-alt="Barras horizontais do rendimento do café em cinco municípios, em ordem alfabética, com o eixo começando em 1.300" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Figura própria, com o problema de propósito. Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+::: {.resposta}
+
+**Item 1.** Uma chave, o município, e um valor, o rendimento.
+
+**Item 2.** São 1.635 contra 1.335 kg/ha: só **1,2 vez**. O eixo começa em 1.300, e a barra mostra o valor pelo **comprimento**. Sem o zero, o comprimento deixa de ser proporcional ao valor.
+
+**Itens 3 e 4.** Começar as barras no zero ou trocá-las por **pontos**, que só usam a posição. Nos dois casos, municípios em **ordem de valor**. Faixas de idade ficariam na ordem **natural**, porque a chave é ordinal.
+
+![](figuras/barra-corrigida.svg){fig-alt="Duas correções, ambas em ordem de valor: barras a partir do zero e pontos com eixo a partir de 1.300" style="width: 74%; display: block; margin: 0 auto;"}
+
+**Erro comum:** achar que todo eixo precisa do zero. A regra é das **barras**. Em pontos e linhas, o eixo pode começar perto dos dados, com aviso.
+
+**Reveja:** [aula 15](../aula-15/slides.qmd), §7.5.
+:::
+
+## Questão 17 · Proporções e eixos paralelos {.smaller}
+
+:::: {.columns}
+::: {.column width="48%"}
+1. "Que transporte você usa?" Ônibus 60%, a pé 45%, carro 25%. Cada aluno podia marcar **mais de uma** opção. Cabe numa pizza?
+2. A divisão da despesa em seis funções, de 2015 a 2024: dez pizzas ou outro gráfico?
+3. Na figura, cada linha é um aluno. Que relação há entre **faltas** e **nota**? E entre **nota** e **altura**?
+4. Dá para ver a relação entre faltas e altura?
+:::
+::: {.column width="52%"}
+![](figuras/paralelas.svg){fig-alt="Três eixos verticais: faltas, nota e altura. Entre faltas e nota, as linhas se cruzam perto de um mesmo ponto. Entre nota e altura, cruzam-se de todo jeito" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Dados inventados.
+:::
+:::
+::::
+
+::: {.resposta}
+
+**Item 1.** Não. A soma dá **130%**, porque as partes **se sobrepõem**. Pizza pede partes que não se repetem e que completam o todo. Use barras, uma por transporte.
+
+**Item 2.** **Linhas**, uma por função, com o ano em x: a inclinação mostra quem ganhou e quem perdeu participação. Dez pizzas obrigam a comparar ângulos de memória.
+
+**Item 3.** Entre faltas e nota, as linhas se cruzam perto de um mesmo ponto: correlação **negativa**. Quem falta mais tira nota menor. Entre nota e altura, há cruzamentos de todo tipo: **sem correlação**.
+
+**Item 4.** Não direto. Em coordenadas paralelas, só se lê bem a relação entre eixos **vizinhos**. Seria preciso mudar a **ordem** dos eixos ou fazer uma dispersão.
+
+**Erro comum:** ler linhas cruzadas como "bagunça". O cruzamento num só ponto é um padrão. Correlação **positiva** aparece como linhas quase paralelas.
+
+**Reveja:** [aula 16](../aula-16/slides.qmd), §7.6.
+:::
+
+## Questão 18 · O 3D se justifica? {.smaller}
+
+| | Proposta |
+|:-:|------------------------------|
+| A | Modelo 3D de uma caverna escaneada, que a equipe de resgate pode girar para planejar a entrada |
+| B | Barras em 3D com as vendas de 6 filiais em 12 meses |
+| C | Dispersão em 3D com renda, escolaridade e idade de 500 pessoas |
+
+1. Em qual delas o 3D se justifica? Por quê?
+2. Cite dois problemas de percepção que o 3D cria em B e proponha outro desenho.
+3. O cliente diz que "todo mundo **preferiu** a versão em 3D". Isso encerra a discussão?
+
+::: {.resposta}
+
+**Item 1.** Só em **A**. Os dados já são espaciais em 3D, e a tarefa é entender uma **forma**. Em B e C, o terceiro eixo é só mais uma coluna da tabela.
+
+**Item 2.** Em B:
+
+- **oclusão:** as barras da frente escondem as de trás;
+- **perspectiva:** o que está longe parece menor, e não dá para comparar alturas.
+
+Outro desenho: um painel de barras 2D por filial, um **heatmap** de filial por mês ou linhas. Para C, uma **matriz de dispersão** em 2D.
+
+**Item 3.** Não. **Gostar não é acertar:** nos experimentos, a preferência pelo 3D não acompanha o desempenho nas tarefas. Função primeiro, forma depois.
+
+**Pergunta para levar:** o terceiro eixo mostra uma posição que existe no mundo?
+
+**Reveja:** [aula 17](../aula-17/slides.qmd), §6.3 e §6.10.
+:::
+
+## Questão 19 · Um mapa em arco-íris {.smaller}
+
+:::: {.columns}
+::: {.column width="44%"}
+O mapa mostra o crescimento da população. O leitor quer saber **quais municípios encolheram**.
+
+1. Aponte três problemas desta escala de cor.
+2. Que **tipo** de paleta você usaria? Qual é o valor do meio?
+3. Um colega sugere uma escala do **vermelho ao verde**. Qual é o risco?
+4. Com que teste rápido você confere se a ordem aparece sem o matiz?
+:::
+::: {.column width="56%"}
+![](figuras/mapa-arco-iris.svg){fig-alt="Mapa dos municípios do Sul de Minas pintado com escala arco-íris, do azul, para queda, ao vermelho, para crescimento; o zero fica no verde" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Figura própria, com o problema de propósito. Fonte: IBGE, Censos 2010 e 2022.
+:::
+:::
+::::
+
+::: {.resposta}
+
+:::: {.columns}
+::: {.column width="54%"}
+**Item 1.** O matiz **não tem ordem** própria. Os passos são **desiguais** e criam bordas que não estão nos dados. E o **zero** cai no meio do verde, sem nada que separe quem cresceu de quem encolheu.
+
+**Item 2.** **Divergente**, com o meio claro no **zero**. No mapa ao lado, quem encolheu está em laranja: são 43 dos 146.
+
+**Item 3.** No daltonismo mais comum, vermelho e verde **se confundem**. Prefira roxo e laranja ou azul e laranja.
+
+**Item 4.** Passar para **tons de cinza**. Na divergente, os dois lados devem escurecer a partir do meio.
+:::
+::: {.column width="46%"}
+![](figuras/mapa-divergente.svg){fig-alt="O mesmo mapa em escala divergente: laranja para queda, branco no zero e roxo para crescimento" width="100%"}
+:::
+::::
+
+**Erro comum:** usar divergente sempre que há duas cores bonitas. Sem um meio com **significado**, use a sequencial.
+
+**Reveja:** [aula 18](../aula-18/slides.qmd) e [aula 19](../aula-19/slides.qmd).
+:::
+
+## Questão 20 · Dois mapas, duas manchetes {.smaller}
+
+Dois jornais usam os **mesmos dados** de PIB por habitante de 2022 e a mesma escala de cor:
+
+- **Jornal 1**, mapa por **microrregião**: "Toda a região de Pouso Alegre é rica: 95 mil reais por habitante."
+- **Jornal 2**, mapa por **município**: "Riqueza da região de Pouso Alegre está em poucas cidades."
+
+Na microrregião há 20 municípios. Extrema tem 327 mil reais por habitante, e 14 têm menos de 25 mil.
+
+1. Algum dos dois errou a conta? Como se chama esse problema?
+2. Que manchete descreve melhor os dados? Por quê?
+3. Um terceiro jornal pinta o mapa pelo PIB **total**, e não por habitante. O que ele passa a mostrar?
+4. No Plotly, o mapa saiu **vazio**. A tabela lê `cod_ibge` como número, e a malha traz o código como texto. Como resolver?
+
+::: {.resposta}
+
+**Item 1.** Ninguém errou a conta. É o **problema da unidade de área modificável** (MAUP): o padrão muda conforme o **recorte** das áreas em que os dados são somados.
+
+**Item 2.** A do Jornal 2. O valor da microrregião é puxado por **Extrema**, e 18 dos 20 municípios ficam abaixo dele. A primeira manchete atribui a todos o que vale para o conjunto.
+
+**Item 3.** Em grande parte, **onde mora mais gente**. Para o coroplético, prefira razões, como valor por habitante ou por km². O total fica melhor em **pontos com tamanho**.
+
+**Item 4.** Ler o código como texto: `pd.read_csv(..., dtype={"cod_ibge": str})`. Sem isso, nenhum código da tabela é igual a um da malha, e nada é ligado.
+
+**Erro comum:** ligar tabela e malha pelo **nome** do município. Acentos, abreviações e nomes repetidos causam erro.
+
+**Reveja:** [aula 20](../aula-20/slides.qmd).
+:::
+
+## Questão 21 · Leia o relevo {.smaller}
+
+:::: {.columns}
+::: {.column width="46%"}
+As curvas de nível estão a cada 50 m. As duas trilhas saem da mesma altitude e chegam ao pico (triângulo).
+
+1. Qual trilha é mais **íngreme**? Como você sabe?
+2. A altitude é um campo **escalar** ou **vetorial**? E o vento sobre o morro?
+3. Duas curvas de altitudes diferentes podem se cruzar?
+4. Dê um desenho adequado para o vento.
+5. A **população** de cada município é um campo?
+:::
+::: {.column width="54%"}
+![](figuras/isolinhas.svg){fig-alt="Curvas de nível de um morro, afastadas no lado esquerdo e juntas no lado direito. A trilha 1 sobe pela esquerda e a trilha 2, mais curta, pela direita" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Relevo inventado.
+:::
+:::
+::::
+
+::: {.resposta}
+
+**Item 1.** A **trilha 2**. As linhas estão **mais juntas**: a altitude muda a mesma quantidade em menos distância.
+
+**Item 2.** A altitude é **escalar**, um número em cada ponto. O vento é **vetorial**, com direção e intensidade.
+
+**Item 3.** Não. Um mesmo lugar teria duas altitudes.
+
+**Item 4.** Linhas de fluxo, que mostram o caminho do ar, ou setas, que mostram direção e intensidade lugar por lugar. Poucas setas podem pular um ponto importante, e setas demais poluem.
+
+**Item 5.** Não. É um valor por **região**, e não uma medida em cada ponto de um espaço contínuo. Não há "população entre dois municípios" para interpolar. O desenho é o coroplético, com densidade, ou o mapa de pontos com tamanho.
+
+**Erro comum:** achar que linhas juntas indicam lugar **alto**. Elas indicam mudança **rápida**. A altitude está no número da curva.
+
+**Reveja:** [aula 21](../aula-21/slides.qmd), §8.4 e §8.5.
+:::

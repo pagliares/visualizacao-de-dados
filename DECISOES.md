@@ -578,3 +578,12 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Fonte e sumidouro: a p. 189 do livro associa "attracting" a fontes e "repelling" a sumidouros, o contrário do uso corrente. O slide segue o uso corrente, com aviso nas notas.
 - A malha dos municípios foi regravada no sentido horário, exigido pelo `px.choropleth`. Sem isso, o mapa do exercício 2 sairia errado.
 - Os mapas interativos não dependem de internet. As leituras da semana 11 não mudam.
+
+## 2026-12-22 · Aula 22: questões comentadas para a Prova 1
+
+**Decidido.** A revisão tem 21 questões discursivas curtas, com resposta comentada, sobre as aulas 2 a 21. Todas foram escritas para esta aula, a partir dos slides publicados.
+
+- As questões ficam num arquivo só, `aulas/aula-22/_questoes.qmd`, que alimenta os slides e a página `questoes.qmd`. O filtro `respostas.lua` põe cada resposta num slide próprio e, na página, num quadro fechado.
+- Como o repositório é público, nenhuma questão reservada para a prova entra aqui.
+- Os temas ainda em construção nas aulas 6 (leis da Gestalt) e 17 (lie factor, razão dados-tinta, tinta proporcional, eixos truncados e crítica) não têm questão própria. A questão 16 trata do eixo truncado em barras só com o que está na aula 15.
+- As figuras são próprias, geradas por `scripts/gerar_figuras_revisao.py`.

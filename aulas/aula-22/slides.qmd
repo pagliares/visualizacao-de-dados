@@ -1,0 +1,76 @@
+---
+title: "Revisão para a Prova 1"
+subtitle: "Visualização de Dados · Aula 22"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+    code-line-numbers: false
+    scrollable: true
+filters:
+  - respostas.lua
+---
+
+## Roteiro da aula {.smaller}
+
+| Parte | Aulas | Questões | Tempo |
+|---|:-:|:-:|:-:|
+| Fundamentos e percepção | 2 a 6 | 1 a 7 | 30 min |
+| Python e análise exploratória | 7 a 14 | 8 a 15 | 35 min |
+| Visual encoding e design | 15 a 21 | 16 a 21 | 30 min |
+| Dúvidas e orientações | | | 5 min |
+
+**Como vamos trabalhar**
+
+1. Em duplas, leiam a questão e respondam no papel, em cerca de dois minutos.
+2. Uma dupla responde em voz alta. Depois, mostro a resposta comentada.
+3. Marque o número das questões que você **errou** ou acertou no chute: são elas que você vai refazer em casa.
+
+Se o tempo acabar antes das questões, o resto fica para o [Estudo da semana](index.qmd#estudo-da-semana).
+
+::: {.notes}
+São cerca de 4 a 5 minutos por questão. Se a turma travar numa delas, vale ficar mais tempo e pular outra da mesma parte. Todas estão na página de questões, com a resposta escondida. As que melhor cobrem o conteúdo, se for preciso escolher: 2, 3, 5, 7, 9, 11, 13, 16, 19 e 20.
+:::
+
+{{< include _questoes.qmd >}}
+
+# Para fechar {background-color="#2c3e50"}
+
+## Onde rever cada assunto {.smaller}
+
+| Errou a questão | Assunto | Reveja |
+|:-:|------|---|
+| 1 | por que visualizar, Anscombe | aula 2 |
+| 2 | tipos de atributo, chave e valor | aula 3 |
+| 3, 4 | tarefas e modelo aninhado | aula 4 |
+| 5, 6 | marcas, canais e lei de Stevens | aula 5 |
+| 7 | destaque e agrupamento | aula 6 |
+| 8, 9 | Python e pandas | aulas 7 a 9 |
+| 10, 11 | seaborn, escalas e distribuições | aulas 10 e 11 |
+| 12, 13, 14 | outliers, Simpson, faltantes e viés | aulas 11 a 13 |
+| 15 | Plotly, *hover* e animação | aula 14 |
+| 16, 17 | arranjo de tabelas e proporções | aulas 15 e 16 |
+| 18 | 3D e regras de design | aula 17 |
+| 19 | cor | aulas 18 e 19 |
+| 20, 21 | mapas e campos | aulas 20 e 21 |
+
+As questões não esgotam o conteúdo. A prova cobre **tudo** o que vimos nas aulas 2 a 21.
+
+## Até a prova
+
+**Prova 1:** quarta, 26/05, às 21h, na aula 23. Vale 30% da nota.
+
+1. Faça um resumo de uma página para cada unidade (2, 3 e 4).
+2. Refaça as questões que você marcou, na [página de questões](questoes.qmd). Tente **antes** de abrir a resposta.
+3. Escreva de memória o ranking de canais e confira na [aula 5](../aula-05/slides.qmd).
+
+O plano completo, com os tempos, está no [Estudo da semana](index.qmd#estudo-da-semana).

@@ -1,0 +1,13 @@
+---
+title: "Questões de revisão para a Prova 1"
+subtitle: "Aula 22 · conteúdo das aulas 2 a 21"
+filters:
+  - respostas.lua
+toc-depth: 2
+---
+
+São as 21 questões resolvidas na [aula 22](index.qmd). Responda no papel **antes** de abrir a resposta comentada e comece pelas que você errou em sala. No fim de cada resposta há um link para a aula em que o assunto aparece.
+
+As questões não esgotam o conteúdo: a prova cobre tudo o que vimos nas aulas 2 a 21.
+
+{{< include _questoes.qmd >}}
