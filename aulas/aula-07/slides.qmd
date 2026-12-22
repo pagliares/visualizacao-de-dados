@@ -212,6 +212,7 @@ Um texto com `f` antes das aspas pode receber valores entre `{ }`. O `:.2f` pede
 
 1. Crie variáveis com seu nome, sua idade e sua altura, e mostre uma frase com as três usando uma f-string.
 2. Crie uma lista com as notas de 5 provas e calcule a média com `sum` e `len`.
+3. Na mesma lista, troque a última nota por 10, mostre só as três primeiras com uma fatia e calcule a média de novo.
 
 ## Resumo
 

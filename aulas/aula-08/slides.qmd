@@ -176,9 +176,10 @@ Com o pandas, vamos usar esse padrão o tempo todo: `df.head()`, `df.describe()`
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-08/notebook.ipynb)
 
-1. Crie um dicionário com os dados de uma cidade (nome, estado, população) e mostre a população.
+1. Crie um dicionário com nome, estado e população de uma cidade. Mostre a população e acrescente a chave `"regiao"`.
 2. Escreva uma função `aprovado(nota)` que devolve `True` se a nota for 6 ou mais.
-3. Use `for` para mostrar, para cada nota de uma lista, se ela é de aprovação.
+3. Use `for` para mostrar se cada nota de uma lista é de aprovação.
+4. Mude a função para `aprovado(nota, minima=6)` e compare `aprovado(6.5)` com `aprovado(6.5, minima=7)`.
 
 ## Resumo
 

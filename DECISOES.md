@@ -438,3 +438,4 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O slide novo prepara as chamadas do pandas na aula 9, como `read_csv("arquivo.csv", sep=";")` e `sort_values("lifeExp", ascending=False)`.
 - O `range` fica só para a leitura em casa. As seções 4.8 e 4.9.1 usam `while`, que não é apresentado nas aulas, e a página da aula 9 explica em uma frase o que ele faz.
 - Ficam fora: `break`, `continue`, `match`, `lambda`, tuplas, conjuntos e compreensão de listas. A disciplina quase não os usa, e parte cabe melhor em Fundamentos de Programação.
+- Os notebooks das aulas 7 e 8 ganham células curtas e um exercício para praticar os assuntos dos slides novos: textos, fatias e troca de itens (aula 7); alteração de dicionários, argumentos e `elif` (aula 8).
