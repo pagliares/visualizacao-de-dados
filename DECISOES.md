@@ -440,6 +440,21 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Ficam fora: `break`, `continue`, `match`, `lambda`, tuplas, conjuntos e compreensão de listas. A disciplina quase não os usa, e parte cabe melhor em Fundamentos de Programação.
 - Os notebooks das aulas 7 e 8 ganham células curtas e um exercício para praticar os assuntos dos slides novos: textos, fatias e troca de itens (aula 7); alteração de dicionários, argumentos e `elif` (aula 8).
 
+## 2026-12-22 · Wilke nas aulas 10 e 11
+
+**Decidido.** Os slides das aulas 10 e 11 seguem *Fundamentals of Data Visualization*, de Claus Wilke, com selo "Wilke §x.y".
+
+| Aula | Capítulos | O que entra |
+|:-:|---|---|
+| 10 | 2 e 3 | Canais como argumentos do seaborn (`x`, `y`, `hue`, `size`, `style`, `col`), escalas, coordenadas cartesianas e polares, primeira noção de escala logarítmica |
+| 11 | 7 e 9 | Histograma, densidade, boxplot, violino e pontos |
+
+- O cap. 8 (distribuição acumulada e gráficos Q-Q) fica fora dos slides e passa da leitura obrigatória para "Para ir além", por ser avançado para o 1º período. Os 10 min liberados vão para a prática, e a semana 6 continua com 3h20.
+- Estatísticas-resumo e a abordagem de Tukey não vêm do Wilke. Foram escritas à parte, na aula 11.
+- A licença do livro (CC BY-NC-ND 4.0) não permite adaptar as figuras. Todas são próprias, geradas por `scripts/gerar_figuras_seaborn.py`, com dados do Sul de Minas (café, óbitos e indicadores) ou simulados, com indicação no slide.
+- O script executa o código que está em `slides.qmd` e salva o resultado, então a figura é sempre a do código mostrado. Ao mudar um código, rode o script de novo.
+- O notebook da aula 10 continua com o gapminder: o aluno aplica os mesmos argumentos a outra tabela.
+
 ## 2026-12-22 · Slides das aulas 12 e 13
 
 **Decidido.** As aulas 12 (EDA II) e 13 (EDA III) ganham os slides completos. A leitura em casa do Wilke passa dos capítulos 12, 13, 14 e 18 inteiros só para as seções vistas em aula, com o mesmo tempo de 1h10.
