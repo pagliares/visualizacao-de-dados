@@ -65,8 +65,8 @@ Figura própria. Dados: IBGE (Censo 2022, PIB dos Municípios 2022). Código em 
 
 - Os **mesmos dados** e a mesma escala de cor. Só mudou a área em que o PIB foi somado.
 - À direita, toda a microrregião de Pouso Alegre parece rica (95 mil reais por habitante). À esquerda, 18 dos seus 20 municípios ficam abaixo disso. Extrema, com 327 mil, puxa o conjunto.
-- É o **problema da unidade de área modificável** (*modifiable areal unit problem*, MAUP): o padrão depende da **escala** das áreas e de **onde passam** as fronteiras.
-- **Cuidado prático:** diga em que nível os dados foram agregados.
+- É o **problema da unidade de área modificável** (*modifiable areal unit problem*, MAUP): o padrão depende da **escala** das áreas e de **onde passam** as fronteiras (Fig. 13.10 do livro, p. 313).
+- Desenhar distritos eleitorais para favorecer um partido (*gerrymandering*) explora isso.
 
 ## Mapas de fluxo por dentro {.smaller}
 

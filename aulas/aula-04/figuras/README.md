@@ -72,6 +72,6 @@ Os arquivos `munzner-fig13-*.svg`, na pasta `figuras/` da aula 28, têm a mesma 
 | munzner-fig13-1-filtrar.svg, -agregar.svg | fig13.1.pdf | Fig. 13.1 (recortes) | 28 |
 | munzner-fig13-13.svg | fig13.13.pdf | Fig. 13.13 | 28 |
 
-As demais figuras do capítulo não estão no pacote, exceto a 13.5 (histograma).
+As Figs. 13.2 a 13.4 e 13.6 a 13.12 são imagens de outros autores e não estão no pacote. Os slides indicam a página do livro das que interessam, sem reproduzi-las. A Fig. 13.5 (histograma) está no pacote e fica para a aula 11.
 
 As figuras `filtro-com-pista.svg` e `dispersao-agregada.svg`, da aula 28, e `agregacao-espacial.svg`, da aula 20, são próprias, geradas por `scripts/gerar_figuras_reducao.py` com os dados da pasta `dados/`.

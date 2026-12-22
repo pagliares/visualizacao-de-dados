@@ -32,17 +32,19 @@ format:
 Munzner §13.1, §13.2
 :::
 
-Reduzir é uma de quatro formas de lidar com um dataset complexo demais para um gráfico só:
+Reduzir é uma de cinco estratégias para lidar com um dataset complexo demais:
 
-| Estratégia | O que faz | Onde vimos |
+| Estratégia | O que faz | Aula |
 |---|------|:-:|
-| **Derivar** | cria atributos que respondem melhor à pergunta | aula 13 |
-| **Manipular** | muda a visão ao longo do tempo | aula 26 |
-| **Dividir em visões** | espalha os dados por vários gráficos | aula 27 |
+| **Derivar** | cria atributos que respondem melhor à pergunta | 13 |
+| **Manipular** | muda a visão ao longo do tempo | 26 |
+| **Dividir em visões** | espalha os dados por vários gráficos | 27 |
 | **Reduzir** | mostra menos coisas no mesmo gráfico | hoje |
+| **Embutir foco e contexto** | junta detalhe e visão geral no mesmo gráfico | 29 |
 
-- As quatro se combinam: um dashboard costuma usar todas.
+- As cinco se combinam: um dashboard costuma usar várias.
 - Reduzir tem um caminho de volta. Quem tira itens da tela também precisa poder **trazê-los de volta**, e as mesmas técnicas servem para os dois sentidos.
+- O desafio é não esconder justamente o que importa para a **tarefa**.
 - São dois jeitos de reduzir, **filtrar** e **agregar**, e cada um vale para **itens** (linhas) ou **atributos** (colunas).
 
 ## Filtrar: tirar da tela {.smaller}
@@ -77,12 +79,13 @@ Munzner §13.3.1
 Filtrar itens muda **quantas marcas** aparecem. Os atributos continuam os mesmos.
 
 - Na **consulta dinâmica** (*dynamic query*), a pessoa mexe num controle e o gráfico responde na hora. Ela não escreve a consulta: explora, vê o efeito e ajusta.
-- O exemplo clássico é o *FilmFinder* (Ahlberg e Shneiderman, 1994): filmes num gráfico de dispersão, com controles para gênero, duração, elenco e outros atributos. Quando sobram poucos filmes, aparecem os títulos.
+- O exemplo clássico é o *FilmFinder* (Ahlberg e Shneiderman, 1994): filmes num gráfico de dispersão, com controles para gênero, duração, elenco e outros atributos. Quando sobram poucos filmes, aparecem os títulos (Fig. 13.2 do livro, p. 302).
 
-| Ponto de partida | A pessoa... | Combina com |
-|---|---|---|
-| tela cheia | vai **tirando** itens | datasets pequenos ou médios |
-| tela vazia | vai **pedindo** itens | datasets grandes demais para desenhar inteiros |
+| | Consulta escrita (busca) | Consulta dinâmica (navegação) |
+|---|------|------|
+| Começa com | uma pergunta pronta | todos os itens na tela |
+| A pessoa precisa saber | que valores digitar | quase nada: ela descobre mexendo |
+| Risco | voltar itens demais, ou nenhum | esquecer um filtro ligado |
 
 O atributo do filtro não precisa estar no gráfico: dá para filtrar por microrregião num gráfico de população por PIB.
 
@@ -97,7 +100,7 @@ Munzner §13.3.1
 - Um controle deslizante comum só mostra o mínimo e o máximo. Quem mexe nele está no escuro.
 - Um **controle com pista** (*scented widget*; Willett, Heer e Agrawala, 2007) traz um pequeno gráfico junto e mostra **onde há dados** antes do clique.
 - Na figura, o filtro de 60 a 79 anos guarda 8.308 dos 19.926 óbitos. O histograma avisa que a faixa seguinte, de 80 a 84, é a mais cheia de todas e ficou de fora.
-- O custo é pequeno: o controle já ocupa aquele espaço.
+- Também servem ícones, rótulos ou a cor do próprio controle (Fig. 13.3 do livro, p. 303).
 :::
 ::: {.column width="50%"}
 ![](figuras/filtro-com-pista.svg){fig-alt="Acima, um controle deslizante comum de idade. Abaixo, o mesmo controle com um histograma dos óbitos por idade; a faixa selecionada, de 60 a 79 anos, está em azul" width="92%"}
@@ -126,6 +129,7 @@ Exemplo nosso: a tabela de despesas tem uma coluna para cada função da prefeit
 
 - As duas últimas regras pedem uma **medida** calculada para cada atributo ou par de atributos: variância, correlação.
 - A mesma medida serve para **ordenar** os atributos, e a ordem ajuda a ver padrões mesmo sem tirar nada.
+- No livro, o *DOSFA* (Yang e colegas, 2003) ordena e filtra 215 atributos de 298 textos médicos, e os padrões aparecem (Fig. 13.4, p. 304).
 
 ## Filtrar por um atributo derivado {.smaller}
 
@@ -197,7 +201,7 @@ Figura própria. Inspirada na ideia da dispersão contínua. Despesas por funç�
 :::
 
 - Com pontos demais, a dispersão vira mancha: há dois ou duzentos no mesmo lugar?
-- **Saída:** dividir o plano em células e mostrar a contagem pela **luminância**. Na **dispersão contínua** (*continuous scatterplot*) do livro, a célula é o pixel.
+- **Saída:** dividir o plano em células e mostrar a contagem pela **luminância**. Na **dispersão contínua** (*continuous scatterplot*) do livro (Fig. 13.6, p. 307), a célula é o pixel.
 - O número de células não cresce com o de linhas. O preço: não dá mais para apontar um município.
 - Histograma e boxplot (aula 11) são a mesma ideia, com uma variável só.
 
@@ -217,34 +221,32 @@ Histograma e boxplot fazem uma agregação **fixa**. Numa interface, a pessoa po
 
 - Às vezes a hierarquia **já existe** nos dados, como município e microrregião.
 - Quando não existe, pode ser **derivada**: um algoritmo de **agrupamento** (*clustering*) junta os itens mais parecidos, depois junta os grupos parecidos, até sobrar um só.
-- Um grupo de itens parecidos tem um resumo mais honesto do que o conjunto todo: a média representa melhor quem está perto dela.
-- Nas **coordenadas paralelas hierárquicas** (Fua e colegas, 1999), cada grupo vira uma faixa: a linha central é a média, e a largura vai do mínimo ao máximo.
+- Nas **coordenadas paralelas hierárquicas** (Fua e colegas, 1999), cada grupo vira uma faixa: a linha central é a média, e a largura vai do mínimo ao máximo (Fig. 13.9, p. 312).
 
 Agregar por área tem um risco próprio, que vimos nos [mapas](../aula-20/slides.qmd), aula 20.
 
 ## Agregar atributos {.smaller}
 
 ::: {.secao-livro}
-Munzner §13.4.3
+Munzner §13.4.3, §13.4.3.1
 :::
 
-- Agregar atributos é trocar muitas colunas por **poucas colunas novas**. A técnica mais usada é a **redução de dimensionalidade** (*dimensionality reduction*).
+- Agregar atributos é trocar muitas colunas por **poucas colunas novas**. O jeito simples é tirar a média de colunas parecidas. O mais elaborado é a **redução de dimensionalidade** (*dimensionality reduction*).
 - Diferença para o filtro: ao filtrar, sobram colunas **originais**. Aqui, cada coluna nova **mistura** várias das antigas.
 - **Quando faz sentido:** quando se suspeita que muitas medidas são reflexos de poucos fatores que ninguém mediu diretamente.
 - **Exemplo nosso:** notas em vinte questões de matemática e português talvez reflitam só duas habilidades.
-- **Quando não faz:** se cada coluna conta algo diferente, reduzir joga informação fora.
 
 | Forma | Como nasce a coluna nova |
 |---|---|
 | **linear**, como a análise de componentes principais (PCA) | soma das colunas originais, cada uma com um peso |
-| **não linear** | conta mais complexa, sem uma receita simples de volta às colunas originais |
+| **não linear** | conta mais complexa, que não se escreve como soma das originais |
 
 O cálculo fica para outras disciplinas. Aqui importa saber **ler** o resultado.
 
 ## Um caso: milhares de textos {.smaller}
 
 ::: {.secao-livro}
-Munzner §13.4.3
+Munzner §13.4.3.1
 :::
 
 ![](figuras/munzner-fig13-13.svg){fig-alt="Sequência de três tarefas: reduzir dados de muitas dimensões a duas; mostrar as duas dimensões numa dispersão e identificar grupos; dar um rótulo a cada grupo" .nostretch width="60%"}
@@ -253,16 +255,16 @@ Munzner §13.4.3
 Fig. 13.13 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
 :::
 
-Cada texto é um item, e cada palavra do vocabulário é um atributo: são milhares de colunas.
+Cada texto é um item, e cada palavra é um atributo, com o **número de vezes** que aparece. São milhares de colunas.
 
 1. **Derivar:** milhares de colunas viram duas. Textos com palavras parecidas ficam próximos.
-2. **Descobrir:** a dispersão das duas colunas mostra se há **grupos** de textos.
+2. **Descobrir:** a dispersão das duas colunas mostra se há **grupos** de textos (Fig. 13.12 do livro, p. 318).
 3. **Anotar:** a pessoa lê alguns textos de cada grupo e escreve um **rótulo** para ele.
 
 ## Ler dimensões reduzidas {.smaller}
 
 ::: {.secao-livro}
-Munzner §13.4.3
+Munzner §13.4.3.2
 :::
 
 O mais comum é uma dispersão das duas colunas novas. Ela parece com a da aula 12, mas a leitura é outra:
@@ -272,10 +274,12 @@ O mais comum é uma dispersão das duas colunas novas. Ela parece com a da aula 
 | O que é o eixo x? | um atributo com nome e unidade | uma mistura, muitas vezes sem nome |
 | O que procurar? | tendência, correlação | **grupos** e itens isolados |
 | Dois pontos próximos? | valores próximos nos dois atributos | itens **parecidos no geral** |
-| Posso confiar em detalhes? | sim, a posição é exata | não: a redução distorce distâncias pequenas |
+| O que vale ler? | a posição exata | só **distâncias grandes** entre pontos |
 
-- Colorir os pontos por uma categoria conhecida ajuda a conferir se os grupos fazem sentido.
-- Com mais de duas colunas novas, use uma **matriz de dispersão** em vez de um gráfico 3D.
+- Girar ou espelhar o gráfico não muda o significado: "em cima" e "à direita" não querem dizer nada.
+- Diferenças pequenas de distância não são confiáveis, porque a redução perde informação.
+- Para conferir, **clique num ponto** e veja os dados originais, ou pinte os pontos por uma categoria já conhecida.
+- Com mais de duas colunas novas, use uma **matriz de dispersão** em vez de um gráfico 3D, em que é difícil julgar a profundidade.
 
 ## Exercício: filtrar ou agregar? {.smaller}
 
