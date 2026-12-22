@@ -19,6 +19,7 @@ format:
 ## Roteiro da aula
 
 - Daltonismo e acessibilidade
+- Repetir o atributo em dois canais
 - Cor com propósito
 - Paletas no Plotly e no seaborn
 
@@ -27,6 +28,28 @@ format:
 ## Daltonismo e acessibilidade
 
 *Em construção.*
+
+## Repetir o atributo em dois canais {.smaller}
+
+::: {.secao-livro}
+Munzner §5.3
+:::
+
+Um atributo pode ir para mais de um canal ao mesmo tempo. É a **codificação redundante**.
+
+| Ganho | Custo |
+|------|------|
+| o atributo é percebido com muita facilidade | sobra um canal a menos para os outros atributos |
+
+- **Para daltonismo**, ela resolve: se a pessoa não distingue dois matizes, a forma do ponto ou o rótulo ainda informa o grupo.
+- Vale a pena quando há **poucos atributos** e um deles é essencial.
+
+```python
+sns.scatterplot(data=df, x="area", y="producao",
+                hue="microrregiao", style="microrregiao")
+```
+
+A mesma coluna em `hue` e em `style`: cada microrregião ganha uma cor **e** uma forma.
 
 ## Cor com propósito
 

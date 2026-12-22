@@ -1,4 +1,4 @@
-# Figuras dos capítulos 3 e 4 da Munzner
+# Figuras dos capítulos 3, 4 e 5 da Munzner
 
 ## Capítulo 3
 
@@ -40,3 +40,25 @@ Os arquivos `munzner-fig4-*.svg`, nesta pasta e nas pastas `figuras/` das aulas 
 | munzner-fig4-5.svg | fig4.5.pdf | Fig. 4.5 | 30 |
 
 As Figs. 4.3, 4.6, 4.8, 4.10, 4.12, 4.14 e 4.16 são imagens de artigos de outros autores e não estão no pacote. Os slides indicam a página do livro de cada uma, sem reproduzi-las.
+
+## Capítulo 5
+
+Os arquivos `munzner-fig5-*.svg`, nas pastas `figuras/` das aulas 05, 06 e 25, têm a mesma autoria, licença, fonte e conversão, sem alterações.
+
+| Arquivo | Origem no pacote | Figura do livro | Aula |
+|---|---|---|:-:|
+| munzner-fig5-2.svg | fig5.2.pdf | Fig. 5.2 | 05 |
+| munzner-fig5-3.svg | fig5.3.pdf | Fig. 5.3 | 05 |
+| munzner-fig5-4.svg | fig5.4.pdf | Fig. 5.4 | 05 |
+| munzner-fig5-6.svg | fig5.6.pdf | Fig. 5.6 | 05 |
+| munzner-fig5-7.svg | fig5.7.pdf | Fig. 5.7 | 05 |
+| munzner-fig5-8.svg | fig5.8.pdf | Fig. 5.8 | 05 |
+| munzner-fig5-10.svg | fig5.10.pdf | Fig. 5.10 | 06 |
+| munzner-fig5-11.svg | fig5.11_3x2.pdf | Fig. 5.11 | 06 |
+| munzner-fig5-12.svg | fig5.12.pdf | Fig. 5.12 | 06 |
+| munzner-fig5-13.svg | fig5.13.pdf | Fig. 5.13 | 06 |
+| munzner-fig5-5.svg | fig5.5.pdf | Fig. 5.5 | 25 |
+
+A Fig. 5.1 é igual à 5.6. As Figs. 5.9, 5.14 e 5.15 não estão no pacote; os slides indicam a página do livro.
+
+As figuras `aulas/aula-06/figuras/larguras-de-linha.svg` e `aulas/aula-18/figuras/contraste-simultaneo.svg` são próprias, geradas por `scripts/gerar_figuras_percepcao.py`, e mostram as ideias das §5.5.2 e §5.6.

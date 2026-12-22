@@ -21,6 +21,7 @@ format:
 - Retomada: direção da ordem
 - Luminância
 - Saturação e matiz
+- A cor depende do entorno
 - Mapas de cor categóricos
 - Sequenciais e divergentes
 
@@ -49,6 +50,34 @@ Antes de escolher a paleta, classifique o atributo. Revisão do [roteiro do cap�
 ## Saturação e matiz
 
 *Em construção.*
+
+## A cor depende do entorno {.smaller}
+
+::: {.secao-livro}
+Munzner §5.6
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+- A lei de Weber (aula 06) vale também para a cor: percebemos luminância e matiz **em contraste** com os vizinhos.
+- No dia a dia, ajuda: uma folha continua "branca" ao sol e na sombra. É a **constância de cor**.
+- Numa visualização, atrapalha: a mesma cor da legenda pode parecer outra no meio do mapa.
+
+**O que fazer:**
+
+- fundo neutro e poucas classes, com cores distantes entre si;
+- valor escrito ou no *hover* para leitura exata.
+
+Veja também as Figs. 5.14 e 5.15 do livro (p. 113 e 114).
+:::
+::: {.column width="46%"}
+![](figuras/contraste-simultaneo.svg){fig-alt="Dois quadrados do mesmo cinza sobre fundo escuro e fundo claro; os mesmos quadrados unidos por uma faixa do mesmo cinza; dois quadrados da mesma cor sobre fundo laranja e fundo azul" style="max-height: 480px; width: auto; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_percepcao.py`.
+:::
+:::
+::::
 
 ## Mapas de cor categóricos
 

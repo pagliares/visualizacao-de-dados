@@ -18,20 +18,268 @@ format:
 
 ## Roteiro da aula
 
+- Por que decompor um gráfico em marcas e canais
+- Marcas: pontos, linhas e áreas
+- Canais: o que se pode variar numa marca
+- Canais de magnitude e canais de identidade
 - Expressividade e efetividade
 - Ranking de canais
-- Como se testa um idioma visual: estudo de laboratório
-- Experimentos de Cleveland e McGill
+- De onde vem o ranking: precisão, Stevens, Cleveland e McGill
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+## Todo gráfico se desmonta {.smaller}
 
-## Expressividade e efetividade
+::: {.secao-livro}
+Munzner §5.1, §5.2
+:::
 
-*Em construção.*
+- Na aula 04 vimos que o **idioma visual** responde ao **como**. Agora vamos abrir o idioma e olhar as peças.
+- São só dois tipos de peça:
+  - **marca** (*mark*): o elemento geométrico que representa um item ou uma ligação;
+  - **canal** (*channel*): o que controla a aparência da marca, como posição, cor e tamanho.
+- As duas escolhas se combinam livremente. Com poucas marcas e poucos canais, descrevemos de um gráfico de barras a um painel complexo.
+- Serve para **analisar** o que já existe ("que marca é esta? o que a cor codifica?") e para **projetar** ("que canal dou ao atributo mais importante?").
 
-## Ranking de canais
+## Marcas: pontos, linhas e áreas {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §5.3
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+As marcas se classificam pelo número de dimensões espaciais:
+
+| Marca | Dimensões | Onde aparece |
+|---|:-:|------|
+| **Ponto** | 0 | dispersão |
+| **Linha** | 1 | barras, linhas de tempo |
+| **Área** | 2 | município num mapa |
+
+- Marcas de **volume** (3D) existem, mas são raras.
+- A **barra** conta como **linha**: o que informa é o comprimento. A largura é só para enxergar melhor.
+:::
+::: {.column width="46%"}
+![](figuras/munzner-fig5-2.svg){fig-alt="Três tipos de marca: pontos, linhas e áreas" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.2 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Canais: o que se pode variar {.smaller}
+
+::: {.secao-livro}
+Munzner §5.3
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+| Grupo | Canais |
+|---|------|
+| **Posição** | alinhada, não alinhada, profundidade (3D), região do espaço |
+| **Cor** | matiz, saturação, luminância |
+| **Tamanho** | comprimento (1D), área (2D), volume (3D) |
+| **Movimento** | padrão, direção, velocidade |
+| **Outros** | ângulo ou inclinação, curvatura, forma |
+
+- "Cor" são **três canais**, não um. Isso volta na aula 18.
+- Em outros livros, canal aparece como *variável visual*, *atributo visual* ou *dimensão perceptual*.
+:::
+::: {.column width="46%"}
+![](figuras/munzner-fig5-3.svg){fig-alt="Canais visuais: posição, cor, forma, inclinação e tamanho" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.3 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Um atributo a mais, um canal a mais {.smaller}
+
+::: {.secao-livro}
+Munzner §5.3
+:::
+
+![](figuras/munzner-fig5-4.svg){fig-alt="Quatro gráficos: barras; dispersão; dispersão com cor; dispersão com cor e tamanho" style="width: 82%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.4 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+| Gráfico | Marca | Canais | Atributos mostrados |
+|:-:|:-:|------|------|
+| (a) Barras | linha | posição vertical e posição horizontal | 1 quantitativo e 1 categórico |
+| (b) Dispersão | ponto | posição vertical e posição horizontal | 2 quantitativos |
+| (c) com cor | ponto | os de (b) e **matiz** | mais 1 categórico |
+| (d) com tamanho | ponto | os de (c) e **área** | mais 1 quantitativo |
+
+No plano só há duas posições. A partir do terceiro atributo, é preciso usar canais que não são espaciais.
+
+## Nem todo canal cabe em toda marca {.smaller}
+
+::: {.secao-livro}
+Munzner §5.3
+:::
+
+Quanto mais dimensões a marca tem, menos sobra para codificar:
+
+| Marca | Tamanho e forma estão livres? | Exemplo nosso |
+|---|------|------|
+| **Ponto** | sim, os dois | círculo maior para o município mais populoso; triângulo para outra microrregião |
+| **Linha** | em parte: o comprimento já está ocupado, a largura não | uma barra pode ficar mais grossa, mas não mais alta |
+| **Área** | não: tamanho e forma já têm significado | Varginha não pode crescer no mapa sem deixar de ser Varginha |
+
+- Num mapa, portanto, o atributo extra costuma ir para a **cor**.
+- Há uma exceção conhecida, o **cartograma**, que deforma as regiões de propósito, com um cálculo que mantém as fronteiras encostadas.
+
+## Duas perguntas que os canais respondem {.smaller}
+
+::: {.secao-livro}
+Munzner §5.3.1
+:::
+
+| | **Canais de identidade** | **Canais de magnitude** |
+|---|------|------|
+| Respondem a | **o quê?** ou **onde?** | **quanto?** |
+| Quais são | região do espaço, matiz, movimento, forma | posição, comprimento, ângulo, área, profundidade, luminância, saturação, curvatura, volume |
+| Pergunta que faz sentido | "É círculo ou triângulo?" | "Quanto esta barra é maior que aquela?" |
+| Pergunta sem sentido | "Triângulo é quanto a mais que círculo?" | "Que tipo de coisa é este comprimento?" |
+
+::: {.callout-tip}
+## Ligue com a aula 03
+A divisão é a mesma dos atributos: **categórico** de um lado, **ordenado** do outro. Não é coincidência, e o próximo slide mostra por quê.
+:::
+
+## Expressividade e efetividade {.smaller}
+
+::: {.secao-livro}
+Munzner §5.4.1
+:::
+
+Dois princípios orientam a escolha dos canais:
+
+| | **Expressividade** | **Efetividade** |
+|---|------|------|
+| Diz que | o gráfico deve mostrar **tudo o que está nos dados, e nada além disso** | o atributo **mais importante** fica com o canal **que mais se nota** |
+| Na prática | ordenado usa magnitude; categórico usa identidade | ordene os atributos por importância antes de distribuir os canais |
+| Erro típico | sugerir uma ordem que não existe, ou esconder a que existe | gastar a posição com um detalhe e deixar o principal na cor |
+
+- Quebrar a **expressividade** é erro comum de iniciante. Exemplo: pintar os cursos do ICSA do claro ao escuro, como se um fosse "mais" que o outro.
+- A importância vem da **tarefa** (aula 04). Sem ela, não dá para saber qual canal vai para quem.
+
+## Ranking de canais {.smaller}
+
+::: {.secao-livro}
+Munzner §5.4.2
+:::
+
+:::: {.columns}
+::: {.column width="43%"}
+- **À esquerda**, canais para dados **ordenados**. **À direita**, para **categóricos**. De cima para baixo, do mais ao menos efetivo.
+- Luminância e saturação empatam. Curvatura e volume também.
+- **A posição no plano vence nas duas listas**, e só os canais espaciais estão em ambas. A profundidade não tem essa vantagem: fica no meio da lista.
+- O que vai na posição **domina o modelo mental** de quem lê. É a decisão mais importante do gráfico.
+- O ranking é uma síntese da autora, a partir de experimentos e de propostas anteriores.
+:::
+::: {.column width="57%"}
+![](figuras/munzner-fig5-6.svg){fig-alt="Ranking dos canais. Magnitude: posição em escala comum, posição não alinhada, comprimento, ângulo, área, profundidade, luminância, saturação, curvatura, volume. Identidade: região do espaço, matiz, movimento, forma" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.6 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Exercício: que canal para cada atributo? {.smaller}
+
+::: {.secao-livro}
+Munzner §5.4
+:::
+
+Em duplas, 8 minutos. A tabela tem os municípios produtores de café do Sul de Minas em 2024:
+
+| Atributo | Importância para a tarefa |
+|---|:-:|
+| Rendimento (kg por hectare) | 1º |
+| Área colhida (hectares) | 2º |
+| Microrregião | 3º |
+| Valor da produção (R$) | 4º |
+
+1. Diga o **tipo** de cada atributo.
+2. Escolha a **marca** e um **canal** para cada atributo, seguindo a expressividade e a efetividade.
+3. Faça o esboço no papel.
+4. Troque com outra dupla: ela consegue dizer o que cada canal codifica?
+
+## Exercício: uma resposta possível {.smaller}
+
+::: {.secao-livro}
+Munzner §5.4
+:::
+
+Marca: **ponto**, um por município.
+
+| Atributo | Tipo | Canal | Por quê |
+|---|---|---|------|
+| Rendimento | quantitativo | posição vertical | o mais importante fica no topo do ranking |
+| Área colhida | quantitativo | posição horizontal | a outra posição em escala comum |
+| Microrregião | categórico | matiz | a posição já foi usada; matiz é o próximo canal de identidade |
+| Valor da produção | quantitativo | área do círculo | canal de magnitude ainda livre no ponto |
+
+- **O que daria errado:** valor da produção no **matiz** (identidade para dado ordenado) ou microrregião no **tamanho** (sugere uma ordem que não existe).
+- Se a tarefa fosse comparar microrregiões, a resposta mudaria: elas ganhariam a **região do espaço**, com um painel para cada uma.
+- Há muitas microrregiões para poucos matizes? Essa é uma pergunta da aula 06.
+
+## O que faz um canal ser melhor que outro?
+
+::: {.secao-livro}
+Munzner §5.5
+:::
+
+O ranking resume cinco critérios:
+
+| Critério | Pergunta | Quando |
+|---|------|:-:|
+| **Precisão** [§5.5.1]{.secao-inline} | O valor percebido fica perto do valor real? | hoje |
+| **Discriminabilidade** [§5.5.2]{.secao-inline} | Quantos níveis diferentes dá para distinguir? | aula 06 |
+| **Separabilidade** [§5.5.3]{.secao-inline} | Dois canais juntos se atrapalham? | aula 06 |
+| **Destaque** (*popout*) [§5.5.4]{.secao-inline} | Um item diferente salta aos olhos? | aula 06 |
+| **Agrupamento** [§5.5.5]{.secao-inline} | Itens parecidos são vistos como um grupo? | aula 06 |
+
+A precisão pesa mais, mas não decide sozinha.
+
+## Precisão: a lei de potência de Stevens {.smaller}
+
+::: {.secao-livro}
+Munzner §5.5.1
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+A sensação não cresce sempre no mesmo ritmo do estímulo. Stevens descreveu essa relação como
+
+***S* = *I*^*n*^**
+
+em que *I* é a intensidade física e *S*, a sensação.
+
+| Expoente | Efeito | Ao dobrar o estímulo |
+|:-:|---|------|
+| *n* < 1 | comprime | área (0,7): parece só 1,6 vez maior |
+| *n* = 1 | fiel | comprimento: parece 2 vezes maior |
+| *n* > 1 | amplia | saturação (1,7): parece 3,2 vezes maior |
+
+Por isso, barras comunicam uma quantidade com mais fidelidade do que bolhas.
+:::
+::: {.column width="45%"}
+![](figuras/munzner-fig5-7.svg){fig-alt="Curvas da lei de Stevens: choque elétrico 3,5; saturação 1,7; comprimento 1; área 0,7; profundidade 0,67; brilho 0,5" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.7 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+Dados de Stevens (1975).
+:::
+::::
 
 ## Como se testa um idioma visual? {.smaller}
 
@@ -58,6 +306,44 @@ As versões testadas estão na Fig. 4.16 do livro (p. 91).
 
 Os experimentos a seguir são desse tipo. Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
 
-## Experimentos de Cleveland e McGill
+## Cleveland e McGill: os testes {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §5.5.1
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+Em 1984, eles mediram o **erro** de pessoas ao comparar valores em gráficos. Do mais ao menos preciso:
+
+posição em escala comum → posição sem alinhamento → comprimento → ângulo → área.
+
+- Heer e Bostock (2010) repetiram e ampliaram o estudo pela internet. O resultado se confirmou, com uma diferença: comprimento e ângulo ficaram quase empatados.
+- **Como ler a figura:** cada ponto é o erro médio de um tipo de gráfico. Mais à esquerda, mais preciso.
+- As barras alinhadas (T1) erram menos; círculos e retângulos (T7 a T9) erram mais.
+:::
+::: {.column width="50%"}
+![](figuras/munzner-fig5-8.svg){fig-alt="Erro médio de nove tipos de gráfico, em dois estudos: posições erram menos, áreas erram mais" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 5.8 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+A partir de Heer e Bostock (2010), Fig. 4.
+:::
+::::
+
+## Onde o capítulo 5 volta no semestre {.smaller}
+
+::: {.secao-livro}
+Munzner cap. 5
+:::
+
+| Seção | Assunto | Aula |
+|---|-------|----|
+| §5.5.2 a §5.5.5 | Discriminabilidade, separabilidade, destaque e agrupamento | 06 · Percepção visual |
+| §5.6 | Julgamento relativo e lei de Weber | 06 · Percepção visual |
+| §5.6 | A cor depende do que está em volta | 18 · Cor I |
+| §5.3 | Repetir um atributo em dois canais | 19 · Cor II |
+| §5.3.2 | Marcas de ligação: conexão e contenção | 25 · Redes e árvores |
+| §5.5.4 | Usar o destaque com intenção | 31 · Storytelling I |
