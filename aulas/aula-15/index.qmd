@@ -5,11 +5,12 @@ subtitle: "Qua 28/04/2027 · 21h · Unidade 4 · Encoding e design"
 
 ## Conteúdo
 
-Barras, pontos, heatmap e barras empilhadas; prática em Plotly.
+Chaves e valores; separar, ordenar e alinhar; barras, pontos e linhas; barras empilhadas e heatmap; prática em Plotly.
 
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-15-slides.pdf"}
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-15/notebook.ipynb)
 
 ## Entregas
 

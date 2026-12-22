@@ -484,3 +484,16 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O plotly.js (versão "basic", licença MIT, 1,2 MB) fica em `recursos/plotly/`, para os slides funcionarem sem internet. Essa versão só tem dispersão, linhas, barras e pizza: outros tipos de gráfico pedem a versão completa.
 - No PDF os gráficos aparecem parados. `scripts/slides-pdf.js` espera cada um ser desenhado antes de imprimir.
 - O notebook continua com o gapminder e ganha células de `hover_data` e de facetas e dois exercícios.
+
+## 2026-12-22 · Slides da aula 15 e divisão do capítulo 7
+
+**Decidido.** O capítulo 7 da Munzner fica dividido entre as aulas 15 e 16. A aula 15 ganha os slides completos e um notebook.
+
+| Aula | Seções da Munzner | Wilke |
+|:-:|---|---|
+| 15 | §7.1 a §7.5.2: chaves e valores, barras, pontos, linhas, barras empilhadas em valores absolutos, heatmap | cap. 6 |
+| 16 | §7.5.3 a §7.7: proporções, coordenadas paralelas, layouts radiais, densidade | caps. 10 e 11 |
+
+- Das figuras do livro, entram só a 7.1 e a 7.9, que são CC BY 4.0. As de outros autores (streamgraph e *cluster heatmap*) são citadas com o número e a página.
+- Os exemplos usam dados do Sul de Minas (café, óbitos de 2020 e despesas de 2024 por habitante). O notebook usa o gapminder.
+- `scripts/gerar_figuras_plotly.py` passa a receber o número da aula e escolhe, para cada gráfico, o menor pacote do plotly.js que o desenha. O pacote "cartesian" (1,5 MB) entra em `recursos/plotly/` por causa do heatmap.
