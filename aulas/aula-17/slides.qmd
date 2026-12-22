@@ -20,6 +20,7 @@ format:
 
 - Evitar 3D injustificado
 - Olhos acima da memória
+- Rótulo em vez de legenda
 - Lie factor
 - Razão dados-tinta
 - Tinta proporcional
@@ -35,6 +36,24 @@ format:
 ## Olhos acima da memória
 
 *Em construção.*
+
+## Rótulo em vez de legenda {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 101–102
+| *Short-term memory*
+:::
+
+![](figuras/legenda-ou-rotulo.svg){fig-alt="Despesas por função em cinco linhas coloridas. À esquerda, a legenda fica ao lado, em ordem alfabética. À direita, o nome de cada função está na ponta da linha" .nostretch style="width: 78%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_atencao.py`. Municípios do Sul de Minas, sem Varginha, que declarou valores errados em 2022 e 2023. Valores correntes. Fonte: Tesouro Nacional, SICONFI.
+:::
+
+- A **memória de curto prazo** guarda cerca de **quatro** blocos de informação visual por vez.
+- Com a legenda separada, o leitor decora cor e nome e vai e volta entre os dois. Com cinco linhas, já passa do limite.
+- O rótulo na ponta da linha usa a **proximidade** (aula 06) e dispensa a memória.
+- Se há séries demais para rotular, agrupe, destaque uma ou divida em painéis.
 
 ## Lie factor
 

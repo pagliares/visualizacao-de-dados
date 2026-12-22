@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 385" width="510" height="385">
+<text x="125.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#333333">Visão típica</text>
+<text x="385.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#333333">Deuteranopia (simulação)</text>
+<text x="0.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#666666">Verde e vermelho, só a cor</text>
+<rect x="0.0" y="62.0" width="121.0" height="40.0" rx="4" fill="#2ca02c"/>
+<text x="60.5" y="87.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Extrema</text>
+<rect x="125.0" y="62.0" width="121.0" height="40.0" rx="4" fill="#d62728"/>
+<text x="185.5" y="87.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Machado</text>
+<rect x="0.0" y="106.0" width="121.0" height="40.0" rx="4" fill="#2ca02c"/>
+<text x="60.5" y="131.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Pouso Alegre</text>
+<rect x="125.0" y="106.0" width="121.0" height="40.0" rx="4" fill="#d62728"/>
+<text x="185.5" y="131.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Caxambu</text>
+<rect x="0.0" y="150.0" width="121.0" height="40.0" rx="4" fill="#d62728"/>
+<text x="60.5" y="175.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Campos Gerais</text>
+<rect x="125.0" y="150.0" width="121.0" height="40.0" rx="4" fill="#2ca02c"/>
+<text x="185.5" y="175.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Varginha</text>
+<rect x="260.0" y="62.0" width="121.0" height="40.0" rx="4" fill="#968838"/>
+<text x="320.5" y="87.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Extrema</text>
+<rect x="385.0" y="62.0" width="121.0" height="40.0" rx="4" fill="#8b7c1f"/>
+<text x="445.5" y="87.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Machado</text>
+<rect x="260.0" y="106.0" width="121.0" height="40.0" rx="4" fill="#968838"/>
+<text x="320.5" y="131.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Pouso Alegre</text>
+<rect x="385.0" y="106.0" width="121.0" height="40.0" rx="4" fill="#8b7c1f"/>
+<text x="445.5" y="131.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Caxambu</text>
+<rect x="260.0" y="150.0" width="121.0" height="40.0" rx="4" fill="#8b7c1f"/>
+<text x="320.5" y="175.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Campos Gerais</text>
+<rect x="385.0" y="150.0" width="121.0" height="40.0" rx="4" fill="#968838"/>
+<text x="445.5" y="175.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Varginha</text>
+<text x="0.0" y="232.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#666666">Azul e laranja, com o sinal escrito</text>
+<rect x="0.0" y="242.0" width="121.0" height="40.0" rx="4" fill="#257de0"/>
+<text x="60.5" y="267.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">+ Extrema</text>
+<rect x="125.0" y="242.0" width="121.0" height="40.0" rx="4" fill="#f47230"/>
+<text x="185.5" y="267.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">− Machado</text>
+<rect x="0.0" y="286.0" width="121.0" height="40.0" rx="4" fill="#257de0"/>
+<text x="60.5" y="311.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">+ Pouso Alegre</text>
+<rect x="125.0" y="286.0" width="121.0" height="40.0" rx="4" fill="#f47230"/>
+<text x="185.5" y="311.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">− Caxambu</text>
+<rect x="0.0" y="330.0" width="121.0" height="40.0" rx="4" fill="#f47230"/>
+<text x="60.5" y="355.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">− Campos Gerais</text>
+<rect x="125.0" y="330.0" width="121.0" height="40.0" rx="4" fill="#257de0"/>
+<text x="185.5" y="355.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">+ Varginha</text>
+<rect x="260.0" y="242.0" width="121.0" height="40.0" rx="4" fill="#1f75de"/>
+<text x="320.5" y="267.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">+ Extrema</text>
+<rect x="385.0" y="242.0" width="121.0" height="40.0" rx="4" fill="#b6a32c"/>
+<text x="445.5" y="267.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">− Machado</text>
+<rect x="260.0" y="286.0" width="121.0" height="40.0" rx="4" fill="#1f75de"/>
+<text x="320.5" y="311.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">+ Pouso Alegre</text>
+<rect x="385.0" y="286.0" width="121.0" height="40.0" rx="4" fill="#b6a32c"/>
+<text x="445.5" y="311.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">− Caxambu</text>
+<rect x="260.0" y="330.0" width="121.0" height="40.0" rx="4" fill="#b6a32c"/>
+<text x="320.5" y="355.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">− Campos Gerais</text>
+<rect x="385.0" y="330.0" width="121.0" height="40.0" rx="4" fill="#1f75de"/>
+<text x="445.5" y="355.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">+ Varginha</text>
+</svg>

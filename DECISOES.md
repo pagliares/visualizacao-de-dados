@@ -406,3 +406,19 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Sem hifenização: o Chromium que gera o PDF não separa sílabas em português, e a tela e o PDF ficariam diferentes. Palavras inteiras também são mais fáceis de ler na projeção.
 - Para usar outro alinhamento num trecho: `::: {style="text-align: center;"}`.
 - Arquivos: `recursos/slides-alinhamento.html` (estilo e script) e `recursos/slides-alinhamento.lua`, ligado em `filters` no `_quarto.yml`. O filtro inclui a regra dentro de cada deck, inclusive nos futuros, sem depender de um `slides.css` antigo no cache do navegador.
+
+## 2026-12-22 · Capítulo 4 da Knaflic nos slides
+
+**Decidido.** O capítulo 4 de *Storytelling with Data* ("Focus your audience's attention") entra em cinco aulas, só onde acrescenta algo ao que a Munzner já cobre.
+
+| Aula | Seção do livro (páginas da edição em inglês) | Slides |
+|:-:|---|---|
+| 6 | *Preattentive attributes signal where to look* (102–104) | Quantos 7 há aqui?; E agora? |
+| 17 | *Short-term memory* (101–102) | Rótulo em vez de legenda |
+| 19 | *Color* (118–124) | Cor e daltonismo; Cor com parcimônia; Cor com consistência; Tom e cores da marca |
+| 27 | *Size*; *Position on page* (116–117, 124–126) | Tamanho e posição |
+| 31 | *Preattentive attributes in graphs*, *in text*; *Where are your eyes drawn?*; *Color* (106–117, 120) | Um destaque por vez (já existia); Comece pelo fundo; Um gráfico, duas histórias; Para onde vai o olho?; Hierarquia visual no texto |
+
+- O livro não numera as seções. O selo do slide traz duas linhas: "Knaflic cap. 4, p. x" e o título da seção em inglês (classe `selo-longo` em `recursos/slides.css`).
+- As figuras do livro não têm licença aberta e não entram no repositório. As ideias foram refeitas com dados do Sul de Minas, por `scripts/gerar_figuras_atencao.py`, com a figura de origem citada na legenda.
+- Ficam fora: como o olho enxerga, memória icônica e de longo prazo, e a lista de atributos pré-atentivos (Fig. 4.4), que a aula 6 já mostra com as figuras da Munzner.

@@ -1,0 +1,360 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1112 340" width="1112" height="340">
+<text x="0.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#333333">Uma cor para cada posição</text>
+<text x="209.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">15</text>
+<text x="243.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">16</text>
+<text x="277.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">17</text>
+<text x="311.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">18</text>
+<text x="345.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">19</text>
+<text x="379.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">20</text>
+<text x="413.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">21</text>
+<text x="447.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">22</text>
+<text x="481.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">23</text>
+<text x="515.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">24</text>
+<text x="182.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Três Pontas</text>
+<rect x="193.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="209.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<rect x="227.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="243.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="261.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="277.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="295.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="311.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="329.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="345.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="363.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="379.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<rect x="397.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="413.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<rect x="431.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#2e9e44"/>
+<text x="447.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">5</text>
+<rect x="465.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="481.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<rect x="499.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="515.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<text x="182.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Campos Gerais</text>
+<rect x="193.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#7b1fa2"/>
+<text x="209.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="227.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="243.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<rect x="261.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="277.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="295.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="311.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<rect x="329.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="345.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="363.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="379.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="397.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="413.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="431.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="447.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="465.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="481.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="499.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="515.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<text x="182.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Nova Resende</text>
+<rect x="193.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="209.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="227.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#1a3fa0"/>
+<text x="243.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">8</text>
+<rect x="261.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#2e9e44"/>
+<text x="277.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">5</text>
+<rect x="295.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#b39ddb"/>
+<text x="311.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="329.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="345.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<rect x="363.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#1e88e5"/>
+<text x="379.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">7</text>
+<rect x="397.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#9ccc65"/>
+<text x="413.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="431.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="447.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<rect x="465.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#26a69a"/>
+<text x="481.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">6</text>
+<rect x="499.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#1e88e5"/>
+<text x="515.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">7</text>
+<text x="182.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Machado</text>
+<rect x="193.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#26a69a"/>
+<text x="209.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">6</text>
+<rect x="227.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#26a69a"/>
+<text x="243.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">6</text>
+<rect x="261.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#fb8c00"/>
+<text x="277.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">2</text>
+<rect x="295.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="311.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="329.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#26a69a"/>
+<text x="345.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">6</text>
+<rect x="363.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#2e9e44"/>
+<text x="379.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">5</text>
+<rect x="397.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#1e88e5"/>
+<text x="413.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">7</text>
+<rect x="431.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#b39ddb"/>
+<text x="447.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="465.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#2e9e44"/>
+<text x="481.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">5</text>
+<rect x="499.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#2e9e44"/>
+<text x="515.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">5</text>
+<text x="182.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Ibiraci</text>
+<rect x="193.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#7b1fa2"/>
+<text x="209.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">17</text>
+<rect x="227.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#9ccc65"/>
+<text x="243.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="261.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#1a3fa0"/>
+<text x="277.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">8</text>
+<rect x="295.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#9ccc65"/>
+<text x="311.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="329.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#b39ddb"/>
+<text x="345.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="363.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="379.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="397.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#1a3fa0"/>
+<text x="413.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">8</text>
+<rect x="431.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="447.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="465.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="481.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="499.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#e53935"/>
+<text x="515.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<text x="182.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Carmo do Rio Claro</text>
+<rect x="193.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#7b1fa2"/>
+<text x="209.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">12</text>
+<rect x="227.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#1e88e5"/>
+<text x="243.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">7</text>
+<rect x="261.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#7b1fa2"/>
+<text x="277.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="295.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#1a3fa0"/>
+<text x="311.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">8</text>
+<rect x="329.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#1e88e5"/>
+<text x="345.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">7</text>
+<rect x="363.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#26a69a"/>
+<text x="379.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">6</text>
+<rect x="397.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#2e9e44"/>
+<text x="413.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">5</text>
+<rect x="431.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#9ccc65"/>
+<text x="447.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="465.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#1e88e5"/>
+<text x="481.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">7</text>
+<rect x="499.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#26a69a"/>
+<text x="515.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">6</text>
+<text x="182.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Boa Esperança</text>
+<rect x="193.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="209.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="227.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="243.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="261.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#9ccc65"/>
+<text x="277.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="295.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#2e9e44"/>
+<text x="311.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">5</text>
+<rect x="329.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#9ccc65"/>
+<text x="345.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="363.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#9ccc65"/>
+<text x="379.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="397.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#fdd835"/>
+<text x="413.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="431.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#26a69a"/>
+<text x="447.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">6</text>
+<rect x="465.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#7b1fa2"/>
+<text x="481.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">15</text>
+<rect x="499.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#7b1fa2"/>
+<text x="515.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">27</text>
+<text x="182.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">São Sebastião do Paraíso</text>
+<rect x="193.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#1e88e5"/>
+<text x="209.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">7</text>
+<rect x="227.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#7b1fa2"/>
+<text x="243.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="261.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#1e88e5"/>
+<text x="277.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">7</text>
+<rect x="295.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#1e88e5"/>
+<text x="311.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">7</text>
+<rect x="329.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#7b1fa2"/>
+<text x="345.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="363.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#1a3fa0"/>
+<text x="379.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">8</text>
+<rect x="397.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#b39ddb"/>
+<text x="413.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="431.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#1a3fa0"/>
+<text x="447.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">8</text>
+<rect x="465.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#b39ddb"/>
+<text x="481.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="499.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#7b1fa2"/>
+<text x="515.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">13</text>
+<text x="575.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#333333">Um matiz: quanto mais escuro, melhor a posição</text>
+<text x="784.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">15</text>
+<text x="818.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">16</text>
+<text x="852.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">17</text>
+<text x="886.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">18</text>
+<text x="920.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">19</text>
+<text x="954.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">20</text>
+<text x="988.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">21</text>
+<text x="1022.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">22</text>
+<text x="1056.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">23</text>
+<text x="1090.0" y="52.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">24</text>
+<text x="757.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Três Pontas</text>
+<rect x="768.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="784.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<rect x="802.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="818.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="836.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="852.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="870.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="886.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="904.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="920.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="938.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="954.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<rect x="972.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="988.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<rect x="1006.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1022.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">5</text>
+<rect x="1040.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="1056.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<rect x="1074.0" y="61.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="1090.0" y="82.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<text x="757.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Campos Gerais</text>
+<rect x="768.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="784.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">10</text>
+<rect x="802.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="818.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<rect x="836.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="852.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="870.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="886.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<rect x="904.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="920.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="938.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="954.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="972.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="988.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="1006.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="1022.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="1040.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="1056.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="1074.0" y="95.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="1090.0" y="116.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<text x="757.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Nova Resende</text>
+<rect x="768.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="784.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<rect x="802.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="818.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">8</text>
+<rect x="836.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="852.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">5</text>
+<rect x="870.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="886.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="904.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="920.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<rect x="938.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="954.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">7</text>
+<rect x="972.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#b6d5f8"/>
+<text x="988.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="1006.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="1022.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<rect x="1040.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1056.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">6</text>
+<rect x="1074.0" y="129.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1090.0" y="150.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">7</text>
+<text x="757.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Machado</text>
+<rect x="768.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="784.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">6</text>
+<rect x="802.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="818.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">6</text>
+<rect x="836.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#257de0"/>
+<text x="852.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">2</text>
+<rect x="870.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="886.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="904.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="920.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">6</text>
+<rect x="938.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="954.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">5</text>
+<rect x="972.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="988.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">7</text>
+<rect x="1006.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1022.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="1040.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1056.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">5</text>
+<rect x="1074.0" y="163.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1090.0" y="184.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">5</text>
+<text x="757.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Ibiraci</text>
+<rect x="768.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="784.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">17</text>
+<rect x="802.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#b6d5f8"/>
+<text x="818.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="836.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="852.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">8</text>
+<rect x="870.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#b6d5f8"/>
+<text x="886.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="904.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="920.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="938.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="954.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="972.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="988.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">8</text>
+<rect x="1006.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="1022.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="1040.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="1056.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="1074.0" y="197.0" width="32.0" height="32.0" rx="2" fill="#0f4a96"/>
+<text x="1090.0" y="218.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#ffffff">1</text>
+<text x="757.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Carmo do Rio Claro</text>
+<rect x="768.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="784.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">12</text>
+<rect x="802.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="818.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">7</text>
+<rect x="836.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="852.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">10</text>
+<rect x="870.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="886.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">8</text>
+<rect x="904.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="920.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">7</text>
+<rect x="938.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="954.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">6</text>
+<rect x="972.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="988.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">5</text>
+<rect x="1006.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#b6d5f8"/>
+<text x="1022.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="1040.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1056.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">7</text>
+<rect x="1074.0" y="231.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1090.0" y="252.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">6</text>
+<text x="757.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">Boa Esperança</text>
+<rect x="768.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="784.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="802.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="818.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="836.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#b6d5f8"/>
+<text x="852.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="870.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="886.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">5</text>
+<rect x="904.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#b6d5f8"/>
+<text x="920.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="938.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#b6d5f8"/>
+<text x="954.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">4</text>
+<rect x="972.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#6aabf1"/>
+<text x="988.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">3</text>
+<rect x="1006.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1022.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">6</text>
+<rect x="1040.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1056.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">15</text>
+<rect x="1074.0" y="265.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1090.0" y="286.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">27</text>
+<text x="757.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#333333">São Sebastião do Paraíso</text>
+<rect x="768.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="784.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">7</text>
+<rect x="802.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="818.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">10</text>
+<rect x="836.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="852.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">7</text>
+<rect x="870.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="886.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">7</text>
+<rect x="904.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="920.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">10</text>
+<rect x="938.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="954.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">8</text>
+<rect x="972.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="988.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="1006.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1022.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">8</text>
+<rect x="1040.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1056.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">9</text>
+<rect x="1074.0" y="299.0" width="32.0" height="32.0" rx="2" fill="#f1f3f5"/>
+<text x="1090.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">13</text>
+</svg>
