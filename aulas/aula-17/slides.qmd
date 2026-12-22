@@ -16,11 +16,14 @@ format:
     css: ../../recursos/slides.css
 ---
 
-## Roteiro da aula
+## Roteiro da aula {.smaller}
 
+- Regras práticas: para que servem
 - Evitar 3D injustificado
 - Olhos acima da memória
 - Rótulo em vez de legenda
+- Resolução antes de imersão
+- Função antes da forma
 - Lie factor
 - Razão dados-tinta
 - Tinta proporcional
@@ -29,13 +32,121 @@ format:
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Evitar 3D injustificado
+## Regras práticas {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §6.1–6.2
+:::
 
-## Olhos acima da memória
+São **orientações** para começar bem um projeto, e não leis. Cada uma responde a uma dúvida comum:
 
-*Em construção.*
+| Dúvida | Regra prática | Onde vemos |
+|---|---|:-:|
+| Quando usar 3D? | nada de 3D sem justificativa | hoje |
+| Quando desenhar em 2D? | nada de 2D sem justificativa | aula 25 |
+| Mostrar junto ou em sequência? | os olhos vencem a memória | aula 14 e hoje |
+| Vale a pena usar óculos de realidade virtual? | resolução antes de imersão | hoje |
+| Por onde o leitor começa? | visão geral, zoom e filtro, detalhes | aula 14 |
+| Quanto o leitor pode esperar? | a resposta precisa ser rápida | aula 26 |
+| Beleza ou utilidade? | função primeiro, forma depois | hoje |
+
+Quem conhece o **motivo** da regra sabe também quando ela não se aplica.
+
+## Enxergamos pouco em profundidade {.smaller}
+
+::: {.secao-livro}
+Munzner §6.3.1–6.3.2
+:::
+
+![](figuras/munzner-fig6-1.svg){fig-alt="À esquerda, os eixos de cima e baixo, esquerda e direita, e perto e longe em relação a uma pessoa. À direita, os raios que saem do olho encontram milhares de pontos no plano, mas um só ponto em cada raio" .nostretch style="width: 66%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 6.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+- **Para cima, para baixo e para os lados**, um movimento rápido dos olhos alcança milhares de pontos.
+- **Em profundidade**, cada raio de visão para no primeiro objeto que encontra. Para saber mais, é preciso mover a cabeça ou o corpo.
+- Daí a expressão **2,05 dimensões**: enxergamos bem menos do que três.
+- No ranking de canais (aula 05), a posição no **plano** vem em primeiro lugar. A profundidade fica bem abaixo.
+
+## O que o 3D custa {.smaller}
+
+::: {.secao-livro}
+Munzner §6.3.3–6.3.6
+:::
+
+| Problema | O que acontece | Consequência |
+|---|------|------|
+| **Oclusão** | um objeto esconde o outro | girar a cena resolve, mas custa tempo e memória |
+| **Perspectiva** | o que está longe parece menor | atrapalha comparar tamanhos e posições |
+| **Texto inclinado** | as letras saem do plano da tela | o rótulo fica difícil de ler |
+
+- Os três problemas aparecem **juntos** na maioria dos gráficos 3D de planilha.
+- Em dados abstratos, como vendas ou notas, a terceira dimensão raramente traz algo que compense esse custo.
+
+## Barras em 3D ou em painéis? {.smaller}
+
+::: {.secao-livro}
+Munzner §6.3
+:::
+
+**Produção de café, de 2019 a 2024.** Em 2022, quanto colheu Varginha? E Machado?
+
+![](figuras/barras-3d-ou-2d.svg){fig-alt="A mesma tabela em duas versões. À esquerda, barras em 3D, em que as da frente escondem as de trás. À direita, um painel de barras 2D para cada um dos quatro municípios, com todas as barras visíveis" .nostretch style="width: 82%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_regras.py`. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- **À esquerda**, as barras da frente escondem as de trás, e a perspectiva encolhe as que estão no fundo.
+- **À direita**, os dados são os mesmos, todas as barras aparecem e a escala é uma só.
+
+::: {.notes}
+Respostas, em mil toneladas, em 2022: Varginha, 7,8; Machado, 12,1. No gráfico 3D não dá para responder.
+:::
+
+## Quando o 3D se justifica {.smaller}
+
+::: {.secao-livro}
+Munzner §6.3.7–6.3.8
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+**Vale a pena**
+
+- A tarefa é entender uma **forma** que já é tridimensional: um órgão num exame, o ar em volta de uma asa.
+- A pessoa pode **girar** o objeto e juntar o que viu de cada ângulo.
+:::
+::: {.column width="50%"}
+**Pede outra solução**
+
+- Dados abstratos em barras, linhas ou pontos no espaço.
+- Alternativas: **painéis lado a lado**, cor ou tamanho para o terceiro atributo, ou **derivar** um dado novo que caiba em 2D.
+:::
+::::
+
+::: {.callout-tip}
+## Pergunta para levar
+O terceiro eixo mostra uma **posição que existe no mundo** ou só mais uma coluna da tabela?
+:::
+
+## Olhos acima da memória {.smaller}
+
+::: {.secao-livro}
+Munzner §6.5
+:::
+
+Na [aula 14](../aula-14/slides.qmd), comparamos a animação do café com quatro painéis. O motivo: comparar duas coisas **visíveis** é mais fácil do que comparar uma visível com outra **lembrada**.
+
+| Situação | Melhor escolha |
+|-----|-----|
+| Comparar muitos momentos, com mudanças por toda parte | painéis lado a lado |
+| Mostrar a passagem entre **dois** estados | animação curta |
+| Contar uma história ao vivo, com alguém guiando o olhar | animação |
+
+- A memória de trabalho é pequena, e a atenção também. Sem um guia, mudanças grandes passam despercebidas: é a **cegueira à mudança** (aula 02).
+- Botões de pausar e voltar ajudam, mas o leitor ainda depende da memória.
 
 ## Rótulo em vez de legenda {.smaller}
 
@@ -54,6 +165,34 @@ Figura própria, gerada por `scripts/gerar_figuras_atencao.py`. Municípios do S
 - Com a legenda separada, o leitor decora cor e nome e vai e volta entre os dois. Com cinco linhas, já passa do limite.
 - O rótulo na ponta da linha usa a **proximidade** (aula 06) e dispensa a memória.
 - Se há séries demais para rotular, agrupe, destaque uma ou divida em painéis.
+
+## Resolução antes de imersão {.smaller}
+
+::: {.secao-livro}
+Munzner §6.6
+:::
+
+- **Imersão** é a sensação de estar dentro da cena, como nos óculos de realidade virtual. **Resolução** é quantos pixels há para mostrar os dados.
+- Para dados abstratos, a sensação de presença quase nunca ajuda na tarefa. Os **pixels** são o recurso que falta primeiro.
+- Uma tela comum também se encaixa melhor no trabalho: dá para alternar entre o gráfico, a planilha e o texto.
+- A imersão pode compensar quando os dados são **espaciais em 3D** e a tarefa depende da forma.
+
+**Na prática:** antes de pensar em equipamento, use bem a tela que você já tem. Tire o que não informa e dê esse espaço aos dados.
+
+## Função primeiro, forma depois {.smaller}
+
+::: {.secao-livro}
+Munzner §6.10
+:::
+
+1. Comece pelo que a visualização precisa **fazer**: dados, tarefa, marcas e canais.
+2. Depois, **refine a aparência**: alinhamento, hierarquia, espaços e cores.
+
+- Um gráfico que funciona pode ficar bonito mais tarde. Um gráfico bonito que não funciona costuma ter de ser **refeito**.
+- A forma **importa**: um visual cuidado também ajuda a pessoa a ler e a continuar lendo.
+- Se faltar experiência em design gráfico na equipe, vale procurar quem tenha.
+
+**No projeto final:** só mexa na aparência depois que o gráfico responder à pergunta do grupo.
 
 ## Lie factor
 

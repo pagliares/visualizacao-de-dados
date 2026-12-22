@@ -21,6 +21,7 @@ format:
 - Mudar
 - Selecionar
 - Navegar
+- Quanto o leitor pode esperar
 - Primeiro app em Dash: layout
 - Componentes e callbacks
 
@@ -37,6 +38,25 @@ format:
 ## Navegar
 
 *Em construção.*
+
+## Quanto o leitor pode esperar {.smaller}
+
+::: {.secao-livro}
+Munzner §6.8
+:::
+
+Interação lenta quebra o raciocínio. O tempo aceitável depende do **gesto**:
+
+| Tempo de resposta | O leitor sente que | Gesto |
+|:-:|------|------|
+| **0,1 segundo** | a tela reage junto com a mão | passar o mouse e destacar um ponto |
+| **1 segundo** | o sistema respondeu ao pedido | clicar num botão ou num filtro |
+| **10 segundos** | é uma tarefa pesada, mas ainda dá para esperar | carregar um arquivo grande |
+
+- **Sempre dê um sinal.** Sem retorno, a pessoa clica de novo ou acha que travou. Em esperas longas, mostre uma barra de progresso.
+- **Interagir custa.** Cada clique gasta tempo e atenção do leitor. Se a resposta pode já estar na tela, deixe-a na tela.
+
+**No Dash:** calcule os resumos uma vez, antes de abrir o app, e deixe para o *callback* só o que muda com o clique.
 
 ## Primeiro app em Dash: layout
 
