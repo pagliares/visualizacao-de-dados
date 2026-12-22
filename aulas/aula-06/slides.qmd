@@ -221,9 +221,71 @@ Da pista mais forte para a mais fraca:
 - **Cuidado com a forma:** círculo e estrela formam grupos; um "C" e um "C" espelhado, não.
 - **Cuidado com o movimento:** um grupo que se move sobre fundo parado chama atenção; vários movimentos ao mesmo tempo confundem.
 
-## Leis da Gestalt
+## Leis da Gestalt {.smaller}
 
-*Em construção.* O capítulo 5 da Munzner não trata das leis da Gestalt e indica o Ware para isso. Proximidade, semelhança, conexão e contenção, do slide anterior, são o ponto de contato.
+::: {.secao-livro .selo-longo}
+| Wertheimer (1923)
+| Palmer (1992); Palmer e Rock (1994)
+:::
+
+No início do século XX, psicólogos alemães estudaram como vemos **conjuntos** antes de ver as partes. *Gestalt* quer dizer "forma".
+
+![](figuras/gestalt-leis.svg){fig-alt="Seis quadros. Proximidade: pontos em três blocos. Semelhança: linhas de pontos azuis e laranja. Região comum: molduras em volta de pontos igualmente espaçados. Conexão: traços ligam pares de pontos. Continuidade: duas curvas que se cruzam. Fechamento: arcos e cantos que formam um círculo e um quadrado" .nostretch style="width: 54%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_integridade.py`. Ideias descritas em Wagemans et al. (2012).
+:::
+
+- **Proximidade, semelhança, região comum e conexão** são as pistas do slide anterior.
+- **Continuidade:** vemos duas curvas suaves, A–D e B–C, e não duas quinas.
+- **Fechamento:** vemos um círculo e um quadrado, embora só haja pedaços.
+- Há também o **destino comum**: o que se move junto parece ser um grupo.
+
+## Gestalt nos gráficos {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Wagemans et al. (2012)
+| Munzner §5.5.5
+:::
+
+| Lei | Onde ajuda | Onde atrapalha |
+|---|------|------|
+| **Proximidade** | rótulo ao lado da linha, título junto do seu painel | legenda longe do que ela explica |
+| **Semelhança** | a mesma cor para o mesmo município em todos os gráficos | a mesma cor para coisas diferentes em dois gráficos vizinhos |
+| **Região comum** | faixa clara atrás dos anos de pandemia | moldura em volta de cada elemento |
+| **Conexão** | linha que une os anos de uma série | linha que une categorias sem ordem, como cursos |
+| **Continuidade** | acompanhar uma série que cruza outra | muitas linhas que se cruzam em ângulo pequeno |
+| **Fechamento** | tirar a moldura do gráfico: os eixos bastam | enxergar um grupo onde há só acaso |
+
+- Você não escolhe **se** o leitor vai agrupar. Escolhe apenas **o que** ele vai agrupar.
+
+## Mesmos dados, dois agrupamentos {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Proximidade
+| e semelhança
+:::
+
+![](figuras/gestalt-barras.svg){fig-alt="Produção de café de três municípios em três anos. À esquerda, um bloco de barras por município. À direita, um bloco de barras por ano" .nostretch style="width: 76%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_integridade.py`. Produção de café. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+Qual dos dois responde mais depressa a cada pergunta?
+
+1. Em Machado, a produção de 2024 foi maior ou menor que a de 2023?
+2. Em 2022, quem produziu mais: Machado ou Varginha?
+
+::: {.fragment}
+**Respostas:** (1) o da esquerda: foi um pouco **menor**. (2) o da direita: **Machado**. A **proximidade** decide qual comparação fica fácil. A **cor** permite a outra, com mais esforço.
+:::
+
+::: {.notes}
+Em mil toneladas: Machado, 12,1 (2022), 21,4 (2023) e 20,7 (2024); Varginha, 7,8 em 2022. Mesma ideia da faceta: põe-se lado a lado o que se quer comparar.
+
+Fonte das leis: WAGEMANS, J. et al. A century of Gestalt psychology in visual perception: I. *Psychological Bulletin*, 2012 (https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/). O cap. 6 do Ware, leitura opcional, também trata do tema.
+:::
 
 ## Lei de Weber: julgamos por comparação {.smaller}
 
@@ -298,3 +360,8 @@ Munzner §5.5–5.6
 | 5 | separabilidade: tamanho atrapalha o matiz | aumentar os círculos, usar menos matizes ou dividir em painéis |
 
 Outras correções podem servir. O importante é dizer **qual limite da percepção** está em jogo.
+
+## Para saber mais {.smaller}
+
+- WAGEMANS, J. et al. A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure-ground organization. *Psychological Bulletin*, 2012. [Texto completo gratuito](https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/), em inglês e bem mais avançado que a aula.
+- WARE, C. *Information visualization: perception for design*. 3. ed. Morgan Kaufmann, 2013: cap. 6 (padrões), leitura opcional da semana.

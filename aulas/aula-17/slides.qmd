@@ -30,8 +30,6 @@ format:
 - Eixos truncados
 - Crítica de gráficos reais
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
-
 ## Regras práticas {.smaller}
 
 ::: {.secao-livro}
@@ -225,22 +223,263 @@ O ideal é ser **eficaz e bonito**. Mas por onde começar?
 
 **No projeto final:** cuide da aparência depois que o gráfico responder à pergunta do grupo.
 
-## Lie factor
+## Lie factor {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Tufte (1983)
+:::
 
-## Razão dados-tinta
+Edward Tufte propôs medir o exagero de um gráfico (em português, **fator de mentira**):
 
-*Em construção.*
+::: {style="text-align: center; background: #f4f7fb; padding: 0.3em; border-radius: 6px;"}
+**lie factor** = variação mostrada no desenho ÷ variação nos dados
 
-## Tinta proporcional
+[variação = (depois − antes) ÷ antes]{style="font-size: 0.85em; color: #666;"}
+:::
 
-*Em construção.*
+![](figuras/lie-factor.svg){fig-alt="O mesmo aumento de 35% em três desenhos: barras a partir do zero, com lie factor 1,0; círculos com diâmetro proporcional ao valor, com lie factor 2,4; e barras a partir de 500, com lie factor 24,0" .nostretch style="width: 74%; display: block; margin: 0 auto;"}
 
-## Eixos truncados
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_integridade.py`. Produção de café do Sul de Minas, em mil toneladas. Fonte: IBGE, Produção Agrícola Municipal.
+:::
 
-*Em construção.*
+- **Perto de 1**, o desenho é fiel. **Acima de 1**, exagera. **Entre 0 e 1**, esconde.
+- No círculo, dobrar o diâmetro **quadruplica** a área. Para ser fiel, é a área que acompanha o valor.
 
-## Crítica de gráficos reais
+::: {.notes}
+Contas: de 521,8 para 706,6 mil toneladas, +35,4%. Círculo: (706,6/521,8)² − 1 = 83,4%; 83,4/35,4 = 2,4. Barras a partir de 500: de 21,8 para 206,6, +849,5%; 849,5/35,4 = 24. No círculo, a conta supõe que o leitor julga a área.
+:::
 
-*Em construção.*
+## Lie factor: faça a conta {.smaller}
+
+::: {.secao-livro}
+Tufte (1983)
+:::
+
+O exemplo mais famoso de Tufte é um gráfico do *New York Times* sobre a meta de consumo dos carros nos Estados Unidos, em milhas por galão:
+
+| | Antes | Depois | Variação |
+|---|:-:|:-:|:-:|
+| **Nos dados** (milhas por galão) | 18 | 27,5 | ? |
+| **No desenho** (tamanho das linhas) | | | 783% |
+
+1. Calcule a variação nos dados.
+2. Calcule o lie factor.
+3. Um gráfico de barras mostra uma queda de 100 para 80, mas o eixo começa em 60. Qual é o lie factor?
+
+::: {.fragment}
+**Respostas:** (1) 9,5 ÷ 18 = **53%**. (2) 783 ÷ 53 = **14,8**: o desenho exagera quase quinze vezes. (3) As barras medem 40 e 20: queda de 50% no desenho e de 20% nos dados. Lie factor = **2,5**.
+:::
+
+## Razão dados-tinta {.smaller}
+
+::: {.secao-livro}
+Tufte (1983)
+:::
+
+::: {style="text-align: center; background: #f4f7fb; padding: 0.3em; border-radius: 6px;"}
+**razão dados-tinta** = tinta que mostra dados ÷ tinta total do gráfico
+:::
+
+![](figuras/dados-tinta.svg){fig-alt="O mesmo gráfico de barras em duas versões. À esquerda, fundo cinza, moldura grossa, grade escura e hachura. À direita, só as barras e os valores" .nostretch style="width: 76%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_integridade.py`. Produção de café em 2024. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- "Tinta" é tudo o que difere do fundo: barras, linhas, textos, molduras.
+- **À direita**, saíram fundo, moldura, grade e hachura. Nenhum dado se perdeu, e o valor exato apareceu.
+- **O teste da borracha:** se eu apagar isto, o leitor perde alguma informação?
+
+## Até onde apagar? {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Tufte (1983)
+| Bateman et al. (2010)
+:::
+
+A ideia de Tufte vem com uma ressalva: apagar **dentro do razoável**.
+
+| Apague sem dó | Deixe discreto | Não apague |
+|---|---|---|
+| fundo colorido, moldura, sombra, 3D | grade clara, marcas do eixo | título, unidade, fonte dos dados |
+| legenda que repete o rótulo | linhas de referência | o zero das barras |
+
+- **Nem todo enfeite atrapalha.** Num experimento de 2010, gráficos ilustrados foram compreendidos tão bem quanto a versão simples e foram **mais lembrados** semanas depois.
+- Mas eram gráficos com poucos dados, e o estudo não resolve o caso de quem precisa ler valores com precisão.
+- **O enfeite que prejudica** é o que esconde ou deforma o dado, como o desenho que cobre a ponta da barra.
+
+A razão dados-tinta é uma **pergunta de revisão**, e não uma nota a maximizar.
+
+## Tinta proporcional {.smaller}
+
+::: {.secao-livro}
+Wilke §17.1
+:::
+
+**Princípio:** o tamanho de uma área pintada deve ser proporcional ao valor que ela representa.
+
+![](figuras/tinta-proporcional.svg){fig-alt="Área colhida de café de 2012 a 2024 em três versões: área sombreada com base em 380 mil hectares, área sombreada com base em zero e barras com a diferença em relação a 2012" .nostretch style="width: 86%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_integridade.py`. Área colhida de café no Sul de Minas, em mil hectares. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- **Base em 380:** em 2017, a área pintada quase some. Os cafezais não sumiram: a queda foi de 14% em relação a 2016.
+- **Base em zero:** a tinta é fiel, mas a variação fica discreta.
+- **Diferença:** se o assunto é a **mudança**, desenhe a mudança. O zero volta a ter sentido, e a tinta também.
+
+## A regra depende da marca {.smaller}
+
+::: {.secao-livro}
+Wilke §17.1 a 17.3
+:::
+
+| Marca | O que o leitor compara | Regra |
+|---|------|------|
+| **Barra**, eixo linear | o comprimento | começa sempre no **zero** |
+| **Área** sob uma linha | a altura da área pintada | começa no **zero**; senão, tire a pintura e deixe só a linha |
+| **Barra**, eixo logarítmico | o comprimento, que ali mostra uma **razão** | começa no **1** ("igual à referência") |
+| **Ponto** | a posição | não precisa do zero |
+| **Pizza**, círculo, treemap | a área | a área acompanha o valor, mas a leitura é menos precisa (aula 05) |
+
+- No eixo logarítmico o zero não existe. Para mostrar **quantidades** nele, use pontos, e não barras.
+
+::: {.callout-tip}
+## Pergunta para levar
+O valor está no **tamanho** da marca ou só na **posição** dela?
+:::
+
+## Eixos truncados {.smaller}
+
+::: {.secao-livro}
+Wilke §17.1
+:::
+
+**Truncar** é começar o eixo num valor diferente de zero. Quanto Varginha arrecada a mais que Três Corações, por habitante?
+
+![](figuras/eixo-barras-pontos.svg){fig-alt="Receita corrente por habitante de seis municípios em três versões: barras a partir de 4,5 mil reais, barras a partir de zero e pontos a partir de 4,5 mil reais" .nostretch style="width: 86%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_integridade.py`. Receita corrente de 2024 por habitante (Censo 2022). Fontes: Tesouro Nacional, SICONFI, e IBGE.
+:::
+
+- **Primeiro gráfico:** a barra de Varginha parece **sete vezes** maior. Na verdade, a receita é 1,6 vez a de Três Corações.
+- **Terceiro gráfico:** o eixo é o mesmo, mas o ponto não tem comprimento. O leitor compara posições e lê a escala.
+
+::: {.notes}
+Varginha 8,18 e Três Corações 5,00 mil reais por habitante. Razão real: 1,64. Com o eixo em 4,5: 3,68 contra 0,50, cerca de 7,3 vezes.
+:::
+
+## Truncar é sempre errado? {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Yang et al. (2021)
+| Correll et al. (2020)
+:::
+
+| O que os experimentos mostram | Consequência |
+|------|------|
+| Com barras truncadas, **83,5%** dos participantes de cinco estudos julgaram a diferença maior do que com o eixo em zero | o efeito é regra, e não descuido de poucos |
+| **Avisar** diminui o efeito, mas não o elimina | nota de rodapé não conserta o gráfico |
+| Marcar a **quebra do eixo** não tirou o exagero | o "raiozinho" no eixo também não conserta |
+| O exagero apareceu nas **linhas** também, e não só nas barras | trocar barra por linha não garante a leitura certa |
+
+- **Em barras e áreas:** não trunque.
+- **Em linhas e pontos:** pode truncar, se a variação mostrada **importa** para o assunto. Um grau a mais na febre importa, e um eixo a partir de 0 °C a esconderia.
+- **Ao truncar:** mostre a escala com clareza e escreva no texto o tamanho da diferença.
+
+## Crítica de gráficos reais: um roteiro {.smaller}
+
+Diante de um gráfico publicado, responda nesta ordem:
+
+1. **O que ele afirma?** Escreva em uma frase o que se conclui em cinco segundos.
+2. **O que os dados dizem?** Procure os números e a fonte.
+3. **O desenho é fiel?** Confira o zero, o sentido e o espaçamento do eixo, as áreas e o 3D. Se der, calcule o lie factor.
+4. **O que falta?** Unidade, período, fonte, base de comparação.
+5. **Como eu refaria?** Desenhe uma versão que responda à mesma pergunta.
+
+- Critique o **gráfico**, e não quem o fez. Erro e má-fé deixam o mesmo desenho, e a intenção raramente dá para provar.
+- Desconfie em dobro quando o gráfico confirma o que você **já pensava**.
+
+A seguir, três casos. Use o roteiro antes de ler a análise.
+
+## Caso 1: a inflação na GloboNews {.smaller}
+
+:::: {.columns}
+::: {.column width="52%"}
+Em 10/01/2014, um telejornal da emissora mostrou o IPCA de 2009 a 2013 em barras. A barra de **2013 (5,91%)** era **mais alta** que a de **2011 (6,50%)**.
+
+- **O que se conclui em cinco segundos?** Que 2013 teve a maior inflação do período.
+- **O que os dados dizem?** A maior foi a de 2011, e 2013 empatou com 2010.
+- **Onde está o erro?** Os números escritos estavam certos. A **altura** das barras, não.
+- **O que houve depois?** A emissora reconheceu o erro e exibiu o gráfico corrigido em 13/01.
+
+**Lição:** o rótulo certo não salva a barra errada. Barras devem ser geradas pelo programa a partir dos dados, e não desenhadas à mão.
+:::
+::: {.column width="48%"}
+![](figuras/caso-inflacao.svg){fig-alt="Barras proporcionais do IPCA: 4,31 em 2009; 5,91 em 2010; 6,50 em 2011; 5,84 em 2012; 5,91 em 2013" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+**Versão refeita**, com as alturas proporcionais. Não é a imagem exibida. Fonte: IBGE, [SIDRA 1737](https://sidra.ibge.gov.br/tabela/1737). Relato e notas de correção: [Jornal GGN](https://jornalggn.com.br/midia/sobre-o-erro-na-globo-news-no-grafico-da-inflacao/), 14/01/2014.
+:::
+:::
+::::
+
+## Caso 2: o imposto na Fox News {.smaller}
+
+Em 2012, a emissora mostrou o que aconteceria com a maior alíquota de imposto nos Estados Unidos se um corte temporário acabasse.
+
+![](figuras/caso-imposto.svg){fig-alt="Alíquotas de 35% e 39,6%. À esquerda, com o eixo a partir de 34%, a segunda barra é mais de cinco vezes a primeira. À direita, com o eixo em zero, as barras são parecidas" .nostretch style="width: 66%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Redesenho próprio, com os valores e o eixo descritos em [Storytelling with Data](https://www.storytellingwithdata.com/blog/2012/09/bar-charts-must-have-zero-baseline), que mostra o original.
+:::
+
+- **No desenho**, a barra vai de 1 para 5,6: aumento de **460%**. **Nos dados**, de 35 para 39,6: **13%**.
+- **Lie factor:** 460 ÷ 13,1 = **35**.
+- **Se o assunto é o aumento**, dá para escrever "4,6 pontos percentuais a mais". Nem todo dado precisa de um gráfico.
+
+## Caso 3: as mortes na Flórida {.smaller}
+
+Em 2014, a Reuters publicou a série de mortes por arma de fogo na Flórida, com destaque para 2005, ano de uma lei que ampliou a legítima defesa.
+
+![](figuras/caso-florida.svg){fig-alt="Mortes por arma de fogo na Flórida: 521 em 2005, 740 em 2006 e 825 em 2007. À esquerda, o eixo invertido faz a linha descer. À direita, com o zero embaixo, a linha sobe" .nostretch style="width: 64%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Redesenho próprio, só com os três anos citados em [Live Science](https://www.livescience.com/45083-misleading-gun-death-chart.html). O original cobre mais anos. Dados: Florida Department of Law Enforcement.
+:::
+
+- **À esquerda**, como no original, o zero fica **em cima**. Muita gente leu uma queda, mas houve **aumento de 58%** em dois anos.
+- A autora explicou que preferia mostrar mortes "para baixo" e se inspirou em outro gráfico com eixo invertido. Aqui, a **convenção** pesou mais que a intenção.
+- **O gráfico não prova** que a lei causou o aumento (aula 12: correlação não é causa).
+
+## Agora vocês: o que há de errado? {.smaller}
+
+Em duplas, 10 minutos. Para cada caso, diga **qual princípio** foi violado e **como corrigir**.
+
+1. Barras com a aprovação de dois cursos, 82% e 86%. O eixo começa em 80%.
+2. O número de alunos dobrou. O cartaz mostra dois bonecos, e o segundo tem o dobro da altura **e** da largura.
+3. Uma linha com a temperatura média de cada mês em Varginha. O eixo vai de 0 a 100 °C.
+4. Pizza em 3D, inclinada, com a fatia da frente em destaque.
+5. Linha com dados de 2000, 2010, 2020, 2021 e 2022, todos à mesma distância no eixo.
+
+## Respostas possíveis {.smaller}
+
+| Caso | Princípio | Correção possível |
+|:--:|----------|----------|
+| 1 | tinta proporcional: a segunda barra parece o triplo (2 e 6) | começar no zero, ou escrever "4 pontos a mais" |
+| 2 | lie factor 3: a área quadruplica (+300%) e o dado dobra (+100%) | repetir bonecos do mesmo tamanho ou usar barras |
+| 3 | escala que **esconde** a variação | linha não exige o zero: usar uma faixa próxima dos dados |
+| 4 | 3D sem justificativa: a perspectiva aumenta a fatia da frente | barras, ou pizza plana com poucas fatias |
+| 5 | eixo irregular: dez anos ocupam o mesmo espaço que um | espaçar os anos conforme o tempo |
+
+**Em casa:** a tarefa de crítica do [estudo da semana](../aula-18/index.qmd#estudo-da-semana) usa este mesmo roteiro com um gráfico escolhido por você.
+
+## Para saber mais {.smaller}
+
+- WILKE, C. O. *Fundamentals of Data Visualization*. O'Reilly, 2019: [cap. 17](https://clauswilke.com/dataviz/proportional-ink.html) (tinta proporcional), gratuito, em inglês.
+- TUFTE, E. R. *The Visual Display of Quantitative Information*. Graphics Press, 1983. Origem do lie factor e da razão dados-tinta. O exemplo dos carros está na [galeria de Michael Friendly](https://datavis.ca/gallery/lie-factor.php).
+- BATEMAN, S. et al. Useful junk? *CHI*, 2010. Resumo no [guia de visualização da União Europeia](https://data.europa.eu/apps/data-visualisation-guide/chart-junk-and-data-ink-minimalistic-vs-rich-design).
+- YANG, B. W. et al. Truncating bar graphs persistently misleads viewers. *Journal of Applied Research in Memory and Cognition*, 2021. [DOI](https://doi.org/10.1016/j.jarmac.2020.10.002).
+- CORRELL, M.; BERTINI, E.; FRANCONERI, S. Truncating the y-axis: threat or menace? *CHI*, 2020. [arXiv](https://arxiv.org/abs/1907.02035).
