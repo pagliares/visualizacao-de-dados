@@ -578,3 +578,19 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Fonte e sumidouro: a p. 189 do livro associa "attracting" a fontes e "repelling" a sumidouros, o contrário do uso corrente. O slide segue o uso corrente, com aviso nas notas.
 - A malha dos municípios foi regravada no sentido horário, exigido pelo `px.choropleth`. Sem isso, o mapa do exercício 2 sairia errado.
 - Os mapas interativos não dependem de internet. As leituras da semana 11 não mudam.
+
+## 2026-12-22 · Integridade gráfica (aula 17) e leis da Gestalt (aula 6)
+
+**Decidido.** Os slides que estavam em construção nas aulas 6 e 17 ficam completos.
+
+| Assunto | Aula | Fonte |
+|---|:-:|---|
+| Leis da Gestalt | 6 | Wagemans et al. (2012), revisão gratuita; Munzner §5.5.5 |
+| Lie factor e razão dados-tinta | 17 | Tufte (1983), por fontes secundárias; Bateman et al. (2010) |
+| Tinta proporcional | 17 | Wilke §17.1 a 17.3 |
+| Eixos truncados | 17 | Wilke §17.1; Yang et al. (2021); Correll et al. (2020) |
+| Crítica de gráficos reais | 17 | GloboNews (2014), Fox News (2012) e Reuters (2014) |
+
+- O Ware (cap. 6) e o Tufte não estavam disponíveis: os slides não citam página nem seção desses livros. Quando houver acesso, vale conferir e completar os selos.
+- Nenhuma imagem de terceiros entra no repositório. Os casos reais são redesenhos próprios, com link para uma página que descreve ou mostra o original.
+- A licença do Wilke (CC BY-NC-ND) não permite adaptar as figuras: os gráficos são próprios, gerados por `scripts/gerar_figuras_integridade.py`.
