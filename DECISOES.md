@@ -430,3 +430,11 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O fatiamento prepara a seleção de linhas no pandas (`iloc`, aula 9).
 - A seção 3.2 do tutorial sai da leitura porque usa `while`, que não é apresentado nas aulas de Python.
 - Ficam só para a leitura em casa: divisão inteira e resto (`//` e `%`), repetição de textos e listas dentro de listas.
+
+## 2026-12-22 · Argumentos de funções na aula 8
+
+**Decidido.** A aula 8 ganha o slide "Argumentos com nome e valor padrão", o `elif` em "Decisões e repetição" e a troca e o acréscimo de valores em "Dicionários". A leitura em casa do Tutorial oficial do Python, na semana 5, passa das seções 4 e 5 inteiras para 4.1 a 4.3, 4.8, 4.9.1, 4.9.2 e 5.5, com o mesmo tempo de 1h.
+
+- O slide novo prepara as chamadas do pandas na aula 9, como `read_csv("arquivo.csv", sep=";")` e `sort_values("lifeExp", ascending=False)`.
+- O `range` fica só para a leitura em casa. As seções 4.8 e 4.9.1 usam `while`, que não é apresentado nas aulas, e a página da aula 9 explica em uma frase o que ele faz.
+- Ficam fora: `break`, `continue`, `match`, `lambda`, tuplas, conjuntos e compreensão de listas. A disciplina quase não os usa, e parte cabe melhor em Fundamentos de Programação.

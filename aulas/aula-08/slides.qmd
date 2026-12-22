@@ -55,6 +55,13 @@ aluno["nome"]     # "Ana"
 aluno["nota"]     # 8.5
 ```
 
+Para **trocar** um valor ou **acrescentar** uma chave, use o sinal de igual:
+
+```python
+aluno["nota"] = 9.0            # troca o valor
+aluno["cidade"] = "Varginha"   # acrescenta uma chave nova
+```
+
 . . .
 
 Uma tabela de dados é, no fundo, uma coleção de fichas assim: cada ficha é uma linha, cada chave é uma coluna. É exatamente isso que o pandas organiza para nós.
@@ -75,15 +82,46 @@ media([7.0, 8.5, 9.0])    # 8.1666...
 - `def` cria a função; `return` diz o que ela devolve.
 - As linhas de dentro ficam **recuadas** (4 espaços). No Python, o recuo faz parte da regra, não é só estética.
 
+## Argumentos com nome e valor padrão
+
+```python
+def media(valores, casas=1):
+    return round(sum(valores) / len(valores), casas)
+
+notas = [7.0, 8.5, 9.0]
+media(notas)             # 8.2  (casas vale 1, o padrão)
+media(notas, casas=2)    # 8.17
+```
+
+- **Valor padrão:** `casas=1` vale se você não informar outro.
+- **Argumento com nome:** `casas=2` deixa claro o que o 2 significa.
+
+. . .
+
+As funções do pandas costumam ter vários argumentos, quase todos com valor padrão. Só escrevemos os que queremos mudar:
+
+```python
+pd.read_csv("arquivo.csv", sep=";")             # o padrão é sep=","
+df.sort_values("lifeExp", ascending=False)      # o padrão é ascending=True
+```
+
+::: {.notes}
+Não é preciso explicar agora o que são `pd` e `df`: o apelido `pd` aparece daqui a pouco, em "O que é uma biblioteca", e o `df` na aula 9. O importante é reconhecer a forma `nome=valor` dentro dos parênteses.
+:::
+
 ## Decisões e repetição
 
 ```python
 nota = 6.5
-if nota >= 6:
+if nota >= 9:
+    print("Aprovado com destaque")
+elif nota >= 6:
     print("Aprovado")
 else:
-    print("Reprovado")
+    print("Recuperação")
 ```
+
+O Python testa de cima para baixo e para na **primeira** condição verdadeira. `elif` é "senão, se...".
 
 ```python
 for n in [7.0, 4.5, 9.0]:
@@ -146,11 +184,12 @@ Com o pandas, vamos usar esse padrão o tempo todo: `df.head()`, `df.describe()`
 
 - Dicionários guardam pares chave → valor; uma tabela é uma coleção dessas fichas.
 - Funções recebem valores e devolvem resultados; `def` cria as suas.
-- `if` decide e `for` repete; com pandas, quase sempre trabalhamos com a coluna inteira.
+- Argumentos podem ter valor padrão e ser chamados pelo nome: `media(notas, casas=2)`.
+- `if`, `elif` e `else` decidem e `for` repete; com pandas, quase sempre trabalhamos com a coluna inteira.
 - Bibliotecas trazem funções prontas: `import pandas as pd`.
 
 **Próxima aula:** o pandas e a primeira tabela de dados de verdade.
 
 ## Para saber mais
 
-- [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/) (em português), seções 4 e 5
+- [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/) (em português): seções 4.1 a 4.3 (`if`, `for` e `range`), 4.8, 4.9.1 e 4.9.2 (funções) e 5.5 (dicionários)

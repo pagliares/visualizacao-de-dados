@@ -5,7 +5,7 @@ subtitle: "Qua 31/03/2027 · 21h · Unidade 3 · Ferramental e EDA"
 
 ## Conteúdo
 
-Dicionários, funções, decisões e repetição; importar bibliotecas; funções que pertencem a um valor.
+Dicionários, funções e seus argumentos, decisões e repetição; importar bibliotecas; funções que pertencem a um valor.
 
 ## Materiais
 
