@@ -5,7 +5,7 @@ subtitle: "Qua 12/05/2027 · 21h · Unidade 4 · Encoding e design"
 
 ## Conteúdo
 
-Daltonismo e acessibilidade, cor com propósito, paletas no Plotly e no seaborn.
+Daltonismo e acessibilidade, cor de destaque e cor com propósito, paletas no Plotly e no seaborn.
 
 ## Materiais
 

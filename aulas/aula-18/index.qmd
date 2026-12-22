@@ -21,9 +21,9 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler Munzner cap. 6 (§6.1 a 6.9) | 50 min |
+| Ler Munzner cap. 6 (§6.1 a 6.10) | 50 min |
 | Ler Munzner cap. 10 (§10.1 a 10.3) | 50 min |
-| Ler Wilke cap. 4 | 20 min |
+| Ler Wilke [cap. 4](https://clauswilke.com/dataviz/color-basics.html) (escalas de cor) | 20 min |
 | Crítica: escolher um gráfico enganoso publicado e escrever meia página apontando o problema (eixo truncado, 3D, área desproporcional) e como corrigi-lo | 50 min |
 | Prática: refazer um gráfico seu trocando a paleta por uma adequada ao tipo de atributo (categórica, sequencial ou divergente) | 30 min |
 | **Total** | **3h20** |

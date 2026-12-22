@@ -56,6 +56,23 @@ Tente ordenar as doze da direita, da mais fina à mais grossa.
 :::
 ::::
 
+## Quantos níveis em cada canal? {.smaller}
+
+::: {.secao-livro}
+Munzner §10.4
+:::
+
+| Canal | Níveis que dá para distinguir | Cuidado |
+|---|---|-----|
+| **Forma** | dezenas, se o ponto for grande | em 10 × 10 pixels, cerca de doze; forma vazada, como a cruz, quase não mostra cor |
+| **Curvatura** | dois ou três | só funciona em linhas |
+| **Movimento** | use dois: mexe ou não mexe | é quase impossível ignorar |
+| **Textura** | uma ou duas dezenas para categorias, com capricho | três ou quatro por canal, se o dado é ordenado |
+
+- **Tamanho** afeta quase todos os outros: em marca pequena, forma, inclinação e cor deixam de ser vistas.
+- **Inclinação** tem precisão desigual. Distinguimos 89° de 90°, mas não 37° de 38°.
+- A conta para a cor fica para a aula 18.
+
 ## Separabilidade de canais {.smaller}
 
 ::: {.secao-livro}

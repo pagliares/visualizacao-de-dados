@@ -19,11 +19,10 @@ format:
 ## Roteiro da aula
 
 - Daltonismo e acessibilidade
+- Além do verde e do vermelho
 - Repetir o atributo em dois canais
-- Cor com propósito: parcimônia, consistência e tom
+- Cor com propósito: destaque, parcimônia, consistência e tom
 - Paletas no Plotly e no seaborn
-
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
 ## Cor e daltonismo {.smaller}
 
@@ -51,6 +50,23 @@ A população cresceu (+) ou diminuiu (−) entre 2010 e 2022. Figura própria, 
 :::
 ::::
 
+## Além do verde e do vermelho {.smaller}
+
+::: {.secao-livro}
+Munzner §10.2.1 e 10.3.4
+:::
+
+A visão separa a cor em três sinais: **claro e escuro**, **vermelho e verde**, **azul e amarelo**. No daltonismo mais comum, só o segundo falha. Por isso "deficiência de cor" é um nome mais exato: a pessoa vê cores, mas confunde alguns pares.
+
+| Pares que se confundem | Continua funcionando |
+|---|---|
+| vermelho e verde; marrom e verde | azul e amarelo |
+| vermelho e preto; azul e roxo; verde-claro e branco | claro e escuro |
+
+- **Regra:** nunca deixe a informação só no matiz. Varie também a **luminância** ou a saturação.
+- Evite principalmente a escala **divergente** do vermelho ao verde.
+- Se a área exige vermelho e verde, faça um bem mais escuro que o outro.
+
 ## Repetir o atributo em dois canais {.smaller}
 
 ::: {.secao-livro}
@@ -72,6 +88,22 @@ sns.scatterplot(data=df, x="area", y="producao",
 ```
 
 A mesma coluna em `hue` e em `style`: cada microrregião ganha uma cor **e** uma forma.
+
+## Cor para destacar {.smaller}
+
+::: {.secao-livro}
+Wilke §4.3
+:::
+
+![](figuras/cor-de-destaque.svg){fig-alt="Crescimento da população de 17 municípios em barras: com uma cor por microrregião e em cinza, só com Machado em laranja e Alfenas em azul" .nostretch style="width: 80%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Municípios com mais de 30 mil habitantes. Figura própria, gerada por `scripts/gerar_figuras_cor.py`. Fonte: IBGE, Censos 2010 e 2022.
+:::
+
+- Os dados são os mesmos. **À esquerda**, nove cores e nenhuma mensagem. **À direita**, uma pergunta: por que Machado encolheu e Alfenas, na mesma microrregião, cresceu?
+- O destaque depende do **fundo**: se as outras barras também tiverem cor viva, ele some.
+- O caminho mais simples é pôr tudo em cinza e devolver a cor só ao que você quer mostrar.
 
 ## Cor com parcimônia {.smaller}
 
@@ -139,6 +171,38 @@ Um painel sobre óbitos e outro sobre a festa do café, os dois para a prefeitur
 
 Os significados das cores variam entre culturas. Vale conferir quando o público é de outro país.
 
-## Paletas no Plotly e no seaborn
+## Paletas no Plotly e no seaborn {.smaller}
 
-*Em construção.*
+| Uso | seaborn | Plotly Express |
+|--|----|-----|
+| **Categórica** | `palette="colorblind"` | `color_discrete_sequence=`<br>`px.colors.qualitative.Safe` |
+| **Sequencial** | `palette="viridis"` | `color_continuous_scale="Viridis"` |
+| **Divergente** | `palette="PuOr"`, `hue_norm=(-2, 2)` | `color_continuous_scale="PuOr"`,<br>`color_continuous_midpoint=0` |
+| **Destaque** | `palette={"Machado": "orange", ...}` | `color_discrete_map={"Machado": "orange", ...}` |
+
+- `colorblind` e `Safe` foram pensadas para daltonismo.
+- Na divergente, diga onde fica o **meio**. No seaborn, limites simétricos em `hue_norm` põem o zero no centro.
+- Com `_r` no fim do nome (`"Blues_r"`), a paleta é invertida.
+
+## Do padrão ao propósito {.smaller}
+
+```python
+import pandas as pd
+import plotly.express as px
+
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+df = pd.read_csv(pasta + "indicadores_sul_de_minas.csv")
+grandes = df[df["populacao_2022"] > 30000].copy()
+
+foco = {"Machado": "#f47230", "Alfenas": "#257de0"}
+grandes["grupo"] = grandes["municipio"].where(
+    grandes["municipio"].isin(foco), "outros")
+
+px.bar(grandes.sort_values("cresc_pop_2010_2022_pct_aa"),
+       x="cresc_pop_2010_2022_pct_aa", y="municipio",
+       color="grupo", color_discrete_map={**foco, "outros": "#cfd3d8"})
+```
+
+- `where` mantém o nome dos municípios em foco e troca os demais por `"outros"`.
+- **Agora você:** troque os dois municípios em foco e escreva um título que diga por que eles importam.
