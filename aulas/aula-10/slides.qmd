@@ -14,39 +14,548 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+    scrollable: true
 ---
 
 ## Roteiro da aula
 
-- Mapear colunas para marcas e canais (x
-- Y
-- Cor
-- Tamanho
-- Facetas)
-- Eixos e sistemas de coordenadas
+1. Do dado ao desenho: canais e escalas
+2. O primeiro gráfico no seaborn
+3. Mais atributos: cor, tamanho e forma
+4. Facetas
+5. Eixos e sistemas de coordenadas
+6. Mão na massa: notebook da aula
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+::: {.notes}
+Base: Wilke, *Fundamentals of Data Visualization*, caps. 2 e 3. A teoria de marcas e canais já foi vista na aula 5; aqui ela vira código. As figuras são nossas, feitas com dados do Sul de Minas, e o código de cada gráfico está no próprio slide.
+:::
 
-## Mapear colunas para marcas e canais (x
+# Do dado ao desenho {background-color="#2c3e50"}
 
-*Em construção.*
+## Os canais da aula 5 viram argumentos {.smaller}
 
-## Y
+::: {.secao-livro}
+Wilke §2.1
+:::
 
-*Em construção.*
+Todo gráfico transforma valores em algo que se vê. Munzner chama esse "algo" de **canal**; Wilke chama de **estética** (*aesthetic*). No seaborn, cada canal é um **argumento** da função:
 
-## Cor
+| Canal | Argumento no seaborn | Recebe bem |
+|---|---|---|
+| Posição | `x=`, `y=` | quantitativo ou categórico |
+| Cor | `hue=` | categórico (matizes) ou quantitativo (do claro ao escuro) |
+| Tamanho | `size=` | quantitativo |
+| Forma | `style=` | só categórico |
+| Região do espaço | `col=`, `row=` | só categórico |
 
-*Em construção.*
+Para fazer o gráfico, respondemos a uma pergunta por argumento: **que coluna vai para este canal?**
 
-## Tamanho
+## Escala: a regra que liga dado e desenho {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Wilke §2.2
+:::
 
-## Facetas)
+![](figuras/escalas.svg){fig-alt="Quatro escalas. Posição, tamanho e cor representam populações de 25, 50, 75 e 100 mil habitantes; forma representa três microrregiões" style="width: 78%; display: block; margin: 0 auto;"}
 
-*Em construção.*
+- Uma **escala** diz qual posição, tamanho, cor ou forma corresponde a cada valor.
+- Ela precisa ser **um para um**: dois valores diferentes nunca podem ter a mesma aparência, senão o gráfico fica ambíguo.
+- O seaborn escolhe a escala sozinho e a mostra no **eixo** ou na **legenda**. Cabe a nós conferir se a escolha faz sentido.
 
-## Eixos e sistemas de coordenadas
+## Os dados de hoje {.smaller}
 
-*Em construção.*
+Produção de café nos municípios do Sul de Minas, de 2000 a 2024:
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.set_theme(style="whitegrid")     # aparência dos gráficos
+
+pasta = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+cafe = pd.read_csv(pasta + "cafe_sul_de_minas_2000_2024.csv")
+cafe24 = cafe[cafe["ano"] == 2024]   # um município por linha
+```
+
+| Coluna | O que é | Tipo de atributo |
+|---|---|---|
+| `municipio`, `microrregiao` | onde | categórico |
+| `area_colhida_ha` | área colhida, em hectares | quantitativo |
+| `quantidade_t` | produção, em toneladas | quantitativo |
+| `rendimento_kg_ha` | quilos colhidos por hectare | quantitativo |
+| `valor_producao_mil_reais` | valor da produção, em mil reais | quantitativo |
+
+# O primeiro gráfico {background-color="#2c3e50"}
+
+## Uma função, uma tabela, dois canais {.smaller}
+
+::: {.secao-livro}
+Wilke §2.2
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+sns.scatterplot(
+    data=cafe24,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+)
+```
+
+- A **função** escolhe a marca: `scatterplot` desenha pontos.
+- `data=` recebe a tabela.
+- `x=` e `y=` recebem **nomes de colunas**, entre aspas.
+
+Cada ponto é uma linha da tabela, ou seja, um município.
+:::
+::: {.column width="52%"}
+![](figuras/sb-dispersao.svg){fig-alt="Dispersão de rendimento por área colhida, um ponto por município" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+## Outra função, outra marca {.smaller}
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+maiores = cafe24.sort_values(
+    "quantidade_t", ascending=False
+).head(8)
+
+sns.barplot(
+    data=maiores,
+    x="quantidade_t",
+    y="municipio",
+)
+```
+
+| Função | Marca |
+|---|---|
+| `scatterplot` | ponto |
+| `lineplot` | linha que liga pontos |
+| `barplot` | barra |
+| `heatmap` | área (célula) |
+:::
+::: {.column width="52%"}
+![](figuras/sb-barras.svg){fig-alt="Barras horizontais com os oito municípios que mais produziram café em 2024" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+
+::: {.callout-warning}
+Se uma categoria tiver várias linhas na tabela, `barplot` desenha a **média** delas, com uma barra de erro. Aqui há uma linha por município, então a barra é o próprio valor.
+:::
+:::
+::::
+
+## Ao longo do tempo: linhas {.smaller}
+
+::: {.secao-livro}
+Wilke §2.2
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+nomes = ["Três Pontas", "Varginha",
+         "Guaxupé"]
+tres = cafe[cafe["municipio"].isin(nomes)]
+
+sns.lineplot(
+    data=tres,
+    x="ano",
+    y="quantidade_t",
+    hue="municipio",
+)
+```
+
+São três escalas: ano no eixo x, produção no eixo y e município na cor.
+
+O sobe e desce é uma marca do café: um ano de safra alta costuma ser seguido de um de safra baixa.
+:::
+::: {.column width="52%"}
+![](figuras/sb-linhas.svg){fig-alt="Linhas da produção de café em Três Pontas, Varginha e Guaxupé, 2000 a 2024" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2000 a 2024.
+:::
+:::
+::::
+
+## Os mesmos dados, com os canais trocados {.smaller}
+
+::: {.secao-livro}
+Wilke §2.2
+:::
+
+```python
+tabela = tres.pivot(index="municipio", columns="ano", values="quantidade_t")
+plt.figure(figsize=(11, 2.4))
+sns.heatmap(tabela, cmap="Blues")
+```
+
+![](figuras/sb-calor.svg){fig-alt="Mapa de calor: municípios nas linhas, anos nas colunas, produção na cor" style="width: 88%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2000 a 2024.
+:::
+
+- Agora o município está na **posição** e a produção está na **cor**. `pivot` só rearruma a tabela: uma linha por município, uma coluna por ano.
+- Os dois gráficos estão corretos. Nas linhas, lemos melhor **quanto**; aqui, os anos bons e ruins aparecem de relance e caberiam muito mais municípios.
+- Quem escolhe é a **tarefa** (aula 4).
+
+# Mais atributos {background-color="#2c3e50"}
+
+## Cor: `hue` {.smaller}
+
+::: {.secao-livro}
+Wilke §2.2
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+regioes = ["Varginha", "Passos",
+           "Pouso Alegre"]
+tres_reg = cafe24[
+    cafe24["microrregiao"].isin(regioes)
+]
+
+sns.scatterplot(
+    data=tres_reg,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    hue="microrregiao",
+)
+```
+
+A legenda aparece sozinha: ela é a escala de cor.
+
+O Sul de Minas tem dez microrregiões. Com dez cores, ninguém distingue os grupos (aula 6).
+:::
+::: {.column width="52%"}
+![](figuras/sb-cor.svg){fig-alt="Dispersão de rendimento por área, com cor por microrregião" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+## Cor: texto ou número? {.smaller}
+
+::: {.secao-livro}
+Wilke §2.1
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+```python
+sns.scatterplot(data=cafe24,
+    x="area_colhida_ha", y="rendimento_kg_ha",
+    hue="microrregiao")
+```
+
+![](figuras/sb-cor-texto.svg){fig-alt="Cor por microrregião: dez matizes diferentes" width="92%"}
+
+Coluna de **texto**: um matiz por categoria.
+:::
+::: {.column width="50%"}
+```python
+sns.scatterplot(data=cafe24,
+    x="area_colhida_ha", y="rendimento_kg_ha",
+    hue="valor_producao_mil_reais")
+```
+
+![](figuras/sb-cor-numero.svg){fig-alt="Cor por valor da produção: do claro ao escuro" width="92%"}
+
+Coluna de **número**: do claro ao escuro.
+:::
+::::
+
+**Cuidado:** `cod_ibge` é número na tabela, mas é categórico. O seaborn não sabe disso: ele olha o tipo da coluna, não o significado.
+
+## Tamanho: `size` {.smaller}
+
+::: {.secao-livro}
+Wilke §2.2
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+sns.scatterplot(
+    data=tres_reg,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    hue="microrregiao",
+    size="valor_producao_mil_reais",
+    sizes=(20, 400),
+    alpha=0.7,
+)
+plt.legend(fontsize=8)
+```
+
+- `sizes` dá o menor e o maior tamanho.
+- `alpha` deixa os pontos um pouco transparentes, para vermos os que se sobrepõem.
+
+É o gráfico que você esboçou no papel na aula 5.
+:::
+::: {.column width="52%"}
+![](figuras/sb-tamanho.svg){fig-alt="Dispersão com cor por microrregião e tamanho pelo valor da produção" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+## Forma: `style` {.smaller}
+
+::: {.secao-livro}
+Wilke §2.1
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+sns.scatterplot(
+    data=tres_reg,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    hue="microrregiao",
+    style="microrregiao",
+    s=70,
+)
+```
+
+- A **mesma coluna** em dois canais: a leitura não depende só da cor. Ajuda quem é daltônico e quem imprime em preto e branco (aula 19).
+- `s=70` tem o mesmo tamanho para todos os pontos. Não é um canal: não representa coluna nenhuma.
+:::
+::: {.column width="52%"}
+![](figuras/sb-forma.svg){fig-alt="Dispersão com cor e forma representando a mesma microrregião" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+## Quantos canais usar? {.smaller}
+
+::: {.secao-livro}
+Wilke §2.2
+:::
+
+Dá para usar cinco escalas de uma vez: `x`, `y`, `hue`, `size` e `style`, cada uma com uma coluna diferente. Quase nunca vale a pena.
+
+| Quantas colunas? | O que costuma funcionar |
+|:-:|---|
+| 2 | `x` e `y` |
+| 3 | `x`, `y` e `hue` com poucas categorias |
+| 4 | acrescentar `size`, sabendo que área se lê com pouca precisão |
+| 5 ou mais | dividir em vários gráficos |
+
+- Cada canal a mais é uma **legenda** a mais para o leitor decorar.
+- Comece com dois canais e só acrescente outro se ele ajudar a responder à sua pergunta.
+
+# Facetas {background-color="#2c3e50"}
+
+## Facetas: um gráfico para cada grupo {.smaller}
+
+```python
+g = sns.relplot(
+    data=cafe24, x="area_colhida_ha", y="rendimento_kg_ha",
+    col="microrregiao", col_wrap=5, height=2.2,
+)
+g.set_titles("{col_name}")     # só o nome da microrregião no título
+```
+
+![](figuras/sb-facetas.svg){fig-alt="Dez gráficos de dispersão pequenos, um para cada microrregião, com os mesmos eixos" style="width: 86%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+
+- As dez microrregiões que não cabiam na cor cabem no **espaço**. Os eixos são iguais em todos os painéis, então dá para comparar.
+- `relplot` faz dispersão (ou linhas, com `kind="line"`) e aceita `col` e `row`. `scatterplot` desenha um gráfico só e não aceita.
+
+# Eixos e coordenadas {background-color="#2c3e50"}
+
+## Coordenadas cartesianas {.smaller}
+
+::: {.secao-livro}
+Wilke §3.1
+:::
+
+Um **sistema de coordenadas** junta as escalas de posição e diz como elas se arrumam. O mais comum é o **cartesiano**: dois eixos retos, em ângulo reto.
+
+![](figuras/proporcao.svg){fig-alt="A mesma série da produção de café em Varginha num gráfico largo e num gráfico estreito" style="width: 84%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Produção de café em Varginha. Fonte: IBGE, Produção Agrícola Municipal, 2000 a 2024.
+:::
+
+- **Unidades diferentes** nos eixos (ano e toneladas): a proporção é livre, mas muda a impressão. O gráfico estreito exagera o sobe e desce. Use `plt.figure(figsize=(8, 3))` antes do gráfico.
+- **Mesma unidade** nos dois eixos (kg/ha em 2023 e em 2024): a distância de 1 kg/ha deve ser igual nos dois. Use `plt.axis("equal")`.
+- Trocar a unidade (toneladas por quilos) muda os números do eixo, não o desenho.
+
+## Escala linear ou logarítmica? {.smaller}
+
+::: {.secao-livro}
+Wilke §3.2
+:::
+
+```python
+ind = pd.read_csv(pasta + "indicadores_sul_de_minas.csv")
+ind["pop_mil"] = ind["populacao_2022"] / 1000
+ind["pib_milhoes"] = ind["pib_2022_mil_reais"] / 1000
+```
+
+:::: {.columns}
+::: {.column width="50%"}
+```python
+sns.scatterplot(data=ind,
+    x="pop_mil", y="pib_milhoes")
+```
+
+![](figuras/sb-linear.svg){fig-alt="PIB por população em escala linear: quase todos os pontos amontoados no canto" width="76%"}
+:::
+::: {.column width="50%"}
+```python
+sns.scatterplot(data=ind,
+    x="pop_mil", y="pib_milhoes")
+plt.xscale("log")
+plt.yscale("log")
+```
+
+![](figuras/sb-log.svg){fig-alt="PIB por população em escala logarítmica: pontos espalhados em torno de uma reta" width="76%"}
+:::
+::::
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Censo 2022 e PIB dos Municípios 2022.
+:::
+
+Na escala **linear**, poucas cidades grandes espremem as outras no canto. Na **logarítmica**, todas aparecem.
+
+## Como ler uma escala logarítmica {.smaller}
+
+::: {.secao-livro}
+Wilke §3.2
+:::
+
+![](figuras/linear-log.svg){fig-alt="Os valores 1, 10, 100 e 1000 numa escala linear e numa escala logarítmica" style="width: 74%; display: block; margin: 0 auto;"}
+
+| | Escala linear | Escala logarítmica |
+|---|---|---|
+| Cada passo igual no eixo | **soma** o mesmo valor (+200, +200, ...) | **multiplica** pelo mesmo valor (×10, ×10, ...) |
+| Boa para | comparar diferenças | comparar proporções e valores de ordens de grandeza diferentes |
+| Cuidado | valores muito grandes escondem os pequenos | **não existe zero** nem valor negativo |
+
+- Avise o leitor que a escala é logarítmica: muita gente lê como se fosse linear.
+- Não use em barras: elas precisam começar no zero, e o zero não existe nessa escala.
+- A escala logarítmica volta na aula 13.
+
+## Eixos que não são retos {.smaller}
+
+::: {.secao-livro}
+Wilke §3.3
+:::
+
+![](figuras/polar.svg){fig-alt="Produção de café por microrregião em barras e em pizza" style="width: 84%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+
+- Em **coordenadas polares**, a posição é um ângulo e uma distância até o centro. A pizza é uma barra empilhada, enrolada em círculo: o comprimento vira ângulo.
+- Compare: quem produz mais, São Sebastião do Paraíso ou Alfenas? Nas barras a resposta é imediata.
+- As polares ajudam quando os dados são **cíclicos**, como horas do dia ou meses do ano: dezembro fica ao lado de janeiro.
+- **Mapas** também têm eixos curvos, porque a Terra é redonda. As projeções ficam para a aula 20.
+
+## Rótulos: o eixo tem que dizer o que mede {.smaller}
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+g = sns.scatterplot(
+    data=tres_reg,
+    x="area_colhida_ha",
+    y="rendimento_kg_ha",
+    hue="microrregiao",
+)
+g.set(
+    xlabel="Área colhida (hectares)",
+    ylabel="Rendimento (kg por hectare)",
+    title="Café no Sul de Minas, 2024",
+)
+g.legend(title="Microrregião")
+```
+
+- O nome da coluna serve para **você** explorar.
+- Para **outra pessoa** ler, escreva o nome por extenso e a **unidade**.
+:::
+::: {.column width="52%"}
+![](figuras/sb-rotulos.svg){fig-alt="Dispersão com título, rótulos de eixos com unidades e legenda em português" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+# Mão na massa {background-color="#2c3e50"}
+
+## Em duplas: do papel ao código {.smaller}
+
+Dez minutos, sem computador. Para cada pergunta, escreva a **função** e que coluna vai para cada **argumento**:
+
+1. Os municípios com mais área colhida em 2024 também têm produção de maior valor?
+2. Como a produção de Alfenas mudou de 2000 a 2024?
+3. A relação entre área e valor é parecida em todas as microrregiões?
+
+. . .
+
+**Uma resposta possível:**
+
+| Pergunta | Função | Argumentos |
+|:-:|---|---|
+| 1 | `scatterplot` | `data=cafe24`, `x="area_colhida_ha"`, `y="valor_producao_mil_reais"` |
+| 2 | `lineplot` | `data=` só as linhas de Alfenas, `x="ano"`, `y="quantidade_t"` |
+| 3 | `relplot` | os da pergunta 1, mais `col="microrregiao"` e `col_wrap=5` |
+
+## Notebook da aula
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-10/notebook.ipynb)
+
+O notebook usa os mesmos argumentos com outra tabela, a do gapminder (aula 9): expectativa de vida, renda e população dos países.
+
+1. Rode as células e diga, em cada gráfico, que coluna está em cada canal.
+2. Faça os exercícios do fim do notebook.
+3. Escolha um dos gráficos e escreva rótulos de eixo com a unidade.
+
+## Resumo
+
+- Fazer um gráfico é ligar **colunas** a **canais**: `x`, `y`, `hue`, `size`, `style`, `col`.
+- A **função** escolhe a marca; a **escala** liga cada valor a uma aparência.
+- Muitas categorias? Troque a cor por **facetas**.
+- Valores de tamanhos muito diferentes? Teste a escala **logarítmica**.
+- Todo eixo precisa de nome e unidade.
+
+**Próxima aula:** olhar uma coluna de cada vez, com histogramas, boxplots e violinos.
+
+## Para saber mais {.smaller}
+
+- WILKE, C. O. *Fundamentals of Data Visualization*. O'Reilly, 2019: [cap. 2](https://clauswilke.com/dataviz/aesthetic-mapping.html) (estéticas e escalas) e [cap. 3](https://clauswilke.com/dataviz/coordinate-systems-axes.html) (coordenadas e eixos). Leitura gratuita, em inglês.
+- [Tutorial do seaborn](https://seaborn.pydata.org/tutorial.html), em inglês.
+
+Os gráficos desta aula foram feitos com dados do Sul de Minas. As ideias seguem o Wilke, mas as figuras não são as do livro.
