@@ -19,6 +19,7 @@ format:
 ## Roteiro da aula
 
 - Justaposição
+- Tamanho e posição das visões
 - Small multiples
 - Brushing e linking
 - Derivar atributos e ligar visões
@@ -29,6 +30,24 @@ format:
 ## Justaposição
 
 *Em construção.*
+
+## Tamanho e posição {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 116–117, 124–126
+| *Size; Position on page*
+:::
+
+Num dashboard, o arranjo também diz o que é importante:
+
+| Escolha | O que o público entende | O que fazer |
+|---|------|------|
+| **Tamanho** | maior é mais importante | mesma importância, mesmo tamanho; uma visão principal, maior que as outras |
+| **Posição** | sem outra pista, a leitura começa no alto à esquerda e segue em "z" | a visão principal, ou a conclusão, no alto |
+| **Sentido** | da esquerda para a direita, de cima para baixo | eixo do negativo para o positivo, tempo da esquerda para a direita |
+
+- **Um caso do livro:** num painel feito por etapas, os primeiros dados disponíveis ocupavam cerca de 60% da tela. Quando os outros chegaram, a equipe percebeu que o primeiro quadro atraía atenção demais, só por causa do tamanho. A solução foi igualar os três.
+- **No protótipo:** o tamanho de cada visão foi decidido por vocês, ou foi o que sobrou na tela?
 
 ## Small multiples
 

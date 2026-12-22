@@ -20,14 +20,36 @@ format:
 
 - Daltonismo e acessibilidade
 - Repetir o atributo em dois canais
-- Cor com propósito
+- Cor com propósito: parcimônia, consistência e tom
 - Paletas no Plotly e no seaborn
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
 
-## Daltonismo e acessibilidade
+## Cor e daltonismo {.smaller}
 
-*Em construção.*
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 121–122
+| *Design with colorblind in mind*
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+- Cerca de **8% dos homens** e **0,5% das mulheres** são daltônicos. O mais comum é confundir tons de **vermelho e verde**.
+- Evite que a diferença entre vermelho e verde seja a **única** pista.
+- Se as cores forem mesmo necessárias, junte outra pista: sinal de + ou −, negrito ou uma diferença clara de luminosidade.
+- Para positivo e negativo, a autora costuma usar **azul e laranja**.
+- Pergunte antes se os **dois** lados precisam de cor. Às vezes, basta destacar um.
+
+**Teste o seu gráfico:** o [Color Oracle](https://colororacle.org), gratuito, simula o daltonismo na tela inteira.
+:::
+::: {.column width="50%"}
+![](figuras/daltonismo-pares-de-cores.svg){fig-alt="Seis municípios coloridos conforme a população cresceu ou diminuiu. Em verde e vermelho, os dois grupos quase se igualam na simulação de deuteranopia. Em azul e laranja, com sinal de mais e de menos, continuam distintos" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+A população cresceu (+) ou diminuiu (−) entre 2010 e 2022. Figura própria, gerada por `scripts/gerar_figuras_atencao.py`. Fonte: IBGE.
+:::
+:::
+::::
 
 ## Repetir o atributo em dois canais {.smaller}
 
@@ -51,9 +73,71 @@ sns.scatterplot(data=df, x="area", y="producao",
 
 A mesma coluna em `hue` e em `style`: cada microrregião ganha uma cor **e** uma forma.
 
-## Cor com propósito
+## Cor com parcimônia {.smaller}
 
-*Em construção.*
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 118–119
+| *Use color sparingly*
+:::
+
+**Posição** de cada município entre os maiores produtores de café, ano a ano. Para onde seu olho vai primeiro?
+
+![](figuras/arco-iris-ou-um-matiz.svg){fig-alt="A mesma tabela de posições, de 2015 a 2024, em duas versões: com dez cores do arco-íris e com um só azul, mais escuro nas primeiras posições" .nostretch style="width: 84%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada na Fig. 4.15 do livro (p. 119), gerada por `scripts/gerar_figuras_atencao.py`. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- **À esquerda**, tudo é diferente, então nada se destaca. E o olho para no roxo, que marca as **piores** posições.
+- **À direita**, o olho vai direto aos líderes. A posição é um atributo ordenado, e a cor também é.
+- Regra: cada cor a mais tira força das outras. Antes de incluir uma, diga **para que** ela serve.
+
+## Cor com consistência {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 120–121
+| *Use color consistently*
+:::
+
+O público aprende uma vez o que cada cor significa e supõe que ela vale **até o fim**.
+
+| Situação | O que fazer |
+|-----|--------|
+| A mesma microrregião aparece em três gráficos | a mesma cor nos três |
+| O azul marca "olhe aqui" no primeiro slide | o azul marca "olhe aqui" em todos |
+| A cor já representa uma categoria | não usá-la para outra coisa |
+| O assunto muda de verdade | aí sim, mudar a cor ajuda a avisar |
+
+- Trocar cores ou tipo de gráfico só para "não cansar" tem efeito contrário: o público precisa reaprender a ler.
+- No Plotly, fixe as cores num dicionário e use-o em todos os gráficos:
+
+```python
+cores = {"Varginha": "#257de0", "Alfenas": "#f47230"}
+px.line(df, x="ano", y="producao", color="microrregiao",
+        color_discrete_map=cores)
+```
+
+## Tom e cores da marca {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 122–124
+| *Tone that color conveys; Brand colors*
+:::
+
+**Tom.** A cor desperta emoção. Rosa e turquesa vivos combinam com uma matéria leve de revista, e não com um relatório de mortalidade. Pense no assunto e em **quem vai ler**.
+
+**Cores da instituição.** Quando for obrigatório usá-las:
+
+1. escolha **uma ou duas** para o destaque e deixe o resto em cinza;
+2. confira o **contraste**: uma cor institucional clara demais não chama atenção;
+3. se ela não servir, destaque em **preto** ou em outra cor que combine com a marca.
+
+::: {.callout-tip}
+## Para discutir
+Um painel sobre óbitos e outro sobre a festa do café, os dois para a prefeitura. O que muda nas cores? E o que fica igual?
+:::
+
+Os significados das cores variam entre culturas. Vale conferir quando o público é de outro país.
 
 ## Paletas no Plotly e no seaborn
 

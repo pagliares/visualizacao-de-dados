@@ -19,6 +19,12 @@
 .reveal .slides section .secao-livro p { font-size: 18px; margin: 0; }
 /* Reserva o canto para o título não passar por baixo da indicação. */
 .reveal .slides section.level2:has(> .secao-livro) > h2 { padding-right: 160px; }
+/* Livro sem seções numeradas (Knaflic): o selo tem duas linhas, a segunda com o
+   título da seção em inglês, e pede mais espaço ao lado do título do slide. */
+.reveal .slides section .secao-livro.selo-longo { text-align: right !important; line-height: 1.25; }
+.reveal .slides section .secao-livro.selo-longo .line-block { text-align: right !important; }
+.reveal .slides section .secao-livro.selo-longo .line-block { font-size: 18px; margin: 0; }
+.reveal .slides section.level2:has(> .secao-livro.selo-longo) > h2 { padding-right: 300px; }
 .reveal .slides section.level1 .secao-livro { position: static; margin-top: 0.4em; }
 .reveal .slides section.level1 .secao-livro p { font-size: 26px; }
 /* Mesma indicação dentro do texto, como no roteiro: [§1.1]{.secao-inline} */

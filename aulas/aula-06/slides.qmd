@@ -20,6 +20,7 @@ format:
 
 - Discriminabilidade: quantos níveis cabem num canal
 - Separabilidade de canais
+- Quantos 7? Uma experiência com a turma
 - Destaque imediato (*popout*) e processamento pré-atentivo
 - Agrupamento perceptual e leis da Gestalt
 - Lei de Weber: julgamos por comparação
@@ -91,6 +92,42 @@ O que importa é combinar o par de canais com o que se quer mostrar:
 
 - Antes de juntar dois canais, pergunte: "a pessoa precisa ler cada atributo **sozinho**?".
 - A autora não oferece uma lista fechada de pares, porque ainda há questões em aberto. Na dúvida, teste com alguém.
+
+## Quantos 7 há aqui?
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 102–103
+| *Preattentive attributes signal where to look*
+:::
+
+Conte os algarismos **7** e levante a mão quando terminar.
+
+<div style="font-family: monospace; font-size: 1.5em; line-height: 1.35; letter-spacing: 0.12em; text-align: center; color: #333;">
+13851534161670<br>
+76547432637253<br>
+81562794840615<br>
+16406794754100<br>
+55594427695509
+</div>
+
+## E agora?
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 104
+| *Preattentive attributes signal where to look*
+:::
+
+<div style="font-family: monospace; font-size: 1.15em; line-height: 1.35; letter-spacing: 0.12em; text-align: center; color: #9aa3ad;">
+138515341616<b style="color:#d6452b;">7</b>0<br>
+<b style="color:#d6452b;">7</b>654<b style="color:#d6452b;">7</b>43263<b style="color:#d6452b;">7</b>253<br>
+81562<b style="color:#d6452b;">7</b>94840615<br>
+16406<b style="color:#d6452b;">7</b>94<b style="color:#d6452b;">7</b>54100<br>
+5559442<b style="color:#d6452b;">7</b>695509
+</div>
+
+- São **oito**. Os números são os mesmos: só mudou a cor dos 7.
+- Antes, foi preciso ler algarismo por algarismo. Agora, a cor mostra onde olhar **antes** de a leitura começar.
+- Um gráfico sem nenhum destaque é como o primeiro quadro: o público tem de procurar sozinho o que importa.
 
 ## Destaque imediato (*popout*) {.smaller}
 

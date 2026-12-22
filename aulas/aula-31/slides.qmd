@@ -23,6 +23,7 @@ format:
 - Escolha do visual
 - Eliminação de entulho
 - Foco da atenção
+- Teste: para onde vai o olho?
 - Títulos e anotações
 
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
@@ -60,8 +61,9 @@ Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
 
 ## Foco da atenção: um destaque por vez {.smaller}
 
-::: {.secao-livro}
-Munzner §5.5.4
+::: {.secao-livro .selo-longo}
+| Munzner §5.5.4
+| Knaflic cap. 4, p. 117
 :::
 
 Na aula 06 vimos que um item diferente salta aos olhos. Numa apresentação, use isso de propósito:
@@ -69,7 +71,6 @@ Na aula 06 vimos que um item diferente salta aos olhos. Numa apresentação, use
 1. Escolha **o** ponto da mensagem: um município, um ano, uma barra.
 2. Deixe todo o resto em **cinza**.
 3. Dê ao ponto escolhido **um** canal de contraste, em geral o matiz.
-4. Olhe o gráfico por um segundo e desvie. O que você lembra é o que o público vai ver primeiro.
 
 | Fraco | Forte |
 |------|------|
@@ -78,6 +79,101 @@ Na aula 06 vimos que um item diferente salta aos olhos. Numa apresentação, use
 
 Se tudo está destacado, nada está. O efeito some quando muitos itens diferem entre si.
 
+## Comece pelo fundo {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 112–116
+| *Preattentive attributes in graphs*
+:::
+
+:::: {.columns}
+::: {.column width="36%"}
+Pôr **tudo** em cinza primeiro obriga a decidir, item por item, o que merece vir para a frente.
+
+- **Passo 2:** a linha da mensagem fica mais forte que a outra, e as duas mais fortes que os eixos.
+- **Passo 3:** rótulo em todos os pontos vira entulho.
+- **Passo 4:** poucos rótulos dizem "olhe aqui" e deixam fazer a conta: a distância passou de R$ 0,4 bilhão para R$ 1,5 bilhão.
+
+Se a conta é a mensagem, faça-a **pelo** público, no título.
+:::
+::: {.column width="64%"}
+![](figuras/foco-em-quatro-passos.svg){fig-alt="Despesas com saúde e educação de 2015 a 2024 em quatro versões: tudo em cinza; saúde em azul; rótulo em todos os pontos; rótulo só em 2019 e 2024" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Despesa em R$ bilhões correntes, municípios do Sul de Minas, sem Varginha, que declarou valores errados em 2022 e 2023. Figura própria, inspirada nas Figs. 4.11 a 4.14 do livro (p. 113–115), gerada por `scripts/gerar_figuras_atencao.py`. Fonte: Tesouro Nacional, SICONFI.
+:::
+:::
+::::
+
+## Um gráfico, duas histórias {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 109–112
+| *Preattentive attributes in graphs*
+:::
+
+![](figuras/um-grafico-duas-historias.svg){fig-alt="Os dez maiores produtores de café em 2024 em três versões: sem destaque; com os seis acima de 20 mil toneladas em azul; com os quatro da microrregião de Varginha em azul" .nostretch style="width: 88%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 4.7 a 4.9 do livro (p. 110–111), gerada por `scripts/gerar_figuras_atencao.py`. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- Os dados são os mesmos. Mudam o **destaque** e o **título**, que andam juntos.
+- Ao vivo, repetir o gráfico ajuda: o público aprende a lê-lo uma vez e depois só acompanha a história.
+- **Cuidado:** destacar um ponto **esconde** os outros. Por isso, na análise exploratória, evite destaques. Guarde-os para quando já souber o que quer contar.
+
+## Para onde vai o olho?
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 120
+| *Where are your eyes drawn?*
+:::
+
+Em duplas, 5 minutos, com um gráfico do seu exercício 3:
+
+1. Feche os olhos ou desvie o olhar. Volte ao gráfico e anote **o primeiro lugar** em que o olho parou.
+2. Mostre-o ao colega **sem explicar nada**. Peça que ele diga em voz alta o que vê primeiro, depois e por último.
+3. Compare com o que você **queria** que fosse visto.
+
+Se não bateu, mude **uma** coisa (cor, tamanho ou posição) e repita.
+
 ## Títulos e anotações
 
 *Em construção.*
+
+## Hierarquia visual no texto {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 4, p. 106–109
+| *Preattentive attributes in text*
+:::
+
+O texto também pode ser lido de relance. O conteúdo é o mesmo nos dois lados:
+
+:::: {.columns}
+::: {.column width="47%"}
+**Sem hierarquia**
+
+::: {style="font-size: 0.78em; border: 1px solid #dfe2e6; padding: 0.3em 0.8em; text-align: left;"}
+Em 2024, a produção de café do Sul de Minas foi de 707 mil toneladas, contra 669 mil em 2023. Os dez maiores produtores responderam por 31% do total. Ibiraci passou Campos Gerais e ficou em primeiro lugar. A microrregião de Varginha continuou à frente, com 187 mil toneladas.
+:::
+:::
+::: {.column width="53%"}
+**Com hierarquia**
+
+::: {style="font-size: 0.78em; border: 1px solid #dfe2e6; padding: 0.3em 0.8em; text-align: left;"}
+[**A produção de café cresceu 6% em 2024**]{style="color: #1b64be; font-size: 1.25em;"}
+
+[Sul de Minas: 707 mil toneladas, contra 669 mil em 2023]{style="color: #666;"}
+
+**Novo líder:** Ibiraci passou Campos Gerais.
+
+**Concentração:** os dez maiores somam 31%.
+
+**Região à frente:** microrregião de Varginha, 187 mil toneladas.
+:::
+:::
+::::
+
+- Cor e tamanho chamam muito. Negrito, um pouco menos. Itálico, bem pouco. Use a força de cada um para marcar **a ordem de leitura**.
+- Só o primeiro nível leva cor e tamanho. O que é necessário, mas não é a mensagem, vai em cinza.
