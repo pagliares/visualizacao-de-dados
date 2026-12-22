@@ -422,3 +422,11 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O livro não numera as seções. O selo do slide traz duas linhas: "Knaflic cap. 4, p. x" e o título da seção em inglês (classe `selo-longo` em `recursos/slides.css`).
 - As figuras do livro não têm licença aberta e não entram no repositório. As ideias foram refeitas com dados do Sul de Minas, por `scripts/gerar_figuras_atencao.py`, com a figura de origem citada na legenda.
 - Ficam fora: como o olho enxerga, memória icônica e de longo prazo, e a lista de atributos pré-atentivos (Fig. 4.4), que a aula 6 já mostra com as figuras da Munzner.
+
+## 2026-12-22 · Textos e fatiamento na aula 7
+
+**Decidido.** A aula 7 ganha dois slides curtos: "Textos" (juntar, `len` e posição) e "Listas: fatiar e trocar um item". A leitura em casa do Tutorial oficial do Python passa a ser só a seção 3.1 (números, textos e listas), com o mesmo tempo de 1h.
+
+- O fatiamento prepara a seleção de linhas no pandas (`iloc`, aula 9).
+- A seção 3.2 do tutorial sai da leitura porque usa `while`, que não é apresentado nas aulas de Python.
+- Ficam só para a leitura em casa: divisão inteira e resto (`//` e `%`), repetição de textos e listas dentro de listas.

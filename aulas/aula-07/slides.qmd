@@ -22,7 +22,7 @@ format:
 
 1. Por que programar para analisar dados
 2. Jupyter e Google Colab
-3. Primeiros passos em Python: calculadora, variáveis, tipos e listas
+3. Primeiros passos em Python: calculadora, variáveis, tipos, textos e listas
 4. Mão na massa: notebook da aula
 
 ::: {.notes}
@@ -141,6 +141,24 @@ type(nota)      # float
 Ligar com a aula 3: tipo no Python (int, float, str) não é o mesmo que tipo de atributo (categórico, ordenado, quantitativo).
 :::
 
+## Textos
+
+Um texto (`str`) é uma sequência de caracteres. Dá para juntar textos, contar os caracteres e pegar um deles pela posição:
+
+```python
+nome = "Ana"
+sobrenome = "Souza"
+
+nome + " " + sobrenome    # "Ana Souza": o + junta textos
+len(sobrenome)            # 5: quantos caracteres
+sobrenome[0]              # "S": a contagem começa em 0
+sobrenome[-1]             # "a": o último
+```
+
+::: {.notes}
+A posição (índice) aparece aqui pela primeira vez e volta em seguida nas listas, com a mesma regra. Vale perguntar à turma, antes de executar, o que `sobrenome[1]` mostra.
+:::
+
 ## Listas
 
 Uma **lista** guarda vários valores em ordem, entre colchetes:
@@ -154,6 +172,27 @@ len(notas)        # 3: quantos elementos
 sum(notas)        # 24.5
 notas.append(6.0) # acrescenta ao final
 ```
+
+## Listas: fatiar e trocar um item
+
+Uma **fatia** pega um pedaço da lista: `[início:fim]`. O início entra, o fim fica **de fora**.
+
+```python
+notas = [7.0, 8.5, 9.0, 6.0]
+
+notas[1:3]        # [8.5, 9.0]: posições 1 e 2
+notas[:2]         # [7.0, 8.5]: as duas primeiras
+notas[2:]         # [9.0, 6.0]: da posição 2 até o fim
+
+notas[3] = 6.5    # troca o item da posição 3
+notas             # [7.0, 8.5, 9.0, 6.5]
+```
+
+No pandas, vamos usar a mesma ideia para selecionar linhas de uma tabela.
+
+::: {.notes}
+Erro comum: achar que `notas[1:3]` inclui a posição 3. Ajuda lembrar que fim menos início dá o número de itens: 3 - 1 = 2. Fatiar também funciona em textos (`"Souza"[0:3]` é `"Sou"`), mas trocar um caractere pela posição dá erro. O pandas aparece na aula 9, com `df.iloc[0:2, 0:3]`.
+:::
 
 ## Mostrando resultados com texto
 
@@ -178,12 +217,13 @@ Um texto com `f` antes das aspas pode receber valores entre `{ }`. O `:.2f` pede
 
 - Notebook: código, texto e resultado juntos; a ordem de execução importa.
 - Variáveis guardam valores; todo valor tem um tipo (`int`, `float`, `str`, `bool`).
-- Listas guardam valores em ordem.
+- Textos e listas têm posições, contadas a partir de 0; `[início:fim]` pega uma fatia, sem incluir o fim.
+- Listas guardam valores em ordem e podem ser alteradas.
 - f-strings montam frases com valores.
 
 **Próxima aula:** dicionários, funções e bibliotecas.
 
 ## Para saber mais
 
-- [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/) (em português), seção 3
+- [Tutorial oficial do Python, seção 3.1](https://docs.python.org/pt-br/3/tutorial/introduction.html#using-python-as-a-calculator) (em português): números, textos e listas
 - [Guia de introdução do Google Colab](https://colab.research.google.com/notebooks/intro.ipynb)
