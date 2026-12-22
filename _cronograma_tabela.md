@@ -6,7 +6,7 @@
 | 4 | Sex 12/03 · 19h | [Abstração de tarefas e validação](aulas/aula-04/index.qmd) | 2. Abstração dos tipos de dados, marcas visuais e tarefas | Ações e alvos (o “porquê”), modelo aninhado em quatro níveis | — |
 | 5 | Qua 17/03 · 21h | [Marcas e canais](aulas/aula-05/index.qmd) | 2. Abstração dos tipos de dados, marcas visuais e tarefas | Expressividade e efetividade, ranking de canais, experimentos de Cleveland e McGill | — |
 | 6 | Sex 19/03 · 19h | [Percepção visual](aulas/aula-06/index.qmd) | 2. Abstração dos tipos de dados, marcas visuais e tarefas | Processamento pré-atentivo, leis da Gestalt, lei de Weber, separabilidade de canais | — |
-| 7 | Qua 24/03 · 21h | [Python I: primeiros passos](aulas/aula-07/index.qmd) | 3. Ferramental e análise exploratória de dados | Jupyter e Colab; Python como calculadora; variáveis, tipos e listas; mostrar resultados com texto | — |
+| 7 | Qua 24/03 · 21h | [Python I: primeiros passos](aulas/aula-07/index.qmd) | 3. Ferramental e análise exploratória de dados | Jupyter e Colab; Python como calculadora; variáveis, tipos, textos e listas; mostrar resultados com texto | — |
 |  | Sex 26/03 | *Sexta-feira Santa: sem aula* |  |  |  |
 | 8 | Qua 31/03 · 21h | [Python II: estruturas, funções e bibliotecas](aulas/aula-08/index.qmd) | 3. Ferramental e análise exploratória de dados | Dicionários, funções, decisões e repetição; importar bibliotecas; funções que pertencem a um valor | — |
 | 9 | Sex 02/04 · 19h | [Python e pandas](aulas/aula-09/index.qmd) | 3. Ferramental e análise exploratória de dados | DataFrame, leitura de CSV, seleção e filtragem | — |

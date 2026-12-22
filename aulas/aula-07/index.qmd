@@ -5,7 +5,7 @@ subtitle: "Qua 24/03/2027 · 21h · Unidade 3 · Ferramental e EDA"
 
 ## Conteúdo
 
-Jupyter e Colab; Python como calculadora; variáveis, tipos e listas; mostrar resultados com texto.
+Jupyter e Colab; Python como calculadora; variáveis, tipos, textos e listas; mostrar resultados com texto.
 
 ## Materiais
 
@@ -23,7 +23,7 @@ Nesta semana não há nada para me entregar. As atividades do Estudo da semana s
 | Atividade | Tempo |
 |---|:-:|
 | Refazer o notebook da aula 7 numa cópia em branco, sem olhar o original, e conferir no final | 1h |
-| Ler e testar os exemplos da seção 3 do Tutorial oficial do Python (em português) | 1h |
+| Ler e testar os exemplos da [seção 3.1 do Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/introduction.html#using-python-as-a-calculator) (em português): números, textos e listas. Pare antes da seção 3.2 | 1h |
 | Prática num notebook novo: criar variáveis com seu nome, sua idade e sua altura; montar uma lista com cinco notas e calcular a média; mostrar o resultado numa frase com `print` | 1h |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |
