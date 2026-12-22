@@ -433,7 +433,7 @@ Na exploração, não escolha um só: faça dois ou três e veja se contam a mes
 
 > "O maior valor de um gráfico é quando ele nos obriga a notar o que nunca esperávamos ver."
 >
-> John W. Tukey, *Exploratory Data Analysis* (1977), tradução nossa
+> John W. Tukey, *Exploratory Data Analysis* (1977, p. vi), tradução nossa
 
 O estatístico John Tukey deu nome à **análise exploratória de dados** (EDA) e criou o boxplot. Ele comparava a exploração ao trabalho de um **detetive**:
 
