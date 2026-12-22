@@ -14,39 +14,504 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+    scrollable: true
 ---
 
 ## Roteiro da aula
 
-- Estatísticas-resumo
-- Histograma
-- Densidade
-- Boxplot
-- Violino
-- A abordagem de Tukey
+1. Resumir com números: média, mediana e quartis
+2. Ver a forma: histograma e densidade
+3. Comparar grupos: boxplot e violino
+4. A abordagem de Tukey
+5. Mão na massa
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+::: {.notes}
+Base: Wilke, *Fundamentals of Data Visualization*, caps. 7 e 9, e Tukey, *Exploratory Data Analysis* (1977). O cap. 8 do Wilke (distribuição acumulada e gráficos Q-Q) fica como leitura opcional.
 
-## Estatísticas-resumo
+O dataset principal é o de óbitos de 2020. Vale lembrar à turma, logo no início, que cada linha é uma pessoa.
+:::
 
-*Em construção.*
+# Resumir com números {background-color="#2c3e50"}
 
-## Histograma
+## A pergunta de hoje {.smaller}
 
-*Em construção.*
+**Com que idade morreram as pessoas do Sul de Minas em 2020?**
 
-## Densidade
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
 
-*Em construção.*
+sns.set_theme(style="whitegrid")
 
-## Boxplot
+pasta = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+obitos = pd.read_csv(pasta + "obitos_sul_de_minas_2020.csv")
+obitos.shape     # (19926, 14)
+```
 
-*Em construção.*
+- Cada linha é uma pessoa. A coluna `idade_anos` traz a idade; menores de 1 ano aparecem com 0.
+- Não dá para ler 19.926 idades. Precisamos da **distribuição**: que valores aparecem e com que frequência.
+- É o alvo "distribuição" da aula 4: olhar **um atributo** de cada vez.
 
-## Violino
+## `describe`: oito números {.smaller}
 
-*Em construção.*
+:::: {.columns}
+::: {.column width="44%"}
+```python
+obitos["idade_anos"].describe()
+```
 
-## A abordagem de Tukey
+```
+count    19926.000000
+mean        68.718358
+std         19.106752
+min          0.000000
+25%         59.000000
+50%         72.000000
+75%         83.000000
+max        112.000000
+```
+:::
+::: {.column width="56%"}
+| Linha | O que diz |
+|---|---|
+| `count` | quantos valores preenchidos |
+| `mean` | média |
+| `std` | desvio padrão: o quanto os valores se afastam da média |
+| `min`, `max` | menor e maior valor |
+| `50%` | **mediana**: metade está abaixo |
+| `25%`, `75%` | **quartis**: um quarto está abaixo do primeiro; um quarto, acima do terceiro |
+:::
+::::
 
-*Em construção.*
+O **intervalo interquartil** (IIQ) é a distância entre os quartis: 83 − 59 = **24 anos**. Nele está a metade central dos dados.
+
+## Média ou mediana? {.smaller}
+
+A **média** usa todos os valores, então um valor extremo a arrasta. A **mediana** só olha a posição na fila e quase não se mexe.
+
+PIB por habitante dos 146 municípios em 2022, em reais:
+
+| | Média | Mediana |
+|---|--:|--:|
+| Todos os municípios | 34.565 | 28.803 |
+| Sem Extrema (327.326) | 32.546 | 28.616 |
+
+- Um único município, em 146, muda a média em cerca de 2 mil reais. A mediana muda menos de 200.
+- Média **maior** que a mediana sugere uma cauda de valores **altos**, como aqui. Média **menor** sugere uma cauda de valores **baixos**, como nas idades (68,7 contra 72).
+- Diferença grande entre as duas é um aviso: **olhe o gráfico**.
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, PIB dos Municípios 2022 e Censo 2022.
+:::
+
+# Ver a forma {background-color="#2c3e50"}
+
+## Histograma {.smaller}
+
+::: {.secao-livro}
+Wilke §7.1
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+sns.histplot(
+    data=obitos,
+    x="idade_anos",
+    binwidth=5,
+)
+```
+
+1. Divida o eixo em **faixas** iguais (*bins*), aqui de 5 anos.
+2. Conte quantas pessoas caem em cada faixa.
+3. Desenhe uma barra com essa altura.
+
+As barras ficam encostadas porque a idade é contínua. Num gráfico de barras, cada barra é uma categoria.
+:::
+::: {.column width="52%"}
+![](figuras/sb-histograma.svg){fig-alt="Histograma das idades: pico pequeno no zero, subida a partir dos 40 e máximo perto dos 80 anos" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM, 2020.
+:::
+:::
+::::
+
+## O que procurar num histograma {.smaller}
+
+:::: {.columns}
+::: {.column width="46%"}
+| Olhe para | Nas idades |
+|---|---|
+| **Centro** | perto dos 70 anos |
+| **Espalhamento** | de 0 a 112 anos |
+| **Assimetria** | cauda longa para a esquerda |
+| **Picos** | um grande, perto dos 80, e um pequeno no 0 |
+| **Buracos** | quase ninguém entre 1 e 10 anos |
+
+O pico no zero não aparece em nenhum dos oito números do `describe`. São crianças com menos de 1 ano, e vamos voltar a elas.
+:::
+::: {.column width="54%"}
+![](figuras/histograma-anotado.svg){fig-alt="Histograma das idades com anotações: pico no zero, cauda à esquerda, pico principal" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM, 2020.
+:::
+:::
+::::
+
+## A largura da faixa muda o gráfico {.smaller}
+
+::: {.secao-livro}
+Wilke §7.1
+:::
+
+![](figuras/larguras.svg){fig-alt="O mesmo histograma com faixas de 1, 5 e 20 anos" style="width: 100%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM, 2020.
+:::
+
+- **Estreita demais:** o contorno fica serrilhado e o ruído distrai.
+- **Larga demais:** os detalhes somem. Com 20 anos, o pico no zero desaparece.
+- O seaborn escolhe uma largura quando você não informa `binwidth`, mas ela pode não ser a melhor. **Teste sempre três ou quatro larguras.**
+
+## Densidade: um histograma sem degraus {.smaller}
+
+::: {.secao-livro}
+Wilke §7.1
+:::
+
+![](figuras/kernel.svg){fig-alt="Seis pontos, uma curva em forma de sino sobre cada um e a soma das curvas" style="width: 66%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Exemplo com seis valores inventados.
+:::
+
+1. Ponha uma pequena curva em forma de sino sobre cada valor.
+2. Some todas as curvas. Onde há muitos valores juntos, a soma fica alta.
+
+- O resultado é a **estimativa de densidade** (*kernel density estimate*, KDE).
+- A altura não é uma contagem: a **área** total embaixo da curva vale 1. Compare formas, não leia a altura.
+
+## Densidade no seaborn {.smaller}
+
+::: {.secao-livro}
+Wilke §7.1
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+```python
+sns.kdeplot(
+    data=obitos,
+    x="idade_anos",
+    bw_adjust=1,
+    fill=True,
+)
+```
+
+- `bw_adjust` controla a suavidade, como a largura da faixa no histograma: 0,3 deixa a curva nervosa; 3 apaga os detalhes.
+- **Cuidado:** a curva passa para a esquerda do zero, como se existisse idade negativa. Ela inventa dados nas pontas.
+- `cut=0` faz a curva parar no menor e no maior valor.
+:::
+::: {.column width="52%"}
+![](figuras/sb-densidade.svg){fig-alt="Curva de densidade das idades, que se estende abaixo de zero" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM, 2020.
+:::
+:::
+::::
+
+## Histograma ou densidade? {.smaller}
+
+::: {.secao-livro}
+Wilke §7.1
+:::
+
+| | Histograma | Densidade |
+|---|---|---|
+| Eixo vertical | contagem, fácil de explicar | densidade, difícil de explicar |
+| Você escolhe | a largura da faixa | a suavidade |
+| Risco | degraus que dependem da faixa | mostrar valores que não existem |
+| Poucos dados | aceitável | engana: parece haver mais dados do que há |
+| Comparar dois ou três grupos | confuso | bom |
+
+Para uma distribuição só, a escolha é em grande parte de gosto. Comece pelo histograma: ele mostra contagens reais. Para comparar grupos, a densidade leva vantagem.
+
+## Comparar dois grupos {.smaller}
+
+::: {.secao-livro}
+Wilke §7.2
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+```python
+sns.histplot(data=obitos,
+    x="idade_anos", hue="sexo",
+    binwidth=5, multiple="stack")
+```
+
+![](figuras/sb-empilhado.svg){fig-alt="Histograma empilhado por sexo" width="84%"}
+
+**Evite.** As barras de cima não começam no zero, e não dá para comparar os grupos.
+:::
+::: {.column width="50%"}
+```python
+sns.kdeplot(data=obitos,
+    x="idade_anos", hue="sexo",
+    common_norm=False, cut=0)
+```
+
+![](figuras/sb-dois-grupos.svg){fig-alt="Curvas de densidade de homens e mulheres" width="84%"}
+
+**Melhor.** As mulheres morreram mais velhas: mediana de 76 anos, contra 69 dos homens.
+:::
+::::
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM, 2020.
+:::
+
+`common_norm=False` dá área 1 a cada grupo, para o maior não parecer mais alto só por ter mais gente.
+
+# Comparar grupos {background-color="#2c3e50"}
+
+## Boxplot: cinco números desenhados {.smaller}
+
+::: {.secao-livro}
+Wilke §9.1
+:::
+
+![](figuras/boxplot-anatomia.svg){fig-alt="Anatomia do boxplot: quartis, mediana, bigodes e pontos fora da cerca" style="width: 84%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Exemplo com valores inventados.
+:::
+
+- A **caixa** guarda a metade central dos dados, do primeiro ao terceiro quartil. A linha dentro dela é a **mediana**.
+- Os **bigodes** vão até o último valor que está a no máximo 1,5 × IIQ da caixa.
+- O que passa disso vira **ponto**: é um candidato a *outlier*, não um erro confirmado.
+
+## Vários grupos lado a lado {.smaller}
+
+::: {.secao-livro}
+Wilke §9.1
+:::
+
+:::: {.columns}
+::: {.column width="45%"}
+```python
+causas = [
+    "Doenças do aparelho circulatório",
+    "Neoplasias",
+    "Doenças do aparelho respiratório",
+    "Causas externas",
+    "Transtornos mentais",
+]
+sns.boxplot(
+    data=obitos,
+    x="idade_anos",
+    y="capitulo_cid10",
+    order=causas,
+)
+```
+
+- Um eixo tem o atributo que estudamos; o outro, os grupos.
+- Causas externas são acidentes e violências: atingem gente **mais jovem** e de idades **mais variadas**.
+:::
+::: {.column width="55%"}
+![](figuras/sb-boxplot.svg){fig-alt="Boxplots da idade por cinco causas de morte" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM, 2020.
+:::
+
+Nomes compridos? Ponha os grupos no eixo **y**, para o texto ficar na horizontal.
+:::
+::::
+
+## O que o boxplot esconde {.smaller}
+
+::: {.secao-livro}
+Wilke §9.1
+:::
+
+![](figuras/mesma-caixa.svg){fig-alt="Dois conjuntos com o mesmo boxplot: um com um pico, outro com dois picos" style="width: 88%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Dados simulados.
+:::
+
+- Os dois conjuntos têm os mesmos cinco números, então o boxplot é **igual**. As formas são bem diferentes.
+- O boxplot foi pensado para ser desenhado à mão. Ele resume muito e não mostra se há **dois picos**.
+
+## Violino: a densidade espelhada {.smaller}
+
+::: {.secao-livro}
+Wilke §9.1
+:::
+
+:::: {.columns}
+::: {.column width="45%"}
+```python
+sns.violinplot(
+    data=obitos,
+    x="idade_anos",
+    y="capitulo_cid10",
+    order=causas,
+    cut=0,
+)
+```
+
+- É a curva de densidade, desenhada dos dois lados do eixo.
+- **Largo** onde há muitos valores, **fino** onde há poucos.
+- Dentro dele, o seaborn desenha um boxplot em miniatura.
+- Compare com o slide do boxplot: nas causas externas, as idades se espalham quase por igual entre os 20 e os 80 anos.
+:::
+::: {.column width="55%"}
+![](figuras/sb-violino.svg){fig-alt="Violinos da idade por cinco causas de morte" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: Ministério da Saúde, SIM, 2020.
+:::
+:::
+::::
+
+## Poucos dados? Mostre os pontos {.smaller}
+
+::: {.secao-livro}
+Wilke §9.1
+:::
+
+:::: {.columns}
+::: {.column width="46%"}
+```python
+cafe = pd.read_csv(pasta +
+    "cafe_sul_de_minas_2000_2024.csv")
+cafe24 = cafe[cafe["ano"] == 2024]
+
+sns.stripplot(
+    data=cafe24,
+    x="rendimento_kg_ha",
+    y="microrregiao",
+    alpha=0.7,
+)
+```
+
+- Andrelândia tem só **4** municípios com café. Um violino ali seria uma curva inventada.
+- Cada ponto é um município. O seaborn espalha os pontos um pouco na vertical (*jitter*) para que não se cubram. Esse desvio não significa nada.
+:::
+::: {.column width="54%"}
+![](figuras/sb-pontos.svg){fig-alt="Pontos do rendimento do café por microrregião" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+## Qual gráfico usar? {.smaller}
+
+| Situação | Gráfico | Função |
+|---|---|---|
+| Uma distribuição | histograma | `histplot` |
+| Dois ou três grupos | densidades sobrepostas | `kdeplot` com `hue` |
+| Muitos grupos, visão rápida | boxplot | `boxplot` |
+| Muitos grupos, a forma importa | violino | `violinplot` |
+| Poucos valores por grupo | pontos | `stripplot` |
+
+Na exploração, não escolha um só: faça dois ou três e veja se contam a mesma história.
+
+# A abordagem de Tukey {background-color="#2c3e50"}
+
+## Explorar antes de confirmar {.smaller}
+
+> "O maior valor de um gráfico é quando ele nos obriga a notar o que nunca esperávamos ver."
+>
+> John W. Tukey, *Exploratory Data Analysis* (1977), tradução nossa
+
+O estatístico John Tukey deu nome à **análise exploratória de dados** (EDA) e criou o boxplot. Ele comparava a exploração ao trabalho de um **detetive**:
+
+| | Explorar | Confirmar |
+|---|---|---|
+| Papel | detetive: procura pistas | juiz: avalia as provas |
+| Começa com | curiosidade e gráficos | uma hipótese já definida |
+| Termina com | perguntas melhores | uma resposta, com sua incerteza |
+
+Nesta disciplina ficamos no papel de detetive. Quem confirma é a estatística. Uma pista encontrada nos dados **ainda não é** uma conclusão.
+
+## O ciclo da exploração {.smaller}
+
+**Pergunta → gráfico → surpresa → nova pergunta.** No histograma, a surpresa foi o pico no zero. De que morreram essas crianças?
+
+```python
+bebes = obitos[obitos["idade_anos"] == 0]
+len(bebes)                                      # 287
+bebes["capitulo_cid10"].value_counts().head(3)
+```
+
+| Causa | Óbitos |
+|---|--:|
+| Afecções perinatais | 173 |
+| Malformações congênitas | 69 |
+| Causas mal definidas | 12 |
+
+- Mais da metade morreu de problemas ligados à gestação, ao parto ou aos primeiros dias de vida.
+- **Próxima pergunta:** a proporção é parecida em todos os municípios? É assim que uma EDA anda.
+
+## Resistência e a regra de 1,5 × IIQ {.smaller}
+
+Tukey preferia resumos **resistentes**, que não mudam por causa de poucos valores estranhos: mediana e quartis, em vez de média e desvio padrão. Os bigodes do boxplot seguem essa ideia:
+
+```python
+q1 = obitos["idade_anos"].quantile(0.25)        # 59
+q3 = obitos["idade_anos"].quantile(0.75)        # 83
+limite = q1 - 1.5 * (q3 - q1)                   # 23
+(obitos["idade_anos"] < limite).sum()           # 578
+```
+
+- São 578 pessoas com menos de 23 anos, 2,9% do total. São pontos fora dos bigodes, mas **não são erros**: são mortes de crianças e jovens.
+- A regra serve para **chamar a atenção**. Apagar um valor só porque ele passou do limite é jogar fora a pista.
+- O que fazer com os *outliers* é assunto da aula 13.
+
+# Mão na massa {background-color="#2c3e50"}
+
+## Exercício: PIB por habitante {.smaller}
+
+Em duplas, 20 minutos, num notebook novo do [Colab](https://colab.research.google.com/):
+
+```python
+ind = pd.read_csv(pasta + "indicadores_sul_de_minas.csv")
+```
+
+1. Rode `describe()` em `pib_per_capita_2022_reais`. A média está acima ou abaixo da mediana? O que isso sugere?
+2. Faça o histograma com três larguras de faixa: 2.000, 10.000 e 50.000. Qual conta melhor a história?
+3. Faça o boxplot. Quantos pontos passam do bigode? Descubra que municípios são, com `sort_values`.
+4. Compare as microrregiões. Há de 12 a 20 municípios em cada uma: boxplot, violino ou pontos?
+5. Escreva **uma pergunta nova** que surgiu dos gráficos.
+
+::: {.notes}
+Respostas. 1: média de 34.565, acima da mediana de 28.803; cauda à direita. 2: 10.000 funciona bem; 2.000 fica serrilhado e 50.000 junta quase tudo numa barra. 3: 12 municípios passam do limite de R$ 59.614, de Poços de Caldas a Extrema, com Varginha entre eles. 4: pontos ou boxplot; o violino é arriscado com tão poucos valores. 5: por exemplo, o que Extrema tem de diferente? Vale discutir a localização na divisa com São Paulo e a concentração de indústrias e centros de distribuição.
+:::
+
+## Resumo
+
+- Números resumem, mas escondem a forma: sempre olhe o gráfico.
+- **Histograma** e **densidade** mostram a forma; teste mais de uma largura.
+- **Boxplot** compara muitos grupos; **violino** mostra também a forma; com poucos dados, mostre os **pontos**.
+- Para Tukey, explorar é trabalho de detetive: cada surpresa vira uma nova pergunta.
+
+**Próxima aula:** relações entre dois atributos, com dispersão, correlação e séries temporais.
+
+## Para saber mais {.smaller}
+
+- WILKE, C. O. *Fundamentals of Data Visualization*. O'Reilly, 2019: [cap. 7](https://clauswilke.com/dataviz/histograms-density-plots.html) (histogramas e densidade) e [cap. 9](https://clauswilke.com/dataviz/boxplots-violins.html) (boxplots e violinos). Leitura gratuita, em inglês.
+- Para ir além: Wilke, [cap. 8](https://clauswilke.com/dataviz/ecdf-qq.html) (distribuição acumulada e gráficos Q-Q).
+- TUKEY, J. W. *Exploratory Data Analysis*. Addison-Wesley, 1977.
+
+Os gráficos desta aula foram feitos com dados do Sul de Minas. As ideias seguem o Wilke, mas as figuras não são as do livro.

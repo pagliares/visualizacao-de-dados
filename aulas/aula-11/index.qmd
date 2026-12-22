@@ -21,13 +21,13 @@ Nesta semana não há nada para me entregar. As atividades do Estudo da semana s
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler Wilke caps. 2 e 3 | 40 min |
-| Ler Wilke caps. 7 a 9 | 50 min |
+| Ler Wilke [cap. 2](https://clauswilke.com/dataviz/aesthetic-mapping.html) e [cap. 3](https://clauswilke.com/dataviz/coordinate-systems-axes.html) | 40 min |
+| Ler Wilke [cap. 7](https://clauswilke.com/dataviz/histograms-density-plots.html) e [cap. 9](https://clauswilke.com/dataviz/boxplots-violins.html) | 40 min |
 | Refazer o notebook da aula 10 | 40 min |
-| Prática: com o mesmo dataset, fazer o histograma, o boxplot e o violino de um atributo e comparar o que cada um mostra | 50 min |
+| Prática: com o mesmo dataset, fazer o histograma, o boxplot e o violino de um atributo e comparar o que cada um mostra | 1h |
 | Escrita: um parágrafo sobre o que essa distribuição revela | 20 min |
 | **Total** | **3h20** |
 
-**Para ir além (opcional):** documentação do seaborn.
+**Para ir além (opcional):** Wilke [cap. 8](https://clauswilke.com/dataviz/ecdf-qq.html) (distribuição acumulada e gráficos Q-Q); [tutorial do seaborn](https://seaborn.pydata.org/tutorial.html) (em inglês).
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).
