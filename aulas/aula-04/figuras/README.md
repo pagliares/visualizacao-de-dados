@@ -1,4 +1,4 @@
-# Figuras dos capítulos 3, 4 e 5 da Munzner
+# Figuras dos capítulos 3, 4, 5 e 13 da Munzner
 
 ## Capítulo 3
 
@@ -62,3 +62,17 @@ Os arquivos `munzner-fig5-*.svg`, nas pastas `figuras/` das aulas 05, 06 e 25, t
 A Fig. 5.1 é igual à 5.6. As Figs. 5.9, 5.14 e 5.15 não estão no pacote; os slides indicam a página do livro.
 
 As figuras `aulas/aula-06/figuras/larguras-de-linha.svg` e `aulas/aula-18/figuras/contraste-simultaneo.svg` são próprias, geradas por `scripts/gerar_figuras_percepcao.py`, e mostram as ideias das §5.5.2 e §5.6.
+
+## Capítulo 13
+
+Os arquivos `munzner-fig13-*.svg`, nas pastas `figuras/` das aulas 11 e 28, têm a mesma autoria, licença, fonte e conversão. Só os recortes da Fig. 13.1 e as margens da Fig. 13.5 têm alteração (a área visível).
+
+| Arquivo | Origem no pacote | Figura do livro | Aula |
+|---|---|---|:-:|
+| munzner-fig13-1-filtrar.svg, -agregar.svg | fig13.1.pdf | Fig. 13.1 (recortes) | 28 |
+| munzner-fig13-5.svg | fig13.5.pdf | Fig. 13.5 | 11 |
+| munzner-fig13-13.svg | fig13.13.pdf | Fig. 13.13 | 28 |
+
+As Figs. 13.2 a 13.4 e 13.6 a 13.12 são imagens de outros autores e não estão no pacote. Os slides indicam a página do livro das que interessam, sem reproduzi-las.
+
+As figuras `filtro-com-pista.svg` e `dispersao-agregada.svg`, da aula 28, e `agregacao-espacial.svg`, da aula 20, são próprias, geradas por `scripts/gerar_figuras_reducao.py` com os dados da pasta `dados/`.

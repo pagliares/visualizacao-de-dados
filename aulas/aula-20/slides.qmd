@@ -21,6 +21,7 @@ format:
 - Retomada: geometria
 - Mapas geográficos
 - Coropléticos
+- O recorte muda o mapa
 - Mapas de fluxo
 - Projeções
 - Mapas no Plotly
@@ -49,6 +50,23 @@ Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
 ## Coropléticos
 
 *Em construção.*
+
+## O recorte muda o mapa {.smaller}
+
+::: {.secao-livro}
+Munzner §13.4.2
+:::
+
+![](figuras/agregacao-espacial.svg){fig-alt="PIB por habitante em 2022 no Sul de Minas, em dois mapas. Por município, os valores altos ficam em poucas áreas isoladas. Por microrregião, toda a de Pouso Alegre aparece escura" .nostretch width="60%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria. Dados: IBGE (Censo 2022, PIB dos Municípios 2022). Código em `scripts/gerar_figuras_reducao.py`.
+:::
+
+- Os **mesmos dados** e a mesma escala de cor. Só mudou a área em que o PIB foi somado.
+- À direita, toda a microrregião de Pouso Alegre parece rica (95 mil reais por habitante). À esquerda, 18 dos seus 20 municípios ficam abaixo disso. Extrema, com 327 mil, puxa o conjunto.
+- É o **problema da unidade de área modificável** (*modifiable areal unit problem*, MAUP): o padrão depende da **escala** das áreas e de **onde passam** as fronteiras (Fig. 13.10 do livro, p. 313).
+- Desenhar distritos eleitorais para favorecer um partido (*gerrymandering*) explora isso.
 
 ## Mapas de fluxo por dentro {.smaller}
 
