@@ -1,0 +1,68 @@
+<div id="controles">
+  <span>Arraste um retângulo no <b>mapa</b> ou na <b>dispersão</b>.</span>
+  <button id="limpar">Limpar</button>
+  <span id="aviso"></span>
+</div>
+<svg id="grafico" viewBox="0 0 1000 430"></svg>
+<script>
+const svg = d3.select("#grafico");
+const comCafe = Object.keys(dados.pontos);
+
+// Visão 1: mapa
+const caminho = d3.geoPath(d3.geoMercator().fitExtent([[5, 5], [465, 425]], dados.malha));
+const mapa = svg.append("g");
+const areas = mapa.selectAll("path").data(dados.malha.features).join("path")
+  .attr("d", caminho).attr("stroke", "#fff").attr("stroke-width", 0.8);
+const centro = new Map(dados.malha.features.map(f => [f.id, caminho.centroid(f)]));
+
+// Visão 2: dispersão
+const x = d3.scaleLinear([0, 20000], [545, 970]);
+const y = d3.scaleLinear([800, 2200], [385, 10]);
+const dispersao = svg.append("g");
+dispersao.append("g").attr("transform", "translate(0,385)").call(d3.axisBottom(x).ticks(5).tickFormat(numero));
+dispersao.append("g").attr("transform", "translate(545,0)").call(d3.axisLeft(y).ticks(6).tickFormat(numero));
+dispersao.selectAll(".tick text").attr("font-size", 13);
+dispersao.append("text").attr("x", 970).attr("y", 423).attr("text-anchor", "end").attr("font-size", 14).text("Área colhida (ha)");
+dispersao.append("text").attr("transform", "translate(498,10) rotate(-90)").attr("text-anchor", "end").attr("font-size", 14).text("Rendimento (kg/ha)");
+const pontos = dispersao.append("g").selectAll("circle").data(comCafe).join("circle")
+  .attr("cx", c => x(dados.pontos[c].area)).attr("cy", c => y(dados.pontos[c].rend)).attr("r", 5)
+  .attr("stroke", "#fff").attr("stroke-width", 0.8);
+
+// A ligação: as duas visões pintam o mesmo conjunto de municípios.
+function pintar(marcados) {
+  const cor = c => marcados.has(c) ? LARANJA : dados.pontos[c] ? "#a9c9ee" : CLARO;
+  areas.attr("fill", f => cor(f.id));
+  pontos.attr("fill", cor).filter(c => marcados.has(c)).raise();
+  const nomes = [...marcados].map(c => dados.pontos[c].nome).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  d3.select("#aviso").text(nomes.length === 0 ? "Nenhum município marcado"
+    : nomes.length <= 5 ? nomes.join(", ") : `${nomes.length} municípios marcados`);
+}
+
+function criarPincel(grupo, limites, lugar) {
+  const pincel = d3.brush().extent(limites);
+  const camada = grupo.append("g").call(pincel);
+  pincel.on("start brush end", (evento) => {
+    if (evento.sourceEvent && evento.type === "start") {   // um pincel de cada vez
+      pinceis.filter(p => p.pincel !== pincel).forEach(p => p.camada.call(p.pincel.clear));
+    }
+    if (!evento.selection) { if (evento.sourceEvent) pintar(new Set()); return; }
+    const [[x0, y0], [x1, y1]] = evento.selection;
+    pintar(new Set(comCafe.filter(c => {
+      const [px, py] = lugar(c);
+      return px >= x0 && px <= x1 && py >= y0 && py <= y1;
+    })));
+  });
+  camada.select(".selection").attr("fill-opacity", 0.12).attr("stroke", "#666");
+  return { pincel, camada };
+}
+const pinceis = [
+  criarPincel(mapa, [[0, 0], [470, 430]], c => centro.get(c)),
+  criarPincel(dispersao, [[545, 5], [980, 385]], c => [x(dados.pontos[c].area), y(dados.pontos[c].rend)]),
+];
+d3.select("#limpar").on("click", () => {
+  pinceis.forEach(p => p.camada.call(p.pincel.clear));
+  pintar(new Set());
+});
+// Começa com os municípios de maior área marcados na dispersão.
+pinceis[1].camada.call(pinceis[1].pincel.move, [[x(9800), y(2100)], [x(19600), y(1150)]]);
+</script>

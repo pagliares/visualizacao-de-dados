@@ -14,6 +14,7 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
 ---
 
 ## Roteiro da aula
@@ -311,8 +312,167 @@ Munzner §13.2–13.4
 
 Outras escolhas podem servir, e combinar as duas costuma ser o melhor caminho. O importante é dizer **o que sai da tela** e avisar quem lê.
 
-<!-- Em construção: prática no Dash. -->
+# Filtros no Dash {background-color="#2c3e50"}
 
-## Filtros dinâmicos no Dash: dropdowns e sliders
+## Filtros dinâmicos no Dash: dropdowns e sliders {.smaller}
 
-*Em construção.*
+Um filtro no Dash é uma **peça no layout** mais um **`Input` no callback**. A peça segue o tipo do atributo:
+
+| Atributo do filtro | Peça | O que chega em `value` |
+|---|---|---|
+| categórico, uma opção | `dcc.Dropdown` ou `dcc.RadioItems` | um texto: `"Passos"` |
+| categórico, várias opções | `dcc.Dropdown(multi=True)` ou `dcc.Checklist` | uma lista: `["Passos", "Alfenas"]` |
+| quantitativo, um limite | `dcc.Slider` | um número: `2020` |
+| quantitativo, uma faixa | `dcc.RangeSlider` | uma lista com dois números: `[5000, 20000]` |
+
+Vamos pôr dois filtros no app de crossfilter da [aula 27](../aula-27/slides.qmd): **microrregião** e **área colhida**.
+
+- Os dois filtros valem para as **duas visões**. Se só uma mudasse, elas falariam de municípios diferentes sem avisar.
+- É a **consulta dinâmica** de hoje: a pessoa mexe, e o gráfico responde na hora.
+
+## O começo do arquivo {.smaller}
+
+```{.python filename="app.py"}
+from dash import Dash, dcc, html, Input, Output
+import pandas as pd
+import plotly.express as px
+
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+cafe = pd.read_csv(pasta + "cafe_sul_de_minas_2000_2024.csv")
+cafe = cafe.dropna(subset=["quantidade_t"])
+cafe24 = cafe[cafe["ano"] == 2024]
+microrregioes = sorted(cafe24["microrregiao"].unique())
+
+def filtrar(micros, area):
+    """Devolve os municípios de 2024 que passam nos dois filtros."""
+    passam = cafe24[cafe24["area_colhida_ha"].between(area[0], area[1])]
+    if micros:                                  # lista vazia: não filtra por microrregião
+        passam = passam[passam["microrregiao"].isin(micros)]
+    return passam
+```
+
+- A regra do filtro fica numa **função comum**, sem `@`. As duas visões vão chamá-la, e assim nunca discordam.
+- `between(a, b)` fica com os valores de `a` até `b`, incluindo os dois.
+- **Filtro vazio** precisa de uma decisão sua. Aqui, nenhuma microrregião escolhida quer dizer **todas**. Sem o `if`, o app abriria com a tela vazia.
+
+## As peças no layout {.smaller}
+
+```{.python filename="app.py"}
+metade = {"width": "50%"}
+app = Dash()
+app.layout = html.Div([
+    html.H1("Café no Sul de Minas"),
+    dcc.Dropdown(id="micros", options=microrregioes, value=[], multi=True,
+                 placeholder="Todas as microrregiões"),
+    html.P("Área colhida em 2024 (hectares):"),
+    dcc.RangeSlider(id="area", min=0, max=20000, step=1000, value=[0, 20000],
+                    marks={0: "0", 5000: "5 mil", 10000: "10 mil", 15000: "15 mil", 20000: "20 mil"}),
+    html.P(id="aviso"),
+    html.Div([
+        dcc.Graph(id="dispersao", style=metade),
+        dcc.Graph(id="linhas", style=metade),
+    ], style={"display": "flex"}),
+])
+```
+
+- O filtro começa **aberto**: todos os municípios na tela. Primeiro o todo, depois o detalhe (aula 14).
+- `min`, `max` e `step` são os limites e o passo. `marks` é um dicionário: posição e texto de cada marca.
+- `placeholder` é o texto que aparece com a lista vazia. Ele conta a decisão do slide anterior.
+- `html.P(id="aviso")` é um parágrafo **vazio**, que o callback vai preencher.
+
+## O filtro na primeira visão {.smaller}
+
+```{.python filename="app.py"}
+@app.callback(
+    Output("dispersao", "figure"),
+    Output("dispersao", "selectedData"),
+    Output("aviso", "children"),
+    Input("micros", "value"),
+    Input("area", "value"),
+)
+def desenhar_dispersao(micros, area):
+    passam = filtrar(micros, area)
+    fig = px.scatter(passam, x="area_colhida_ha", y="rendimento_kg_ha",
+                     hover_name="municipio", custom_data=["municipio"],
+                     range_x=[-500, 20500], range_y=[800, 2200],
+                     labels={"area_colhida_ha": "Área colhida (ha)",
+                             "rendimento_kg_ha": "Rendimento (kg/ha)"})
+    fig.update_layout(dragmode="select")
+    aviso = f"Mostrando {len(passam)} de {len(cafe24)} municípios."
+    return fig, None, aviso
+```
+
+- **Dois `Input`, dois argumentos**, na mesma ordem. Mexer em um chama a função com os dois valores.
+- O **aviso** evita que se esqueça o filtro ligado. `children` é o texto do parágrafo.
+- `None` em `selectedData` **limpa** a marcação antiga.
+- `range_x` e `range_y` fixam os eixos. Sem isso, os pontos pareceriam andar a cada filtro.
+
+## O filtro na segunda visão {.smaller}
+
+```{.python filename="app.py"}
+@app.callback(
+    Output("linhas", "figure"),
+    Input("micros", "value"),
+    Input("area", "value"),
+    Input("dispersao", "selectedData"),
+)
+def somar_producao(micros, area, selecao):
+    nomes = list(filtrar(micros, area)["municipio"])
+    if selecao and selecao["points"]:
+        nomes = []
+        for ponto in selecao["points"]:
+            nomes.append(ponto["customdata"][0])
+    marcados = cafe[cafe["municipio"].isin(nomes)]
+    total = marcados.groupby("ano", as_index=False)["quantidade_t"].sum()
+    fig = px.line(total, x="ano", y="quantidade_t", markers=True,
+                  title=f"Produção de {len(nomes)} municípios",
+                  labels={"ano": "Ano", "quantidade_t": "Produção (toneladas)"})
+    fig.update_yaxes(rangemode="tozero")
+    return fig
+
+app.run(debug=True)
+```
+
+É o callback da aula 27 com **dois `Input` a mais**. Só a primeira linha da função mudou: antes valia a região toda, agora vale **o que passou no filtro**.
+
+## O app com filtros {.smaller}
+
+![](figuras/app.png){fig-alt="Tela do app com Varginha e Alfenas escolhidas e área de 5 mil a 20 mil hectares. O aviso diz quantos municípios aparecem; abaixo, a dispersão filtrada e a linha com a soma da produção" .nostretch width="58%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Tela do app, com duas microrregiões e uma faixa de área. O visual das peças pode variar com a versão do Dash. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- **Filtrar e agregar** no mesmo app: os filtros escolhem os municípios, e a linha **soma** a produção deles.
+- **Cuidado de leitura:** o filtro usa a área de **2024**. A linha mostra o passado dos municípios que são grandes **hoje**.
+- O aviso conta o **filtro**; o título da linha conta a **marcação**.
+
+## Notebook da aula {.smaller}
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-28/notebook.ipynb)
+
+O mesmo código está em [app.py](app.py), para rodar no computador.
+
+1. Rode o app e responda: quantos municípios de Passos têm mais de 5 mil hectares de café?
+2. Feche a faixa até não sobrar nenhum município. O que a tela mostra? O que deveria mostrar?
+3. Acrescente um filtro de **rendimento** com outro `dcc.RangeSlider`. Que linhas do código mudam?
+4. **Desafio:** ponha acima do controle de área um **histograma** da área colhida. Ele vira um controle com pista.
+
+No [exercício 3](../../exercicios/exercicio-03.qmd), o caminho é o mesmo: uma função `filtrar`, chamada pelas duas visões.
+
+## Resumo {.smaller}
+
+- **Filtrar** tira da tela; **agregar** troca o grupo por um resumo. Os dois valem para itens e para atributos.
+- Filtrar é fácil de entender, mas o que sai da tela é esquecido. Agregar não esquece ninguém, mas pode apagar o que importava.
+- Quem reduz os dados deve **avisar** o que ficou de fora.
+- No Dash, um filtro é uma peça no layout e um `Input` em **cada** callback que depende dele.
+- Decida o que o filtro **vazio** quer dizer e deixe isso escrito na tela.
+
+**Próxima aula:** ver o detalhe sem perder o todo, com foco e contexto.
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: cap. 13.
+- WILLETT, W.; HEER, J.; AGRAWALA, M. Scented widgets: improving navigation cues with embedded visualizations. *IEEE Transactions on Visualization and Computer Graphics*, v. 13, n. 6, p. 1129–1136, 2007.
+- Documentação do Dash, em inglês: [Dropdown](https://dash.plotly.com/dash-core-components/dropdown), [RangeSlider](https://dash.plotly.com/dash-core-components/rangeslider) e [callbacks básicos](https://dash.plotly.com/basic-callbacks).

@@ -1,0 +1,89 @@
+<div id="controles">
+  <button data-valor="fisheye" aria-pressed="true">Fisheye</button>
+  <button data-valor="lupa" aria-pressed="false">Lupa comum</button>
+  <button data-valor="vizinhos" aria-pressed="false">Destacar vizinhos</button>
+  <span id="aviso">Passe o mouse sobre a rede.</span>
+</div>
+<svg id="grafico" viewBox="0 0 700 460"></svg>
+<script>
+const L = 700, A = 460, RAIO = 120, AUMENTO = 3.2;
+const svg = d3.select("#grafico");
+const projecao = d3.geoMercator().fitExtent([[25, 15], [L - 25, A - 15]], dados.malha);
+const nos = dados.malha.features.map(f => {
+  const [x, y] = projecao(d3.geoCentroid(f));
+  return { id: f.id, nome: dados.nomes[f.id], x, y, px: x, py: y };
+});
+const porId = new Map(nos.map(n => [n.id, n]));
+const ligacoes = dados.ligacoes.map(([a, b]) => ({ a: porId.get(a), b: porId.get(b) }));
+const vizinhos = new Map(nos.map(n => [n, new Set([n])]));
+ligacoes.forEach(({ a, b }) => { vizinhos.get(a).add(b); vizinhos.get(b).add(a); });
+
+// Uma grade ao fundo deixa a distorção à vista.
+const grade = [];
+for (let x = 20; x < L; x += 30) grade.push(d3.range(0, A + 1, 6).map(y => [x, y]));
+for (let y = 20; y < A; y += 30) grade.push(d3.range(0, L + 1, 6).map(x => [x, y]));
+
+// Fisheye radial: dentro do raio, quem está perto do centro se afasta dele, e quem
+// está perto da borda se espreme. Fora do raio, nada muda.
+function deslocar(x, y, foco) {
+  const dx = x - foco[0], dy = y - foco[1], r = Math.hypot(dx, dy);
+  if (r === 0 || r >= RAIO) return [x, y];
+  const novo = RAIO * (AUMENTO + 1) * (r / RAIO) / (AUMENTO * (r / RAIO) + 1);
+  return [foco[0] + dx * novo / r, foco[1] + dy * novo / r];
+}
+
+function camada(alvo) {
+  return { grade: alvo.append("g").attr("fill", "none").attr("stroke", "#dde1e7"),
+           linhas: alvo.append("g").attr("stroke", CINZA),
+           pontos: alvo.append("g"), textos: alvo.append("g").attr("text-anchor", "middle") };
+}
+const principal = camada(svg.append("g"));
+svg.append("clipPath").attr("id", "corte").append("circle").attr("r", RAIO * 0.75);
+const lupa = svg.append("g");
+lupa.append("circle").attr("r", RAIO * 0.75).attr("fill", "#fff");
+const dentro = camada(lupa.append("g").attr("clip-path", "url(#corte)").append("g"));
+const borda = svg.append("circle").attr("fill", "none").attr("stroke", "#666").attr("stroke-width", 1.5);
+
+function desenhar(c, { foco = null, marcados = null, comNome = [], escala = 1 }) {
+  const mover = foco ? (x, y) => deslocar(x, y, foco) : (x, y) => [x, y];
+  nos.forEach(n => { [n.px, n.py] = mover(n.x, n.y); });
+  c.grade.selectAll("path").data(grade).join("path")
+    .attr("d", l => d3.line()(l.map(p => mover(...p)))).attr("stroke-width", 1 / escala);
+  c.linhas.selectAll("line").data(ligacoes).join("line")
+    .attr("x1", d => d.a.px).attr("y1", d => d.a.py).attr("x2", d => d.b.px).attr("y2", d => d.b.py)
+    .attr("stroke-width", d => (marcados && marcados.has(d.a) && marcados.has(d.b) ? 1.8 : 1) / escala)
+    .attr("opacity", d => marcados && !(marcados.has(d.a) && marcados.has(d.b)) ? 0.25 : 1);
+  c.pontos.selectAll("circle").data(nos).join("circle")
+    .attr("cx", n => n.px).attr("cy", n => n.py).attr("r", 4.5 / escala)
+    .attr("fill", n => n === atual ? LARANJA : AZUL)
+    .attr("opacity", n => marcados && !marcados.has(n) ? 0.2 : 1);
+  c.textos.selectAll("text").data(comNome, n => n.id).join("text")
+    .attr("x", n => n.px).attr("y", n => n.py - 8 / escala).attr("font-size", 13 / escala)
+    .attr("stroke", "#fff").attr("stroke-width", 3 / escala).attr("paint-order", "stroke").text(n => n.nome);
+}
+
+let modo = "fisheye", mouse = projecao([-45.43, -21.55]), atual = null;   // começa em Varginha
+function atualizar() {
+  atual = d3.least(nos, n => Math.hypot(n.x - mouse[0], n.y - mouse[1]));
+  const perto = r => nos.filter(n => Math.hypot(n.x - mouse[0], n.y - mouse[1]) < r);
+  if (modo === "vizinhos") {
+    desenhar(principal, { marcados: vizinhos.get(atual), comNome: [atual] });
+  } else {
+    desenhar(principal, modo === "fisheye" ? { foco: mouse, comNome: perto(33) } : {});
+  }
+  d3.select("#aviso").text(modo === "vizinhos"
+    ? `${atual.nome}: ${vizinhos.get(atual).size - 1} vizinhos` : "Passe o mouse sobre a rede.");
+  lupa.attr("display", modo === "lupa" ? null : "none");
+  borda.attr("display", modo === "vizinhos" ? "none" : null)
+    .attr("cx", mouse[0]).attr("cy", mouse[1]).attr("r", modo === "lupa" ? RAIO * 0.75 : RAIO);
+  if (modo === "lupa") {
+    lupa.attr("transform", `translate(${mouse})`);
+    dentro.pontos.node().parentNode.setAttribute("transform",
+      `scale(${AUMENTO}) translate(${-mouse[0]},${-mouse[1]})`);
+    desenhar(dentro, { comNome: perto(RAIO * 0.75 / AUMENTO), escala: AUMENTO });
+  }
+}
+svg.on("pointermove", (evento) => { mouse = d3.pointer(evento, svg.node()); atualizar(); });
+botoes(valor => { modo = valor; atualizar(); });
+atualizar();
+</script>

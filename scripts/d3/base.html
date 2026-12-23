@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>%TITULO%</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+  body { display: flex; flex-direction: column; font: 15px "Source Sans Pro", Helvetica, Arial, sans-serif; color: #333; }
+  #controles { flex: none; display: flex; gap: 8px; align-items: center; padding: 4px 2px; flex-wrap: wrap; }
+  button { font: inherit; padding: 3px 11px; border: 1px solid #b5bac1; border-radius: 4px; background: #fff; color: #333; cursor: pointer; }
+  button[aria-pressed="true"] { background: #257de0; border-color: #257de0; color: #fff; }
+  #aviso { color: #666; }
+  svg { flex: 1; min-height: 0; width: 100%; display: block; user-select: none; }
+  text { font-family: inherit; fill: #333; }
+</style>
+<script src="../../../recursos/d3/d3.min.js"></script>
+</head>
+<body>
+<script>
+const dados = %DADOS%;
+const AZUL = "#257de0", LARANJA = "#f47230", CINZA = "#b5bac1", CLARO = "#e3e6ea";
+const numero = new Intl.NumberFormat("pt-BR").format;   // 1234 vira "1.234"
+
+// Liga um grupo de botões: só um fica marcado, e `aoMudar` recebe o data-valor dele.
+function botoes(aoMudar) {
+  const todos = d3.selectAll("button[data-valor]");
+  todos.on("click", function () {
+    todos.attr("aria-pressed", "false");
+    d3.select(this).attr("aria-pressed", "true");
+    aoMudar(this.dataset.valor);
+  });
+}
+</script>
+%CORPO%
+<script>
+// Depois de um clique aqui, o teclado ficaria preso nesta página: devolve as
+// teclas aos slides, para as setas e o passador continuarem funcionando. Tab,
+// Enter e espaço ficam, para dar acesso aos botões pelo teclado.
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || ["Tab", "Enter", " "].includes(e.key)) return;
+  parent.postMessage(JSON.stringify({ method: "triggerKey", args: [e.keyCode] }), "*");
+  e.preventDefault();
+});
+window.graficoPronto = true;   // scripts/slides-pdf.js espera por este aviso
+</script>
+</body>
+</html>

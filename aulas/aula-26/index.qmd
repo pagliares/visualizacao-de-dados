@@ -5,11 +5,13 @@ subtitle: "Qua 09/06/2027 · 21h · Unidade 5 · Interação"
 
 ## Conteúdo
 
-Mudar, selecionar, navegar; primeiro app em Dash: layout, componentes e callbacks.
+Mudar, selecionar e navegar: ordem, transição animada, destaque, zoom e tempo de resposta. Primeiro app em Dash: layout, componentes e callbacks.
 
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-26-slides.pdf"}
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-26/notebook.ipynb)
+- App da aula, para rodar no computador: [app.py](app.py)
 
 ## Entregas
 

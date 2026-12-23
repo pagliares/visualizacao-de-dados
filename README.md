@@ -25,6 +25,7 @@ aulas/
     index.qmd             página da aula: conteúdo, materiais, entregas, estudo da semana
     slides.qmd            slides em Quarto (reveal.js)
     notebook.ipynb        notebook da aula prática, quando houver
+    app*.py               app em Dash (aulas 26 a 28), gerado pelos slides
 exercicios/               enunciados dos exercícios
 projeto/                  enunciado do projeto final
 dados/                    conjuntos de dados pequenos usados nas aulas
@@ -116,6 +117,10 @@ Para gerar os PDFs localmente, depois de `quarto render`: `npm install playwrigh
 3. Na página `aulas/aula-NN/index.qmd`, adicione o link em **Materiais**.
 
 O site mostra os notebooks como estão salvos, sem executá-los. Salve-os com ou sem as saídas, como preferir.
+
+### Apps em Dash e demonstrações em D3
+
+Nas aulas 26 a 28, o código dos slides é a fonte: `scripts/gerar_apps_dash.py` junta os trechos e grava o app, o notebook e a tela usada nos slides. Ao mudar um código, rode o script de novo. As demonstrações em D3 das aulas 26, 27 e 29 vêm de `scripts/gerar_demos_d3.py`, com os modelos em `scripts/d3/`.
 
 ### Material de estudo pessoal
 

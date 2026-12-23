@@ -5,7 +5,7 @@ subtitle: "Sex 18/06/2027 · 19h · Unidade 5 · Interação"
 
 ## Conteúdo
 
-Fisheye, distorção, zoom semântico; range slider e zoom no Plotly; demonstração de D3.
+Foco e contexto numa visão só: omitir, sobrepor e distorcer (fisheye); o preço da distorção; zoom semântico; range slider e zoom no Plotly e no Dash; demonstração de D3.
 
 ## Materiais
 

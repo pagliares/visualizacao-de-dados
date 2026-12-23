@@ -14,22 +14,88 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+resources:
+  - figuras/*.html
 ---
 
 ## Roteiro da aula
 
-- Justaposição
-- Tamanho e posição das visões
-- Small multiples
-- Brushing e linking
-- Derivar atributos e ligar visões
-- Callbacks encadeados e crossfilter no Dash
+1. Por que mais de uma visão
+2. Justaposição, tamanho e posição
+3. Small multiples
+4. Camadas sobrepostas
+5. Brushing e linking
+6. No Dash: callbacks encadeados e crossfilter
+7. Mão na massa: notebook da aula
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+::: {.notes}
+Base: Munzner, cap. 12 (p. 264 a 297), com retomada do cap. 3, e Knaflic, cap. 4. Do capítulo 12, as Figs. 12.6 e 12.8 têm licença aberta; as de outros autores são citadas com a página. O mapa ligado à dispersão é próprio, em D3 (scripts/gerar_demos_d3.py). Os dois apps e as telas vêm do código dos slides (scripts/gerar_apps_dash.py 27). Tempo sugerido: teoria 45 min, Dash 35 min, notebook 20 min. Se faltar tempo, "Camadas que se distinguem" e "A divisão muda a pergunta" podem ficar para leitura.
+:::
 
-## Justaposição
+## Uma visão só não basta {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §12.1, §12.2
+:::
+
+Nenhum desenho serve para todas as tarefas. Quando um gráfico não dá conta, há três saídas:
+
+| Saída | Onde fica a informação | Vantagem | Preço |
+|---|---|------|------|
+| **Mudar** a visão (aula 26) | espalhada no **tempo** | usa a tela inteira | comparar exige memória |
+| **Justapor**: visões lado a lado | espalhada no **espaço** | basta mover os olhos | cada visão fica menor |
+| **Sobrepor**: camadas na mesma visão | no mesmo lugar | não gasta tela e facilita comparar | duas ou três camadas cheias já confundem |
+
+- A escolha é uma troca entre dois recursos escassos: a **área da tela** e a **memória** de quem lê.
+- As três se combinam. Um dashboard costuma ter visões lado a lado, com destaque sobreposto e filtros que mudam tudo.
+
+## Justaposição: o que há em comum {.smaller}
+
+::: {.secao-livro}
+Munzner §12.3, §12.3.4
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+Duas visões lado a lado só ajudam se houver **ligação** entre elas. Pergunte: o **desenho** é o mesmo? E os **dados**?
+
+- Mesmo desenho, dados diferentes: ***small multiples***.
+- Desenhos diferentes, mesmos dados: **multiforme**.
+- Uma mostra tudo, outra mostra uma parte: **visão geral e detalhe**.
+- Tudo igual: repetição inútil. Tudo diferente: só dividem a tela.
+:::
+::: {.column width="50%"}
+![](figuras/munzner-fig12-6.svg){fig-alt="Tabela que cruza desenho (igual ou diferente) com dados (todos, subconjunto, nenhum em comum). Igual e todos: redundante. Igual e subconjunto: visão geral e detalhe. Igual e nenhum: small multiples. Diferente e todos: multiforme. Diferente e subconjunto: multiforme com visão geral e detalhe. Diferente e nenhum: sem ligação" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 12.6 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+**Em português:** *encoding*, o desenho; *all*, *subset* e *none*, quanto dos dados as visões dividem.
+:::
+::::
+
+**No projeto:** em que célula estão as duas visões do protótipo?
+
+## Visão geral e detalhe {.smaller}
+
+::: {.secao-livro}
+Munzner §12.3.2, §12.3.3, §12.3.5
+:::
+
+- Uma visão mostra o **conjunto**. A outra mostra de perto a **parte escolhida** na primeira.
+- O caso mais conhecido é o mapa da internet com um mapinha no canto: o retângulo diz onde você está (Fig. 12.3 do livro, p. 270).
+- **Navegação ligada:** andar no mapa grande move o retângulo. Melhor ainda se arrastar o retângulo também mover o mapa.
+- Se só houvesse o mapa grande, a pessoa guardaria na memória onde está.
+
+| Escolha | Opções |
+|---|------|
+| Qual é a maior? | a do detalhe, se a tarefa é explorar; a geral, se a tarefa é acompanhar o todo |
+| Mesmo desenho nas duas? | sim, como nos mapas; ou não: mapa na geral, linhas no detalhe |
+| O detalhe fica sempre visível? | sempre, num canto fixo; ou só aparece quando a pessoa pede |
+
+Uma **lista de nomes** também é uma visão. Simples, ela resolve o que o gráfico não resolve: achar um item pelo nome.
 
 ## Tamanho e posição {.smaller}
 
@@ -49,13 +115,141 @@ Num dashboard, o arranjo também diz o que é importante:
 - **Um caso do livro:** num painel feito por etapas, os primeiros dados disponíveis ocupavam cerca de 60% da tela. Quando os outros chegaram, a equipe percebeu que o primeiro quadro atraía atenção demais, só por causa do tamanho. A solução foi igualar os três.
 - **No protótipo:** o tamanho de cada visão foi decidido por vocês, ou foi o que sobrou na tela?
 
-## Small multiples
+## Small multiples {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §12.3.2, §12.4
+:::
 
-## Brushing e linking
+- O mesmo desenho, repetido, com uma **parte dos dados** em cada quadro. Você já fez isso com `facet_col` (aula 14).
+- Como os eixos são os mesmos, uma posição quer dizer o mesmo em todos os quadros. **Escalas diferentes** desfazem isso.
+- Servem no lugar da animação: todos os momentos ficam à vista ao mesmo tempo.
+- O limite é a tela: algumas dezenas de quadros, cada um pequeno.
 
-*Em construção.*
+**Dividir pede três decisões:**
+
+| Decisão | No café |
+|---|------|
+| **Por qual atributo?** Categorias com poucos níveis, ou números em faixas | um quadro por microrregião |
+| **Em que ordem**, se há mais de um? | primeiro a microrregião, depois o ano, ou o contrário |
+| **Onde parar?** | parar na microrregião, ou chegar a um quadro por município |
+
+O que você põe **perto** é o que o leitor vai comparar. A divisão já decide a pergunta que o gráfico responde.
+
+## A divisão muda a pergunta {.smaller}
+
+::: {.secao-livro}
+Munzner §12.4.2
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figuras/munzner-fig12-8a.svg){fig-alt="Barras agrupadas: para cada um de seis estados americanos, sete barras coloridas por faixa de idade" width="66%"}
+
+**Primeiro o estado, depois a idade.** Fácil comparar as **idades** dentro de um estado.
+:::
+::: {.column width="50%"}
+![](figuras/munzner-fig12-8b.svg){fig-alt="Sete gráficos de barras empilhados na vertical, um por faixa de idade, cada um com seis estados" width="66%"}
+
+**Primeiro a idade, depois o estado.** Fácil comparar os **estados** numa mesma idade.
+:::
+::::
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 12.8 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+População de seis estados americanos, em milhões. Onde há mais crianças de 5 a 13 anos? Em qual figura você achou primeiro?
+
+::: {.notes}
+Resposta: Califórnia (CA); à direita é imediato, porque basta olhar uma linha. Na figura original, o Texas aparece com a sigla TK em vez de TX.
+:::
+
+## Ordene os quadros pelos dados {.smaller}
+
+::: {.secao-livro}
+Munzner §12.4.3
+:::
+
+Um caso do livro: a produção de cevada de dez variedades, em seis fazendas e dois anos (*Trellis*, Becker e colegas, 1996; Figs. 12.9 e 12.10, p. 283 e 284).
+
+| Ordem dos quadros | O que se vê |
+|---|------|
+| alfabética | nada em especial |
+| pela **mediana** da produção | uma tendência clara e **uma fazenda fora dela** |
+
+- Na fazenda Morris, os dois anos parecem **trocados**. O gráfico levantou a **suspeita** de erro.
+- Suspeita não é prova: Wright (2013) voltou às fontes da época e contestou essa conclusão.
+- A regra: calcule um resumo de cada grupo e use-o para ordenar. A tendência aparece e, com ela, quem foge da tendência.
+- No Plotly, a ordem dos quadros vem de um argumento:
+
+```{.python}
+medianas = cafe24.groupby("microrregiao")["quantidade_t"].median()
+ordem = list(medianas.sort_values(ascending=False).index)
+px.scatter(cafe24, x="area_colhida_ha", y="rendimento_kg_ha", facet_col="microrregiao",
+           facet_col_wrap=5, category_orders={"microrregiao": ordem})
+```
+
+## Sobrepor ou pôr lado a lado? {.smaller}
+
+::: {.secao-livro}
+Munzner §12.5, §12.5.2
+:::
+
+![](figuras/juntas-ou-separadas.svg){fig-alt="À esquerda, oito linhas coloridas da produção de café por microrregião no mesmo gráfico. À direita, as mesmas oito séries em quadros separados, com a mesma escala" .nostretch width="80%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, por `scripts/gerar_figuras_interacao.py`: as oito microrregiões de maior mediana. Fonte: IBGE, Produção Agrícola Municipal, 2000 a 2024.
+:::
+
+Responda com cada figura: (a) quem produziu mais **em 2008**? (b) quem mais **cresceu** ao longo dos anos?
+
+- Um experimento (Javed e colegas, 2010) comparou as duas formas com o mesmo espaço de tela.
+- **Sobrepor** foi melhor para comparar num **ponto só**, como em (a): os valores estão perto.
+- **Lado a lado** foi melhor para perguntas sobre a **série inteira**, como em (b), ainda mais com muitas séries.
+
+::: {.notes}
+(a) São Sebastião do Paraíso (168 mil t), à frente de Varginha (155 mil t). (b) Passos: a média de 2015 a 2024 é 80% maior que a de 2000 a 2009. Em segundo vem São Sebastião do Paraíso, com 47%. Comparar só o primeiro ano com o último engana, porque a produção alterna safras altas e baixas.
+:::
+
+## Camadas que se distinguem {.smaller}
+
+::: {.secao-livro}
+Munzner §12.5.1–12.5.3
+:::
+
+Sobrepor funciona quando o olho consegue **separar** as camadas e escolher em qual prestar atenção.
+
+- Dê a cada camada uma faixa própria de um canal. O jeito mais seguro é a **claridade**: fundo claro e apagado, frente escura e forte.
+- Um mapa de estradas faz isso: água e terra em tons suaves, estradas em linhas fortes. O **teste do preto e branco** (aula 18) confere a separação (Fig. 12.13, p. 290).
+- Duas camadas cheias são seguras; três pedem cuidado. Linhas finas cabem mais: cerca de uma dúzia.
+
+| Camada | Quando é criada | Exemplo |
+|---|---|------|
+| **fixa** | ao desenhar o gráfico | contorno dos municípios sobre a cor |
+| **dinâmica** | quando a pessoa seleciona | ligações de um nó em destaque, e o resto apagado |
+
+A camada dinâmica é a base do próximo assunto: o destaque que aparece em **todas** as visões.
+
+## Brushing e linking {.smaller}
+
+::: {.secao-livro}
+Munzner §12.3.1
+:::
+
+<iframe src="figuras/d3-brushing.html" title="Mapa dos municípios do Sul de Minas e dispersão de área por rendimento do café, ligados: o que se marca num aparece no outro" width="100%" height="350" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Demonstração própria, em D3. Em cinza, municípios sem café em 2024. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- ***Brushing***: marcar itens com o "pincel" numa visão. ***Linking***: os **mesmos itens** se destacam nas outras, com a mesma cor.
+- **Teste:** os municípios com mais área são vizinhos no mapa? Agora marque um canto do mapa.
+- O que está **junto** numa visão pode estar **espalhado** na outra, e isso é uma descoberta.
+
+::: {.notes}
+A dispersão abre com os municípios de maior área marcados: eles ficam numa faixa no centro e no oeste da região, não espalhados por ela toda. Marcar o centro do mapa mostra áreas e rendimentos bem variados. No livro, o exemplo é o EDV, com dados de beisebol (Fig. 12.2, p. 268).
+:::
 
 ## Derivar atributos e ligar visões {.smaller}
 
@@ -82,6 +276,244 @@ Munzner §3.7.3
 - É o mesmo princípio do crossfilter que faremos no Dash. Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
 
 
-## Callbacks encadeados e crossfilter no Dash
+# Duas ligações no Dash {background-color="#2c3e50"}
 
-*Em construção.*
+## De onde paramos {.smaller}
+
+O app da aula 26 tinha **um** controle e **um** gráfico. Hoje, duas ideias novas, cada uma num app pequeno:
+
+| App | O que dispara | O que muda |
+|---|------|------|
+| **1. Encadeado** | escolher a microrregião | a **lista de municípios**, que muda o gráfico |
+| **2. Crossfilter** | marcar pontos **num gráfico** | **o outro gráfico** |
+
+O começo dos dois arquivos é igual ao da aula 26, com uma linha a mais: a fatia de 2024.
+
+```{.python filename="app_encadeado.py e app_crossfilter.py"}
+from dash import Dash, dcc, html, Input, Output
+import pandas as pd
+import plotly.express as px
+
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+cafe = pd.read_csv(pasta + "cafe_sul_de_minas_2000_2024.csv")
+cafe = cafe.dropna(subset=["quantidade_t"])
+cafe24 = cafe[cafe["ano"] == 2024]
+```
+
+## Encadear: um controle muda o outro {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+```{.python filename="app_encadeado.py"}
+microrregioes = sorted(cafe24["microrregiao"].unique())
+app = Dash()
+app.layout = html.Div([
+    html.H1("Café no Sul de Minas"),
+    dcc.Dropdown(id="micro", options=microrregioes,
+                 value="Varginha", clearable=False),
+    dcc.Dropdown(id="municipio", clearable=False),
+    dcc.Graph(id="linhas"),
+])
+
+@app.callback(
+    Output("municipio", "options"),
+    Output("municipio", "value"),
+    Input("micro", "value"),
+)
+def listar_municipios(micro):
+    da_micro = cafe24[cafe24["microrregiao"] == micro]
+    nomes = sorted(da_micro["municipio"])
+    return nomes, nomes[0]
+```
+:::
+::: {.column width="40%"}
+- A lista `municipio` nasce **vazia**. Quem a preenche é o callback.
+- São **dois** `Output`. O `return` devolve dois valores, **na mesma ordem**: a lista e o primeiro nome dela.
+- Por que devolver também o `value`? Sem isso, a lista mudaria e o gráfico continuaria num município da microrregião antiga.
+- A saída de um callback pode ser o conteúdo de um **controle**, e não só de um gráfico.
+:::
+::::
+
+## O segundo elo da corrente {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+```{.python filename="app_encadeado.py"}
+@app.callback(
+    Output("linhas", "figure"),
+    Input("municipio", "value"),
+)
+def desenhar_linhas(nome):
+    escolhido = cafe[cafe["municipio"] == nome]
+    fig = px.line(
+        escolhido, x="ano", y="quantidade_t",
+        markers=True, title=nome,
+        labels={"ano": "Ano",
+                "quantidade_t": "Produção (toneladas)"},
+    )
+    fig.update_yaxes(rangemode="tozero")
+    return fig
+
+app.run(debug=True)
+```
+
+Este callback é **igual** ao da aula 26. Ele nem sabe que existe uma lista de microrregiões: só espera o município mudar.
+:::
+::: {.column width="44%"}
+![](figuras/app-encadeado.png){fig-alt="Tela do app com duas listas, Passos e Ibiraci, e o gráfico de linhas de Ibiraci" width="88%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Tela do app, com Passos e Ibiraci escolhidos. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+1. Muda a **microrregião**.
+2. O 1º callback troca a lista e o **município**.
+3. O 2º callback refaz o **gráfico**.
+
+A ordem sai dos `id`.
+:::
+::::
+
+## Crossfilter: o gráfico controla {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+```{.python filename="app_crossfilter.py"}
+dispersao = px.scatter(
+    cafe24, x="area_colhida_ha", y="rendimento_kg_ha",
+    hover_name="municipio", custom_data=["municipio"],
+    labels={"area_colhida_ha": "Área colhida (ha)",
+            "rendimento_kg_ha": "Rendimento (kg/ha)"},
+)
+dispersao.update_layout(dragmode="select")
+
+metade = {"width": "50%"}
+app = Dash()
+app.layout = html.Div([
+    html.H1("Café no Sul de Minas"),
+    html.Div([
+        dcc.Graph(id="dispersao", figure=dispersao,
+                  style=metade),
+        dcc.Graph(id="linhas", style=metade),
+    ], style={"display": "flex"}),
+])
+```
+:::
+::: {.column width="44%"}
+- A dispersão **não muda**, então vai pronta para o layout, em `figure=`.
+- `dragmode="select"`: arrastar o mouse passa a **marcar** pontos, em vez de aproximar.
+- `custom_data` guarda o nome do município **dentro de cada ponto**. Assim o outro gráfico saberá quem foi marcado.
+- `style={"display": "flex"}` põe as duas peças da caixa **lado a lado**, cada uma com metade da largura.
+
+*Crossfilter* é o nome da ligação em que marcar numa visão **filtra** as outras. No *linking*, elas só destacam.
+:::
+::::
+
+## O que chega quando a pessoa marca {.smaller}
+
+Todo `dcc.Graph` avisa o Dash do que a pessoa faz nele. Cada gesto preenche uma propriedade:
+
+| Gesto | Propriedade |
+|---|---|
+| passar o mouse | `hoverData` |
+| clicar num ponto | `clickData` |
+| marcar vários, arrastando | `selectedData` |
+
+Com dois pontos marcados, `selectedData` é um dicionário assim (resumido):
+
+```{.python}
+{"points": [
+    {"x": 17571, "y": 1387, "customdata": ["Três Pontas"]},
+    {"x": 19000, "y": 1611, "customdata": ["Campos Gerais"]},
+]}
+```
+
+- Em `"points"` há uma **lista**, com um dicionário para cada ponto (aula 8).
+- O nome do primeiro ponto marcado é `selecao["points"][0]["customdata"][0]`.
+- Sem nada marcado, chega `None`, o "nada" do Python. O código precisa prever esse caso.
+
+## Ligar as duas visões {.smaller}
+
+```{.python filename="app_crossfilter.py"}
+@app.callback(
+    Output("linhas", "figure"),
+    Input("dispersao", "selectedData"),      # quem dispara é o outro gráfico
+)
+def somar_producao(selecao):
+    nomes = list(cafe24["municipio"])        # nada marcado: vale a região toda
+    if selecao and selecao["points"]:        # algo marcado: só esses municípios
+        nomes = []
+        for ponto in selecao["points"]:
+            nomes.append(ponto["customdata"][0])
+    marcados = cafe[cafe["municipio"].isin(nomes)]
+    total = marcados.groupby("ano", as_index=False)["quantidade_t"].sum()
+    fig = px.line(total, x="ano", y="quantidade_t", markers=True,
+                  title=f"Produção de {len(nomes)} municípios",
+                  labels={"ano": "Ano", "quantidade_t": "Produção (toneladas)"})
+    fig.update_yaxes(rangemode="tozero")
+    return fig
+
+app.run(debug=True)
+```
+
+A função faz três coisas: descobre **quem** foi marcado, **filtra** a tabela e **desenha**. O título diz quantos municípios entraram na conta.
+
+## O crossfilter funcionando {.smaller}
+
+![](figuras/app-crossfilter.png){fig-alt="Tela do app: à esquerda, dispersão com um retângulo marcando os municípios de maior área; à direita, linha com a soma da produção dos marcados" .nostretch width="78%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Tela do app, com os municípios de maior área marcados. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- Arraste para marcar; **duplo clique** no gráfico para limpar.
+- O Plotly já apaga os pontos que ficaram fora: é o destaque da aula 26, de graça.
+- Desenhos diferentes, e a segunda visão mostra uma **parte**: é multiforme, com visão geral e detalhe.
+
+## Em duplas: qual ligação? {.smaller}
+
+Dez minutos, no papel. Para cada pedido, diga quais são as **duas visões**, o **gesto** da pessoa e o que vai em `Input` e em `Output`.
+
+1. "Quero clicar num município no mapa e ver as despesas dele por função."
+2. "Quero escolher a função e depois só ver os anos em que há dados dela."
+3. "Quero marcar vários municípios e saber quanto eles gastaram juntos por ano."
+
+. . .
+
+| Pedido | Ligação | Input | Output |
+|:-:|---|------|------|
+| 1 | geral e detalhe | `clickData` do mapa | `figure` das barras |
+| 2 | controles encadeados | `value` da lista de funções | `options` e `value` da lista de anos |
+| 3 | crossfilter | `selectedData` da dispersão ou do mapa | `figure` da linha com a soma |
+
+## Notebook da aula e exercício 3 {.smaller}
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-27/notebook.ipynb)
+
+O notebook traz os dois apps. No computador: [app_encadeado.py](app_encadeado.py) e [app_crossfilter.py](app_crossfilter.py).
+
+1. No encadeado, faça a lista de municípios vir do **maior para o menor** produtor de 2024.
+2. No crossfilter, troque a soma da produção pela soma da **área colhida**.
+3. No crossfilter, pinte a dispersão por microrregião (`color=`). A seleção continua funcionando?
+4. **Desafio:** ponha no segundo gráfico **duas** linhas, a dos marcados e a do resto da região.
+
+O [exercício 3](../../exercicios/exercicio-03.qmd) começa hoje e pede exatamente isto: duas visões, um filtro e uma seleção que passa de uma para a outra. O **filtro para as duas visões** é o assunto da próxima aula.
+
+## Resumo {.smaller}
+
+- **Justapor** gasta tela e poupa memória; **sobrepor** poupa tela, mas só aguenta poucas camadas.
+- Visões lado a lado precisam de algo **em comum**: o desenho, os dados, a cor ou a navegação.
+- Em *small multiples*, a **divisão** decide a comparação, e a **ordem** pelos dados revela quem foge do padrão.
+- ***Brushing* e *linking*** mostram como um grupo de uma visão se distribui na outra.
+- No Dash, a saída de um callback pode ser um **controle**, e a entrada pode ser um **gráfico**.
+
+**Próxima aula:** o que fazer quando há dados demais: filtrar e agregar.
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: cap. 12.
+- KNAFLIC, C. N. *Storytelling com dados*. Alta Books, 2019: cap. 4.
+- WRIGHT, K. Revisiting Immer's barley data. *The American Statistician*, v. 67, n. 3, p. 129–133, 2013.
+- JAVED, W.; MCDONNEL, B.; ELMQVIST, N. Graphical perception of multiple time series. *IEEE Transactions on Visualization and Computer Graphics*, v. 16, n. 6, p. 927–934, 2010.
+- Documentação do Dash, em inglês: [gráficos interativos](https://dash.plotly.com/interactive-graphing) e [callbacks básicos](https://dash.plotly.com/basic-callbacks).

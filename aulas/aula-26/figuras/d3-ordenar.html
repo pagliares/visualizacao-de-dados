@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Barras que mudam de ordem</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+  body { display: flex; flex-direction: column; font: 15px "Source Sans Pro", Helvetica, Arial, sans-serif; color: #333; }
+  #controles { flex: none; display: flex; gap: 8px; align-items: center; padding: 4px 2px; flex-wrap: wrap; }
+  button { font: inherit; padding: 3px 11px; border: 1px solid #b5bac1; border-radius: 4px; background: #fff; color: #333; cursor: pointer; }
+  button[aria-pressed="true"] { background: #257de0; border-color: #257de0; color: #fff; }
+  #aviso { color: #666; }
+  svg { flex: 1; min-height: 0; width: 100%; display: block; user-select: none; }
+  text { font-family: inherit; fill: #333; }
+</style>
+<script src="../../../recursos/d3/d3.min.js"></script>
+</head>
+<body>
+<script>
+const dados = [{"nome":"Boa Esperança","valor":9354},{"nome":"Campanha","valor":5234},{"nome":"Campo do Meio","valor":6063},{"nome":"Campos Gerais","valor":30615},{"nome":"Carmo da Cachoeira","valor":17280},{"nome":"Coqueiral","valor":8100},{"nome":"Elói Mendes","valor":17830},{"nome":"Guapé","valor":15888},{"nome":"Ilicínea","valor":10455},{"nome":"Monsenhor Paulo","valor":5867},{"nome":"Santana da Vargem","valor":6480},{"nome":"São Bento Abade","valor":1800},{"nome":"São Tomé das Letras","valor":2898},{"nome":"Três Corações","valor":13572},{"nome":"Três Pontas","valor":24375},{"nome":"Varginha","valor":10971}];
+const AZUL = "#257de0", LARANJA = "#f47230", CINZA = "#b5bac1", CLARO = "#e3e6ea";
+const numero = new Intl.NumberFormat("pt-BR").format;   // 1234 vira "1.234"
+
+// Liga um grupo de botões: só um fica marcado, e `aoMudar` recebe o data-valor dele.
+function botoes(aoMudar) {
+  const todos = d3.selectAll("button[data-valor]");
+  todos.on("click", function () {
+    todos.attr("aria-pressed", "false");
+    d3.select(this).attr("aria-pressed", "true");
+    aoMudar(this.dataset.valor);
+  });
+}
+</script>
+<div id="controles">
+  <button data-valor="nome" aria-pressed="true">Ordem alfabética</button>
+  <button data-valor="valor" aria-pressed="false">Por produção</button>
+  <label><input type="checkbox" id="animar" checked> com transição animada</label>
+</div>
+<svg id="grafico" viewBox="0 0 620 430"></svg>
+<script>
+const x = d3.scaleLinear().domain([0, d3.max(dados, d => d.valor)]).range([0, 400]);
+const y = d3.scaleBand().range([0, 425]).padding(0.18);
+const svg = d3.select("#grafico");
+
+const linhas = svg.selectAll("g").data(dados, d => d.nome).join("g");
+linhas.append("text").attr("x", 152).attr("text-anchor", "end").attr("dy", "0.35em").text(d => d.nome);
+linhas.append("rect").attr("x", 160).attr("width", d => x(d.valor))
+  .attr("fill", d => d.nome === "Varginha" ? LARANJA : AZUL);
+linhas.append("text").attr("x", d => 166 + x(d.valor)).attr("dy", "0.35em").text(d => numero(d.valor));
+
+function ordenar(criterio, animar) {
+  const emOrdem = criterio === "nome"
+    ? d3.sort(dados, (a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
+    : d3.sort(dados, d => -d.valor);
+  y.domain(emOrdem.map(d => d.nome));
+  linhas.selectAll("rect").attr("height", y.bandwidth()).attr("y", -y.bandwidth() / 2);
+  // Sem animação, muda direto: uma transição só anda com a página à vista e, no PDF, não terminaria.
+  (animar ? linhas.transition().duration(1000) : linhas.interrupt())
+    .attr("transform", d => `translate(0, ${y(d.nome) + y.bandwidth() / 2})`);
+}
+botoes(criterio => ordenar(criterio, document.getElementById("animar").checked));
+ordenar("nome", false);
+</script>
+
+<script>
+// Depois de um clique aqui, o teclado ficaria preso nesta página: devolve as
+// teclas aos slides, para as setas e o passador continuarem funcionando. Tab,
+// Enter e espaço ficam, para dar acesso aos botões pelo teclado.
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || ["Tab", "Enter", " "].includes(e.key)) return;
+  parent.postMessage(JSON.stringify({ method: "triggerKey", args: [e.keyCode] }), "*");
+  e.preventDefault();
+});
+window.graficoPronto = true;   // scripts/slides-pdf.js espera por este aviso
+</script>
+</body>
+</html>
