@@ -18,15 +18,240 @@ format:
 
 ## Roteiro da aula
 
-- Revisão dos conceitos
-- Avaliação da disciplina pelos alunos
+| Parte | Tempo |
+|---|:-:|
+| Aquecimento: o que ficou? | 5 min |
+| Revisão dos conceitos | 25 min |
+| O que você sabe fazer agora | 5 min |
+| Avaliação da disciplina pelos alunos | 12 min |
+| Recuperação e encerramento | 3 min |
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+Em seguida, o **Instrumento de Recuperação de Aprendizagem**, para quem precisar.
 
-## Revisão dos conceitos
+::: {.notes}
+Os slides ocupam 50 dos 100 minutos, para deixar a segunda metade da aula ao Instrumento de Recuperação. Se ele for aplicado em outro horário, dá para dobrar o tempo da crítica em duplas e da conversa.
+:::
 
-*Em construção.*
+## Aquecimento: o que ficou?
 
-## Avaliação da disciplina pelos alunos
+Sem abrir os slides, em uma folha:
 
-*Em construção.*
+1. Escreva **três ideias** do semestre de que você se lembra. (2 min)
+2. Compare com a dupla ao lado: o que uma pessoa lembrou e a outra não? (1 min)
+3. Digam uma ideia para a turma. Vou anotando no quadro. (2 min)
+
+Puxar pela memória ajuda mais a guardar do que reler.
+
+::: {.notes}
+Deixar a lista no quadro e, no fim da revisão, marcar o que apareceu. O que ninguém citou é informação para a avaliação da disciplina.
+:::
+
+## O semestre em seis perguntas {.smaller}
+
+![](figuras/mapa-do-semestre.svg){fig-alt="Seis perguntas em sequência: para quem, o quê, por quê, como mostrar, como explorar e como contar, cada uma com os conceitos e as aulas" .nostretch style="width: 100%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_projeto.py`. As perguntas "o quê, por quê e como" são de Munzner (caps. 1 a 3).
+:::
+
+- A ordem é a do **projeto** que vocês acabaram de apresentar. Na prática, ninguém passa por ela uma vez só.
+- Um erro em uma pergunta **desce** para as seguintes. Um gráfico impecável não salva a pergunta errada (aula 4).
+
+**Em que pergunta o seu grupo mais voltou atrás?**
+
+## Uma ideia de cada unidade
+
+| Unidade | Se for guardar uma coisa só |
+|---|------|
+| **1. Abertura** | Resumos escondem. Quatro conjuntos com as mesmas estatísticas podem ter formas bem diferentes: **olhe os dados**. |
+| **2. Abstrações** | O tipo do **dado** e a **tarefa** decidem o gráfico. O gosto vem depois. Posição é o canal mais preciso. |
+| **3. Ferramental e EDA** | Explorar é **perguntar de novo**. Antes do gráfico, conte os faltantes e desconfie dos outliers. |
+| **4. Encoding e design** | Cada cor, cada eixo e cada ordem é uma **decisão**. Você precisa saber dizer o motivo. |
+| **5. Interação** | Interação serve quando os dados **não cabem** em uma visão. Ela custa tempo de quem usa. |
+| **6. Storytelling** | Descobrir não é apresentar. Para apresentar, escolha **uma mensagem** e retire o que a esconde. |
+
+: {tbl-colwidths="[28,72]"}
+
+## Que gráfico para que pergunta? {.smaller}
+
+| A pergunta é sobre... | Tente primeiro | Quando mudar | Aula |
+|---|---|---|:-:|
+| **comparar** categorias | barras ordenadas | muitas categorias: pontos | 15 |
+| a **distribuição** de um atributo | histograma | vários grupos: boxplot ou violino | 11 |
+| a **relação** entre dois atributos | dispersão | pontos demais: transparência ou densidade | 12 |
+| a mudança no **tempo** | linhas | muitas séries: destaque uma ou separe em painéis | 12, 32 |
+| **partes** de um todo | barras em 100% | duas ou três partes: pizza também serve | 16 |
+| **duas chaves** ao mesmo tempo | heatmap | se o valor exato importa: tabela | 15 |
+| o **lugar** | coroplético, com taxa | se o lugar não importa: barras | 20 |
+| as **ligações** | nó-aresta | rede densa: matriz | 25 |
+
+: {tbl-colwidths="[27,23,40,10]"}
+
+É um ponto de partida, e não uma lei. Se você tem um bom motivo para outra escolha, use-a.
+
+## Verdadeiro ou falso? {.smaller}
+
+A turma vota com a mão, uma afirmação por vez. Quem votar precisa dizer **por quê**.
+
+1. Se a correlação é perto de zero, os dois atributos não têm relação.
+2. Um eixo que não começa no zero é sempre errado.
+3. O mesmo conjunto de dados pode pedir gráficos diferentes.
+4. Com 12 categorias, basta usar 12 cores.
+5. Filtrar e agregar reduzem o que vai para a tela, cada um com um custo.
+6. Um dashboard com bons filtros dispensa a mensagem.
+
+. . .
+
+| | Resposta | Motivo | Aula |
+|:-:|:-:|------|:-:|
+| 1 | falso | *r* mede só relação **linear**: uma curva pode ter *r* próximo de zero | 12 |
+| 2 | falso | em **barras**, o zero é obrigatório; em linhas e pontos, depende da pergunta | 17 |
+| 3 | verdadeiro | a **tarefa** muda, e o gráfico muda com ela | 4 |
+| 4 | falso | poucas cores se distinguem bem: agrupe, destaque ou rotule | 18, 19 |
+| 5 | verdadeiro | filtrar **some** com itens; agregar esconde a **variação** | 28 |
+| 6 | falso | sem orientação, o leitor não sabe por onde começar | 32 |
+
+: {tbl-colwidths="[6,14,68,12]"}
+
+## Uma última crítica {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+![](figuras/critica-antes.svg){fig-alt="Barras em seis cores com a despesa em saúde de seis municípios em 2024. O eixo começa em 200, a legenda está à direita e não há unidade" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, com defeitos feitos de propósito. Fonte: Tesouro Nacional, SICONFI, 2024.
+:::
+:::
+::: {.column width="44%"}
+Em duplas, **5 minutos**. Use o semestre inteiro:
+
+1. O que ele **afirma** em cinco segundos?
+2. Que defeitos vocês veem? Tentem achar **seis**.
+3. Para cada defeito: o problema está no **dado**, no **desenho** ou na **mensagem**?
+4. Um morador quer saber onde se gasta mais com saúde **para cada pessoa**. O que muda?
+
+Façam um rascunho da nova versão.
+:::
+::::
+
+## Uma versão possível {.smaller}
+
+:::: {.columns}
+::: {.column width="54%"}
+![](figuras/critica-depois.svg){fig-alt="Barras horizontais em ordem, com a despesa em saúde por habitante. Alfenas, em azul, tem 3.493 reais; Passos, por último, 2.101" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_projeto.py`. Fonte: Tesouro Nacional, SICONFI, 2024.
+:::
+:::
+::: {.column width="46%"}
+| Defeito | Onde | Aula |
+|---|:-:|:-:|
+| total, e não **por habitante** | dado | 13, 20 |
+| eixo começa em 200 | desenho | 17 |
+| seis cores sem função | desenho | 19 |
+| legenda longe das barras | desenho | 17 |
+| ordem alfabética | desenho | 15 |
+| sem unidade, ano e fonte | mensagem | 10, 17 |
+| título que não conclui | mensagem | 31 |
+:::
+::::
+
+Poços de Caldas era a primeira e virou a quarta. Alfenas era a quarta e virou a primeira. **O dado derivado mudou a resposta**, e nenhum ajuste de cor faria isso.
+
+**Ainda falta cuidado:** gastar mais por morador não quer dizer atender melhor. Uma cidade com hospital regional também atende gente de fora.
+
+## O que você sabe fazer agora {.smaller}
+
+Esta lista é da **aula 1**. Marque para cada linha: **faço sozinho**, **faço com consulta** ou **ainda não**.
+
+| Unidade | Você consegue... |
+|:-:|------|
+| 1 | definir visualização e reconhecer quando ela revela o que as estatísticas-resumo escondem? |
+| 2 | classificar dados e tarefas e escolher canais visuais adequados a cada tipo de atributo? |
+| 3 | ler, filtrar e agregar dados com pandas e conduzir a análise exploratória de um dataset real? |
+| 4 | criticar gráficos, escolher mapas de cor acessíveis e construir um mapa coroplético? |
+| 5 | construir um dashboard em Dash com filtros e visões coordenadas? |
+| 6 | estruturar uma narrativa com dados e apresentar, em grupo, um dashboard com narrativa? |
+
+: {tbl-colwidths="[12,88]"}
+
+Em março, muita gente aqui nunca tinha programado. Compare com o que o seu grupo mostrou nesta semana.
+
+Onde marcou "ainda não", anote o número da aula: o [site](../../cronograma.qmd) traz todo o material.
+
+## Avaliação da disciplina: por escrito {.smaller}
+
+O que vocês escreverem aqui muda a disciplina da próxima turma. **6 minutos**, em uma folha **sem nome**:
+
+| | Pergunta |
+|:-:|------|
+| 1 | Que aula ou atividade **mais** ajudou você a aprender? Por quê? |
+| 2 | Em que momento você se **perdeu**? O que faltou ali? |
+| 3 | O ritmo de **Python** (aulas 7 a 9) foi lento, adequado ou rápido? |
+| 4 | As **3h20** de estudo por semana bastaram? Quanto você usou de fato? |
+| 5 | O **projeto** coube no tempo previsto? O grupo funcionou? |
+| 6 | O que devo **manter**, o que devo **mudar** e o que devo **cortar**? |
+
+: {tbl-colwidths="[6,94]"}
+
+- Seja específico: "a aula 12 foi rápida demais na correlação" ajuda mais que "foi difícil".
+- Critique a **disciplina** como criticamos os gráficos: diga o problema e como você refaria.
+
+::: {.notes}
+Pedir a um aluno que recolha as folhas, para preservar o anonimato. Ler tudo depois do lançamento das notas, e avisar a turma disso. As perguntas 3 e 4 testam duas decisões de planejamento: Python do zero em duas aulas antes do pandas e a regra das 3h20 em casa.
+:::
+
+## Avaliação da disciplina: conversa
+
+Agora em voz alta, por **6 minutos**. Fala quem quiser:
+
+- O que você contaria a um colega que vai cursar a disciplina em 2028?
+- Que gráfico você viu fora da sala e enxergou de outro jeito por causa da disciplina?
+- O que você gostaria de ter visto e não vimos?
+
+::: {.notes}
+Ouvir sem rebater. Anotar tudo e fechar dizendo uma mudança que já vai ser feita.
+:::
+
+## Recuperação e nota final {.smaller}
+
+Quem não obteve nota mínima **6,0** faz hoje o **Instrumento de Recuperação de Aprendizagem**, sobre **todo o conteúdo do semestre**.
+
+A nota final é a **maior** entre:
+
+1. a nota do semestre; e
+2. a média simples entre a nota do semestre e a da recuperação.
+
+| Nota do semestre | Recuperação | Média simples | Nota final |
+|:-:|:-:|:-:|:-:|
+| 5,0 | 8,0 | 6,5 | **6,5** |
+| 5,0 | 4,0 | 4,5 | **5,0** |
+
+A recuperação **nunca diminui** a nota. As regras completas estão na página [Avaliação](../../avaliacao.qmd).
+
+## Para continuar {.smaller}
+
+| Se você quer... | Comece por |
+|---|------|
+| ver mais exemplos de gráficos | WILKE, *Fundamentals of Data Visualization*, gratuito em [clauswilke.com/dataviz](https://clauswilke.com/dataviz/) |
+| entender por que o olho vê o que vê | WARE, *Information visualization: perception for design* |
+| contar histórias com dados | KNAFLIC, *Storytelling com dados*; DUARTE, *Data story* |
+| conhecer a infografia jornalística | CAIRO, *The functional art* |
+| programar gráficos para a web | MURRAY, *Interactive data visualization for the web* (D3) |
+
+- **Cuide do projeto:** com um bom README, o repositório do grupo já é uma peça de portfólio.
+- **Mantenha o hábito:** uma vez por semana, critique um gráfico de jornal. Que pergunta ele responde? Como você o refaria?
+
+## Obrigado!
+
+Vocês chegaram como leitores de gráficos e saem como **autores**.
+
+Diante do próximo gráfico, seu ou dos outros, façam as três perguntas do começo do semestre:
+
+1. **O quê?** Que dados são esses?
+2. **Por quê?** Que pergunta ele responde, e para quem?
+3. **Como?** Existe um jeito mais claro e mais honesto de mostrar?
+
+O material continua no [site da disciplina](../../index.qmd).
