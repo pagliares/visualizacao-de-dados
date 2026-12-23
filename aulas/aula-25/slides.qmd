@@ -14,21 +14,24 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+resources:
+  - figuras/*.html
 ---
 
 ## Roteiro da aula
 
-- Retomada: redes e árvores
-- Ligações também são marcas
-- A rede precisa ser desenhada?
-- Nó-aresta
-- Matriz de adjacência
-- Treemaps e sunburst
-- Mesma tarefa, duas ferramentas de árvore
-- Três projetos com redes, analisados por nível
-- NetworkX com Plotly
+1. Redes e árvores: o que são e quando vale desenhar
+2. Nó-aresta: ligações como linhas
+3. Matriz de adjacência: ligações como células
+4. Contenção: um grupo dentro do outro
+5. Mão na massa: NetworkX com Plotly
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+O exemplo de hoje é a rede de **divisas** do Sul de Minas: 146 municípios, 381 ligações.
+
+::: {.notes}
+Base: Munzner, cap. 9 (p. 200 a 217), com retomadas dos caps. 2 a 6. Das figuras do capítulo 9, só a 9.1 tem licença aberta; as demais são de outros autores e são citadas com a página. Figuras paradas: scripts/gerar_figuras_redes.py. Interativas: scripts/gerar_figuras_plotly.py 25. Tempo sugerido: retomada 15 min, nó-aresta 25 min, matriz 20 min, contenção 15 min, NetworkX e atividade 25 min. Se faltar tempo, os slides de projetos analisados por nível podem ficar para leitura.
+:::
 
 ## Retomada: redes e árvores
 
@@ -42,7 +45,6 @@ Munzner §2.4.2, §2.4.5
 - A rede abstrata é diferente do seu desenho: hoje veremos as formas de dispô-la na tela (cap. 9).
 
 Revisão do [roteiro do capítulo 2](../aula-03/munzner-cap2.qmd), aula 03.
-
 
 ## Ligações também são marcas {.smaller}
 
@@ -92,17 +94,383 @@ O 2D também precisa de justificativa. A alternativa mais simples é uma **lista
 
 É a mesma pergunta do [3D sem justificativa](../aula-17/slides.qmd), aula 17, com uma dimensão a menos.
 
-## Nó-aresta
+## Três formas de dispor uma rede {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §9.1
+:::
 
-## Matriz de adjacência
+:::: {.columns}
+::: {.column width="52%"}
+| Família | A ligação vira | Serve para |
+|---|---|---|
+| **Nó-aresta** | linha (conexão) | redes e árvores |
+| **Matriz de adjacência** | célula de uma tabela | redes e árvores |
+| **Contenção** | área em volta dos filhos | só árvores |
 
-*Em construção.*
+- O dado é o mesmo. Muda o **canal** que mostra a ligação, e com ele as tarefas que ficam fáceis.
+- A contenção pede uma hierarquia. Uma rede comum não tem quem fique "dentro" de quem.
+:::
+::: {.column width="48%"}
+![](figuras/munzner-fig9-1.svg){fig-alt="Três opções para dispor redes e árvores: diagramas nó-aresta e matriz de adjacência servem para redes e árvores; contenção serve só para árvores" width="100%"}
 
-## Treemaps e sunburst
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 9.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
 
-*Em construção.*
+# Nó-aresta {background-color="#2c3e50"}
+
+## Árvores em nó-aresta {.smaller}
+
+::: {.secao-livro}
+Munzner §9.2
+:::
+
+![](figuras/arvore-dois-layouts.svg){fig-alt="A hierarquia região, microrregião e município desenhada de cima para baixo e em círculo" .nostretch style="width: 70%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Região, 10 microrregiões e 146 municípios do Sul de Minas. Fonte: IBGE.
+:::
+
+- Nós são **pontos**, ligações são **linhas**. Um canal de posição mostra a **profundidade**: a altura, à esquerda; a distância do centro, à direita.
+- A outra direção **não codifica atributo**. O algoritmo a escolhe para caber tudo sem cruzar linhas nem sobrepor nós.
+- No círculo, as folhas ganham a volta inteira. Na vertical, 146 já viram uma faixa contínua.
+- Com 5.161 nós, o livro compara um layout retangular e o *BubbleTree*, em que cada subárvore ocupa um círculo (Fig. 9.3, p. 203).
+
+## Distância se conta em passos {.smaller}
+
+::: {.secao-livro}
+Munzner §9.2
+:::
+
+:::: {.columns}
+::: {.column width="46%"}
+De Varginha a Pouso Alegre, por quantas divisas se passa? **Quatro.**
+
+- Na rede, a distância é o número de **passos** (*hops*): um número inteiro, e não centímetros na tela.
+
+Seguir linhas é natural. Por isso o nó-aresta serve às tarefas de **topologia**:
+
+1. caminhos entre dois nós, ou o mais curto;
+2. vizinhos de um nó;
+3. nós que são **ponte** entre duas partes.
+
+Em 3D raramente compensa: volta a oclusão da aula 17.
+:::
+::: {.column width="54%"}
+![](figuras/caminho.svg){fig-alt="Rede de divisas com o caminho mais curto de Varginha a Pouso Alegre: Monsenhor Paulo, São Gonçalo do Sapucaí e Silvianópolis" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Caminho mais curto e vizinhos de cada parada. Dois municípios estão ligados quando fazem divisa. Fonte: IBGE, malha municipal.
+:::
+:::
+::::
+
+## Layout de forças {.smaller}
+
+::: {.secao-livro}
+Munzner §9.2
+:::
+
+Uma rede não traz posições. Alguém precisa inventá-las. A ideia mais usada vem da **física**:
+
+- os nós se **repelem**; cada ligação é uma **mola**, que puxa as duas pontas;
+- os nós começam em lugares sorteados, e o algoritmo os ajusta aos poucos.
+
+| | Layout de forças (*force-directed placement*) |
+|--|------------|
+| **O quê** | rede |
+| **Como** | pontos para os nós, linhas para as ligações; espessura e tamanho podem mostrar atributos |
+| **Por quê** | explorar a topologia, localizar caminhos |
+| **Escala** | dezenas a centenas de nós, centenas de ligações, menos de 4 ligações por nó |
+
+- **Ganha:** é fácil de explicar e de programar.
+- **Perde:** a posição é **efeito colateral** do cálculo. Ela não codifica nenhum atributo.
+
+::: {.notes}
+O texto da p. 206 diz que o método falha quando o número de nós passa de quatro vezes o de ligações. A relação está invertida: a tabela da mesma página (L < 4N) e a §9.4 deixam claro que o limite é de cerca de quatro ligações por nó. O slide segue a tabela.
+:::
+
+## Perto quer dizer ligado? {.smaller}
+
+::: {.secao-livro}
+Munzner §9.2
+:::
+
+![](figuras/tres-sorteios.svg){fig-alt="A mesma rede de 12 municípios em três execuções do layout de forças, com posições diferentes" .nostretch style="width: 72%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Microrregião de Alfenas: mesma rede, mesmo algoritmo, três sorteios. Dois municípios estão ligados quando fazem divisa. Fonte: IBGE, malha municipal.
+:::
+
+Nos três desenhos, onde está Fama? E ela faz divisa com Divisa Nova?
+
+- **Não faz.** Em `seed=4` as duas ficam próximas só porque foram **empurradas** para lá. Um amontoado pode ser um grupo de verdade ou um acidente do layout.
+- O resultado **não é determinístico**: muda a cada execução. "O grupo do canto de cima" não significa nada na próxima vez.
+- Solução simples: **fixar a semente** do sorteio. O desenho se repete, mas continua sendo um entre muitos possíveis.
+
+## A bola de pelos {.smaller}
+
+::: {.secao-livro}
+Munzner §9.2, §9.4
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+![](figuras/densidade.svg){fig-alt="Redes simuladas de 60 nós com 90, 240 e 720 ligações, em nó-aresta e em matriz; o nó-aresta vira um emaranhado e a matriz continua legível" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Redes simuladas, com 60 nós. Em cima, nó-aresta; embaixo, a mesma rede em matriz.
+:::
+:::
+::: {.column width="44%"}
+- **Densidade de ligações:** ligações divididas por nós. Numa árvore, cerca de 1. Nas divisas do Sul de Minas, 2,6.
+- Acima de **3 ou 4**, as linhas se cobrem e o desenho vira uma *hairball*, a bola de pelos.
+- Mesmo com densidade baixa, o tamanho cobra seu preço: algoritmos simples aguentam centenas de nós.
+- Os **multinível**, como o *sfdp*, resumem a rede, dispõem o resumo e só depois acrescentam os detalhes. Chegam a milhares de nós. Com 26 mil, a bola de pelos volta (Fig. 9.5, p. 207).
+- Filtrar, agregar e navegar ajudam, mas obrigam a **lembrar** o que saiu da tela.
+:::
+::::
+
+## Fazer os grupos aparecerem {.smaller}
+
+::: {.secao-livro}
+Munzner §4.7.5
+:::
+
+:::: {.columns}
+::: {.column width="57%"}
+- Nos métodos **de forças**, a posição dos nós vem de um modelo de energia. Muitos tentam deixar todas as arestas com **tamanho parecido**.
+- Noack (2003) notou o problema: para separar grupos, as arestas **entre** eles precisam ser **longas**. Seu modelo, o *LinLog*, faz isso.
+- Parece um artigo de algoritmo, mas a contribuição é de **idioma**: decide o que a **posição** significa. O algoritmo usado já existia.
+- A validação acompanha: análise das imagens e prova matemática, e não medição de tempo.
+:::
+::: {.column width="43%"}
+![](figuras/munzner-fig4-15.svg){fig-alt="Validação do LinLog: análise qualitativa e quantitativa das imagens, no nível do idioma" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.15 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+A comparação entre os dois modelos está na Fig. 4.14 do livro (p. 89).
+:::
+::::
+
+# Matriz de adjacência {background-color="#2c3e50"}
+
+## A rede vira tabela {.smaller}
+
+::: {.secao-livro}
+Munzner §9.3
+:::
+
+![](figuras/rede-e-matriz.svg){fig-alt="Divisas da microrregião de Alfenas em nó-aresta e em matriz de adjacência de 12 por 12" .nostretch style="width: 68%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Microrregião de Alfenas. Dois municípios estão ligados quando fazem divisa. Fonte: IBGE, malha municipal.
+:::
+
+Cada nó aparece **duas vezes**: numa linha e numa coluna. A célula pintada diz que os dois têm ligação.
+
+**Leia na matriz:** que município tem mais vizinhos? Conte as células da linha.
+
+::: {.notes}
+Alfenas, com 8 dentro da microrregião (10 na região toda). O número de ligações de um nó é o grau, §9.4, p. 212.
+:::
+
+## O que cabe na matriz {.smaller}
+
+::: {.secao-livro}
+Munzner §9.3
+:::
+
+| | Matriz de adjacência |
+|--|------------|
+| **O quê** | rede, transformada em **tabela derivada** (aula 13): as chaves são os nós, e o valor diz se há ligação |
+| **Como** | marcas de área alinhadas em linhas e colunas, como no heatmap (aula 15) |
+| **Escala** | cerca de mil nós e **um milhão** de ligações |
+
+- A **cor** da célula pode mostrar um atributo da ligação, como o seu peso.
+- Divisa vale nos dois sentidos: a matriz é **simétrica**, e bastaria metade. Em redes direcionadas, como "A segue B", é preciso a matriz inteira.
+- O **tamanho** da marca também poderia mostrar o peso, mas a célula tem poucos pixels: só se distinguem alguns níveis.
+
+## Padrões para aprender a ver {.smaller}
+
+::: {.secao-livro}
+Munzner §9.4
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+![](figuras/padroes.svg){fig-alt="Clique, biclique e grupo denso em nó-aresta e em matriz" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Redes simuladas. O livro mostra esses padrões numa só rede, de McGuffin (Fig. 9.7, p. 212).
+:::
+:::
+::: {.column width="44%"}
+| Estrutura | Na matriz |
+|---|---|
+| **Clique**: todos ligados a todos | quadrado cheio sobre a diagonal |
+| **Biclique**: todos de um lado com todos do outro | blocos cheios fora da diagonal |
+| **Grupo denso** | quadrado com **falhas** |
+
+- Com treino, separar um clique de um grupo quase completo pode ser até mais fácil na matriz.
+- O bloco só aparece se os nós do grupo estiverem **vizinhos na ordem**. Por isso reordenar linhas e colunas é tão útil.
+:::
+::::
+
+## Nó-aresta ou matriz? {.smaller}
+
+::: {.secao-livro}
+Munzner §9.4
+:::
+
+| | Nó-aresta | Matriz |
+|---|---|---|
+| Quem nunca viu | entende, se a rede for pequena | precisa de **treino** |
+| Seguir **caminhos** | ponto forte | ponto fraco, em qualquer tamanho |
+| Redes **densas** | linhas se cobrem | nada se cobre |
+| Achar um nome | procurar na tela toda | lista em ordem |
+| Entrou um nó novo | o desenho todo pode mudar | muda pouco |
+| Espaço na tela | difícil de prever | previsível |
+
+- Um experimento de Ghoniem e colegas (2005) comparou as duas: em geral, nó-aresta vence nas redes **pequenas**, e matriz, nas **grandes**.
+- A exceção é achar um caminho de vários passos, sempre mais difícil na matriz.
+- É uma troca: a matriz evita a confusão porque mostra as ligações de forma **indireta**, e por isso esconde a topologia.
+
+## Nó-aresta ou matriz? As duas {.smaller}
+
+::: {.secao-livro}
+Munzner §4.7.2
+:::
+
+:::: {.columns}
+::: {.column width="57%"}
+- O *MatrixExplorer* (Henry e Fekete, 2006) nasceu de entrevistas e oficinas com **cientistas sociais** que estudam redes.
+- Mostra a mesma rede de duas formas:
+  - **matriz**, para redes grandes e densas, porque as linhas não se cruzam;
+  - **nó-aresta**, mais intuitivo, para redes menores.
+- A pessoa pode reordenar a matriz e agrupar os nós, em busca de padrões.
+- É validado em três níveis: domínio, idioma e, de leve, algoritmo.
+:::
+::: {.column width="43%"}
+![](figuras/munzner-fig4-9.svg){fig-alt="Validação do MatrixExplorer: observar e entrevistar, justificar o projeto, medir tempo e memória, analisar imagens" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 4.9 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+
+A tela está na Fig. 4.8 do livro (p. 84).
+:::
+::::
+
+# Contenção {background-color="#2c3e50"}
+
+## Treemap: a árvore por dentro {.smaller}
+
+::: {.secao-livro}
+Munzner §9.5
+:::
+
+Na [aula 16](../aula-16/slides.qmd), o treemap mostrou partes dentro de partes. Hoje ele é um desenho de **árvore**: cada filho fica **dentro** do retângulo do pai.
+
+| | Treemap |
+|--|------------|
+| **O quê** | árvore, com um atributo quantitativo |
+| **Como** | áreas retangulares, por contenção; o tamanho mostra o atributo |
+| **Por quê** | consultar atributos nas **folhas** |
+| **Escala** | um milhão de folhas |
+
+- A **conexão** mostra uma relação por vez, entre dois itens. A **contenção** mostra o grupo inteiro de uma vez.
+- Brilha para achar **valores extremos**: no livro, os maiores arquivos de um disco com 5.161 itens (Fig. 9.8, p. 213).
+- Perde para o nó-aresta quando a tarefa é percorrer a árvore. Funciona melhor em hierarquias **rasas**.
+
+## Uma árvore, cinco desenhos {.smaller}
+
+::: {.secao-livro}
+Munzner §9.5
+:::
+
+![](figuras/mesma-arvore.svg){fig-alt="A mesma árvore de três grupos e seis folhas em nó-aresta, lista recuada, icicle, sunburst e treemap" .nostretch style="width: 86%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Árvore inventada. O livro compara sete idiomas na Fig. 9.9 (p. 214), de McGuffin e Robert (2010).
+:::
+
+| Desenho | O que mostra quem é filho de quem | O que mostra a profundidade |
+|---|---|---|
+| **Nó-aresta** | a linha | a altura |
+| **Lista recuada** | a ordem na vertical | o recuo |
+| ***Icicle*** | estar embaixo do pai | a altura |
+| ***Sunburst*** | estar no mesmo ângulo do pai | a distância do centro |
+| **Treemap** | estar dentro do pai | o número de molduras em volta |
+
+Três deles não usam linha nem contenção: basta a **posição**. Você usa um todo dia: as pastas do computador são uma lista recuada.
+
+## Sunburst no Plotly {.smaller}
+
+:::: {.columns}
+::: {.column width="44%"}
+```python
+import pandas as pd
+import plotly.express as px
+
+pasta = ("https://raw.githubusercontent.com/"
+         "pagliares/visualizacao-de-dados/"
+         "main/dados/")
+cafe = pd.read_csv(
+    pasta + "cafe_sul_de_minas_2000_2024.csv")
+cafe24 = cafe[cafe["ano"] == 2024].dropna(
+    subset=["quantidade_t"])
+
+fig = px.sunburst(
+    cafe24,
+    path=["microrregiao", "municipio"],
+    values="quantidade_t",
+)
+fig.show()
+```
+
+- Os argumentos são os do `px.treemap`: `path` dá a árvore, `values` dá o tamanho.
+- O valor vira **ângulo**, menos preciso que a posição (aula 05).
+- **Clique** numa microrregião para abri-la.
+:::
+::: {.column width="56%"}
+<iframe src="figuras/px-sunburst.html" title="Sunburst interativo da produção de café de 2024, por microrregião e município" width="100%" height="440" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Produção de café em 2024. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+Compare com o [treemap](../aula-16/slides.qmd) dos mesmos dados: qual mostra melhor os níveis? E os rótulos?
+:::
+::::
+
+## Rede composta {.smaller}
+
+::: {.secao-livro}
+Munzner §9.5
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+- Uma **rede composta** soma uma rede e uma árvore. Os nós da rede são as **folhas** da árvore.
+- Aqui, as divisas são a rede. A hierarquia é município e microrregião.
+- Cada parte usa a sua marca: **conexão** para a rede, **contenção** para a hierarquia.
+- Quando os dados não trazem a hierarquia, ela pode ser **derivada**, agrupando os nós mais ligados entre si.
+- O sistema *GrouseFlocks* deixa a pessoa criar e comparar várias hierarquias sobre a mesma rede (Fig. 9.10, p. 215).
+:::
+::: {.column width="50%"}
+![](figuras/rede-composta.svg){fig-alt="Municípios de três microrregiões, cada uma num círculo, com linhas entre os que fazem divisa" width="88%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Três microrregiões. Linha tracejada: divisa entre municípios de microrregiões diferentes. Dois municípios estão ligados quando fazem divisa. Fonte: IBGE, malha municipal.
+:::
+:::
+::::
 
 ## Mesma tarefa, duas ferramentas {.smaller}
 
@@ -120,7 +488,6 @@ Fig. 3.9 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Pres
 - **Como** em comum: nas duas dá para navegar e selecionar um caminho, que fica destacado.
 - **Como** diferente: ao selecionar, o *SpaceTree* filtra e agrega o resto da árvore; no *TreeJuxtaposer*, a pessoa rearranja as áreas para manter visível o que interessa.
 - Fixar o quê e o porquê torna a comparação justa: só o projeto muda. As telas estão na Fig. 3.8 do livro (p. 59). Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
-
 
 ## Árvore genealógica é árvore? {.smaller}
 
@@ -149,56 +516,144 @@ As telas estão na Fig. 4.6 do livro (p. 82).
 
 Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
 
-## Nó-aresta ou matriz? As duas {.smaller}
+# NetworkX com Plotly {background-color="#2c3e50"}
 
-::: {.secao-livro}
-Munzner §4.7.2
-:::
+## Da tabela à rede {.smaller}
 
 :::: {.columns}
-::: {.column width="57%"}
-- O *MatrixExplorer* (Henry e Fekete, 2006) nasceu de entrevistas e oficinas com **cientistas sociais** que estudam redes.
-- Mostra a mesma rede de duas formas:
-  - **matriz**, para redes grandes e densas, porque as linhas não se cruzam;
-  - **nó-aresta**, mais intuitivo, para redes menores.
-- A pessoa pode reordenar a matriz e agrupar os nós, em busca de padrões.
-- É validado em três níveis: domínio, idioma e, de leve, algoritmo.
-:::
-::: {.column width="43%"}
-![](figuras/munzner-fig4-9.svg){fig-alt="Validação do MatrixExplorer: observar e entrevistar, justificar o projeto, medir tempo e memória, analisar imagens" width="100%"}
+::: {.column width="56%"}
+```python
+import networkx as nx
 
-::: {style="font-size: 0.55em; color: #666;"}
-Fig. 4.9 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
-:::
+divisas = pd.read_csv(
+    pasta + "vizinhanca_sul_de_minas.csv")
 
-A tela está na Fig. 4.8 do livro (p. 84).
+rede = nx.from_pandas_edgelist(
+    divisas, "municipio_a", "municipio_b")
+
+print(rede.number_of_nodes(),
+      rede.number_of_edges())       # 146 381
+
+print(list(rede["Varginha"]))       # vizinhos
+print(rede.degree["Varginha"])      # 5
+
+print(nx.shortest_path(
+    rede, "Varginha", "Pouso Alegre"))
+```
+:::
+::: {.column width="44%"}
+Uma rede cabe numa tabela em que **cada linha é uma ligação**:
+
+| municipio_a | municipio_b |
+|---|---|
+| Aiuruoca | Alagoa |
+| Aiuruoca | Baependi |
+| ... | ... |
+
+- O **NetworkX** guarda a rede e responde às perguntas de topologia. O **Plotly** desenha.
+- `rede["Varginha"]` dá os vizinhos.
+- `degree` é o **grau**: quantas ligações o nó tem.
+- `shortest_path` dá um caminho com o menor número de passos.
 :::
 ::::
 
-## Fazer os grupos aparecerem {.smaller}
-
-::: {.secao-livro}
-Munzner §4.7.5
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, malha municipal. Só contam as divisas entre os 146 municípios da região.
 :::
+
+## Posições e linhas {.smaller}
+
+```python
+pos = nx.spring_layout(rede, seed=25, iterations=300)
+
+linhas_x, linhas_y = [], []
+for a, b in rede.edges:
+    linhas_x += [pos[a][0], pos[b][0], None]
+    linhas_y += [pos[a][1], pos[b][1], None]
+
+nos = pd.DataFrame({
+    "municipio": list(rede.nodes),
+    "x": [pos[no][0] for no in rede.nodes],
+    "y": [pos[no][1] for no in rede.nodes],
+    "vizinhos": [rede.degree[no] for no in rede.nodes],
+})
+```
+
+- `spring_layout` é o **layout de forças**. Ele devolve um par (x, y) para cada nó. `seed` fixa o sorteio.
+- Cada ligação vira três valores: início, fim e `None`. O `None` **levanta a caneta**: sem ele, o Plotly emendaria uma ligação na outra.
+- Os nós viram uma tabela comum, um município por linha. A partir daqui é um gráfico de dispersão.
+
+## A rede no Plotly {.smaller}
 
 :::: {.columns}
-::: {.column width="57%"}
-- Nos métodos **de forças**, a posição dos nós vem de um modelo de energia. Muitos tentam deixar todas as arestas com **tamanho parecido**.
-- Noack (2003) notou o problema: para separar grupos, as arestas **entre** eles precisam ser **longas**. Seu modelo, o *LinLog*, faz isso.
-- Parece um artigo de algoritmo, mas a contribuição é de **idioma**: decide o que a **posição** significa. O algoritmo usado já existia.
-- A validação acompanha: análise das imagens e prova matemática, e não medição de tempo.
+::: {.column width="42%"}
+```python
+fig = px.scatter(
+    nos, x="x", y="y",
+    color="vizinhos",
+    hover_name="municipio",
+    hover_data={"x": False, "y": False},
+    color_continuous_scale="Viridis_r",
+)
+fig.update_traces(marker_size=11)
+fig.add_scatter(
+    x=linhas_x, y=linhas_y,
+    mode="lines", hoverinfo="skip",
+    line=dict(color="#b5bac1", width=1),
+    showlegend=False)
+fig.data = fig.data[::-1]
+fig.update_xaxes(visible=False)
+fig.update_yaxes(visible=False)
+fig.update_layout(plot_bgcolor="white")
+fig.show()
+```
+
+- Os eixos somem porque a posição **não tem significado**.
+- `fig.data[::-1]` põe as linhas **atrás** dos nós.
 :::
-::: {.column width="43%"}
-![](figuras/munzner-fig4-15.svg){fig-alt="Validação do LinLog: análise qualitativa e quantitativa das imagens, no nível do idioma" width="100%"}
+::: {.column width="58%"}
+<iframe src="figuras/px-rede.html" title="Rede interativa de divisas dos 146 municípios do Sul de Minas, com a cor pelo número de vizinhos" width="100%" height="470" style="border:0; display:block"></iframe>
 
 ::: {style="font-size: 0.55em; color: #666;"}
-Fig. 4.15 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+Dois municípios estão ligados quando fazem divisa. Fonte: IBGE, malha municipal.
 :::
 
-A comparação entre os dois modelos está na Fig. 4.14 do livro (p. 89).
+Passe o mouse: que dois municípios têm mais vizinhos? Compare com o mapa: o que se perdeu?
 :::
 ::::
 
-## NetworkX com Plotly
+::: {.notes}
+Alfenas e Carmo do Rio Claro, com 10 cada. Perdeu-se a posição geográfica: o layout pode girar ou espelhar a região. Quando os nós têm posição dada, como aqui, um mapa também é boa escolha (aula 20). Municípios da borda parecem ter poucos vizinhos porque as divisas com outras regiões não entram no arquivo.
+:::
 
-*Em construção.*
+# Praticar {background-color="#2c3e50"}
+
+## Em duplas: do papel à tela {.smaller}
+
+Quinze minutos.
+
+1. **No papel:** cinco pessoas, com estas amizades: Ana-Bia, Ana-Caio, Bia-Caio, Caio-Duda, Duda-Edu. Desenhe em nó-aresta e em matriz.
+2. Sem quem a rede se divide em duas? Em qual desenho você viu isso primeiro?
+3. **No Python:** quantas divisas é preciso cruzar, no mínimo, de Extrema a Passos? Use `nx.shortest_path_length`.
+4. Troque o `seed` e rode de novo. O que mudou no desenho? E na resposta do item 3?
+
+. . .
+
+**Respostas:** (2) sem Caio ou sem Duda, em geral mais visível no nó-aresta. (3) 11. (4) Mudam as posições, mas não a rede: a resposta é a mesma.
+
+## Resumo
+
+- **Nó-aresta** para redes pequenas e tarefas de caminho.
+- **Matriz** para redes densas ou grandes, com leitor treinado.
+- **Contenção** só para hierarquias, com foco nas folhas.
+- No layout de forças, a posição **não é dado**: fixe a semente e desconfie da proximidade.
+- Antes de tudo, pergunte se a tarefa precisa das ligações.
+
+**Próxima aula:** interação, para lidar com o que não cabe numa tela só.
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: cap. 9, p. 200 a 217. Leitura opcional da semana 14, com o [vídeo da autora](https://youtu.be/XOUJssmvz58).
+- GHONIEM, M.; FEKETE, J.-D.; CASTAGLIOLA, P. *On the readability of graphs using node-link and matrix-based representations*. Information Visualization, v. 4, n. 2, 2005.
+- [treevis.net](https://treevis.net): catálogo visual com centenas de formas de desenhar árvores.
+- Documentação, em inglês: [NetworkX](https://networkx.org/documentation/stable/tutorial.html), [redes no Plotly](https://plotly.com/python/network-graphs/) e [sunburst](https://plotly.com/python/sunburst-charts/).

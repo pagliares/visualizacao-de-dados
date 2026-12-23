@@ -1,0 +1,382 @@
+cod_ibge_a,cod_ibge_b,municipio_a,municipio_b
+3101201,3101300,Aiuruoca,Alagoa
+3101201,3104908,Aiuruoca,Baependi
+3101201,3107208,Aiuruoca,Bocaina de Minas
+3101201,3114808,Aiuruoca,Carvalhos
+3101201,3120805,Aiuruoca,Cruzília
+3101201,3141900,Aiuruoca,Minduri
+3101201,3166402,Aiuruoca,Seritinga
+3101201,3167004,Aiuruoca,Serranos
+3101300,3104908,Alagoa,Baependi
+3101300,3107208,Alagoa,Bocaina de Minas
+3101300,3133006,Alagoa,Itamonte
+3101409,3102605,Albertina,Andradas
+3101409,3134905,Albertina,Jacutinga
+3101607,3102001,Alfenas,Alterosa
+3101607,3104304,Alfenas,Areado
+3101607,3111309,Alfenas,Campo do Meio
+3101607,3111606,Alfenas,Campos Gerais
+3101607,3114402,Alfenas,Carmo do Rio Claro
+3101607,3122405,Alfenas,Divisa Nova
+3101607,3125200,Alfenas,Fama
+3101607,3139003,Alfenas,Machado
+3101607,3147204,Alfenas,Paraguaçu
+3101607,3166907,Alfenas,Serrania
+3101904,3107604,Alpinópolis,Bom Jesus da Penha
+3101904,3114402,Alpinópolis,Carmo do Rio Claro
+3101904,3145109,Alpinópolis,Nova Resende
+3101904,3147907,Alpinópolis,Passos
+3101904,3162203,Alpinópolis,São João Batista do Glória
+3101904,3162948,Alpinópolis,São José da Barra
+3102001,3104304,Alterosa,Areado
+3102001,3114402,Alterosa,Carmo do Rio Claro
+3102001,3117108,Alterosa,Conceição da Aparecida
+3102001,3143005,Alterosa,Monte Belo
+3102001,3145109,Alterosa,Nova Resende
+3102605,3110301,Andradas,Caldas
+3102605,3129905,Andradas,Ibitiúra de Minas
+3102605,3134905,Andradas,Jacutinga
+3102605,3146008,Andradas,Ouro Fino
+3102605,3151800,Andradas,Poços de Caldas
+3102605,3159209,Andradas,Santa Rita de Caldas
+3102803,3103603,Andrelândia,Arantina
+3102803,3107505,Andrelândia,Bom Jardim de Minas
+3102803,3138500,Andrelândia,Liberdade
+3102803,3165305,Andrelândia,São Vicente de Minas
+3102803,3166402,Andrelândia,Seritinga
+3102803,3167004,Andrelândia,Serranos
+3103603,3107505,Arantina,Bom Jardim de Minas
+3103603,3138500,Arantina,Liberdade
+3104106,3128303,Arceburgo,Guaranésia
+3104106,3143203,Arceburgo,Monte Santo de Minas
+3104304,3109501,Areado,Cabo Verde
+3104304,3122405,Areado,Divisa Nova
+3104304,3143005,Areado,Monte Belo
+3104908,3115508,Baependi,Caxambu
+3104908,3117702,Baependi,Conceição do Rio Verde
+3104908,3120805,Baependi,Cruzília
+3104908,3133006,Baependi,Itamonte
+3104908,3152600,Baependi,Pouso Alto
+3104908,3165206,Baependi,São Tomé das Letras
+3105301,3108404,Bandeira do Sul,Botelhos
+3105301,3110301,Bandeira do Sul,Caldas
+3105301,3111002,Bandeira do Sul,Campestre
+3105301,3151800,Bandeira do Sul,Poços de Caldas
+3107109,3111309,Boa Esperança,Campo do Meio
+3107109,3111606,Boa Esperança,Campos Gerais
+3107109,3114402,Boa Esperança,Carmo do Rio Claro
+3107109,3118700,Boa Esperança,Coqueiral
+3107109,3128105,Boa Esperança,Guapé
+3107109,3130507,Boa Esperança,Ilicínea
+3107109,3158300,Boa Esperança,Santana da Vargem
+3107208,3114808,Bocaina de Minas,Carvalhos
+3107208,3133006,Bocaina de Minas,Itamonte
+3107208,3138500,Bocaina de Minas,Liberdade
+3107208,3147808,Bocaina de Minas,Passa Vinte
+3107505,3138500,Bom Jardim de Minas,Liberdade
+3107505,3147808,Bom Jardim de Minas,Passa Vinte
+3107604,3134806,Bom Jesus da Penha,Jacuí
+3107604,3145109,Bom Jesus da Penha,Nova Resende
+3107604,3147907,Bom Jesus da Penha,Passos
+3107604,3163904,Bom Jesus da Penha,São Pedro da União
+3107901,3109105,Bom Repouso,Bueno Brandão
+3107901,3110608,Bom Repouso,Cambuí
+3107901,3124500,Bom Repouso,Estiva
+3107901,3130606,Bom Repouso,Inconfidentes
+3107901,3165578,Bom Repouso,Senador Amaral
+3107901,3169059,Bom Repouso,Tocos do Moji
+3108305,3117900,Borda da Mata,Congonhal
+3108305,3124500,Borda da Mata,Estiva
+3108305,3130606,Borda da Mata,Inconfidentes
+3108305,3131505,Borda da Mata,Ipuiúna
+3108305,3146008,Borda da Mata,Ouro Fino
+3108305,3152501,Borda da Mata,Pouso Alegre
+3108305,3165800,Borda da Mata,Senador José Bento
+3108305,3169059,Borda da Mata,Tocos do Moji
+3108404,3109501,Botelhos,Cabo Verde
+3108404,3111002,Botelhos,Campestre
+3108404,3122405,Botelhos,Divisa Nova
+3108404,3151800,Botelhos,Poços de Caldas
+3108909,3109709,Brazópolis,Cachoeira de Minas
+3108909,3117801,Brazópolis,Conceição dos Ouros
+3108909,3147303,Brazópolis,Paraisópolis
+3108909,3150901,Brazópolis,Piranguçu
+3108909,3151008,Brazópolis,Piranguinho
+3109105,3130606,Bueno Brandão,Inconfidentes
+3109105,3143401,Bueno Brandão,Monte Sião
+3109105,3143807,Bueno Brandão,Munhoz
+3109105,3146008,Bueno Brandão,Ouro Fino
+3109105,3165578,Bueno Brandão,Senador Amaral
+3109501,3122405,Cabo Verde,Divisa Nova
+3109501,3143005,Cabo Verde,Monte Belo
+3109501,3144102,Cabo Verde,Muzambinho
+3109709,3117801,Cachoeira de Minas,Conceição dos Ouros
+3109709,3118502,Cachoeira de Minas,Consolação
+3109709,3124500,Cachoeira de Minas,Estiva
+3109709,3151008,Cachoeira de Minas,Piranguinho
+3109709,3152501,Cachoeira de Minas,Pouso Alegre
+3109709,3159605,Cachoeira de Minas,Santa Rita do Sapucaí
+3110301,3111002,Caldas,Campestre
+3110301,3129905,Caldas,Ibitiúra de Minas
+3110301,3151800,Caldas,Poços de Caldas
+3110301,3159209,Caldas,Santa Rita de Caldas
+3110509,3110608,Camanducaia,Cambuí
+3110509,3119906,Camanducaia,Córrego do Bom Jesus
+3110509,3125101,Camanducaia,Extrema
+3110509,3127404,Camanducaia,Gonçalves
+3110509,3133600,Camanducaia,Itapeva
+3110509,3147303,Camanducaia,Paraisópolis
+3110509,3165404,Camanducaia,Sapucaí-Mirim
+3110608,3118502,Cambuí,Consolação
+3110608,3119906,Cambuí,Córrego do Bom Jesus
+3110608,3124500,Cambuí,Estiva
+3110608,3133600,Cambuí,Itapeva
+3110608,3165578,Cambuí,Senador Amaral
+3110707,3110905,Cambuquira,Campanha
+3110707,3117702,Cambuquira,Conceição do Rio Verde
+3110707,3135902,Cambuquira,Jesuânia
+3110707,3137809,Cambuquira,Lambari
+3110707,3169307,Cambuquira,Três Corações
+3110905,3137809,Campanha,Lambari
+3110905,3142601,Campanha,Monsenhor Paulo
+3110905,3162005,Campanha,São Gonçalo do Sapucaí
+3110905,3169307,Campanha,Três Corações
+3111002,3122405,Campestre,Divisa Nova
+3111002,3131505,Campestre,Ipuiúna
+3111002,3139003,Campestre,Machado
+3111002,3151701,Campestre,Poço Fundo
+3111002,3159209,Campestre,Santa Rita de Caldas
+3111002,3166907,Campestre,Serrania
+3111309,3111606,Campo do Meio,Campos Gerais
+3111309,3114402,Campo do Meio,Carmo do Rio Claro
+3111606,3125200,Campos Gerais,Fama
+3111606,3147204,Campos Gerais,Paraguaçu
+3111606,3158300,Campos Gerais,Santana da Vargem
+3111606,3169406,Campos Gerais,Três Pontas
+3112406,3115102,Capetinga,Cássia
+3112406,3129707,Capetinga,Ibiraci
+3112406,3152907,Capetinga,Pratápolis
+3112406,3164704,Capetinga,São Sebastião do Paraíso
+3112406,3165107,Capetinga,São Tomás de Aquino
+3112802,3128105,Capitólio,Guapé
+3112802,3162203,Capitólio,São João Batista do Glória
+3112802,3162948,Capitólio,São José da Barra
+3113602,3129202,Careaçu,Heliodora
+3113602,3144409,Careaçu,Natércia
+3113602,3159605,Careaçu,Santa Rita do Sapucaí
+3113602,3162005,Careaçu,São Gonçalo do Sapucaí
+3113602,3164407,Careaçu,São Sebastião da Bela Vista
+3113602,3167400,Careaçu,Silvianópolis
+3113909,3160801,Carmo da Cachoeira,São Bento Abade
+3113909,3169307,Carmo da Cachoeira,Três Corações
+3113909,3169406,Carmo da Cachoeira,Três Pontas
+3113909,3170701,Carmo da Cachoeira,Varginha
+3114105,3117702,Carmo de Minas,Conceição do Rio Verde
+3114105,3120508,Carmo de Minas,Cristina
+3114105,3122801,Carmo de Minas,Dom Viçoso
+3114105,3135902,Carmo de Minas,Jesuânia
+3114105,3145505,Carmo de Minas,Olímpio Noronha
+3114105,3163706,Carmo de Minas,São Lourenço
+3114105,3164902,Carmo de Minas,São Sebastião do Rio Verde
+3114105,3167806,Carmo de Minas,Soledade de Minas
+3114402,3117108,Carmo do Rio Claro,Conceição da Aparecida
+3114402,3128105,Carmo do Rio Claro,Guapé
+3114402,3130507,Carmo do Rio Claro,Ilicínea
+3114402,3145109,Carmo do Rio Claro,Nova Resende
+3114402,3162948,Carmo do Rio Claro,São José da Barra
+3114709,3139003,Carvalhópolis,Machado
+3114709,3151701,Carvalhópolis,Poço Fundo
+3114709,3169802,Carvalhópolis,Turvolândia
+3114808,3138500,Carvalhos,Liberdade
+3114808,3166402,Carvalhos,Seritinga
+3115102,3121209,Cássia,Delfinópolis
+3115102,3129707,Cássia,Ibiraci
+3115102,3133758,Cássia,Itaú de Minas
+3115102,3147907,Cássia,Passos
+3115102,3152907,Cássia,Pratápolis
+3115508,3117702,Caxambu,Conceição do Rio Verde
+3115508,3152600,Caxambu,Pouso Alto
+3115508,3167806,Caxambu,Soledade de Minas
+3116407,3129707,Claraval,Ibiraci
+3117108,3145109,Conceição da Aparecida,Nova Resende
+3117207,3120508,Conceição das Pedras,Cristina
+3117207,3135902,Conceição das Pedras,Jesuânia
+3117207,3144409,Conceição das Pedras,Natércia
+3117207,3145505,Conceição das Pedras,Olímpio Noronha
+3117207,3149101,Conceição das Pedras,Pedralva
+3117702,3135902,Conceição do Rio Verde,Jesuânia
+3117702,3165206,Conceição do Rio Verde,São Tomé das Letras
+3117702,3167806,Conceição do Rio Verde,Soledade de Minas
+3117702,3169307,Conceição do Rio Verde,Três Corações
+3117801,3118502,Conceição dos Ouros,Consolação
+3117801,3147303,Conceição dos Ouros,Paraisópolis
+3117900,3124401,Congonhal,Espírito Santo do Dourado
+3117900,3131505,Congonhal,Ipuiúna
+3117900,3152501,Congonhal,Pouso Alegre
+3117900,3165800,Congonhal,Senador José Bento
+3118502,3119906,Consolação,Córrego do Bom Jesus
+3118502,3124500,Consolação,Estiva
+3118502,3147303,Consolação,Paraisópolis
+3118700,3158300,Coqueiral,Santana da Vargem
+3119005,3123601,Cordislândia,Elói Mendes
+3119005,3139003,Cordislândia,Machado
+3119005,3142601,Cordislândia,Monsenhor Paulo
+3119005,3147204,Cordislândia,Paraguaçu
+3119005,3162005,Cordislândia,São Gonçalo do Sapucaí
+3119005,3169802,Cordislândia,Turvolândia
+3119906,3147303,Córrego do Bom Jesus,Paraisópolis
+3120508,3122801,Cristina,Dom Viçoso
+3120508,3139904,Cristina,Maria da Fé
+3120508,3145505,Cristina,Olímpio Noronha
+3120508,3149101,Cristina,Pedralva
+3120805,3141900,Cruzília,Minduri
+3120805,3165206,Cruzília,São Tomé das Letras
+3121100,3132404,Delfim Moreira,Itajubá
+3121100,3139904,Delfim Moreira,Maria da Fé
+3121100,3140407,Delfim Moreira,Marmelópolis
+3121100,3171709,Delfim Moreira,Virgínia
+3121100,3172202,Delfim Moreira,Wenceslau Braz
+3121209,3129707,Delfinópolis,Ibiraci
+3121209,3147907,Delfinópolis,Passos
+3121209,3162203,Delfinópolis,São João Batista do Glória
+3122405,3166907,Divisa Nova,Serrania
+3122801,3139904,Dom Viçoso,Maria da Fé
+3122801,3164902,Dom Viçoso,São Sebastião do Rio Verde
+3122801,3171709,Dom Viçoso,Virgínia
+3123601,3142601,Elói Mendes,Monsenhor Paulo
+3123601,3147204,Elói Mendes,Paraguaçu
+3123601,3169406,Elói Mendes,Três Pontas
+3123601,3170701,Elói Mendes,Varginha
+3124401,3131505,Espírito Santo do Dourado,Ipuiúna
+3124401,3151701,Espírito Santo do Dourado,Poço Fundo
+3124401,3152501,Espírito Santo do Dourado,Pouso Alegre
+3124401,3162302,Espírito Santo do Dourado,São João da Mata
+3124401,3167400,Espírito Santo do Dourado,Silvianópolis
+3124500,3152501,Estiva,Pouso Alegre
+3124500,3169059,Estiva,Tocos do Moji
+3125101,3133600,Extrema,Itapeva
+3125101,3169109,Extrema,Toledo
+3125200,3147204,Fama,Paraguaçu
+3126307,3133758,Fortaleza de Minas,Itaú de Minas
+3126307,3134806,Fortaleza de Minas,Jacuí
+3126307,3147907,Fortaleza de Minas,Passos
+3126307,3152907,Fortaleza de Minas,Pratápolis
+3126307,3164704,Fortaleza de Minas,São Sebastião do Paraíso
+3127404,3147303,Gonçalves,Paraisópolis
+3127404,3165404,Gonçalves,Sapucaí-Mirim
+3128105,3130507,Guapé,Ilicínea
+3128105,3162948,Guapé,São José da Barra
+3128303,3128709,Guaranésia,Guaxupé
+3128303,3134806,Guaranésia,Jacuí
+3128303,3143203,Guaranésia,Monte Santo de Minas
+3128303,3163904,Guaranésia,São Pedro da União
+3128709,3136900,Guaxupé,Juruaia
+3128709,3144102,Guaxupé,Muzambinho
+3128709,3163904,Guaxupé,São Pedro da União
+3129202,3137809,Heliodora,Lambari
+3129202,3144409,Heliodora,Natércia
+3129202,3162005,Heliodora,São Gonçalo do Sapucaí
+3129905,3159209,Ibitiúra de Minas,Santa Rita de Caldas
+3130606,3146008,Inconfidentes,Ouro Fino
+3130606,3169059,Inconfidentes,Tocos do Moji
+3131505,3146008,Ipuiúna,Ouro Fino
+3131505,3151701,Ipuiúna,Poço Fundo
+3131505,3159209,Ipuiúna,Santa Rita de Caldas
+3131505,3165800,Ipuiúna,Senador José Bento
+3132404,3139904,Itajubá,Maria da Fé
+3132404,3150901,Itajubá,Piranguçu
+3132404,3151008,Itajubá,Piranguinho
+3132404,3163201,Itajubá,São José do Alegre
+3132404,3172202,Itajubá,Wenceslau Braz
+3132909,3143203,Itamogi,Monte Santo de Minas
+3132909,3164704,Itamogi,São Sebastião do Paraíso
+3133006,3133105,Itamonte,Itanhandu
+3133006,3152600,Itamonte,Pouso Alto
+3133105,3147600,Itanhandu,Passa Quatro
+3133105,3152600,Itanhandu,Pouso Alto
+3133105,3164902,Itanhandu,São Sebastião do Rio Verde
+3133105,3171709,Itanhandu,Virgínia
+3133600,3143807,Itapeva,Munhoz
+3133600,3165578,Itapeva,Senador Amaral
+3133600,3169109,Itapeva,Toledo
+3133758,3147907,Itaú de Minas,Passos
+3133758,3152907,Itaú de Minas,Pratápolis
+3134806,3143203,Jacuí,Monte Santo de Minas
+3134806,3147907,Jacuí,Passos
+3134806,3163904,Jacuí,São Pedro da União
+3134806,3164704,Jacuí,São Sebastião do Paraíso
+3134905,3143401,Jacutinga,Monte Sião
+3134905,3146008,Jacutinga,Ouro Fino
+3135902,3137809,Jesuânia,Lambari
+3135902,3144409,Jesuânia,Natércia
+3135902,3145505,Jesuânia,Olímpio Noronha
+3136900,3143005,Juruaia,Monte Belo
+3136900,3144102,Juruaia,Muzambinho
+3136900,3145109,Juruaia,Nova Resende
+3136900,3163904,Juruaia,São Pedro da União
+3137809,3144409,Lambari,Natércia
+3137809,3162005,Lambari,São Gonçalo do Sapucaí
+3138500,3147808,Liberdade,Passa Vinte
+3138500,3166402,Liberdade,Seritinga
+3139003,3147204,Machado,Paraguaçu
+3139003,3151701,Machado,Poço Fundo
+3139003,3166907,Machado,Serrania
+3139003,3169802,Machado,Turvolândia
+3139904,3149101,Maria da Fé,Pedralva
+3139904,3163201,Maria da Fé,São José do Alegre
+3139904,3171709,Maria da Fé,Virgínia
+3140407,3147600,Marmelópolis,Passa Quatro
+3140407,3171709,Marmelópolis,Virgínia
+3141900,3165305,Minduri,São Vicente de Minas
+3141900,3167004,Minduri,Serranos
+3142601,3162005,Monsenhor Paulo,São Gonçalo do Sapucaí
+3142601,3169307,Monsenhor Paulo,Três Corações
+3142601,3170701,Monsenhor Paulo,Varginha
+3143005,3144102,Monte Belo,Muzambinho
+3143005,3145109,Monte Belo,Nova Resende
+3143203,3164704,Monte Santo de Minas,São Sebastião do Paraíso
+3143401,3146008,Monte Sião,Ouro Fino
+3143807,3165578,Munhoz,Senador Amaral
+3143807,3169109,Munhoz,Toledo
+3144409,3149101,Natércia,Pedralva
+3144409,3159605,Natércia,Santa Rita do Sapucaí
+3145109,3163904,Nova Resende,São Pedro da União
+3146008,3159209,Ouro Fino,Santa Rita de Caldas
+3147204,3169406,Paraguaçu,Três Pontas
+3147600,3171709,Passa Quatro,Virgínia
+3147907,3162203,Passos,São João Batista do Glória
+3149101,3159605,Pedralva,Santa Rita do Sapucaí
+3149101,3163201,Pedralva,São José do Alegre
+3150901,3151008,Piranguçu,Piranguinho
+3150901,3172202,Piranguçu,Wenceslau Braz
+3151008,3159605,Piranguinho,Santa Rita do Sapucaí
+3151008,3163201,Piranguinho,São José do Alegre
+3151701,3162302,Poço Fundo,São João da Mata
+3151701,3169802,Poço Fundo,Turvolândia
+3152501,3159605,Pouso Alegre,Santa Rita do Sapucaí
+3152501,3164407,Pouso Alegre,São Sebastião da Bela Vista
+3152501,3167400,Pouso Alegre,Silvianópolis
+3152600,3163706,Pouso Alto,São Lourenço
+3152600,3164902,Pouso Alto,São Sebastião do Rio Verde
+3152600,3167806,Pouso Alto,Soledade de Minas
+3152907,3164704,Pratápolis,São Sebastião do Paraíso
+3158300,3169406,Santana da Vargem,Três Pontas
+3159605,3163201,Santa Rita do Sapucaí,São José do Alegre
+3159605,3164407,Santa Rita do Sapucaí,São Sebastião da Bela Vista
+3160801,3169307,São Bento Abade,Três Corações
+3162005,3167400,São Gonçalo do Sapucaí,Silvianópolis
+3162005,3169802,São Gonçalo do Sapucaí,Turvolândia
+3162203,3162948,São João Batista do Glória,São José da Barra
+3162302,3167400,São João da Mata,Silvianópolis
+3162302,3169802,São João da Mata,Turvolândia
+3163706,3164902,São Lourenço,São Sebastião do Rio Verde
+3163706,3167806,São Lourenço,Soledade de Minas
+3164407,3167400,São Sebastião da Bela Vista,Silvianópolis
+3164704,3165107,São Sebastião do Paraíso,São Tomás de Aquino
+3164902,3171709,São Sebastião do Rio Verde,Virgínia
+3165206,3169307,São Tomé das Letras,Três Corações
+3165305,3167004,São Vicente de Minas,Serranos
+3166402,3167004,Seritinga,Serranos
+3167400,3169802,Silvianópolis,Turvolândia
+3169307,3170701,Três Corações,Varginha
+3169406,3170701,Três Pontas,Varginha
