@@ -87,7 +87,17 @@ function prepara(texto) {
   }).join("\n");
 }
 
-let corpo = "";
+// A nota sobre o uso de IA vem da página do livro e abre o PDF, depois do sumário
+const notaIA = campo(ler("livro/index.qmd"), /^## Uso de inteligência artificial\n([\s\S]*?)\n## /m, "a nota sobre o uso de IA")
+  .replace(/\]\(#/g, `](${site}livro/#`);
+let corpo = `
+\`\`\`{=typst}
+#text(size: 1.7em, weight: "bold")[Uso de inteligência artificial]
+#v(0.8em)
+\`\`\`
+
+${prepara(notaIA)}
+`;
 for (const cap of capitulos) {
   corpo += `\n# ${cap.titulo}\n`;
   for (const arquivo of cap.secoes) {
