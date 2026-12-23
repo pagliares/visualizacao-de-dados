@@ -748,3 +748,15 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - **Mortalidade:** tábuas de Minas Gerais e do Brasil da Revisão 2024 das Projeções da População, em vez das tábuas anuais antigas, que mudam de metodologia no meio da série e só cobrem o país. Entra também a tábua completa do Brasil de 2025.
 - **Emprego:** estoque, admissões e desligamentos por município e mês, de janeiro de 2020 a outubro de 2026. As tabelas do Ministério não trazem o setor por município. Por isso, a pergunta sugerida no slide da aula 24 passou de "Que setores mais contratam?" para "Que municípios mais criaram vagas desde 2020?".
 - Os arquivos são gerados por `scripts/preparar_dados_projeto.py`. Em 2027, antes de 2/6, vale rodá-lo de novo para incluir os meses e o ano novos.
+
+## 2026-12-23 · Regras do projeto final
+
+**Decidido.** O professor aprovou as regras em 23/12/2026, para uma turma de 20 alunos. Resolve as pendências de grupos, critérios e apresentações da entrada "Slides das aulas 24 e 36".
+
+- **Grupos:** cinco grupos de quatro pessoas. Se o número de alunos mudar, alguns ficam com três. Mantém a estimativa de 30 a 40 horas por grupo.
+- **Critérios:** etapas intermediárias, 20%; versão final, 65%; apresentação, 15%, com nota individual. Três níveis por critério (100%, 50% e 0%).
+- **Apresentações:** 15 minutos por grupo, os cinco na aula 35 (cerca de 85 minutos, com abertura e fechamento). A ordem sai por sorteio na aula 30. Substitui a divisão em duas aulas da entrada "18 semanas e 36 aulas".
+- **Aula 34:** passa a ser a oficina final do projeto, o que também evita o choque das apresentações com a Prova Especial.
+- **Entrega** da versão final em 7/7, às 21h, no início das apresentações, para que os grupos aproveitem a oficina da véspera.
+
+Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. O professor ainda não sabe o horário. O PDF oficial do programa de ensino ainda diz que o projeto é apresentado nas aulas 34 e 35: corrigir no sistema acadêmico e trocar o arquivo.

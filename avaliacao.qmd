@@ -7,7 +7,7 @@ title: "Avaliação"
 | Prova 1 | Aula 23, Qua 26/05 · 21h (conteúdo das aulas 2 a 21) | 30% |
 | Prova 2 | Aula 33, Sex 02/07 · 19h (conteúdo das aulas 24 a 32) | 30% |
 | Exercícios práticos em Python (três) | Ver [Exercícios](exercicios/index.qmd) | 20% |
-| [Projeto final](projeto/index.qmd) em grupo: dashboard em Dash com narrativa | Lançado na aula 24 (02/06), apresentado nas aulas 34 e 35 (06/07 e 07/07) | 20% |
+| [Projeto final](projeto/index.qmd) em grupo: dashboard em Dash com narrativa | Lançado na aula 24 (02/06), entregue e apresentado na aula 35 (07/07) | 20% |
 
 A **Prova Especial** é na Ter 06/07. O estudante que não obtiver nota mínima 6,0 faz o **Instrumento de Recuperação de Aprendizagem** na aula 36 (Sex 09/07 · 19h), sobre todo o conteúdo do semestre. A nota final é a maior entre a nota do semestre e a média simples entre a nota do semestre e a da recuperação.
 

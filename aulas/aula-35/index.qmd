@@ -1,11 +1,11 @@
 ---
-title: "Aula 35 · Apresentação dos projetos II"
+title: "Aula 35 · Apresentação dos projetos"
 subtitle: "Qua 07/07/2027 · 21h · Projeto final"
 ---
 
 ## Conteúdo
 
-Demonstração dos dashboards e crítica coletiva.
+Demonstração dos dashboards e crítica coletiva: 15 minutos por grupo (8 de apresentação, 5 de perguntas e crítica, 2 de troca). As regras estão no [enunciado do projeto](../../projeto/index.qmd#apresentações).
 
 ## Materiais
 
@@ -13,4 +13,4 @@ Demonstração dos dashboards e crítica coletiva.
 
 ## Entregas
 
-Projeto final (segunda metade dos grupos)
+Versão final do projeto, de todos os grupos, até as 21h. Os cinco grupos apresentam na ordem do sorteio da aula 30.
