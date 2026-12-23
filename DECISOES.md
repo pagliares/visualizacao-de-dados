@@ -729,3 +729,12 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - No cronograma, nas páginas das aulas e no programa de ensino, a divisão da disciplina continua a se chamar "unidade".
 - O selo de situação (em breve, em construção, publicada) fica em cada seção.
 - O PDF é gerado a cada publicação do site por `scripts/livro-pdf.js`, com capa, data da versão, sumário com números de página e links para as páginas das aulas. As seções ainda não escritas aparecem com o selo "Em breve" e os temas previstos.
+
+## 2026-12-23 · Capítulo 1 do livro
+
+**Em avaliação.** O capítulo 1 tem um rascunho completo na seção 1.1, para o professor revisar e acertar o tom antes dos demais capítulos. O selo é "Em construção" até a revisão.
+
+- A seção segue o modelo de `livro/_modelo-secao.qmd`: um problema com dados da região, os conceitos a partir dele, exercícios com respostas, resumo e fontes comentadas.
+- Além do quarteto de Anscombe, a seção usa um par real: Areado e Monsenhor Paulo têm a mesma média e o mesmo desvio padrão na produção de café, com histórias diferentes. A definição de visualização é própria.
+- O mesmo dado aparece em dois gráficos: dez painéis para analisar e um gráfico com mensagem para comunicar.
+- Nenhuma figura vem de Munzner. O quarteto foi redesenhado a partir dos dados do artigo de 1973. As figuras são geradas por `scripts/gerar_figuras_livro.py`.
