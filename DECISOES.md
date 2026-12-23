@@ -732,7 +732,7 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 
 ## 2026-12-23 · Capítulo 1 do livro
 
-**Em avaliação.** O capítulo 1 tem um rascunho completo na seção 1.1, para o professor revisar e acertar o tom antes dos demais capítulos. O selo é "Em construção" até a revisão.
+**Decidido.** O capítulo 1 está completo na seção 1.1, com o selo "Publicada". O professor aprovou o texto, e o tom vale de modelo para os demais capítulos: primeira pessoa, frases curtas e exemplos da região.
 
 - A seção segue o modelo de `livro/_modelo-secao.qmd`: um problema com dados da região, os conceitos a partir dele, exercícios com respostas, resumo e fontes comentadas.
 - Além do quarteto de Anscombe, a seção usa um par real: Areado e Monsenhor Paulo têm a mesma média e o mesmo desvio padrão na produção de café, com histórias diferentes. A definição de visualização é própria.

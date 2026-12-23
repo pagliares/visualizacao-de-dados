@@ -3,7 +3,7 @@ title: "1.1 O que é visualização e por que usá-la"
 subtitle: "Capítulo 1 · Abertura"
 ---
 
-[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [2](../aulas/aula-02/index.qmd).
+[Publicada]{.selo .selo-publicado} Esta seção acompanha a aula [2](../aulas/aula-02/index.qmd).
 
 Areado e Monsenhor Paulo são dois municípios produtores de café no Sul de Minas. De 2000 a 2024, Areado colheu em média 4,2 mil toneladas por ano, e Monsenhor Paulo, 4,3 mil. O desvio padrão, que mede quanto os valores se espalham em torno da média, também é igual nos dois: 1,2 mil toneladas.
 
