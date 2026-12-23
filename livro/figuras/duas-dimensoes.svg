@@ -605,17 +605,24 @@ z
      <use xlink:href="#Inter-Regular-318" transform="translate(859.5 0)"/>
     </g>
    </g>
-   <g id="legend_1">
-    <g id="PathCollection_4">
-     <g>
-      <use xlink:href="#m84d2927726" x="44.719531" y="197.533714" style="fill: #257de0; stroke: #ffffff; stroke-width: 0.5"/>
-     </g>
-    </g>
-    <g id="text_4">
-     <!-- até 5 mil habitantes -->
-     <g style="fill: #333333" transform="translate(62.719531 200.158714) scale(0.1 -0.1)">
-      <defs>
-       <path id="Inter-Regular-37b" d="M 1869 3494 
+   <g id="text_4">
+    <!-- Fortaleza de Minas -->
+    <g style="fill: #5f6670" transform="translate(191.415619 230.925949) scale(0.1 -0.1)">
+     <defs>
+      <path id="Inter-Regular-89" d="M 563 0 
+L 1156 0 
+L 1156 2013 
+L 3166 2013 
+L 3166 2538 
+L 1156 2538 
+L 1156 4131 
+L 3378 4131 
+L 3378 4656 
+L 563 4656 
+L 563 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Inter-Regular-37b" d="M 1869 3494 
 L 1150 3494 
 L 1150 4325 
 L 588 4325 
@@ -634,6 +641,93 @@ L 1869 3013
 L 1869 3494 
 z
 " transform="scale(0.015625)"/>
+      <path id="Inter-Regular-400" d="M 394 0 
+L 3141 0 
+L 3141 522 
+L 1175 522 
+L 1175 556 
+L 3078 3047 
+L 3078 3494 
+L 456 3494 
+L 456 2972 
+L 2353 2972 
+L 2353 2938 
+L 394 419 
+L 394 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Inter-Regular-125" d="M 563 0 
+L 1128 0 
+L 1128 2659 
+C 1128 3019 1116 3569 1106 4013 
+C 1291 3466 1472 2922 1575 2659 
+L 2631 0 
+L 3147 0 
+L 4188 2659 
+C 4294 2931 4488 3491 4656 4022 
+C 4644 3538 4634 3003 4634 2659 
+L 4634 0 
+L 5219 0 
+L 5219 4656 
+L 4372 4656 
+L 3241 1719 
+C 3150 1484 3006 1025 2897 659 
+C 2788 1038 2641 1494 2553 1719 
+L 1406 4656 
+L 563 4656 
+L 563 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Inter-Regular-369" d="M 1681 -75 
+C 2500 -75 3059 372 3059 984 
+C 3059 1463 2763 1778 2128 1928 
+L 1600 2053 
+C 1191 2150 1013 2294 1013 2553 
+C 1013 2844 1325 3059 1741 3059 
+C 2191 3059 2388 2816 2484 2566 
+L 2994 2697 
+C 2834 3188 2456 3538 1738 3538 
+C 994 3538 444 3119 444 2519 
+C 444 2028 747 1716 1381 1566 
+L 1963 1428 
+C 2306 1347 2475 1188 2475 947 
+C 2475 659 2163 419 1675 419 
+C 1256 419 972 591 872 975 
+L 338 847 
+C 463 244 963 -75 1681 -75 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Inter-Regular-89"/>
+     <use xlink:href="#Inter-Regular-318" transform="translate(55.078125 0)"/>
+     <use xlink:href="#Inter-Regular-356" transform="translate(115.046875 0)"/>
+     <use xlink:href="#Inter-Regular-37b" transform="translate(154.25 0)"/>
+     <use xlink:href="#Inter-Regular-1fc" transform="translate(187.453125 0)"/>
+     <use xlink:href="#Inter-Regular-2e2" transform="translate(243.609375 0)"/>
+     <use xlink:href="#Inter-Regular-267" transform="translate(267.828125 0)"/>
+     <use xlink:href="#Inter-Regular-400" transform="translate(324.65625 0)"/>
+     <use xlink:href="#Inter-Regular-1fc" transform="translate(379.875 0)"/>
+     <use xlink:href="#Inter-Regular-6eb" transform="translate(436.03125 0)"/>
+     <use xlink:href="#Inter-Regular-256" transform="translate(464.15625 0)"/>
+     <use xlink:href="#Inter-Regular-267" transform="translate(525.390625 0)"/>
+     <use xlink:href="#Inter-Regular-6eb" transform="translate(583.6875 0)"/>
+     <use xlink:href="#Inter-Regular-125" transform="translate(611.8125 0)"/>
+     <use xlink:href="#Inter-Regular-2b2" transform="translate(702.140625 0)"/>
+     <use xlink:href="#Inter-Regular-307" transform="translate(726.359375 0)"/>
+     <use xlink:href="#Inter-Regular-1fc" transform="translate(785.4375 0)"/>
+     <use xlink:href="#Inter-Regular-369" transform="translate(841.59375 0)"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="PathCollection_4">
+     <g>
+      <use xlink:href="#m84d2927726" x="44.719531" y="197.533714" style="fill: #257de0; stroke: #ffffff; stroke-width: 0.5"/>
+     </g>
+    </g>
+    <g id="text_5">
+     <!-- até 5 mil habitantes -->
+     <g style="fill: #333333" transform="translate(62.719531 200.158714) scale(0.1 -0.1)">
+      <defs>
        <path id="Inter-Regular-26b" d="M 1963 -75 
 C 2678 -75 3200 284 3363 813 
 L 2819 963 
@@ -711,25 +805,6 @@ C 2694 3034 3022 2469 3022 1744
 C 3022 1009 2684 428 2031 428 
 z
 " transform="scale(0.015625)"/>
-       <path id="Inter-Regular-369" d="M 1681 -75 
-C 2500 -75 3059 372 3059 984 
-C 3059 1463 2763 1778 2128 1928 
-L 1600 2053 
-C 1191 2150 1013 2294 1013 2553 
-C 1013 2844 1325 3059 1741 3059 
-C 2191 3059 2388 2816 2484 2566 
-L 2994 2697 
-C 2834 3188 2456 3538 1738 3538 
-C 994 3538 444 3119 444 2519 
-C 444 2028 747 1716 1381 1566 
-L 1963 1428 
-C 2306 1347 2475 1188 2475 947 
-C 2475 659 2163 419 1675 419 
-C 1256 419 972 591 872 975 
-L 338 847 
-C 463 244 963 -75 1681 -75 
-z
-" transform="scale(0.015625)"/>
       </defs>
       <use xlink:href="#Inter-Regular-1fc"/>
       <use xlink:href="#Inter-Regular-37b" transform="translate(56.15625 0)"/>
@@ -758,7 +833,7 @@ z
       <use xlink:href="#m3c670cd24c" x="44.719531" y="214.633323" style="fill: #c3c8d0; stroke: #ffffff; stroke-width: 0.5"/>
      </g>
     </g>
-    <g id="text_5">
+    <g id="text_6">
      <!-- 5 a 20 mil -->
      <g style="fill: #333333" transform="translate(62.719531 217.258323) scale(0.1 -0.1)">
       <defs>
@@ -810,7 +885,7 @@ z
       <use xlink:href="#me456cb311e" x="44.719531" y="231.732933" style="fill: #f47230; stroke: #ffffff; stroke-width: 0.5"/>
      </g>
     </g>
-    <g id="text_6">
+    <g id="text_7">
      <!-- mais de 20 mil -->
      <g style="fill: #333333" transform="translate(62.719531 234.357933) scale(0.1 -0.1)">
       <use xlink:href="#Inter-Regular-300"/>
