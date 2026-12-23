@@ -1,0 +1,12 @@
+---
+title: "4.5 Campos espaciais"
+subtitle: "Capítulo 4 · Encoding e design"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [21](../aulas/aula-21/index.qmd).
+
+## O que vem nesta seção
+
+- Campos escalares: isolinhas e mapas de calor
+- Campos vetoriais: glifos e linhas de fluxo
+- Dados de simulações e sensores

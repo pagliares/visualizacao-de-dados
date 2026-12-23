@@ -1,0 +1,13 @@
+---
+title: "4.6 Redes e árvores"
+subtitle: "Capítulo 4 · Encoding e design"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [25](../aulas/aula-25/index.qmd).
+
+## O que vem nesta seção
+
+- Diagramas nó-aresta
+- Matriz de adjacência
+- Treemaps e sunburst
+- NetworkX com Plotly

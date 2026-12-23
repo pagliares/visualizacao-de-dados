@@ -10,7 +10,7 @@ Munzner, cap. 2 completo: tipos de dados e de dataset (tabelas, redes, campos, g
 ## Materiais
 
 - [Slides do capítulo 2 da Munzner](munzner-cap2.qmd) · [baixar em PDF](munzner-cap2.pdf){download="vis-dados-aula-03-munzner-cap2.pdf"}: roteiro de estudo seção por seção (§2.1 a 2.7), com as figuras do livro sob CC BY 4.0 e a indicação das aulas em que cada seção é retomada
-- Livro: [capítulo 2, Abstração de dados](../../livro/02-abstracao-de-dados.qmd)
+- Livro: [seção 2.1, Abstração de dados](../../livro/2-1-abstracao-de-dados.qmd)
 
 ## Mapa do capítulo
 

@@ -1,0 +1,13 @@
+---
+title: "2.2 Abstração de tarefas e validação"
+subtitle: "Capítulo 2 · Abstrações"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [4](../aulas/aula-04/index.qmd).
+
+## O que vem nesta seção
+
+- Ações: analisar, buscar e consultar
+- Alvos: o que se procura nos dados
+- O modelo aninhado em quatro níveis
+- Como validar cada nível

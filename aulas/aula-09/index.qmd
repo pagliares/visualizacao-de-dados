@@ -11,7 +11,7 @@ DataFrame, leitura de CSV, seleção e filtragem.
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-09-slides.pdf"}
 - [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-09/notebook.ipynb)
-- Livro: [capítulo 7, Tabelas com pandas](../../livro/07-tabelas-com-pandas.qmd)
+- Livro: [seção 3.2, Tabelas com pandas](../../livro/3-2-tabelas-com-pandas.qmd)
 
 ## Entregas
 

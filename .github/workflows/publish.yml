@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # histórico completo: a capa do livro em PDF mostra a data da última mudança
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: Renderizar site
         run: quarto render
@@ -31,6 +33,8 @@ jobs:
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
           node scripts/slides-pdf.js _site
+      - name: Gerar o livro em PDF
+        run: node scripts/livro-pdf.js _site/livro/livro.pdf
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

@@ -1,0 +1,13 @@
+---
+title: "2.1 Abstração de dados"
+subtitle: "Capítulo 2 · Abstrações"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [3](../aulas/aula-03/index.qmd).
+
+## O que vem nesta seção
+
+- Tipos de dataset: tabelas, redes, campos e geometria
+- Tipos de atributo: categórico, ordinal e quantitativo
+- Chaves e valores
+- Dados no tempo

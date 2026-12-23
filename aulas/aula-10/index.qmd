@@ -11,7 +11,7 @@ Mapear colunas para marcas e canais (x, y, cor, tamanho, facetas); eixos e siste
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-10-slides.pdf"}
 - [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-10/notebook.ipynb)
-- Livro: [capítulo 8, Gráficos com seaborn](../../livro/08-graficos-com-seaborn.qmd)
+- Livro: [seção 3.3, Gráficos com seaborn](../../livro/3-3-graficos-com-seaborn.qmd)
 
 ## Entregas
 

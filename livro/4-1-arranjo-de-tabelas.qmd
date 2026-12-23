@@ -1,0 +1,14 @@
+---
+title: "4.1 Arranjo de tabelas"
+subtitle: "Capítulo 4 · Encoding e design"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [15](../aulas/aula-15/index.qmd) e [16](../aulas/aula-16/index.qmd).
+
+## O que vem nesta seção
+
+- Separar, ordenar e alinhar
+- Barras, pontos e linhas
+- Barras empilhadas e heatmap
+- Proporções e treemap
+- Coordenadas paralelas e layouts radiais

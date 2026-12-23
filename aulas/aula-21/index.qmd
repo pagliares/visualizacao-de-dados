@@ -10,7 +10,7 @@ Campos escalares e vetoriais: isolinhas, mapas de calor, glifos e linhas de flux
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-21-slides.pdf"}
-- Livro: [capítulo 17, Campos espaciais](../../livro/17-campos-espaciais.qmd)
+- Livro: [seção 4.5, Campos espaciais](../../livro/4-5-campos-espaciais.qmd)
 
 ## Entregas
 

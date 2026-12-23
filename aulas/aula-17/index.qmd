@@ -10,7 +10,7 @@ Evitar 3D injustificado, olhos acima da memória; lie factor, razão dados-tinta
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-17-slides.pdf"}
-- Livro: [capítulo 14, Regras de design e integridade gráfica](../../livro/14-regras-de-design.qmd)
+- Livro: [seção 4.2, Regras de design e integridade gráfica](../../livro/4-2-regras-de-design.qmd)
 
 ## Entregas
 
