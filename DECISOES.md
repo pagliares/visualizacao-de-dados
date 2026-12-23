@@ -789,3 +789,10 @@ Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. 
 - **Exercício 1:** carrega um dos três datasets, à escolha do aluno, e traz uma seção para cada tarefa. Nenhum gráfico vem pronto.
 - **Exercício 2:** carrega a tabela e a malha, confere se os 146 municípios foram ligados e desenha um mapa de uma cor só. O indicador, a normalização e o mapa de cor ficam para o aluno.
 - Os modelos rodam do início ao fim antes de o aluno preencher qualquer coisa.
+
+## 2026-12-23 · Página "Professor" passa para o site pessoal
+
+**Decidido.** A apresentação do professor fica só no site pessoal, <https://pagliares.github.io/>, em vez de repetida no site de cada disciplina. O item "Professor" do menu e o nome no rodapé levam para lá.
+
+- Sai o arquivo `professor.qmd`. No lugar dele, `professor.html` redireciona o endereço antigo para o site pessoal.
+- A foto e os dados do professor continuam na capa, no rodapé e nos slides.
