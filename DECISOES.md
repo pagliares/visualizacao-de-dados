@@ -690,3 +690,14 @@ A parte de Dash usa sempre a tabela de café e acrescenta uma ideia por aula:
 - Das figuras dos capítulos, só as 11.1, 12.6, 12.8 e 14.1 entram, do pacote CC BY 4.0. As de outros autores são citadas com a página. As demais são próprias (`scripts/gerar_figuras_interacao.py`).
 - A §12.4.3 trata os dados de cevada da fazenda Morris como errados. O slide fala em suspeita e cita Wright (2013), que contesta essa conclusão.
 - Ficam fora: HyperSlice, partição recursiva (HiVE), feixes de arestas, campos de magnificação e a matemática da geometria hiperbólica.
+
+## 2026-12-23 · Slides das aulas 24 e 36
+
+**Decidido.** As aulas 24 (lançamento do projeto) e 36 (retrospectiva) ficam completas.
+
+- **Aula 24:** segue as regras de `projeto/index.qmd`, sem criar outras. A ordem passa a ser problema, público, dados e abstração, como no modelo aninhado. A abstração retoma as aulas 3 e 4 com um exemplo do café (ficha dos dados, tabela de tarefas e esboço do painel).
+- As duas sugestões da aula 32 já aparecem no lançamento: abrir o dashboard com uma mensagem antes dos filtros e começar a apresentação pela conclusão. São sugestões, e não requisitos.
+- **Aula 36:** a retrospectiva ocupa 50 dos 100 minutos e deixa o resto para o Instrumento de Recuperação de Aprendizagem, marcado para a mesma aula. A avaliação da disciplina é anônima, em papel, seguida de conversa.
+- As figuras são próprias, com dados do IBGE e do Tesouro Nacional, geradas por `scripts/gerar_figuras_projeto.py`.
+
+Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para três ou quatro pessoas, mas não fixa a regra); critérios de avaliação do projeto, ainda "a definir"; duração das apresentações e divisão dos grupos entre as aulas 34 e 35; arquivos filtrados que faltam para os temas 1 (Comex Stat), 3 (tábuas do IBGE) e 5 (Novo CAGED).
