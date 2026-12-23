@@ -779,3 +779,11 @@ Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. 
 - **Capítulo 3:** os exemplos usam café, educação, óbitos e emprego do Sul de Minas. O erro de declaração de Varginha (2022 e 2023) abre a seção 3.6. O paradoxo de Simpson usa os pinguins de Palmer e uma tabela inventada de dois hospitais. A seção 3.7 tem gráficos interativos no site e uma versão parada deles no PDF.
 - **Capítulo 4:** os exemplos são do Sul de Minas, menos três: o mapa-múndi das projeções, o cartograma dos estados e os campos da seção 4.5, em que relevo e vento são inventados, com aviso na legenda. A seção 4.2 calcula o fator de mentira com a receita por habitante de Pouso Alegre e de Varginha.
 - As figuras são geradas por `scripts/gerar_figuras_livro_cap3.py` e pelos scripts dos outros capítulos, com o estilo comum de `scripts/livro_comum.py`. As interativas saem de `scripts/gerar_figuras_plotly.py`, que passou a aceitar uma seção do livro.
+
+## 2026-12-23 · Notebooks modelo dos exercícios 1 e 2
+
+**Em avaliação.** Os dois notebooks prometidos nos enunciados ficam em `exercicios/exercicio-01/modelo.ipynb` e `exercicios/exercicio-02/modelo.ipynb`, com link para o Colab na página de cada exercício.
+
+- **Exercício 1:** carrega um dos três datasets, à escolha do aluno, e traz uma seção para cada tarefa. Nenhum gráfico vem pronto.
+- **Exercício 2:** carrega a tabela e a malha, confere se os 146 municípios foram ligados e desenha um mapa de uma cor só. O indicador, a normalização e o mapa de cor ficam para o aluno.
+- Os modelos rodam do início ao fim antes de o aluno preencher qualquer coisa.
