@@ -17,6 +17,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import pandas as pd
 import plotly.basedatatypes
 import plotly.graph_objects as go
@@ -55,6 +56,7 @@ def main():
                 salvar(passo["nome"], ambiente["fig"])
             else:
                 exec(compile(re.sub(r"(?m)^app\.run\(.*\)$", "", passo["codigo"]), arquivo, "exec"), ambiente)
+                plt.close("all")   # cada bloco começa com uma figura nova, como no Colab
                 if pendente:
                     salvar(pendente, ambiente["fig"])
                     pendente = None

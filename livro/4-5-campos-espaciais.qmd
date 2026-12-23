@@ -3,10 +3,209 @@ title: "4.5 Campos espaciais"
 subtitle: "Capítulo 4 · Encoding e design"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [21](../aulas/aula-21/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [21](../aulas/aula-21/index.qmd).
 
-## O que vem nesta seção
+Quem já abriu um mapa de trilha conhece aquelas linhas tortas que se fecham umas dentro das outras. Elas mostram um morro numa folha plana. Este é um morro de verdade, um antigo vulcão na cidade de Auckland, na Nova Zelândia, desenhado de três modos:
 
-- Campos escalares: isolinhas e mapas de calor
-- Campos vetoriais: glifos e linhas de fluxo
-- Dados de simulações e sensores
+![A altitude do Maungawhau, em metros, em três desenhos.](figuras/relevo-tres.svg){fig-alt="Três painéis com o mesmo morro. O primeiro usa cores que escurecem com a altitude. O segundo usa só linhas fechadas com números de 100 a 180. O terceiro junta as faixas de cor e as linhas. Em todos se vê a cratera, um buraco cercado pela borda mais alta."}
+
+Fonte: altitudes medidas em mapa topográfico, distribuídas com a linguagem R (conjunto `volcano`).
+
+Nas seções anteriores, os itens eram coisas que se contam: municípios, países, meses. Aqui não há itens. A altitude existe em **todo ponto** do terreno, e entre dois pontos sempre há outro. É um **campo** (*field*).
+
+## O que é um campo
+
+Num campo, a cada posição do espaço corresponde um valor. Temperatura do ar, chuva, umidade do solo, pressão, ruído de uma rua, brilho de uma radiografia: todos são campos.
+
+Ninguém mede em infinitos lugares. Medimos em alguns e estimamos o resto. Isso tem dois nomes:
+
+- **amostragem** (*sampling*): escolher os pontos onde medir;
+- **interpolação** (*interpolation*): estimar o valor entre os pontos medidos.
+
+O morro da figura é uma grade de 87 por 61 pontos, um a cada 10 metros. O que se vê entre eles é estimativa. Guarde esta pergunta para todo mapa de chuva da televisão: *quantas estações mediram isto?* Um mapa inteiro colorido pode ter saído de cinco pluviômetros.
+
+O que se mede em cada ponto divide os campos em dois tipos:
+
+| Campo | Em cada ponto há | Exemplos |
+|---|---|---|
+| **Escalar** (*scalar*) | Um número | Altitude, temperatura, chuva |
+| **Vetorial** (*vector*) | Uma direção e uma intensidade | Vento, correnteza, campo magnético |
+
+: {tbl-colwidths="[24,36,40]"}
+
+## Campos escalares
+
+A figura do começo traz as três formas mais usadas.
+
+O **mapa de calor** pinta cada ponto conforme o valor. A posição na folha é a posição no terreno, e a cor é a altitude. Mostra bem a forma geral. Os cuidados com a cor são os da seção [4.3](4-3-cor.qmd): valor que vai do pouco ao muito pede uma paleta **sequencial**. Com o arco-íris, o morro ganharia degraus que não existem.
+
+As **isolinhas** (*isolines* ou *contour lines*) ligam os pontos de mesmo valor. No mapa de relevo, chamam-se **curvas de nível**. Quem caminha sobre uma delas não sobe nem desce. A leitura está na distância entre as linhas:
+
+- linhas **juntas**: o valor muda depressa, a encosta é íngreme;
+- linhas **afastadas**: o valor muda devagar, o terreno é quase plano;
+- linhas **fechadas**: um pico ou um buraco no meio. Os números dizem qual dos dois.
+
+As **isolinhas com faixas** juntam as duas ideias. O olho pega a forma pela cor e o valor pela linha. É o desenho dos mapas de chuva e de temperatura do jornal.
+
+O número de linhas é uma escolha. De 10 em 10 metros, o morro aparece com clareza. De metro em metro, a figura vira uma mancha. De 50 em 50, a cratera quase desaparece.
+
+## De cima e de lado
+
+Um corte ajuda a entender as linhas. Caminhe em linha reta pelo morro, da esquerda para a direita, e anote a altitude:
+
+![O caminho no mapa e o perfil da altitude ao longo dele.](figuras/relevo-perfil.svg){fig-alt="Em cima, as curvas de nível cortadas por uma reta horizontal laranja. Embaixo, a altitude ao longo da reta: sobe depressa até 195 metros, desce até perto de 156 na cratera, sobe de novo até 178 e depois desce devagar."}
+
+Fonte: o mesmo conjunto da figura anterior.
+
+Compare os dois desenhos na mesma vertical. No começo, as linhas estão apertadas, e o perfil sobe depressa. No buraco entre os dois picos está a cratera. À direita, as linhas se afastam, e a descida é suave.
+
+O **perfil** joga fora quase todo o campo e guarda um caminho só. Em troca, mostra a altitude pela posição, o canal mais preciso. É uma boa troca quando o caminho importa: uma trilha, uma estrada, uma linha de ônibus que sobe a serra.
+
+## A vez do 3D
+
+Na seção [4.2](4-2-regras-de-design.qmd), eu disse que o 3D só se justifica quando a forma é do próprio objeto. Um morro é esse caso. Arraste para girar:
+
+::: {.content-visible when-format="html"}
+<iframe src="figuras/int-relevo.html" data-codigo="depois" title="Superfície interativa, em três dimensões, do Maungawhau" width="100%" height="480" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible when-format="typst"}
+![O Maungawhau em três dimensões, com a altura exagerada. No site, o gráfico é interativo.](figuras/int-relevo.png){fig-alt="Superfície em três dimensões de um morro com cratera, em tons que vão do amarelo claro, na base, ao marrom, na borda da cratera."}
+:::
+
+Fonte: o mesmo conjunto das figuras anteriores.
+
+```python
+import pandas as pd
+import plotly.graph_objects as go
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+relevo = pd.read_csv(endereco + "relevo_maungawhau.csv", header=None)
+
+fig = go.Figure(go.Surface(z=relevo, colorscale="YlOrBr", colorbar_title="Metros"))
+fig.update_layout(
+    scene=dict(
+        aspectratio=dict(x=1, y=1.4, z=0.45),
+        xaxis_visible=False,
+        yaxis_visible=False,
+        zaxis_title="Altitude (m)",
+    ),
+    margin=dict(l=0, r=0, t=0, b=0),
+)
+fig.show()
+```
+
+Usei o `graph_objects`, a parte do Plotly em que se monta a figura peça por peça, porque o Plotly Express não tem uma função para superfícies.
+
+A forma da cratera se entende num instante. Mas tente responder com o 3D: qual é a altitude na metade da encosta? A borda da frente esconde o fundo, e a perspectiva atrapalha a medida. Para **reconhecer** a forma, 3D. Para **medir**, isolinhas. Repare também que o morro está mais alto do que deveria: o `z=0.45` exagera a altura quase três vezes. É comum em mapas de relevo, e deve ser avisado.
+
+## Campos vetoriais
+
+O vento tem força e direção. Um número por ponto não basta, e a cor sozinha também não. Há duas famílias de solução:
+
+![O mesmo vento, inventado para este exemplo, em três desenhos.](figuras/vento.svg){fig-alt="Três painéis. No primeiro, setas pequenas apontam para a direita e giram em torno de um ponto. No segundo, linhas contínuas com setas contornam um redemoinho. No terceiro, só a velocidade em tons de azul, com uma mancha clara e outra escura."}
+
+Os dados desta figura foram calculados: uma corrente da esquerda para a direita, com um redemoinho no meio.
+
+- **Setas** (*glyphs*): um desenho pequeno em cada ponto da grade. A direção da seta é a do vento, e o comprimento é a força. É fiel ponto a ponto, mas o leitor precisa juntar as peças para ver o redemoinho.
+- **Linhas de corrente** (*streamlines*): o caminho que uma folha faria se o vento ficasse parado como está. O redemoinho aparece na hora. Em compensação, a força some, a menos que se use a cor ou a espessura.
+- **Só a velocidade**: um mapa de calor da intensidade. Mostra onde o vento é forte e perde a direção. O redemoinho virou uma mancha clara e uma escura, e ninguém adivinharia o que é.
+
+Um **glifo** (*glyph*) é qualquer marca pequena que carrega mais de um dado. A seta é o mais conhecido. Com setas demais, a figura vira um gramado; com setas de menos, perde-se o detalhe. Quase sempre é preciso desenhar uma a cada tantos pontos.
+
+Escolha pela tarefa. Um piloto que quer o vento em cima da pista precisa da seta. Um professor que explica um ciclone precisa das linhas.
+
+## Simulações e sensores
+
+Os campos chegam ao computador por dois caminhos.
+
+O primeiro são os **sensores**: estações do tempo, satélites, um tomógrafo, um termômetro em cada talhão de café. São medidas reais, com buracos e erros. A pergunta é "o que fazer onde ninguém mediu?".
+
+O segundo são as **simulações**: um programa divide o espaço em uma grade e calcula, a cada passo de tempo, o valor em cada célula. É assim que nasce a previsão do tempo. A grade é completa, sem buracos, e por isso parece mais confiável do que é. A pergunta é "o modelo acerta?".
+
+::: {.callout-warning}
+## Um mapa liso não é um mapa certo
+
+A interpolação sempre devolve uma figura contínua e bonita, com 5 ou com 5 mil medidas. Quando os dados vierem de sensores, desenhe também os **pontos medidos**, por cima do mapa. O leitor vê na hora onde há dado e onde há palpite.
+:::
+
+## Faça você mesmo
+
+As isolinhas saem do matplotlib, com o mesmo arquivo:
+
+```python
+import matplotlib.pyplot as plt
+
+niveis = range(100, 200, 10)
+
+plt.contourf(relevo, levels=20, cmap="YlOrBr")
+plt.colorbar(label="Altitude (m)")
+linhas = plt.contour(relevo, levels=niveis, colors="black", linewidths=0.6)
+plt.clabel(linhas, fontsize=8)
+plt.gca().set_aspect("equal")
+plt.axis("off")
+plt.show()
+```
+
+O `contourf` pinta as faixas (o `f` é de *filled*, preenchido), o `contour` desenha as linhas e o `clabel` escreve os valores nelas. O `set_aspect("equal")` faz um metro medir o mesmo nas duas direções. Sem ele, o morro seria esticado para caber na janela.
+
+O morro aparece em pé, e não deitado como nas minhas figuras: o arquivo tem 87 linhas e 61 colunas, e eu troquei umas pelas outras com `relevo.T`.
+
+Para o campo vetorial, criamos o vento com o NumPy:
+
+```python
+import numpy as np
+
+x, y = np.meshgrid(np.linspace(-2, 2, 15), np.linspace(-2, 2, 15))
+u = -y
+v = x
+
+plt.quiver(x, y, u, v, color="#257de0")
+plt.gca().set_aspect("equal")
+plt.show()
+```
+
+O `meshgrid` cria a grade de pontos. As letras `u` e `v` são as duas partes do vento: quanto ele anda para a direita e quanto anda para cima. Com `u = -y` e `v = x`, tudo gira em torno do centro. Troque `plt.quiver` por `plt.streamplot` para ver as linhas de corrente.
+
+## Pratique
+
+1. Campo escalar, campo vetorial ou tabela? (a) A temperatura em cada ponto de uma sala. (b) A população de cada município. (c) A correnteza do rio Verde. (d) O brilho de cada ponto de uma radiografia.
+2. Num mapa de trilha, o caminho A cruza dez curvas de nível em um quilômetro, e o caminho B cruza duas. Qual é o mais cansativo?
+3. Um site mostra a chuva de ontem em todo o Sul de Minas, colorida sem falhas. Que duas perguntas você faria antes de confiar?
+4. Troque o `range(100, 200, 10)` por passos de 5 e depois de 40. Qual é o melhor para mostrar a cratera?
+5. No campo vetorial, use `u = np.ones_like(x)` e `v = 0.5 * x`. Descreva o vento em uma frase, antes e depois de rodar.
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** (a) Escalar. (b) Tabela: os municípios são itens, e não existe "população no ponto". (c) Vetorial. (d) Escalar.
+
+**2.** O A. Dez curvas no mesmo quilômetro querem dizer mais mudança de altitude.
+
+**3.** Quantas estações mediram, e onde elas estão? E como foi estimado o que fica entre elas?
+
+**4.** O passo de 10 é um bom equilíbrio. Com 5, há linhas demais; com 40, sobram três, e a cratera quase não se percebe.
+
+**5.** O vento sopra sempre para a direita. À esquerda do centro ele também desce, e à direita sobe, cada vez mais conforme se afasta. As setas formam um vale.
+:::
+
+## Resumo
+
+- Num campo, existe um valor em cada ponto do espaço. Medimos alguns e estimamos os outros.
+- Campo escalar: um número por ponto. Mapa de calor para a forma, isolinhas para o valor.
+- Linhas juntas indicam mudança rápida.
+- 3D serve para reconhecer a forma do terreno, e não para medir.
+- Campo vetorial: setas para o ponto, linhas de corrente para o conjunto.
+- Mapa liso não prova que houve medida. Mostre onde estão os sensores.
+
+## Fontes
+
+Para os dados:
+
+- R CORE TEAM. *volcano: topographic information on Auckland's Maunga Whau volcano*. Conjunto de dados distribuído com a linguagem R. Descrição em: <https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/volcano.html>. (Altitudes numa grade de 10 em 10 metros, digitalizadas por Ross Ihaka a partir de um mapa topográfico. A própria descrição avisa que não devem ser tomadas como exatas.)
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization Analysis and Design*. Boca Raton: CRC Press, 2014. Capítulo 8. (Campos escalares, vetoriais e tensoriais. Em inglês.)
+- WARE, Colin. *Information Visualization: perception for design*. 4. ed. Cambridge: Morgan Kaufmann, 2021. (Um capítulo estuda como percebemos direção e fluxo. Em inglês.)
+- MATPLOTLIB. *Images, contours and fields*. Disponível em: <https://matplotlib.org/stable/gallery/images_contours_and_fields/index.html>. (Exemplos prontos de `contour`, `quiver` e `streamplot`. Em inglês.)

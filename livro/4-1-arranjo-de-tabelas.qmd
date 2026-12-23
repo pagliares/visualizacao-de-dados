@@ -3,12 +3,251 @@ title: "4.1 Arranjo de tabelas"
 subtitle: "Capítulo 4 · Encoding e design"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [15](../aulas/aula-15/index.qmd) e [16](../aulas/aula-16/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [15](../aulas/aula-15/index.qmd) e [16](../aulas/aula-16/index.qmd).
 
-## O que vem nesta seção
+Para onde vai o café que sai de Varginha? Em 2024, as empresas do município exportaram 464 mil toneladas para 67 países. Aqui estão os doze maiores destinos, duas vezes:
 
-- Separar, ordenar e alinhar
-- Barras, pontos e linhas
-- Barras empilhadas e heatmap
-- Proporções e treemap
-- Coordenadas paralelas e layouts radiais
+![Os doze maiores destinos do café exportado por Varginha em 2024, em mil toneladas.](figuras/destinos-ordem.svg){fig-alt="Dois gráficos de barras horizontais com os mesmos doze países. O da esquerda está em ordem alfabética, e as barras sobem e descem. O da direita vai da maior, Alemanha com 86, até a menor, Rússia com 8."}
+
+Fonte: MDIC, Comex Stat. O município é o da sede da empresa que exporta, e não o da lavoura.
+
+Os dois gráficos têm os mesmos dados, as mesmas marcas e os mesmos canais. Tente responder com cada um: qual é o quarto maior destino? À esquerda, seus olhos vão e voltam. À direita, você conta quatro barras e chega ao Japão.
+
+O que mudou foi o **arranjo** (*arrange*): a decisão de onde cada coisa fica. No capítulo 2, vimos que a posição é o canal mais preciso que existe. Arranjar é gastar bem esse canal.
+
+## Separar, ordenar, alinhar
+
+São três decisões, e todo gráfico de barras já as tomou, mesmo que ninguém tenha pensado nelas.
+
+| Decisão | A pergunta | No gráfico do café |
+|---|---|---|
+| **Separar** (*separate*) | O que ganha um espaço só seu? | Cada país tem uma linha |
+| **Ordenar** (*order*) | Em que sequência ficam os espaços? | Do maior para o menor |
+| **Alinhar** (*align*) | De onde partem as marcas? | Todas do mesmo zero, à esquerda |
+
+: {tbl-colwidths="[22,40,38]"}
+
+A ordem é a mais esquecida, porque os programas escolhem uma por você: a ordem da tabela ou a alfabética. A alfabética serve para **procurar um nome** numa lista longa. Para **comparar**, use a ordem do valor.
+
+Há uma exceção importante. Quando a categoria já tem ordem própria, respeite-a. Meses vão de janeiro a dezembro, faixas de idade vão da menor para a maior e notas vão de "ruim" a "ótimo". Um gráfico de meses ordenado pelo valor esconde justamente a época do ano.
+
+O alinhamento decide a precisão. Barras que partem do mesmo zero são comparadas pela ponta. Quando partem de lugares diferentes, sobra só o comprimento, e o olho erra mais.
+
+::: {.callout-tip}
+## Por que barras deitadas?
+
+Porque os nomes cabem. "Estados Unidos" debaixo de uma barra em pé precisa ser girado ou cortado. Deite as barras sempre que os nomes forem longos ou numerosos.
+:::
+
+## Barras, pontos e linhas
+
+A marca vem depois do arranjo, e depende do que está em cada eixo.
+
+| Situação | Marca | Por quê |
+|---|---|---|
+| Um valor por categoria | Barras | O comprimento a partir do zero mostra o valor |
+| Um valor por categoria, com valores próximos e longe do zero | Pontos | O ponto usa só a posição, e o eixo pode começar em outro número |
+| Um valor por data | Linha | A ligação diz "um veio depois do outro" |
+
+: {tbl-colwidths="[36,16,48]"}
+
+A linha promete continuidade. Entre 2023 e 2024 existe um caminho, então a linha faz sentido. Entre Alemanha e Bélgica não existe nada no meio. Ligar os dois com uma linha inventa uma tendência que ninguém mediu.
+
+## Duas categorias: o heatmap
+
+E se a pergunta for "como cada destino mudou desde 2000"? Agora há **duas** chaves: o país e o ano. Uma **chave** é a coluna que identifica a linha da tabela, como vimos na seção [2.1](2-1-abstracao-de-dados.qmd).
+
+Com duas chaves, dá para fazer uma grade. O país escolhe a linha, o ano escolhe a coluna e a cor mostra o valor. É o **mapa de calor** (*heatmap*).
+
+![Café exportado por Varginha para oito destinos, de 2000 a 2025.](figuras/destinos-calor.svg){fig-alt="Grade com oito países nas linhas e vinte e seis anos nas colunas. A linha da Alemanha é a mais escura. A linha da China é quase branca até 2022 e escurece um pouco a partir de 2023."}
+
+Fonte: MDIC, Comex Stat.
+
+São 208 números no espaço de um cartão. A Alemanha foi o maior destino em quase todos os anos. A Bélgica ganhou importância em 2020. A China quase não aparece até 2022.
+
+O preço é a precisão. Quantas toneladas foram para a Itália em 2010? A cor diz "umas 50", e não mais que isso. O heatmap serve para achar o padrão. Para o número, mostre a tabela ou outro gráfico.
+
+::: {.callout-warning}
+## A ordem também vale para o heatmap
+
+Uma grade com linhas em ordem alfabética parece estática de televisão. Ordene as linhas pelo total, ou deixe juntas as que se parecem. O desenho muda por completo, sem que um único número mude.
+:::
+
+## Barras empilhadas: o que elas mostram bem
+
+A barra empilhada (*stacked bar*) mostra um total dividido em partes. Compare as duas versões:
+
+![Os três maiores destinos e os outros países, de 2016 a 2025.](figuras/destinos-empilhado.svg){fig-alt="À esquerda, barras empilhadas por ano, com Alemanha embaixo, Estados Unidos, Bélgica e Outros por cima. À direita, três linhas separadas para Alemanha, Estados Unidos e Bélgica. A linha da Bélgica sobe em 2020 e 2021, cai em 2023, volta a subir em 2024 e cai em 2025."}
+
+Fonte: MDIC, Comex Stat.
+
+Na barra empilhada, leio bem duas coisas: o **total** e a parte **de baixo**, a Alemanha. São as únicas que partem do zero. Agora tente acompanhar a Bélgica à esquerda. Ela começa cada ano numa altura diferente, e a queda de 2023 e a subida de 2024 quase somem. À direita, saltam aos olhos.
+
+A regra que eu uso é esta:
+
+- a pergunta é sobre o total, com uma parte de interesse: empilhe e ponha essa parte embaixo;
+- a pergunta é sobre cada parte: use linhas ou painéis separados;
+- a pergunta é sobre a proporção: empilhe até 100%, com duas ou três partes no máximo.
+
+## Proporções: pizza ou barra?
+
+Em 2024, 39 municípios do Sul de Minas exportaram café. Três deles concentram 74% do volume.
+
+![Participação no café exportado pelo Sul de Minas em 2024.](figuras/proporcoes.svg){fig-alt="À esquerda, gráfico de pizza com Varginha 36%, Guaxupé 27%, Alfenas 12% e outros 36 municípios 26%. À direita, as mesmas quatro partes em barras horizontais."}
+
+Fonte: MDIC, Comex Stat. As partes somam 101% por causa do arredondamento.
+
+Sem ler os números, compare Guaxupé com "Outros". Na pizza, parecem iguais. Nas barras, dá para ver que Guaxupé é um pouco maior.
+
+A pizza tem uma qualidade: ela diz sozinha que as fatias formam **um todo**. Nas barras, isso precisa estar escrito. Por isso eu não proíbo a pizza. Ela funciona com duas ou três fatias bem diferentes, como "três quartos" contra "um quarto". Com seis fatias parecidas, vira um exercício de adivinhação.
+
+## Muitas partes: o treemap
+
+E quando são dezenas de partes, em grupos dentro de grupos? O **treemap** divide um retângulo em retângulos menores, com área proporcional ao valor. Aqui, cada bloco grande é um município exportador, e os blocos de dentro são os países de destino.
+
+::: {.content-visible when-format="html"}
+<iframe src="figuras/int-treemap-cafe.html" data-codigo="depois" title="Treemap interativo do café exportado em 2024, por município e país de destino" width="100%" height="460" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible when-format="typst"}
+![Café exportado em 2024, por município e país de destino. No site, o gráfico é interativo.](figuras/int-treemap-cafe.png){fig-alt="Retângulo dividido em blocos. Os maiores são Varginha, Guaxupé e Alfenas, cada um dividido nos países de destino."}
+:::
+
+Fonte: MDIC, Comex Stat. Os seis municípios que mais exportaram.
+
+Clique num município para entrar nele e na barra de cima para voltar. O código é curto:
+
+```python
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+exportacao = pd.read_csv(endereco + "exportacao_cafe_sul_de_minas_2000_2025.csv")
+exportacao["mil_t"] = exportacao["peso_kg"] / 1_000_000
+
+de_2024 = exportacao[exportacao["ano"] == 2024]
+maiores = de_2024.groupby("municipio")["mil_t"].sum().nlargest(6).index
+
+fig = px.treemap(
+    de_2024[de_2024["municipio"].isin(maiores)],
+    path=["municipio", "pais_destino"],
+    values="mil_t",
+    labels={"mil_t": "Mil toneladas"},
+)
+fig.update_traces(hovertemplate="%{label}<br>%{value:.1f} mil toneladas<extra></extra>")
+fig.update_layout(separators=",.", margin=dict(l=0, r=0, t=30, b=0))
+fig.show()
+```
+
+O `path` recebe os níveis, de fora para dentro. A leitura de um treemap é grosseira, porque a área é um canal pouco preciso. Ele responde "quem domina?" e "há muitos pequenos?". Voltaremos a ele na seção [4.6](4-6-redes-e-arvores.qmd), que trata de hierarquias.
+
+## Muitas colunas: coordenadas paralelas
+
+O gráfico de dispersão compara duas colunas numéricas. E quatro? Uma saída é pôr os eixos **lado a lado**, em pé. Cada item vira uma linha que corta todos eles. São as **coordenadas paralelas** (*parallel coordinates*).
+
+![Parte da despesa de 2024 em cada função, nos 146 municípios.](figuras/paralelas.svg){fig-alt="Quatro eixos verticais: Saúde, Educação, Administração e Urbanismo. Muitas linhas cinzentas e duas coloridas. Varginha está alta em Saúde, com 40%, e baixa em Educação, com 19%. Extrema tem 29% e 27%."}
+
+Fonte: Tesouro Nacional, SICONFI.
+
+Cada linha cinzenta é um município. Em 2024, Varginha pôs 40% da despesa em saúde, mais que a maioria, e 19% em educação, menos que a maioria. Extrema ficou no meio em saúde e um pouco acima do meio em educação.
+
+Leia o que acontece **entre** dois eixos:
+
+- linhas quase paralelas: quem é alto num eixo é alto no outro;
+- linhas que se cruzam no meio: quem é alto num é baixo no outro;
+- sem padrão: as duas colunas não têm relação visível.
+
+Só se comparam bem os eixos **vizinhos**, então a ordem deles muda o que o leitor enxerga. E, sem destaque, 146 linhas viram um novelo. As cinzentas ficam como pano de fundo para as duas que importam.
+
+## Em círculo: só quando o dado dá a volta
+
+Em um arranjo **radial**, o ângulo e a distância até o centro fazem o papel dos dois eixos. É bonito, e quase sempre pior de ler. O olho compara ângulos com menos precisão que alturas, e o que está longe do centro ganha área sem merecer.
+
+Ele combina com dados que **dão a volta**, como as horas do dia, os meses do ano ou a direção do vento. Em um eixo reto, dezembro e janeiro ficam nas pontas opostas. Num círculo, são vizinhos. Mesmo assim, uma linha simples de janeiro a dezembro costuma resolver.
+
+Desconfie do **gráfico de radar**, aquele em forma de teia. A mancha colorida muda de área quando se troca a ordem das colunas, sem que nenhum valor mude.
+
+## Faça você mesmo
+
+Comece pelas barras em ordem:
+
+```python
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+varginha = exportacao[exportacao["municipio"] == "Varginha"]
+destinos = (
+    varginha[varginha["ano"] == 2024]
+    .sort_values("mil_t", ascending=False)
+    .head(12)
+)
+
+sns.barplot(data=destinos, x="mil_t", y="pais_destino", color="#257de0")
+plt.xlabel("Mil toneladas")
+plt.ylabel("")
+plt.show()
+```
+
+O `barplot` segue a ordem da tabela. Basta ordenar antes, com `sort_values`.
+
+Para o heatmap, o pandas precisa montar a grade. A função `pivot_table` transforma a tabela longa em uma tabela larga, com países nas linhas e anos nas colunas:
+
+```python
+grade = varginha.pivot_table(
+    index="pais_destino", columns="ano", values="mil_t", aggfunc="sum", fill_value=0
+)
+ordem = grade.sum(axis=1).nlargest(8).index
+
+sns.heatmap(grade.loc[ordem], cmap="Blues", linewidths=0.5)
+plt.xlabel("")
+plt.ylabel("")
+plt.show()
+```
+
+O `sum(axis=1)` soma cada linha, e o `nlargest(8)` escolhe os oito maiores, já em ordem. Os oito da soma dos 26 anos não são exatamente os oito do meu gráfico, que escolhi pelo ano de 2024. Repare em quem saiu e quem entrou.
+
+## Pratique
+
+1. Um gráfico mostra a produção de café de 2000 a 2024 com as barras ordenadas da maior safra para a menor. O que se perde? Quando essa ordem seria boa?
+2. Um colega ligou com uma linha os PIBs por habitante de Varginha, Alfenas e Passos. Qual é o problema?
+3. No gráfico empilhado, como você mostraria melhor a Bélgica sem abandonar as barras empilhadas?
+4. Escolha a marca e o arranjo para cada pergunta: (a) qual dos 10 maiores exportadores vendeu mais em 2024; (b) em que meses de que anos houve mais admissões em Alfenas; (c) que parte da despesa de Varginha vai para a saúde.
+5. Refaça o heatmap com a grade em ordem alfabética, trocando `grade.loc[ordem]` por `grade.loc[sorted(ordem)]`. O que ficou mais difícil de ver?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** Perde-se a sequência dos anos: a alternância de safras altas e baixas desaparece. A ordem por valor seria boa para a pergunta "quais foram as cinco maiores safras?".
+
+**2.** A linha sugere que existe algo entre Varginha e Alfenas. São categorias separadas. Use barras ou pontos.
+
+**3.** Pondo a Bélgica embaixo, encostada no zero. A Alemanha passa a ser a difícil de acompanhar, porque só uma parte pode ocupar esse lugar.
+
+**4.** (a) Barras deitadas, em ordem de valor. (b) Heatmap, com os meses nas colunas e os anos nas linhas. (c) Uma barra dividida em duas partes, uma pizza de duas fatias ou só o número: 40%.
+
+**5.** Com a ordem pelo total, as linhas escuras ficam em cima e as claras embaixo. Em ordem alfabética, elas se misturam, e descobrir os maiores exige percorrer toda a grade.
+:::
+
+## Resumo
+
+- Arranjar é decidir o que se separa, em que ordem fica e de onde parte.
+- Ordene pelo valor, a menos que a categoria tenha ordem própria.
+- Barras para categorias, linhas para o tempo, pontos quando o zero está longe.
+- O heatmap usa duas chaves e mostra o padrão, não o número exato.
+- Na barra empilhada, só o total e a parte de baixo são fáceis de comparar.
+- Treemap para muitas partes em grupos, coordenadas paralelas para muitas colunas.
+- Círculo, só quando o dado dá a volta.
+
+## Fontes
+
+Para os dados:
+
+- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>.
+- BRASIL. Secretaria do Tesouro Nacional. *SICONFI: Declaração de Contas Anuais*. Disponível em: <https://siconfi.tesouro.gov.br>.
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization Analysis and Design*. Boca Raton: CRC Press, 2014. Capítulo 7. (De onde vêm as decisões de separar, ordenar e alinhar. Em inglês.)
+- WILKE, Claus O. *Fundamentals of Data Visualization*. Sebastopol: O'Reilly, 2019. Capítulos 6, 10 e 11. Disponível em: <https://clauswilke.com/dataviz/>. (Quantidades, proporções e proporções dentro de proporções. Em inglês.)
+- INSELBERG, Alfred. The plane with parallel coordinates. *The Visual Computer*, v. 1, p. 69–91, 1985. (O artigo clássico das coordenadas paralelas, para quem gosta de geometria. Em inglês.)
+- SHNEIDERMAN, Ben. Tree visualization with tree-maps: 2-d space-filling approach. *ACM Transactions on Graphics*, v. 11, n. 1, p. 92–99, 1992. (A invenção do treemap. Em inglês.)

@@ -789,3 +789,14 @@ Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. 
 - Seção 3.5: empregos e óbitos andam juntos no total e não por habitante. O paradoxo de Simpson usa os pinguins de Palmer e o caso de Berkeley.
 - Seção 3.6: o erro de declaração de Varginha em 2022 e 2023 leva a microrregião do primeiro ao último lugar na despesa média com educação.
 - Seção 3.7: mesma lógica do seaborn, com o cuidado de não esconder no mouse o que é essencial.
+
+## 2026-12-23 · Capítulo 4 do livro
+
+**Em avaliação.** Rascunho das seções 4.1 a 4.6. Texto, exemplos e figuras são próprios. Todos os blocos de código foram executados.
+
+- O fio dos exemplos é o café exportado por Varginha (4.1 a 4.3) e o emprego com carteira por habitante (4.4).
+- Seção 4.2: o fator de mentira é calculado com a safra regional de 2023 e 2024, com o eixo cortado em 650.
+- Seção 4.3: simulação de deuteranopia pelo modelo de Machado, Oliveira e Fernandes (2009), implementada no script das figuras.
+- Seção 4.4: o mesmo indicador por município e por microrregião, para mostrar que o recorte muda a resposta.
+- Seção 4.5: relevo real (`dados/relevo_maungawhau.csv`) e um campo de vento calculado, identificado no texto como inventado.
+- Seção 4.6: a rede de divisas da aula 25, agora com um caminho de Varginha a Extrema. O texto avisa que não é rota de estrada.

@@ -14,6 +14,11 @@ const pasta = path.resolve(__dirname, "..", "livro", "figuras");
 const OPCOES = {
   "int-mapa-de-pontos": { altura: 480, mouse: [406, 184] },
   "int-emprego": { altura: 440, mouse: [507, 250] },
+  "int-treemap-cafe": { altura: 460 },
+  "int-mapa-emprego": { altura: 460 },
+  "int-relevo": { altura: 480 },
+  "int-populacao-aneis": { altura: 540 },
+  "int-rede-varginha": { altura: 460 },
 };
 
 (async () => {
