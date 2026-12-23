@@ -1,13 +1,192 @@
 ---
 title: "4.4 Mapas"
 subtitle: "Capítulo 4 · Encoding e design"
+resources:
+  - figuras/px-*.html
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [20](../aulas/aula-20/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [20](../aulas/aula-20/index.qmd).
 
-## O que vem nesta seção
+Onde está o café do Sul de Minas? Há dois mapas para a mesma pergunta, e eles apontam para lugares diferentes.
 
-- Mapas geográficos e projeções
-- Mapas coropléticos
-- Cartogramas
-- Mapas no Plotly
+![Café em 2024. À esquerda, o total colhido. À direita, o rendimento por hectare. Fonte: IBGE, Produção Agrícola Municipal.](figuras/mapa-total-razao.svg){fig-alt="Dois mapas do Sul de Minas. À esquerda, em azul, os totais: os escuros estão no centro-norte, de Três Pontas a Carmo do Rio Claro, e em Ibiraci, na ponta noroeste. À direita, em laranja, o rendimento: há municípios escuros espalhados, inclusive alguns que são claros no primeiro mapa. O sudeste está em cinza, sem dado."}
+
+O da esquerda diz onde se colhe **muito**. O da direita, onde se colhe **bem**. São Tomé das Letras teve o maior rendimento da região em 2024, com 2.100 quilos por hectare, e é clara no mapa da esquerda, porque a lavoura dela é pequena.
+
+Mapas parecem óbvios. Todo mundo reconhece o seu município. É por isso que eles convencem tanto, e é por isso que pedem cuidado.
+
+## Preciso mesmo de um mapa?
+
+O mapa entrega a **posição**, o melhor canal de todos, para a geografia. O dado que você quer mostrar fica com o que sobrou, em geral a cor. É um preço alto. Só vale a pena se a pergunta for sobre **lugar**:
+
+| Pergunta | Mapa? |
+|---|---|
+| Os municípios que encolheram são vizinhos? | Sim |
+| Qual é o maior produtor? | Não: barras em ordem |
+| Há uma faixa contínua de café? | Sim |
+| Municípios mais ricos crescem mais? | Não: dispersão |
+
+: {tbl-colwidths="[62,38]"}
+
+Ter o código do município na tabela não obriga ninguém a desenhar um mapa.
+
+## O mapa coroplético
+
+O **mapa coroplético** (*choropleth map*) pinta cada região conforme um valor. É o tipo mais comum, e tem três armadilhas.
+
+### Armadilha 1: total no lugar da taxa
+
+Um município grande tem mais de tudo: mais gente, mais escolas, mais carros, mais mortes. Mapas de totais acabam sendo, quase todos, o mesmo mapa, o da população.
+
+A regra prática é pintar **razões**: por habitante, por km², por hectare, em porcentagem. O total pode ser a pergunta certa, como em "onde instalar um armazém de café?". Nesse caso, há um desenho melhor para ele:
+
+![População em 2022. À esquerda, pela cor. À direita, pelo tamanho do círculo. Fonte: IBGE, Censo 2022.](figuras/mapa-pontos.svg){fig-alt="Dois mapas. À esquerda, municípios em tons de azul, e os mais populosos escuros, com áreas variadas. À direita, um círculo em cada município. Os maiores são os de Poços de Caldas, Pouso Alegre, Varginha e Passos."}
+
+No da direita, cada município tem um **círculo** com a área proporcional à população. Quatro cidades se destacam, e dá para comparar os tamanhos. O nome é **mapa de símbolos proporcionais** (*proportional symbol map*). Use-o para totais, e o coroplético para taxas.
+
+### Armadilha 2: a terra não vota
+
+No coroplético, quem tem mais **território** ocupa mais o olho, e o território não é o assunto. Delfinópolis é o maior município da região, com 1.378 km², e tem 8,4 mil habitantes. São Lourenço cabe mais de 23 vezes dentro dele e tem mais do que o quíntuplo da população.
+
+Uma saída radical é o **cartograma** (*cartogram*), que muda o tamanho das regiões para que ele acompanhe o dado:
+
+![O Brasil pelo território e pela população. Fonte: IBGE, Censo 2022.](figuras/mapa-cartograma.svg){fig-alt="À esquerda, o mapa do Brasil com o Amazonas em azul e Minas Gerais em laranja. À direita, cada estado é um círculo. O de São Paulo é o maior, seguido do de Minas Gerais e do Rio de Janeiro. O do Amazonas é pequeno."}
+
+O Amazonas tem 18% do território brasileiro e 2% da população. Minas tem 7% do território e 10% da população. No cartograma, o tamanho vira informação. Em troca, o leitor perde as formas que conhecia, e precisa dos nomes para se achar.
+
+### Armadilha 3: quem escolhe as faixas escolhe o mapa
+
+Este é o mesmo dado, o PIB por habitante, com a mesma paleta de cores:
+
+![PIB por habitante em 2022, em mil reais, com dois jeitos de dividir as faixas. Fonte: IBGE, PIB dos Municípios e Censo 2022.](figuras/mapa-faixas.svg){fig-alt="Dois mapas em tons do amarelo ao azul escuro. À esquerda, com faixas do mesmo tamanho, quase tudo é amarelo claro, e só Extrema é azul escuro. À direita, com o mesmo número de municípios em cada faixa, há manchas de todas as cores."}
+
+- **Faixas do mesmo tamanho.** Extrema tem R\$ 327 mil por habitante e estica a escala. Dos 146 municípios, 140 caem na primeira faixa. O mapa só diz "Extrema é diferente".
+- **Faixas com o mesmo número de municípios**, os **quantis**. O mapa fica variado e diz quem está no quinto mais rico. Só que a última faixa vai de 42 a 327 mil, e Extrema fica com a mesma cor de municípios bem menos ricos do que ela.
+
+Nenhum dos dois mente, e os dois escondem algo. Mostre sempre os **limites** na legenda. Se puder, use limites redondos e com sentido, como 20, 30, 40 e 80 mil. E olhe antes o histograma, da seção [3.4](3-4-distribuicoes.qmd): ele mostra se há alguém esticando a escala.
+
+## O mundo não cabe no papel
+
+A Terra é redonda, e a tela é plana. Para passar de uma à outra, é preciso esticar alguma coisa. Cada maneira de esticar é uma **projeção** (*projection*).
+
+![O mesmo mundo em duas projeções. Contornos: Natural Earth.](figuras/mapa-projecoes.svg){fig-alt="Dois mapas-múndi. Na projeção de Mercator, a Groenlândia, em laranja, parece maior do que o Brasil, em azul. Na projeção Equal Earth, a Groenlândia é bem menor do que o Brasil."}
+
+Em qual a Groenlândia é maior do que o Brasil? Só em Mercator. Na vida real, o Brasil é quase **quatro vezes** maior: 8,5 milhões de km² contra 2,2 milhões.
+
+A projeção de **Mercator** é de 1569 e foi feita para navegar: uma reta no mapa é um rumo constante na bússola. Ela preserva os ângulos e exagera o que está longe do equador. É a dos mapas de rua da internet, e ali não atrapalha.
+
+Para colorir regiões, o que importa é a área. Use uma projeção **equivalente** (*equal-area*), que preserva o tamanho, como a Equal Earth, de 2018. No Sul de Minas, que é pequeno, a diferença quase não aparece. Num mapa do mundo, muda tudo.
+
+## Faça você mesmo
+
+Um coroplético precisa de duas coisas: a **tabela** com os valores e a **malha**, um arquivo com o contorno de cada região. O que une as duas é o código do IBGE.
+
+```python
+import json
+import urllib.request
+
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+
+with urllib.request.urlopen(endereco + "malha_sul_de_minas.geojson") as arquivo:
+    malha = json.load(arquivo)
+
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv", dtype={"cod_ibge": str})
+safra = cafe[(cafe["ano"] == 2024) & cafe["rendimento_kg_ha"].notna()]
+
+fig = px.choropleth(
+    safra, geojson=malha,
+    locations="cod_ibge",                    # o código, na tabela
+    featureidkey="properties.codarea",       # o código, na malha
+    color="rendimento_kg_ha",
+    color_continuous_scale="Oranges",
+    hover_name="municipio",
+    hover_data={"cod_ibge": False, "quantidade_t": ":,.0f", "rendimento_kg_ha": ":,.0f"},
+    labels={"rendimento_kg_ha": "kg/ha", "quantidade_t": "Toneladas"},
+)
+fig.update_geos(fitbounds="locations", visible=False)
+fig.update_layout(separators=",.")
+fig.show()
+```
+
+<!-- figura: px-mapa-rendimento -->
+
+::: {.content-visible when-format="html"}
+<iframe src="figuras/px-mapa-rendimento.html" title="Mapa interativo do rendimento do café em 2024, por município do Sul de Minas" width="100%" height="480" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible unless-format="html"}
+![Rendimento do café em 2024. No site, passe o mouse sobre os municípios.](figuras/px-mapa-rendimento.svg)
+:::
+
+Fonte: IBGE, Produção Agrícola Municipal, 2024. Os municípios que faltam não têm dado de café naquele ano.
+
+Três detalhes que costumam dar errado:
+
+- `dtype={"cod_ibge": str}` lê o código como **texto**, que é como ele está na malha. Com número de um lado e texto do outro, o mapa sai vazio e sem aviso.
+- Una sempre pelo **código**, e nunca pelo nome. Existem nomes repetidos em estados diferentes, acentos que faltam e grafias antigas.
+- `fitbounds="locations"` aproxima o mapa da região. Sem ele, você procura o Sul de Minas num mapa-múndi.
+
+### Sem dado não é zero
+
+No mapa do começo, 26 municípios estão em **cinza**, com a legenda "sem dado". Pintá-los com o tom mais claro diria "aqui se colhe pouco", e isso eu não sei. Cinza é a cor de "não sei", e ela precisa estar na legenda.
+
+No Plotly, esses municípios somem do mapa. Numa versão para publicar, desenhe-os em cinza por baixo.
+
+## Antes de publicar
+
+1. A pergunta é sobre lugar?
+2. É taxa? Coroplético. É total? Símbolos.
+3. As faixas estão na legenda, e você sabe por que as escolheu?
+4. O mapa de cores combina com o dado? Sequencial para taxas, divergente se houver um centro.
+5. Os sem dado estão em cinza?
+
+## Pratique
+
+1. Mapa, barras ou dispersão? a) A dengue está se espalhando a partir de uma cidade? b) Que cidade teve mais casos? c) Cidades mais quentes têm mais casos por habitante?
+2. Um jornal pinta os municípios pelo **número** de farmácias e conclui que Poços de Caldas é a cidade com mais acesso a remédios. O que há de errado?
+3. Num mapa eleitoral, um candidato pinta 70% do território e perde a eleição. Como é possível?
+4. Refaça o mapa com `color="quantidade_t"`. Onde Ibiraci aparece?
+5. Acrescente `range_color=(1000, 2000)` ao mapa do rendimento. O que muda na cor de quem está fora desse intervalo?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Mapa, de preferência um para cada semana. b) Barras. c) Dispersão.
+
+**2.** É um total, e acompanha a população. O certo seria farmácias por 10 mil habitantes. Mesmo assim, "acesso" depende também da distância.
+
+**3.** Ele ganhou em municípios extensos e com pouca gente. Um cartograma ou círculos proporcionais aos votos mostrariam o resultado.
+
+**4.** Na ponta noroeste, com a cor mais forte: 31.254 toneladas, a maior produção de 2024.
+
+**5.** Quem está acima de 2.000 fica com a cor do 2.000, e quem está abaixo de 1.000, com a do 1.000. A escala se concentra na maioria, e as diferenças entre os municípios comuns aparecem melhor.
+:::
+
+## Resumo
+
+- O mapa gasta a posição com a geografia. Use-o quando a pergunta for sobre lugar.
+- Coroplético para taxas, símbolos proporcionais para totais.
+- O território grande chama a atenção sem merecer. O cartograma corrige isso e deforma o mapa.
+- As faixas mudam o mapa. Mostre os limites.
+- Toda projeção estica alguma coisa. Para colorir regiões, prefira uma que preserve a área.
+- Una a tabela e a malha pelo código, como texto.
+- Sem dado é cinza, e não zero.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Café colhido e rendimento em 2024.)
+- IBGE. *Censo Demográfico 2022* e *Produto Interno Bruto dos Municípios 2022*. Disponível em: <https://sidra.ibge.gov.br>. (População, área e PIB.)
+- IBGE. *API de malhas geográficas*. [Documentação](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3). (Os contornos dos municípios e dos estados.)
+- NATURAL EARTH. *Free vector and raster map data*. Disponível em: <https://www.naturalearthdata.com>. (Os contornos dos países, em domínio público. Em inglês.)
+- ŠAVRIČ, Bojan; PATTERSON, Tom; JENNY, Bernhard. The Equal Earth map projection. *International Journal of Geographical Information Science*, v. 33, n. 3, p. 454–465, 2019. (A projeção do segundo mapa-múndi. Em inglês.)
+
+Para ir além:
+
+- MONMONIER, Mark. *How to lie with maps*. 3. ed. Chicago: University of Chicago Press, 2018. (Um clássico curto e divertido. Em inglês.)
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. [Cap. 15](https://clauswilke.com/dataviz/geospatial-data.html). (Projeções, camadas e cartogramas. Leitura gratuita, em inglês.)
+- PLOTLY. *Choropleth maps in Python*. Disponível em: <https://plotly.com/python/choropleth-maps/>. (Mais opções, com código. Em inglês.)

@@ -777,4 +777,5 @@ Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. 
 
 - Todo o código das seções foi executado com os arquivos da pasta `dados/`, e os números do texto foram conferidos com o resultado.
 - **Capítulo 3:** os exemplos usam café, educação, óbitos e emprego do Sul de Minas. O erro de declaração de Varginha (2022 e 2023) abre a seção 3.6. O paradoxo de Simpson usa os pinguins de Palmer e uma tabela inventada de dois hospitais. A seção 3.7 tem gráficos interativos no site e uma versão parada deles no PDF.
-- As figuras são geradas por `scripts/gerar_figuras_livro_cap3.py`, com o estilo comum de `scripts/livro_comum.py`. As interativas saem de `scripts/gerar_figuras_plotly.py`, que passou a aceitar uma seção do livro.
+- **Capítulo 4:** os exemplos são do Sul de Minas, menos três: o mapa-múndi das projeções, o cartograma dos estados e os campos da seção 4.5, em que relevo e vento são inventados, com aviso na legenda. A seção 4.2 calcula o fator de mentira com a receita por habitante de Pouso Alegre e de Varginha.
+- As figuras são geradas por `scripts/gerar_figuras_livro_cap3.py` e pelos scripts dos outros capítulos, com o estilo comum de `scripts/livro_comum.py`. As interativas saem de `scripts/gerar_figuras_plotly.py`, que passou a aceitar uma seção do livro.

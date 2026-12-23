@@ -1,14 +1,241 @@
 ---
 title: "4.1 Arranjo de tabelas"
 subtitle: "Capítulo 4 · Encoding e design"
+resources:
+  - figuras/px-*.html
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [15](../aulas/aula-15/index.qmd) e [16](../aulas/aula-16/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [15](../aulas/aula-15/index.qmd) e [16](../aulas/aula-16/index.qmd).
 
-## O que vem nesta seção
+Quem é o quarto maior comprador do café exportado pelo Sul de Minas? Procure a resposta no gráfico da esquerda e depois no da direita.
 
-- Separar, ordenar e alinhar
-- Barras, pontos e linhas
-- Barras empilhadas e heatmap
-- Proporções e treemap
-- Coordenadas paralelas e layouts radiais
+![Os dez maiores destinos do café exportado pelo Sul de Minas em 2024, em mil toneladas. Fonte: Ministério do Desenvolvimento, Indústria, Comércio e Serviços, Comex Stat.](figuras/destinos-cafe.svg){fig-alt="Dois gráficos de barras horizontais com os mesmos dez países. À esquerda, em ordem alfabética, as barras sobem e descem. À direita, em ordem de valor: Alemanha e Estados Unidos com 238, Bélgica 137, Itália 97, Japão 77, Países Baixos 48, China 42, Coreia do Sul 38, Canadá 37 e Rússia 32."}
+
+É a Itália. Na esquerda, você precisou comparar as barras uma a uma. Na direita, bastou contar até quatro. Os dados, as cores e as marcas são iguais. Só mudou o lugar de cada barra.
+
+O capítulo 2 mostrou que a posição é o melhor canal que existe. Esta seção é sobre como gastá-la bem. Chamo de **arranjo** (*arrangement*) a decisão de onde cada coisa vai ficar.
+
+## Três verbos: separar, ordenar e alinhar
+
+Um gráfico de barras é resultado de três decisões:
+
+- **Separar** (*separate*): cada categoria ganha a sua própria faixa do espaço. Cada país tem uma linha só dele.
+- **Ordenar** (*order*): as faixas são postas numa sequência.
+- **Alinhar** (*align*): todas as barras partem da mesma linha de base.
+
+Quem separa é um atributo categórico, a **chave** (*key*): o país. O comprimento vem de um atributo quantitativo, o **valor** (*value*): o peso exportado. Reconhecer a chave e o valor já resolve metade da escolha do gráfico.
+
+### A ordem é sua
+
+O computador põe os países em ordem alfabética, ou na ordem em que aparecem na tabela, porque não sabe o que você quer mostrar. Escolha uma destas:
+
+| Ordem | Quando usar |
+|---|---|
+| Pelo valor | Quase sempre: quem é o maior, quem é o quarto |
+| Natural | Quando a categoria já tem ordem: meses, faixas de idade, escolaridade |
+| Alfabética | Só quando o leitor vai procurar um nome numa lista longa |
+
+: {tbl-colwidths="[24,76]"}
+
+A ordem natural ganha da ordem pelo valor. Um gráfico de meses com julho antes de janeiro confunde qualquer um.
+
+No pandas, ordenar é uma linha:
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+exportacao = pd.read_csv(endereco + "exportacao_cafe_sul_de_minas_2000_2025.csv")
+
+destinos = exportacao[exportacao["ano"] == 2024].groupby("pais_destino")["peso_kg"].sum() / 1_000_000
+maiores = destinos.sort_values(ascending=False).head(10)
+
+sns.barplot(x=maiores.values, y=maiores.index, color="#247ee0")
+plt.xlabel("Mil toneladas")
+```
+
+Dividi por um milhão para passar de quilos a mil toneladas. Barras **deitadas** são uma boa escolha quando os nomes são compridos, porque ninguém precisa torcer o pescoço.
+
+## Barras, pontos ou linhas?
+
+As três marcas mostram um valor por categoria e contam histórias diferentes:
+
+| Marca | O que ela diz | Cuidado |
+|---|---|---|
+| **Barra** | "Tenho este tamanho" | Precisa começar no zero |
+| **Ponto** | "Estou neste lugar" | Pode dispensar o zero, se o eixo avisar |
+| **Linha** | "Vim daqui e fui para lá" | Só para categorias com ordem, como o tempo |
+
+: {tbl-colwidths="[16,40,44]"}
+
+Uma linha ligando Alemanha, Bélgica e Itália sugere um caminho entre os países, e não há nenhum. Jeff Zacks e Barbara Tversky testaram isso em 1999. As pessoas descreveram o mesmo par de valores como uma **diferença**, quando viram barras, e como uma **tendência**, quando viram uma linha. Algumas chegaram a dizer que, quanto mais homem alguém fosse, mais alto seria.
+
+O gráfico de **pontos** (*dot plot*) serve bem quando os valores estão todos longe do zero. Ele também aceita dois pontos na mesma linha, um para cada ano, o que permite ver a mudança de cada país.
+
+## Duas chaves ao mesmo tempo
+
+Até aqui, a chave era uma só. Muitas perguntas têm duas: quanto café colheu cada **microrregião** em cada **ano**?
+
+![A mesma produção de café, em mil toneladas, em barras empilhadas e em linhas. Quatro microrregiões, de 2014 a 2024. Fonte: IBGE, Produção Agrícola Municipal.](figuras/empilhadas-linhas.svg){fig-alt="À esquerda, barras empilhadas de 2014 a 2024 com Varginha embaixo, seguida de São Sebastião do Paraíso, Alfenas e Passos. O total tem o ponto mais alto em 2020. À direita, quatro linhas separadas. Varginha está quase sempre acima e cai de cerca de 290 para 135 entre 2020 e 2022."}
+
+As **barras empilhadas** (*stacked bars*) mostram bem duas coisas: o total e a parte de baixo, porque só elas têm a base alinhada. Tente ver se Alfenas, em verde, cresceu de 2023 para 2024. As fatias verdes começam em alturas diferentes, e você precisa adivinhar. Nas linhas, a resposta aparece, mas o total some.
+
+A pergunta decide:
+
+- "Quanto deu ao todo?" pede barras empilhadas.
+- "Como andou cada um?" pede linhas.
+- "Quem ganhou em cada ano?" aceita **barras agrupadas** (*grouped bars*), lado a lado, se forem poucas.
+
+Se empilhar, ponha **embaixo** a parte mais importante. E não empilhe mais do que quatro ou cinco.
+
+### Mapa de calor: quando são muitas
+
+Dez microrregiões em vinte anos dão duzentos valores. Linhas virariam um novelo. O **mapa de calor** (*heatmap*) separa nas duas direções, uma chave para cada lado, e mostra o valor pela cor:
+
+![Rendimento do café por microrregião, de 2005 a 2024. Fonte: IBGE, Produção Agrícola Municipal.](figuras/calor-rendimento.svg){fig-alt="Grade com dez microrregiões nas linhas e vinte anos nas colunas. As cores vão do amarelo claro, perto de 800 quilos por hectare, ao azul escuro, perto de 2.400. Colunas claras e escuras se alternam na primeira metade. Passos, no alto, é a mais escura. A coluna de 2020 é escura nas linhas de cima, e a de 2021 clareia de repente."}
+
+A cor é um canal fraco para ler valores. Em compensação, o conjunto mostra **padrões** que a tabela esconde. Repare nas colunas claras e escuras que se alternam: é a **bienalidade** do café, que produz muito num ano e descansa no outro. E veja a coluna de 2021, bem mais clara do que a de 2020.
+
+```python
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
+soma = cafe[cafe["ano"] >= 2005].groupby(["microrregiao", "ano"])[["quantidade_t", "area_colhida_ha"]].sum()
+soma["rendimento"] = soma["quantidade_t"] / soma["area_colhida_ha"] * 1000
+
+grade = soma["rendimento"].unstack()    # uma linha por microrregião, uma coluna por ano
+ordem = grade.mean(axis=1).sort_values(ascending=False).index
+
+sns.heatmap(grade.loc[ordem], cmap="YlGnBu")
+```
+
+O `unstack` transforma o ano em colunas, que é o formato de que o `heatmap` precisa. A ordem das linhas continua importando. Em ordem alfabética, Passos e Andrelândia não estariam nas pontas, e o contraste entre o alto e o baixo da figura se perderia.
+
+## Partes de um todo
+
+"Que parte do café vem de cada microrregião?" é uma pergunta sobre **proporção**.
+
+![Participação das microrregiões no café colhido no Sul de Minas em 2024. Fonte: IBGE, Produção Agrícola Municipal.](figuras/pizza-barras.svg){fig-alt="À esquerda, uma pizza com seis fatias. À direita, as mesmas partes em barras com os valores: Varginha 26,4 por cento, São Sebastião do Paraíso 20,2, Alfenas 17,7, Passos 13,1, Poços de Caldas 9,6 e outras cinco 13,0."}
+
+Na pizza, quem é maior: Passos ou as outras cinco juntas? Nas barras, dá para responder: 13,1% contra 13,0%.
+
+A pizza não é um crime. Ela faz uma coisa que as barras não fazem, que é mostrar de imediato que as partes **formam um todo**. Funciona com duas ou três fatias e uma pergunta simples, como "passou da metade?". Para comparar as partes entre si, use barras.
+
+### Treemap: partes dentro de partes
+
+E se cada parte tiver as suas próprias partes? Cada microrregião tem municípios. O **treemap**, inventado por Ben Shneiderman por volta de 1990 para descobrir o que ocupava o disco do computador, divide um retângulo em retângulos, e estes em outros:
+
+```python
+import plotly.express as px
+
+safra = cafe[(cafe["ano"] == 2024) & (cafe["quantidade_t"] > 0)]
+
+fig = px.treemap(
+    safra, path=["microrregiao", "municipio"], values="quantidade_t",
+    color_discrete_sequence=px.colors.qualitative.Safe,
+)
+fig.update_traces(hovertemplate="%{label}<br>%{value:,.0f} toneladas")
+fig.update_layout(separators=",.")
+fig.show()
+```
+
+<!-- figura: px-treemap -->
+
+::: {.content-visible when-format="html"}
+<iframe src="figuras/px-treemap.html" title="Treemap interativo do café colhido em 2024, por microrregião e município" width="100%" height="480" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible unless-format="html"}
+![O café de 2024 por microrregião e município. No site, clique numa microrregião para entrar nela.](figuras/px-treemap.svg)
+:::
+
+Fonte: IBGE, Produção Agrícola Municipal, 2024.
+
+Clique em Passos. Ibiraci sozinho colhe um terço do café da microrregião, e em 2024 foi o maior produtor do Sul de Minas. Clique no título para voltar.
+
+O treemap aproveita todo o espaço e mostra mais de cem itens de uma vez. O preço é a precisão. Comparar um retângulo comprido com um quadrado é difícil, e os pequenos somem. Ele serve para a impressão geral, "quem domina?", e não para um ranking.
+
+## Muitos atributos: coordenadas paralelas
+
+Numa dispersão cabem dois atributos, um em cada eixo. Para quatro ou cinco, uma ideia é pôr os eixos **em pé, lado a lado**. Cada município vira uma linha que cruza todos eles. São as **coordenadas paralelas** (*parallel coordinates*):
+
+![Quatro atributos dos 146 municípios do Sul de Minas, e quatro deles em destaque. Cada eixo vai do menor ao maior valor. A população e o PIB estão em escala logarítmica. Fontes: IBGE, Censo 2022, PIB dos Municípios e Produção Agrícola Municipal.](figuras/paralelas.svg){fig-alt="Quatro eixos verticais: população, PIB por habitante, crescimento da população e território com café. Extrema está no alto dos três primeiros e desce ao zero no café. Varginha é alta em população e média nos outros. Ibiraci cai no crescimento e sobe no café. Senador José Bento é baixo em população."}
+
+Siga a linha laranja. Extrema tem o maior PIB por habitante, cresce mais do que todos e não tem café registrado. A linha é um **perfil**: em que o município é alto e em que é baixo.
+
+Entre dois eixos vizinhos, o desenho mostra a relação:
+
+- linhas quase **paralelas**: quem é alto num é alto no outro;
+- linhas que se **cruzam** no meio, em X: quem é alto num é baixo no outro.
+
+Há duas fraquezas. Só se comparam bem eixos **vizinhos**, e trocar a ordem deles muda a história. E, com muitas linhas, vira um emaranhado. A saída é a da figura: tudo em cinza, e cor só em quem interessa.
+
+O Plotly faz com `px.parallel_coordinates(tabela, dimensions=[...])`, e no gráfico dá para arrastar os eixos e marcar uma faixa em cada um. Avise o leitor que o gráfico é novo para ele e explique como ler. Pouca gente conhece.
+
+### Em círculo?
+
+Os mesmos eixos podem ser postos em roda, como raios. É o **gráfico de radar**. Ele é bonito e difícil: comparar valores em direções diferentes exige mais do olho, e a área da mancha muda conforme a ordem dos eixos.
+
+O arranjo em círculo faz sentido quando o dado **dá a volta**: as horas do dia, os meses do ano, a direção do vento. Em 23h e 0h, o círculo mostra vizinhos onde a linha reta mostra as pontas. Fora disso, prefira o reto.
+
+## Escolher o arranjo
+
+| Pergunta | Primeira tentativa |
+|---|---|
+| Quem é o maior? | Barras em ordem de valor |
+| Como mudou no tempo? | Linhas |
+| Quanto deu ao todo, e de quem? | Barras empilhadas |
+| Onde está o padrão em duas chaves? | Mapa de calor |
+| Que parte do todo? | Barras com porcentagem, ou pizza com até três fatias |
+| E as partes das partes? | Treemap |
+| Qual é o perfil em muitos atributos? | Coordenadas paralelas |
+
+: {tbl-colwidths="[50,50]"}
+
+É um ponto de partida. Faça a primeira tentativa, olhe e pergunte se a resposta saltou aos olhos. Se não saltou, tente outra. No seaborn, cada tentativa custa uma linha.
+
+## Pratique
+
+1. Diga a chave e o valor de cada gráfico: a) número de alunos por curso; b) temperatura média de cada mês em Varginha.
+2. Em que ordem você poria as barras? a) Reclamações por setor da prefeitura. b) Eleitores por faixa de idade. c) Telefone das 853 prefeituras de Minas.
+3. Um colega ligou com uma linha a nota média de cinco disciplinas. O que está errado, e o que você sugere?
+4. Um relatório tem uma pizza com doze fatias e uma legenda ao lado. Dê duas razões para trocá-la.
+5. Refaça o gráfico dos destinos para o ano de 2023 e veja em que lugar está a China. Compare com 2024.
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Chave: curso. Valor: número de alunos. b) Chave: mês. Valor: temperatura média. O mês tem ordem, e por isso a linha funciona.
+
+**2.** a) Pelo valor, do setor com mais reclamações para o com menos. b) Natural, da faixa mais nova para a mais velha. c) Alfabética, porque o leitor procura um nome. Aliás, é uma tabela, e não um gráfico.
+
+**3.** Não há caminho entre as disciplinas, e a linha sugere uma tendência. Barras ou pontos, em ordem de nota.
+
+**4.** As fatias parecidas não se distinguem, e o leitor vai e volta entre a legenda e a pizza doze vezes. Com barras, o nome fica ao lado do valor.
+
+**5.** Troque 2024 por 2023 no filtro. A China aparece em sexto lugar, com 56 mil toneladas, e em 2024 caiu para o sétimo, com 42 mil. Em 2022, eram só 12 mil.
+:::
+
+## Resumo
+
+- Arranjar é decidir como gastar a posição: separar, ordenar e alinhar.
+- Ordene pelo valor, a não ser que a categoria tenha uma ordem natural.
+- Barra é tamanho, ponto é lugar, linha é caminho.
+- Nas barras empilhadas, só o total e a parte de baixo se comparam bem.
+- O mapa de calor troca precisão por padrão.
+- Treemap mostra partes dentro de partes. Coordenadas paralelas mostram perfis.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>. (Exportações por município. O município é o da empresa que exporta, e não o da lavoura.)
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Café colhido, área e rendimento.)
+- IBGE. *Censo Demográfico 2022* e *Produto Interno Bruto dos Municípios 2022*. Disponível em: <https://sidra.ibge.gov.br>. (População, crescimento e PIB.)
+- ZACKS, Jeff; TVERSKY, Barbara. Bars and lines: a study of graphic communication. *Memory & Cognition*, v. 27, n. 6, p. 1073–1079, 1999. (O experimento das barras e das linhas. Em inglês.)
+- SHNEIDERMAN, Ben. Tree visualization with tree-maps: 2-d space-filling approach. *ACM Transactions on Graphics*, v. 11, n. 1, p. 92–99, 1992. (A invenção do treemap. Em inglês.)
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 7. (Separar, ordenar e alinhar, com muitos outros gráficos. Em inglês.)
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. [Cap. 6](https://clauswilke.com/dataviz/visualizing-amounts.html) e [cap. 10](https://clauswilke.com/dataviz/visualizing-proportions.html). (Quantidades e proporções. Leitura gratuita, em inglês.)
