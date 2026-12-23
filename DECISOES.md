@@ -621,3 +621,21 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - Na p. 206, o texto do livro inverte a relação entre nós e ligações. Os slides seguem a tabela da mesma página e a §9.4 (até cerca de quatro ligações por nó), com aviso nas notas.
 - Ficam fora: redes dinâmicas, mínimos locais e a parada automática do layout de forças (§9.2).
 - No estudo da semana 14, "abstração de dados e de tarefas" é a aplicação dos caps. 2 a 4 ao projeto, e não leitura nova.
+
+## 2026-12-23 · Capítulos 1, 2, 3 e 5 da Knaflic (aulas 31 e 32)
+
+**Decidido.** Com o capítulo 4, que já estava nos slides, os cinco primeiros capítulos de *Storytelling with Data* ficam cobertos. A aula 31 fica completa. A aula 32 ganha "Pensar como designer" e o storyboard.
+
+| Capítulo (páginas da edição em inglês) | Aula | Slides |
+|---|:-:|---|
+| 1 (19–31) | 31 | Apresentar não é descobrir (já existia); Três perguntas antes do gráfico; O mesmo dado, três públicos; Ao vivo ou por escrito?; A grande ideia, em uma frase |
+| 1 (31–33) | 32 | Antes da história: storyboard no papel |
+| 2 (35–49, 66–69) | 31 | Escolha do visual; Às vezes, basta o número; Slopegraph; Dois eixos verticais: separe |
+| 3 (71–73, 81–86, 90–98) | 31 | Eliminação de entulho; Seis cortes; Alinhe e deixe respirar |
+| 5 (141–145) | 31 | Títulos: descreva ou conclua?; Palavras no gráfico |
+| 5 (127–141, 145–150) | 32 | Pistas de uso; O que mais dá para tirar?; A ordem de leitura; Simples de ler; Estética; E se o público não aceitar? |
+
+- Ficam fora, por já estarem em outras aulas: barras, linhas, dispersão e heatmap (12 e 15), pizza e barras em 100% (16), 3D e eixo truncado (17), leis da Gestalt (6). Também ficam fora o gráfico de cascata e o de quadrados.
+- As figuras do livro não têm licença aberta e não entram no repositório. As ideias foram refeitas com dados do Sul de Minas, por `scripts/gerar_figuras_storytelling.py`. Os textos são resumos próprios.
+- Atividade em casa da semana 17: em vez de "rever Knaflic caps. 1 a 4", o aluno revê os slides da aula 31 e reescreve o título e as anotações de um gráfico seu, com os mesmos 50 min. Só o capítulo 4 tinha sido leitura obrigatória. Os capítulos 1, 2, 3 e 5 passam a leitura opcional.
+- Continuam em construção na aula 32: arco narrativo, gêneros de visualização narrativa, estudos de caso e a oficina de reformulação.

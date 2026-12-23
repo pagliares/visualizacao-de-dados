@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 360" width="1010" height="360">
+<text x="0.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#333333">Vinte barras</text>
+<text x="0.0" y="43.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666666">R$ bilhões</text>
+<rect x="4.0" y="184.1" width="19.0" height="115.9" rx="0" fill="#d5dae0"/>
+<text x="13.5" y="178.1" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333333">2,69</text>
+<rect x="24.0" y="166.0" width="19.0" height="134.0" rx="0" fill="#bcc3cb"/>
+<rect x="44.0" y="143.2" width="19.0" height="156.8" rx="0" fill="#a0a8b2"/>
+<rect x="64.0" y="114.2" width="19.0" height="185.8" rx="0" fill="#838c98"/>
+<rect x="84.0" y="86.2" width="19.0" height="213.8" rx="0" fill="#3f4752"/>
+<text x="93.5" y="80.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333333">4,97</text>
+<text x="54.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">Saúde</text>
+<rect x="120.0" y="225.9" width="19.0" height="74.1" rx="0" fill="#d5dae0"/>
+<text x="129.5" y="219.9" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333333">1,72</text>
+<rect x="140.0" y="212.1" width="19.0" height="87.9" rx="0" fill="#bcc3cb"/>
+<rect x="160.0" y="171.8" width="19.0" height="128.2" rx="0" fill="#a0a8b2"/>
+<rect x="180.0" y="160.2" width="19.0" height="139.8" rx="0" fill="#838c98"/>
+<rect x="200.0" y="150.7" width="19.0" height="149.3" rx="0" fill="#3f4752"/>
+<text x="209.5" y="144.7" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333333">3,47</text>
+<text x="170.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">Educação</text>
+<rect x="236.0" y="259.1" width="19.0" height="40.9" rx="0" fill="#d5dae0"/>
+<text x="245.5" y="253.1" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333333">0,95</text>
+<rect x="256.0" y="254.5" width="19.0" height="45.5" rx="0" fill="#bcc3cb"/>
+<rect x="276.0" y="244.1" width="19.0" height="55.9" rx="0" fill="#a0a8b2"/>
+<rect x="296.0" y="237.1" width="19.0" height="62.9" rx="0" fill="#838c98"/>
+<rect x="316.0" y="234.4" width="19.0" height="65.6" rx="0" fill="#3f4752"/>
+<text x="325.5" y="228.4" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333333">1,53</text>
+<text x="286.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">Administração</text>
+<rect x="352.0" y="263.0" width="19.0" height="37.0" rx="0" fill="#d5dae0"/>
+<text x="361.5" y="257.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333333">0,86</text>
+<rect x="372.0" y="263.6" width="19.0" height="36.4" rx="0" fill="#bcc3cb"/>
+<rect x="392.0" y="248.9" width="19.0" height="51.1" rx="0" fill="#a0a8b2"/>
+<rect x="412.0" y="240.7" width="19.0" height="59.3" rx="0" fill="#838c98"/>
+<rect x="432.0" y="234.7" width="19.0" height="65.3" rx="0" fill="#3f4752"/>
+<text x="441.5" y="228.7" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333333">1,52</text>
+<text x="402.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#333333">Urbanismo</text>
+<rect x="60.0" y="340.0" width="13.0" height="13.0" rx="0" fill="#d5dae0"/>
+<text x="78.0" y="352.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">2020</text>
+<rect x="130.0" y="340.0" width="13.0" height="13.0" rx="0" fill="#bcc3cb"/>
+<text x="148.0" y="352.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">2021</text>
+<rect x="200.0" y="340.0" width="13.0" height="13.0" rx="0" fill="#a0a8b2"/>
+<text x="218.0" y="352.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">2022</text>
+<rect x="270.0" y="340.0" width="13.0" height="13.0" rx="0" fill="#838c98"/>
+<text x="288.0" y="352.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">2023</text>
+<rect x="340.0" y="340.0" width="13.0" height="13.0" rx="0" fill="#3f4752"/>
+<text x="358.0" y="352.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">2024</text>
+<text x="560.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#333333">Em 2022, a despesa com educação saltou 46%</text>
+<text x="560.0" y="43.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666666">R$ bilhões</text>
+<polyline points="600.0,184.1 662.0,166.0 724.0,143.2 786.0,114.2 848.0,86.2" fill="none" stroke="#b5bac1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600.0" cy="184.1" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="848.0" cy="86.2" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="588.0" y="189.1" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#666c75">2,7</text>
+<text x="860.0" y="91.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666c75">5,0  Saúde</text>
+<polyline points="600.0,225.9 662.0,212.1 724.0,171.8 786.0,160.2 848.0,150.7" fill="none" stroke="#257de0" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600.0" cy="225.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="662.0" cy="212.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="724.0" cy="171.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="848.0" cy="150.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="588.0" y="230.9" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#1b64be">1,7</text>
+<text x="860.0" y="155.7" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1b64be">3,5  Educação</text>
+<text x="662.0" y="233.1" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b64be">2,0</text>
+<text x="724.0" y="192.8" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b64be">3,0</text>
+<polyline points="600.0,259.1 662.0,254.5 724.0,244.1 786.0,237.1 848.0,234.4" fill="none" stroke="#b5bac1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600.0" cy="259.1" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="848.0" cy="234.4" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="588.0" y="259.6" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#666c75">1,0</text>
+<text x="860.0" y="230.4" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666c75">1,5  Administração</text>
+<polyline points="600.0,263.0 662.0,263.6 724.0,248.9 786.0,240.7 848.0,234.7" fill="none" stroke="#b5bac1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600.0" cy="263.0" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="848.0" cy="234.7" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="588.0" y="273.5" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#666c75">0,9</text>
+<text x="860.0" y="250.7" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666c75">1,5  Urbanismo</text>
+<text x="600.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2020</text>
+<text x="662.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2021</text>
+<text x="724.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2022</text>
+<text x="786.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2023</text>
+<text x="848.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+</svg>

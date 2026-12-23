@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440">
+<text x="0.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="#333333">Urbanismo alcançou a administração</text>
+<text x="0.0" y="44.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666666">% da despesa municipal</text>
+<line x1="215.0" y1="62.0" x2="215.0" y2="410.0" stroke="#dfe2e6" stroke-width="1"/>
+<text x="215.0" y="430.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<line x1="455.0" y1="62.0" x2="455.0" y2="410.0" stroke="#dfe2e6" stroke-width="1"/>
+<text x="455.0" y="430.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<polyline points="215.0,115.2 455.0,83.8" fill="none" stroke="#b5bac1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="215.0" cy="115.2" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="455.0" cy="83.8" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="201.0" y="120.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#7d8590">Saúde  30</text>
+<text x="469.0" y="88.8" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#7d8590">33  Saúde</text>
+<polyline points="215.0,160.1 455.0,182.2" fill="none" stroke="#b5bac1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="215.0" cy="160.1" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="455.0" cy="182.2" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="201.0" y="165.1" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#7d8590">Educação  25</text>
+<text x="469.0" y="187.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#7d8590">23  Educação</text>
+<polyline points="215.0,276.1 455.0,309.9" fill="none" stroke="#b5bac1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="215.0" cy="276.1" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="455.0" cy="309.9" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="201.0" y="281.1" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#7d8590">Administração  13</text>
+<text x="469.0" y="306.9" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#7d8590">10  Administração</text>
+<polyline points="215.0,334.8 455.0,310.4" fill="none" stroke="#257de0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="215.0" cy="334.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="455.0" cy="310.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="201.0" y="339.8" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="end" fill="#333333">Urbanismo  8</text>
+<text x="469.0" y="324.4" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#333333">10  Urbanismo</text>
+<polyline points="215.0,375.8 455.0,373.2" fill="none" stroke="#b5bac1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="215.0" cy="375.8" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="455.0" cy="373.2" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="201.0" y="380.8" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#7d8590">Previdência Social  3</text>
+<text x="469.0" y="378.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#7d8590">4  Previdência Social</text>
+</svg>

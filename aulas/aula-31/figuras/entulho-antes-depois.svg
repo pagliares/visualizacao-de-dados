@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 382" width="1000" height="382">
+<rect x="1" y="1" width="458" height="378" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="230.0" y="25.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#333333">Despesa por função (R$ bilhões)</text>
+<line x1="62.0" y1="270.0" x2="440.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="275.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#333333">0,000</text>
+<line x1="62.0" y1="224.0" x2="440.0" y2="224.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="229.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#333333">1,000</text>
+<line x1="62.0" y1="178.0" x2="440.0" y2="178.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="183.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#333333">2,000</text>
+<line x1="62.0" y1="132.0" x2="440.0" y2="132.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="137.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#333333">3,000</text>
+<line x1="62.0" y1="86.0" x2="440.0" y2="86.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="91.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#333333">4,000</text>
+<line x1="62.0" y1="40.0" x2="440.0" y2="40.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="45.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#333333">5,000</text>
+<line x1="80.0" y1="40.0" x2="80.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(86.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2015</text></g>
+<line x1="118.0" y1="40.0" x2="118.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(124.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2016</text></g>
+<line x1="156.0" y1="40.0" x2="156.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(162.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2017</text></g>
+<line x1="194.0" y1="40.0" x2="194.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(200.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2018</text></g>
+<line x1="232.0" y1="40.0" x2="232.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(238.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2019</text></g>
+<line x1="270.0" y1="40.0" x2="270.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(276.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2020</text></g>
+<line x1="308.0" y1="40.0" x2="308.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(314.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2021</text></g>
+<line x1="346.0" y1="40.0" x2="346.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(352.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2022</text></g>
+<line x1="384.0" y1="40.0" x2="384.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(390.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2023</text></g>
+<line x1="422.0" y1="40.0" x2="422.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<g transform="translate(428.0 284.0) rotate(-45)"><text x="0.0" y="0.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#333333">31/12/2024</text></g>
+<polyline points="80.0,198.3 118.0,192.8 156.0,185.1 194.0,175.2 232.0,168.9 270.0,146.0 308.0,126.7 346.0,102.2 384.0,71.2 422.0,41.3" fill="none" stroke="#2a9d8f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="75.0" y="193.3" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<rect x="113.0" y="187.8" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<rect x="151.0" y="180.1" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<rect x="189.0" y="170.2" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<rect x="227.0" y="163.9" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<rect x="265.0" y="141.0" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<rect x="303.0" y="121.7" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<rect x="341.0" y="97.2" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<rect x="379.0" y="66.2" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<rect x="417.0" y="36.3" width="10" height="10" fill="#2a9d8f" stroke="#333333"/>
+<polyline points="80.0,209.2 118.0,205.4 156.0,200.8 194.0,197.5 232.0,189.5 270.0,190.7 308.0,176.0 346.0,132.8 384.0,120.5 422.0,110.3" fill="none" stroke="#8e5bb5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="75.0" y="204.2" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="113.0" y="200.4" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="151.0" y="195.8" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="189.0" y="192.5" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="227.0" y="184.5" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="265.0" y="185.7" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="303.0" y="171.0" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="341.0" y="127.8" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="379.0" y="115.5" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="417.0" y="105.3" width="10" height="10" fill="#8e5bb5" stroke="#333333"/>
+<rect x="130.0" y="350.0" width="13.0" height="13.0" rx="0" fill="#2a9d8f"/>
+<text x="149.0" y="362.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#333333">Saúde</text>
+<rect x="240.0" y="350.0" width="13.0" height="13.0" rx="0" fill="#8e5bb5"/>
+<text x="259.0" y="362.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#333333">Educação</text>
+<circle cx="440.0" cy="20.0" r="12" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="440.0" y="25.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<circle cx="118.0" cy="86.0" r="12" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="118.0" y="91.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<circle cx="282.0" cy="128.0" r="12" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="282.0" y="133.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<circle cx="24.0" cy="292.0" r="12" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="24.0" y="297.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<circle cx="106.0" cy="356.0" r="12" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="106.0" y="361.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<circle cx="350.0" cy="356.0" r="12" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="350.0" y="361.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<text x="530.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#333333">Despesa por função, em R$ bilhões</text>
+<line x1="554.0" y1="270.0" x2="914.0" y2="270.0" stroke="#dfe2e6" stroke-width="1"/>
+<text x="546.0" y="275.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#7d8590">0</text>
+<text x="546.0" y="229.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#7d8590">1</text>
+<text x="546.0" y="183.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#7d8590">2</text>
+<text x="546.0" y="137.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#7d8590">3</text>
+<text x="546.0" y="91.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#7d8590">4</text>
+<text x="546.0" y="45.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#7d8590">5</text>
+<text x="562.0" y="290.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#7d8590">2015</text>
+<text x="676.7" y="290.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#7d8590">2018</text>
+<text x="791.3" y="290.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#7d8590">2021</text>
+<text x="906.0" y="290.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#7d8590">2024</text>
+<polyline points="562.0,209.2 600.2,205.4 638.4,200.8 676.7,197.5 714.9,189.5 753.1,190.7 791.3,176.0 829.6,132.8 867.8,120.5 906.0,110.3" fill="none" stroke="#7d8590" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="920.0" y="115.3" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#666c75">Educação</text>
+<polyline points="562.0,198.3 600.2,192.8 638.4,185.1 676.7,175.2 714.9,168.9 753.1,146.0 791.3,126.7 829.6,102.2 867.8,71.2 906.0,41.3" fill="none" stroke="#257de0" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="920.0" y="46.3" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#1b64be">Saúde</text>
+</svg>

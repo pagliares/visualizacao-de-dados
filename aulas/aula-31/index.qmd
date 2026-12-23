@@ -25,12 +25,12 @@ Semana de prova: as 3h20 vão para a revisão da Prova 2 (sexta, 02/07, às 19h)
 |---|:-:|
 | Fazer um resumo de uma página para cada unidade (5 e 6) e para a aula 25 (redes e árvores) | 1h |
 | Rever pelos slides os capítulos 11 a 14 de Munzner e anotar um exemplo de cada técnica de interação | 1h |
-| Rever Knaflic caps. 1 a 4 e reescrever o título e as anotações de um gráfico seu | 50 min |
+| Rever os [slides da aula 31](slides.qmd) e reescrever o título e as anotações de um gráfico seu | 50 min |
 | Anotar as dúvidas para levar à aula 32 | 30 min |
 | **Total** | **3h20** |
 
 A aula 32 (quarta, 30/06) também cai na prova. Reserve uns 30 minutos entre ela e a prova para rever os slides dela.
 
-**Para ir além (opcional):** Wilke cap. 22.
+**Para ir além (opcional):** Knaflic caps. 1 a 3 e cap. 5 (seções sobre texto); Wilke cap. 22.
 
 A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).
