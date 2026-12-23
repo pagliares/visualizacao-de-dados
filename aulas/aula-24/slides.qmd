@@ -52,8 +52,8 @@ O texto completo está no [enunciado do projeto](../../projeto/index.qmd).
 | **Proposta** | 26 | Qua 09/06 · 21h | dados, público, abstração e esboços |
 | **Protótipo** | 29 | Sex 18/06 · 19h | app Dash com duas visões, ainda sem coordenação |
 | **Oficina** | 30 | Qua 23/06 · 21h | retorno sobre o protótipo |
-| **Versão final** | 34 | Ter 06/07 · 19h | dashboard final; oficina final em aula |
-| **Apresentação** | 35 | Qua 07/07 · 21h | apresentação dos cinco grupos e crítica coletiva |
+| **Oficina final** | 34 | Ter 06/07 · 19h | teste do app, ensaio e últimos ajustes |
+| **Apresentação** | 35 | Qua 07/07 · 21h | versão final, apresentação e crítica coletiva |
 
 : {tbl-colwidths="[14,10,24,52]"}
 

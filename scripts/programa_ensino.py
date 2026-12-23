@@ -200,7 +200,7 @@ AVALIACAO = [
     ("Prova 1 (Unidades I a IV, aulas 2 a 21)", "26/05/2027", "10.0", "0.30"),
     ("Prova 2 (Unidades IV a VI, aulas 24 a 32)", "02/07/2027", "10.0", "0.30"),
     ("Exercícios práticos individuais (três)", "05/05, 04/06 e 25/06/2027", "10.0", "0.20"),
-    ("Projeto final em grupo: dashboard com narrativa", "06/07 e 07/07/2027", "10.0", "0.20"),
+    ("Projeto final em grupo: dashboard com narrativa", "07/07/2027", "10.0", "0.20"),
     ("Prova Especial", "06/07/2027", "", ""),
 ]
 
@@ -337,7 +337,7 @@ def montar():
         tabela_avaliacao(w),
         Spacer(1, 2),
         Paragraph("(*) Datas de avaliação sujeitas à alteração posterior. Os exercícios são entregues "
-                  "nas aulas 17, 25 e 31; o projeto é entregue na aula 34 e apresentado na 35.", MINI),
+                  "nas aulas 17, 25 e 31; o projeto é entregue e apresentado na aula 35.", MINI),
         Spacer(1, 8),
     ]))
     h += [Paragraph(x, NOTA) for x in NOTAS_AVALIACAO]

@@ -156,8 +156,8 @@ Murray (D3) está na bibliografia básica da ementa. Explicar a troca em uma fra
 | Sex 11/06 | 27 | Lançamento do exercício 3 |
 | Sex 25/06 | 31 | Entrega do exercício 3 |
 | **Sex 02/07** | 33 | **Prova 2** (aulas 24 a 32) |
-| Ter 06/07 | 34 | Entrega da versão final e oficina final do projeto |
-| Qua 07/07 | 35 | Apresentação dos projetos |
+| Ter 06/07 | 34 | Oficina final do projeto |
+| Qua 07/07 | 35 | Entrega e apresentação dos projetos |
 
 Sem aula em 26/03 (Sexta-feira Santa), 21/04 (Tiradentes) e 28/05 (recesso após Corpus Christi).
 
@@ -185,7 +185,7 @@ Cada tema leva à **página da aula**, com:
 | Prova 1 | Aula 23, Qua 26/05 (aulas 2 a 21) | 30% |
 | Prova 2 | Aula 33, Sex 02/07 (aulas 24 a 32) | 30% |
 | Exercícios práticos individuais em Python (três) | Entregas em 05/05, 04/06 e 25/06 | 20% |
-| Projeto final em grupo: dashboard em Dash com narrativa | Entrega em 06/07 e apresentação em 07/07 | 20% |
+| Projeto final em grupo: dashboard em Dash com narrativa | Entrega e apresentação em 07/07 | 20% |
 
 : {tbl-colwidths="[44,44,12]"}
 
@@ -227,8 +227,8 @@ Em grupo, escolher um tema, definir um público e um conjunto de tarefas, e cons
 | Proposta | 26 | 09/06 |
 | Protótipo | 29 | 18/06 |
 | Oficina | 30 | 23/06 |
-| Versão final | 34 | 06/07 |
-| Apresentação | 35 | 07/07 |
+| Oficina final | 34 | 06/07 |
+| Versão final e apresentação | 35 | 07/07 |
 
 Temas sugeridos, com dados do Sul/Sudoeste de Minas: café, finanças dos municípios, mortalidade e envelhecimento, segurança pública e emprego formal.
 

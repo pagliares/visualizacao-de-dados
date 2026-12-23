@@ -757,6 +757,6 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - **Critérios:** etapas intermediárias, 20%; versão final, 65%; apresentação, 15%, com nota individual. Três níveis por critério (100%, 50% e 0%).
 - **Apresentações:** 15 minutos por grupo, os cinco na aula 35 (cerca de 85 minutos, com abertura e fechamento). A ordem sai por sorteio na aula 30. Substitui a divisão em duas aulas da entrada "18 semanas e 36 aulas".
 - **Aula 34:** passa a ser a oficina final do projeto, o que também evita o choque das apresentações com a Prova Especial.
-- **Entrega** da versão final em 6/7, às 19h, para todos os grupos.
+- **Entrega** da versão final em 7/7, às 21h, no início das apresentações, para que os grupos aproveitem a oficina da véspera.
 
 Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. O professor ainda não sabe o horário. O PDF oficial do programa de ensino ainda diz que o projeto é apresentado nas aulas 34 e 35: corrigir no sistema acadêmico e trocar o arquivo.
