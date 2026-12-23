@@ -1,0 +1,13 @@
+---
+title: "23. Do gráfico à mensagem"
+subtitle: "Unidade 6 · Storytelling"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [31](../aulas/aula-31/index.qmd).
+
+## O que vem neste capítulo
+
+- Contexto e público
+- A escolha do visual
+- Eliminar o entulho e focar a atenção
+- Títulos e anotações

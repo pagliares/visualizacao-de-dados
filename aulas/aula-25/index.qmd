@@ -10,6 +10,7 @@ Nó-aresta, matriz de adjacência, treemaps e sunburst; NetworkX com Plotly.
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-25-slides.pdf"}
+- Livro: [capítulo 18, Redes e árvores](../../livro/18-redes-e-arvores.qmd)
 
 ## Entregas
 

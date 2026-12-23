@@ -1,0 +1,13 @@
+---
+title: "5. Percepção visual"
+subtitle: "Unidade 2 · Abstrações"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [6](../aulas/aula-06/index.qmd).
+
+## O que vem neste capítulo
+
+- Processamento pré-atentivo
+- As leis da Gestalt
+- A lei de Weber
+- Separabilidade de canais

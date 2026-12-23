@@ -1,0 +1,13 @@
+---
+title: "9. Distribuições"
+subtitle: "Unidade 3 · Ferramental e EDA"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [11](../aulas/aula-11/index.qmd).
+
+## O que vem neste capítulo
+
+- Estatísticas-resumo
+- Histograma e densidade
+- Boxplot e violino
+- A abordagem de Tukey

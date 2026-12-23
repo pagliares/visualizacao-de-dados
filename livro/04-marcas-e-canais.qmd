@@ -1,0 +1,13 @@
+---
+title: "4. Marcas e canais"
+subtitle: "Unidade 2 · Abstrações"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [5](../aulas/aula-05/index.qmd).
+
+## O que vem neste capítulo
+
+- Marcas e canais visuais
+- Expressividade e efetividade
+- O ranking de canais
+- Os experimentos de Cleveland e McGill

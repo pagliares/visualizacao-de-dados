@@ -10,6 +10,7 @@ Luminância, saturação e matiz; mapas de cor categóricos, sequenciais e diver
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-18-slides.pdf"}
+- Livro: [capítulo 15, Cor](../../livro/15-cor.qmd)
 
 ## Entregas
 

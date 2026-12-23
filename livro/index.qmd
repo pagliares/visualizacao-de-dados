@@ -1,0 +1,94 @@
+---
+title: "Visualização de Dados com Python"
+subtitle: "O livro da disciplina · Prof. Rodrigo Martins Pagliares"
+---
+
+Parte da bibliografia da disciplina está em inglês. Este livro traz os temas das aulas em português, com as minhas explicações e os meus exemplos. Escrevo os capítulos ao longo do semestre e publico cada um aqui assim que fica pronto. Um capítulo já publicado pode ganhar exemplos e correções depois das aulas, então vale voltar a ele.
+
+Os termos que o mercado usa em inglês aparecem ao lado da tradução, e cada capítulo termina com as fontes, para quem quiser ler o original.
+
+A situação de cada capítulo aparece no sumário:
+
+- [Em breve]{.selo .selo-breve} ainda não comecei a escrever; a página mostra só os temas previstos.
+- [Em construção]{.selo .selo-construcao} já dá para ler, mas falta alguma parte.
+- [Publicado]{.selo .selo-publicado} completo, pronto para estudar.
+
+Enquanto um capítulo não sai, use os slides da aula e as leituras do **Estudo da semana**.
+
+Encontrou um erro ou uma explicação confusa? Me avise na aula ou use o link **Criar uma issue**, ao lado de cada página.
+
+## Sumário
+
+### Unidade 1 · Abertura
+
+| Capítulo | Aulas | Situação |
+|---|:-:|:-:|
+| [1. O que é visualização e por que usá-la](01-o-que-e-visualizacao.qmd) | 2 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+### Unidade 2 · Abstrações
+
+| Capítulo | Aulas | Situação |
+|---|:-:|:-:|
+| [2. Abstração de dados](02-abstracao-de-dados.qmd) | 3 | [Em breve]{.selo .selo-breve} |
+| [3. Abstração de tarefas e validação](03-abstracao-de-tarefas.qmd) | 4 | [Em breve]{.selo .selo-breve} |
+| [4. Marcas e canais](04-marcas-e-canais.qmd) | 5 | [Em breve]{.selo .selo-breve} |
+| [5. Percepção visual](05-percepcao-visual.qmd) | 6 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+### Unidade 3 · Ferramental e EDA
+
+| Capítulo | Aulas | Situação |
+|---|:-:|:-:|
+| [6. Python para visualização](06-python-para-visualizacao.qmd) | 7⁠–⁠8 | [Em breve]{.selo .selo-breve} |
+| [7. Tabelas com pandas](07-tabelas-com-pandas.qmd) | 9 | [Em breve]{.selo .selo-breve} |
+| [8. Gráficos com seaborn](08-graficos-com-seaborn.qmd) | 10 | [Em breve]{.selo .selo-breve} |
+| [9. Distribuições](09-distribuicoes.qmd) | 11 | [Em breve]{.selo .selo-breve} |
+| [10. Relações](10-relacoes.qmd) | 12 | [Em breve]{.selo .selo-breve} |
+| [11. Qualidade e transformação dos dados](11-qualidade-e-transformacao.qmd) | 13 | [Em breve]{.selo .selo-breve} |
+| [12. Gráficos interativos com Plotly Express](12-graficos-interativos-com-plotly.qmd) | 14 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+### Unidade 4 · Encoding e design
+
+| Capítulo | Aulas | Situação |
+|---|:-:|:-:|
+| [13. Arranjo de tabelas](13-arranjo-de-tabelas.qmd) | 15⁠–⁠16 | [Em breve]{.selo .selo-breve} |
+| [14. Regras de design e integridade gráfica](14-regras-de-design.qmd) | 17 | [Em breve]{.selo .selo-breve} |
+| [15. Cor](15-cor.qmd) | 18⁠–⁠19 | [Em breve]{.selo .selo-breve} |
+| [16. Mapas](16-mapas.qmd) | 20 | [Em breve]{.selo .selo-breve} |
+| [17. Campos espaciais](17-campos-espaciais.qmd) | 21 | [Em breve]{.selo .selo-breve} |
+| [18. Redes e árvores](18-redes-e-arvores.qmd) | 25 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+### Unidade 5 · Interação
+
+| Capítulo | Aulas | Situação |
+|---|:-:|:-:|
+| [19. Manipular a visão](19-manipular-a-visao.qmd) | 26 | [Em breve]{.selo .selo-breve} |
+| [20. Múltiplas visões](20-multiplas-visoes.qmd) | 27 | [Em breve]{.selo .selo-breve} |
+| [21. Redução de dados](21-reducao-de-dados.qmd) | 28 | [Em breve]{.selo .selo-breve} |
+| [22. Foco+contexto](22-foco-e-contexto.qmd) | 29 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+### Unidade 6 · Storytelling
+
+| Capítulo | Aulas | Situação |
+|---|:-:|:-:|
+| [23. Do gráfico à mensagem](23-do-grafico-a-mensagem.qmd) | 31 | [Em breve]{.selo .selo-breve} |
+| [24. Estrutura narrativa](24-estrutura-narrativa.qmd) | 32 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+## Registro de mudanças
+
+| Data | O que mudou |
+|:-:|---|
+| 23/12/2026 | Primeira versão do sumário |
+
+: {tbl-colwidths="[22,78]"}

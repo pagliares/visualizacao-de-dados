@@ -1,0 +1,13 @@
+---
+title: "24. Estrutura narrativa"
+subtitle: "Unidade 6 · Storytelling"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [32](../aulas/aula-32/index.qmd).
+
+## O que vem neste capítulo
+
+- Pensar como designer
+- O arco narrativo
+- Gêneros de visualização narrativa
+- Reformular um gráfico, passo a passo

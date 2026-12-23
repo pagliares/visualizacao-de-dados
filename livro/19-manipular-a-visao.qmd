@@ -1,0 +1,12 @@
+---
+title: "19. Manipular a visão"
+subtitle: "Unidade 5 · Interação"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [26](../aulas/aula-26/index.qmd).
+
+## O que vem neste capítulo
+
+- Mudar, selecionar e navegar
+- Transições, destaque e tempo de resposta
+- O primeiro app em Dash: layout, componentes e callbacks

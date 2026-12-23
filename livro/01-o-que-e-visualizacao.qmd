@@ -1,0 +1,12 @@
+---
+title: "1. O que é visualização e por que usá-la"
+subtitle: "Unidade 1 · Abertura"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [2](../aulas/aula-02/index.qmd).
+
+## O que vem neste capítulo
+
+- O quarteto de Anscombe: por que não bastam os números
+- Visualização para análise
+- Visualização para comunicação

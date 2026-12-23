@@ -11,6 +11,7 @@ Ações (analisar, buscar, consultar) e alvos, o “porquê” do cap. 3 da Munz
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-04-slides.pdf"}
 - Revisão: [roteiro do capítulo 2 da Munzner](../aula-03/munzner-cap2.qmd), da aula 03. A aula de hoje parte da abstração de dados para chegar à abstração de tarefas.
+- Livro: [capítulo 3, Abstração de tarefas e validação](../../livro/03-abstracao-de-tarefas.qmd)
 
 ## Entregas
 

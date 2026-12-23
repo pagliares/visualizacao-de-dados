@@ -701,3 +701,22 @@ A parte de Dash usa sempre a tabela de café e acrescenta uma ideia por aula:
 - As figuras são próprias, com dados do IBGE e do Tesouro Nacional, geradas por `scripts/gerar_figuras_projeto.py`.
 
 Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para três ou quatro pessoas, mas não fixa a regra); critérios de avaliação do projeto, ainda "a definir"; duração das apresentações e divisão dos grupos entre as aulas 34 e 35; arquivos filtrados que faltam para os temas 1 (Comex Stat), 3 (tábuas do IBGE) e 5 (Novo CAGED).
+
+## 2026-12-23 · Livro próprio da disciplina
+
+**Decidido.** O site ganha um livro do professor, em português, escrito, publicado e revisado capítulo a capítulo ao longo da disciplina, como no site de [Algoritmos e Estruturas de Dados I](https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/livro/). O motivo é que parte da bibliografia está em inglês, e não se sabe se os alunos leem bem nesse idioma.
+
+- A bibliografia da ementa não muda. O livro é material de apoio e cita as fontes.
+- O texto e os exemplos são originais, e não tradução dos livros da bibliografia. Os termos usados em inglês no mercado aparecem ao lado da tradução.
+- Fica na pasta `livro/`, no mesmo projeto Quarto do site: item no menu logo depois de Início, menu lateral com os capítulos, chamada na página inicial e link em cada página de aula com capítulo.
+- Cada capítulo tem um selo de situação: em breve, em construção ou publicado. Todos começam em "em breve", só com os temas previstos.
+- O Estudo da semana não muda agora. Quando um capítulo for publicado, ele pode entrar no lugar da leitura em inglês, dentro das mesmas 3h20.
+
+## 2026-12-23 · Título e capítulos do livro
+
+**Em avaliação.** O título é *Visualização de Dados com Python*. São 24 capítulos, nas mesmas unidades do cronograma.
+
+- Quase sempre há um capítulo por aula. Juntam duas aulas os capítulos 6 (aulas 7 e 8), 13 (15 e 16) e 15 (18 e 19).
+- O capítulo 18, sobre redes e árvores, acompanha a aula 25, mas fica na unidade 4, como no cronograma.
+- As aulas de apresentação, revisão, prova, projeto e retrospectiva não têm capítulo.
+- Continua valendo a regra da entrada "Livro-texto": nada adaptado de Munzner, a não ser as figuras com licença CC BY 4.0, com atribuição.

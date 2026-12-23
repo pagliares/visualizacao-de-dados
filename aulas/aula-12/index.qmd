@@ -10,6 +10,7 @@ Dispersão, correlação, matriz de dispersão, séries temporais; paradoxo de S
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-12-slides.pdf"}
+- Livro: [capítulo 10, Relações](../../livro/10-relacoes.qmd)
 
 ## Entregas
 

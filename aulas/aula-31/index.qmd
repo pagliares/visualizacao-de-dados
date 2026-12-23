@@ -10,6 +10,7 @@ Contexto e público, escolha do visual, eliminação de entulho, foco da atenç�
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-31-slides.pdf"}
+- Livro: [capítulo 23, Do gráfico à mensagem](../../livro/23-do-grafico-a-mensagem.qmd)
 
 ## Entregas
 

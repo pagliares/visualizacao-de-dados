@@ -1,0 +1,12 @@
+---
+title: "7. Tabelas com pandas"
+subtitle: "Unidade 3 · Ferramental e EDA"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [9](../aulas/aula-09/index.qmd).
+
+## O que vem neste capítulo
+
+- O DataFrame
+- Ler um arquivo CSV
+- Selecionar colunas e filtrar linhas

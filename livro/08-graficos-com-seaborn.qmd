@@ -1,0 +1,12 @@
+---
+title: "8. Gráficos com seaborn"
+subtitle: "Unidade 3 · Ferramental e EDA"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [10](../aulas/aula-10/index.qmd).
+
+## O que vem neste capítulo
+
+- Das colunas da tabela às marcas e aos canais
+- Cor, tamanho e facetas
+- Eixos e sistemas de coordenadas

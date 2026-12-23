@@ -10,6 +10,7 @@ Pensar como designer, arco narrativo, gêneros de visualização narrativa, estu
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-32-slides.pdf"}
+- Livro: [capítulo 24, Estrutura narrativa](../../livro/24-estrutura-narrativa.qmd)
 
 ## Entregas
 

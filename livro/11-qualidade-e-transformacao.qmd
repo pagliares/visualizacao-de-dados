@@ -1,0 +1,13 @@
+---
+title: "11. Qualidade e transformação dos dados"
+subtitle: "Unidade 3 · Ferramental e EDA"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [13](../aulas/aula-13/index.qmd).
+
+## O que vem neste capítulo
+
+- Dados faltantes e outliers
+- Escala logarítmica
+- Agrupar e agregar com `groupby`
+- Viés de seleção
