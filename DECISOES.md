@@ -805,3 +805,10 @@ Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. 
 
 - Sai o arquivo `professor.qmd`. No lugar dele, `professor.html` redireciona o endereço antigo para o site pessoal.
 - A foto e os dados do professor continuam na capa, no rodapé e nos slides.
+
+## 2026-12-23 · Nota sobre o uso de IA no livro
+
+**Decidido.** O livro declara o uso de inteligência artificial, com um texto que o professor trouxe de outro livro e pediu para adaptar. A nota fica na página do livro, antes do registro de mudanças, e abre o PDF, logo depois do sumário.
+
+- O texto é escrito uma vez só, em `livro/index.qmd`. O `scripts/livro-pdf.js` o copia para o PDF.
+- Mudou em relação ao original: saiu a menção a leis, que este livro não cita, e entraram os códigos. O original apontava para uma seção sobre como declarar o uso de IA, que não existe aqui. A nota aponta para a 3.1, que trata do uso de IA para programar.
