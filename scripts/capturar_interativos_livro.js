@@ -19,6 +19,9 @@ const OPCOES = {
   "int-relevo": { altura: 480 },
   "int-populacao-aneis": { altura: 540 },
   "int-rede-varginha": { altura: 460 },
+  "int-ordem": { altura: 480 },
+  "int-matriz-ligada": { altura: 560, arraste: [80, 40, 230, 180] },
+  "int-janela": { altura: 460 },
 };
 
 (async () => {
@@ -26,12 +29,18 @@ const OPCOES = {
     : fs.readdirSync(pasta).filter((f) => /^int-.*\.html$/.test(f)).map((f) => f.slice(0, -5));
   const navegador = await chromium.launch();
   for (const nome of nomes) {
-    const { largura = 820, altura = 440, mouse } = OPCOES[nome] || {};
+    const { largura = 820, altura = 440, mouse, arraste } = OPCOES[nome] || {};
     const pagina = await navegador.newPage({ viewport: { width: largura, height: altura }, deviceScaleFactor: 2 });
     await pagina.goto(pathToFileURL(path.join(pasta, `${nome}.html`)).href);
     await pagina.waitForFunction(() => window.graficoPronto);
     await pagina.addStyleTag({ content: ".modebar { display: none !important; }" });
     if (mouse) await pagina.mouse.move(...mouse, { steps: 4 });
+    if (arraste) {
+      await pagina.mouse.move(arraste[0], arraste[1]);
+      await pagina.mouse.down();
+      await pagina.mouse.move(arraste[2], arraste[3], { steps: 10 });
+      await pagina.mouse.up();
+    }
     await pagina.waitForTimeout(700);
     await pagina.screenshot({ path: path.join(pasta, `${nome}.png`) });
     await pagina.close();

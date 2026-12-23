@@ -52,12 +52,13 @@ def main():
         for passo in PASSO.finditer(Path(arquivo).read_text(encoding="utf-8")):
             if passo["depois"]:
                 pendente = passo["nome"]
+                ambiente.pop("fig", None)   # vale a próxima figura criada, mesmo alguns blocos adiante
             elif passo["nome"]:
                 salvar(passo["nome"], ambiente["fig"])
             else:
                 exec(compile(re.sub(r"(?m)^app\.run\(.*\)$", "", passo["codigo"]), arquivo, "exec"), ambiente)
                 plt.close("all")   # cada bloco começa com uma figura nova, como no Colab
-                if pendente:
+                if pendente and "fig" in ambiente:
                     salvar(pendente, ambiente["fig"])
                     pendente = None
 

@@ -1,13 +1,220 @@
 ---
 title: "6.1 Do gráfico à mensagem"
-subtitle: "Capítulo 6 · Storytelling"
+subtitle: "Capítulo 6 · Storytelling com dados"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [31](../aulas/aula-31/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [31](../aulas/aula-31/index.qmd).
 
-## O que vem nesta seção
+Os dois gráficos abaixo têm os mesmos números. Qual você entende em cinco segundos?
 
-- Contexto e público
-- A escolha do visual
-- Eliminar o entulho e focar a atenção
-- Títulos e anotações
+![Expectativa de vida em Minas Gerais, de 2000 a 2022, antes e depois da limpeza.](figuras/vida-entulho.svg){fig-alt="À esquerda, gráfico com fundo cinza, grade pesada, moldura preta, marcadores em todos os pontos, números inclinados, datas completas na diagonal e legenda numa caixa. À direita, só duas linhas, uma azul para mulheres e uma laranja para homens, com o nome ao lado de cada uma."}
+
+Fonte: IBGE, Projeções da População, revisão 2024.
+
+O da esquerda não tem erro nenhum. É até mais completo. Só que ele deixa todo o trabalho para quem lê: achar as linhas, ler a legenda, ignorar a grade, descobrir o que importa.
+
+Até o capítulo 5, o leitor do gráfico era, quase sempre, **você**. Agora é outra pessoa, que não viu os dados, tem pressa e talvez nem goste de gráficos. Este capítulo é sobre ela.
+
+## Explorar não é explicar
+
+São dois momentos, com regras opostas:
+
+| | **Explorar** | **Explicar** |
+|---|---|---|
+| Quem lê | Você | Outra pessoa |
+| Você já sabe a resposta? | Não | Sim |
+| Quantos gráficos | Dezenas, feios e rápidos | Um ou dois, caprichados |
+| Interação | Muita | Pouca ou nenhuma |
+
+: {tbl-colwidths="[30,35,35]"}
+
+O erro mais comum é entregar a exploração no lugar da explicação: vinte gráficos, na ordem em que foram feitos, para provar que houve trabalho. O leitor não quer refazer o seu caminho. Quer saber aonde você chegou.
+
+## Três perguntas antes de abrir o notebook
+
+**Quem vai ler?** "Todo mundo" não é resposta. A secretária de saúde, os vereadores e os colegas de turma sabem coisas diferentes e decidem coisas diferentes.
+
+**O que essa pessoa deve saber ou fazer depois?** Se você não consegue dizer, o gráfico ainda não está pronto para existir.
+
+**Que dado sustenta isso?** Só agora a tabela entra.
+
+O mesmo conjunto rende gráficos diferentes:
+
+| Quem | O que precisa | O que mostrar |
+|---|---|---|
+| Secretaria de saúde | Decidir onde agir | Causas de morte por idade, na região |
+| Leitor de jornal | Entender o que houve | Uma linha, com a queda marcada |
+| Turma de Ciências Atuariais | Fazer a conta | A tábua completa |
+
+: {tbl-colwidths="[28,32,40]"}
+
+Um bom teste é escrever a mensagem em **uma frase**, com verbo. "Expectativa de vida em Minas" é um assunto. "A pandemia tirou três anos da expectativa de vida dos mineiros" é uma mensagem. Só a segunda diz que gráfico fazer.
+
+## Escolher o visual
+
+A escolha segue os capítulos anteriores: linha para o tempo, barras para comparar, dispersão para relacionar. Para um público, acrescento duas opções que quase não aparecem na exploração.
+
+**Só o número.** Se a mensagem é um valor, escreva-o grande:
+
+> **3,2 anos** \
+> foi quanto caiu a expectativa de vida em Minas entre 2019 e 2021
+
+Não falta gráfico aqui. Uma barra sozinha não diria mais do que isso.
+
+**O gráfico de inclinação** (*slopegraph*). Para comparar dois momentos em poucos grupos:
+
+![Expectativa de vida ao nascer, em anos, antes e no pior ano da pandemia.](figuras/vida-inclinacao.svg){fig-alt="Quatro linhas que descem de 2019 para 2021. Em Minas Gerais, mulheres de 80,4 para 77,2 e homens de 74,0 para 70,9. No Brasil, mulheres de 79,6 para 76,4 e homens de 72,8 para 69,2."}
+
+Fonte: IBGE, Projeções da População, revisão 2024.
+
+Os números ficam nas pontas, sem eixo e sem legenda. A inclinação mostra quem caiu mais: os homens do Brasil, com 3,6 anos. Com mais de seis ou sete linhas, elas se amontoam, e barras com a diferença funcionam melhor.
+
+## Eliminar o entulho
+
+**Entulho** (*clutter*) é tudo o que ocupa espaço e não ajuda a entender. É a mesma ideia dos dados-tinta, da seção [4.2](4-2-regras-de-design.qmd), vista agora do lado do leitor: cada elemento gasta um pouco da atenção dele, mesmo que seja só para ser ignorado.
+
+Do primeiro para o segundo gráfico do começo, foram estes os cortes:
+
+| Saiu | Porque |
+|---|---|
+| Fundo cinza, moldura e grade pesada | Competem com as linhas |
+| Marcador em cada ponto | A linha já mostra o caminho |
+| Um número a cada dois anos, na diagonal | Ninguém lê doze números inclinados |
+| "01/01/2000" e "78,000" | "2000" e "78" dizem o mesmo |
+| Legenda na caixa | O nome foi para o lado da linha, na mesma cor |
+| "Tábua de mortalidade - MG" | É o nome do arquivo, e não o assunto |
+
+: {tbl-colwidths="[48,52]"}
+
+A legenda ao lado da linha é o corte que mais ajuda. O olho deixa de fazer a viagem de ida e volta.
+
+## Focar a atenção
+
+Limpar tira o que atrapalha. Falta dizer para onde olhar. A receita, da seção [4.3](4-3-cor.qmd), é deixar **tudo em cinza** e colorir só o que a mensagem menciona.
+
+E a mensagem é uma escolha. O mesmo gráfico conta duas histórias:
+
+![O mesmo dado com dois focos.](figuras/vida-dois-focos.svg){fig-alt="Dois gráficos com as mesmas duas linhas. No primeiro, em cinza, só a queda de 2019 a 2021 está em laranja, com menos 3,2 anos para as mulheres e menos 3,1 para os homens. No segundo, as linhas são azuis e duas medidas verticais mostram a distância entre elas: 7,0 anos em 2010 e 6,0 em 2022."}
+
+Fonte: IBGE, Projeções da População, revisão 2024.
+
+À esquerda, a cor marca a queda. À direita, marca a distância entre as linhas. Nenhum número mudou: mudaram o destaque e o título, e eles sempre andam juntos.
+
+Faça o teste do **olho**. Mostre o gráfico a alguém por três segundos, esconda-o e pergunte o que a pessoa viu. Se não for a sua mensagem, o destaque está no lugar errado.
+
+::: {.callout-warning}
+## Destacar também é esconder
+
+Quem lê o gráfico da esquerda talvez não perceba que as mulheres vivem mais. Focar é legítimo, desde que a parte apagada não **contradiga** a mensagem. Se contradisser, ela precisa aparecer.
+:::
+
+## Títulos e anotações
+
+O título é a primeira coisa lida, e às vezes a única. Compare:
+
+| Título que nomeia | Título que conclui |
+|---|---|
+| Expectativa de vida em Minas, 2010 a 2022 | A pandemia tirou três anos da expectativa de vida dos mineiros |
+| Emprego por município | Extrema tem um emprego com carteira para cada 1,3 morador |
+| Exportação de café | Varginha vende o mesmo peso de 2010 e recebe o dobro |
+
+: {tbl-colwidths="[44,56]"}
+
+O que nomeia serve para explorar e para painéis que mudam com o filtro. Para explicar, use o que **conclui**, e ponha o assunto logo abaixo, menor.
+
+A **anotação** é o texto dentro do gráfico, junto do ponto a que se refere. Ela responde ao "por quê?" no lugar em que a pergunta nasce:
+
+![O gráfico final, com título, destaque e anotações.](figuras/vida-anotada.svg){fig-alt="Linha cinzenta da expectativa de vida em Minas de 2010 a 2022, com a queda de 2019, 77,2, a 2021, 74,0, em laranja, sobre uma faixa com o texto Pandemia de COVID-19. Outras anotações: entre 2010 e 2019 o ganho foi de 2,4 anos; em 2022 ainda faltavam 8 meses para o nível de 2019."}
+
+Fonte: IBGE, Projeções da População, revisão 2024.
+
+Quem não viveu a pandemia, ou não pensou nela, entende a queda sem perguntar. Três ou quatro anotações bastam. Com dez, voltamos ao entulho.
+
+::: {.callout-note}
+## O que é mesmo "expectativa de vida ao nascer"?
+
+É quanto viveria, em média, um bebê nascido naquele ano **se** as condições de mortalidade daquele ano durassem para sempre. Em 2021, elas eram as da pandemia, e não duraram. Ninguém nascido em 2021 está condenado a viver três anos a menos. O número é um retrato do ano. Quando a sua medida tem uma pegadinha assim, uma nota honesta vale mais que um título forte.
+:::
+
+## Faça você mesmo
+
+O gráfico anotado, em matplotlib, é uma linha cinza, uma laranja por cima e quatro textos:
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+tabuas = pd.read_csv(endereco + "tabuas_mortalidade_mg_brasil_2000_2070.csv")
+minas = tabuas[
+    (tabuas["local"] == "Minas Gerais")
+    & (tabuas["sexo"] == "Ambos")
+    & (tabuas["idade_inicial"] == 0)
+    & (tabuas["ano"].between(2010, 2022))
+]
+queda = minas[minas["ano"].between(2019, 2021)]
+
+fig, grafico = plt.subplots(figsize=(8, 4))
+grafico.plot(minas["ano"], minas["expectativa_de_vida"], color="silver", linewidth=2)
+grafico.plot(queda["ano"], queda["expectativa_de_vida"], color="#f47230", linewidth=3)
+
+grafico.set_title(
+    "A pandemia tirou três anos da expectativa de vida dos mineiros", loc="left"
+)
+grafico.text(2018.9, 77.4, "77,2", color="#f47230", ha="right")
+grafico.text(2021, 73.4, "74,0", color="#f47230", ha="center")
+grafico.text(2022.1, 76.5, "76,5", color="#f47230")
+
+grafico.set_ylim(72, 79)
+grafico.set_ylabel("Anos, ao nascer")
+grafico.spines[["top", "right"]].set_visible(False)
+fig.text(0.01, 0.01, "Fonte: IBGE, Projeções da População, revisão 2024.", fontsize=8)
+plt.show()
+```
+
+Os dois primeiros números do `text` são a posição, nas unidades dos eixos: ano e idade. Acertar a posição leva algumas tentativas. É normal, e é a parte menos glamorosa do ofício.
+
+O arquivo tem também **projeções** a partir de 2023. Filtrei até 2022 porque a mensagem é sobre o que aconteceu. Se eu mostrasse as projeções, usaria uma linha tracejada e avisaria.
+
+## Pratique
+
+1. Escreva, para o gráfico de empregos da seção [5.4](5-4-foco-e-contexto.qmd), um título que nomeia e um que conclui.
+2. "Vou falar sobre as despesas da prefeitura." Isso é uma mensagem? Reescreva como uma frase que um vereador possa usar.
+3. Escolha um gráfico que você fez nesta disciplina e corte cinco coisas dele. Alguma fez falta?
+4. Refaça o gráfico anotado para o Brasil. O título ainda vale?
+5. Um colega fez um gráfico com seis linhas em seis cores vivas, e o título é "Evolução". O que você perguntaria a ele antes de sugerir qualquer mudança?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** Nomeia: "Empregos com carteira no Sul de Minas, 2020 a 2026". Conclui: "O Sul de Minas perdeu 20 mil empregos em três meses e levou quase um ano para recuperá-los".
+
+**2.** Não, é um assunto. Uma mensagem seria: "A saúde levou 40% da despesa de Varginha em 2024; antes de votar o orçamento, peçam a projeção para o próximo ano".
+
+**3.** Resposta livre. Se nada fez falta, corte mais uma.
+
+**4.** Troque `"Minas Gerais"` por `"Brasil"`. A queda foi de 76,2 para 72,8, ou seja, 3,4 anos. O título precisa mudar para "brasileiros", e "mais de três anos" fica mais exato. Os textos e os limites do eixo também mudam de lugar.
+
+**5.** "Para quem é, e o que essa pessoa deve entender?" Sem a resposta, não dá para saber qual linha destacar.
+:::
+
+## Resumo
+
+- Explorar é para você. Explicar é para outra pessoa.
+- Antes do gráfico: quem lê, o que deve saber ou fazer, que dado sustenta.
+- A mensagem cabe numa frase com verbo.
+- Corte o que não ajuda, e ponha o nome ao lado da linha.
+- Tudo em cinza, e cor só no que o título menciona.
+- O título conclui, a anotação explica, e a fonte está sempre lá.
+
+## Fontes
+
+Para os dados:
+
+- IBGE. *Projeções da População do Brasil e das Unidades da Federação: revisão 2024*. Tábuas de mortalidade. Disponível em: <https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/>.
+
+Para ir além:
+
+- KNAFLIC, Cole Nussbaumer. *Storytelling with Data: a data visualization guide for business professionals*. Hoboken: Wiley, 2015. Capítulos 1 a 4. (O livro que popularizou a sequência contexto, visual, entulho e atenção. Há tradução brasileira: *Storytelling com dados*, Alta Books.)
+- WILKE, Claus O. *Fundamentals of Data Visualization*. Sebastopol: O'Reilly, 2019. Capítulos 22 e 29. Disponível em: <https://clauswilke.com/dataviz/>. (Títulos, legendas e como contar uma história com clareza. Em inglês.)
+- MUNZNER, Tamara. *Visualization Analysis and Design*. Boca Raton: CRC Press, 2014. Capítulo 3. (Descobrir e apresentar como tarefas diferentes. Em inglês.)

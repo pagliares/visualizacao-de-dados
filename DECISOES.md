@@ -800,3 +800,19 @@ Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. 
 - Seção 4.4: o mesmo indicador por município e por microrregião, para mostrar que o recorte muda a resposta.
 - Seção 4.5: relevo real (`dados/relevo_maungawhau.csv`) e um campo de vento calculado, identificado no texto como inventado.
 - Seção 4.6: a rede de divisas da aula 25, agora com um caminho de Varginha a Extrema. O texto avisa que não é rota de estrada.
+
+## 2026-12-23 · Capítulo 5 do livro
+
+**Em avaliação.** Rascunho das seções 5.1 a 5.4. Texto, exemplos e figuras são próprios. Os aplicativos em Dash foram abertos e testados com o código das próprias seções.
+
+- Os exemplos usam o emprego formal (Novo CAGED) e os óbitos de 2020, para não repetir o app de café das aulas 26 a 28.
+- Telas dos aplicativos: `scripts/capturar_apps_livro.js`, com `scripts/servir_app_livro.py`. Interativos em Plotly puro: troca de ordem (5.1), matriz de dispersão ligada (5.2) e faixa de período (5.4).
+- Seção 5.3: o exemplo de mortalidade evita detalhar circunstâncias e trata da privacidade quando sobram poucos casos.
+- Seção 5.4: a transição entre microrregião e município é um *drill-down* por clique, no lugar do zoom semântico, que o Plotly não oferece.
+
+## 2026-12-23 · Capítulo 6 do livro
+
+**Em avaliação.** Rascunho das seções 6.1 e 6.2, que completa a primeira versão do livro.
+
+- Seção 6.1: expectativa de vida em Minas Gerais e a pandemia (IBGE), com nota sobre o que a medida significa.
+- Seção 6.2: preço do café exportado por Varginha, em dólares correntes. O texto diz que o pico de 2011 é motivo para cautela, e não previsão, e avisa que a inflação não foi descontada.

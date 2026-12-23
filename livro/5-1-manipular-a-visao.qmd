@@ -3,10 +3,261 @@ title: "5.1 Manipular a visão"
 subtitle: "Capítulo 5 · Interação"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [26](../aulas/aula-26/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [26](../aulas/aula-26/index.qmd).
 
-## O que vem nesta seção
+Clique nos dois botões e responda: em que lugar Varginha está?
 
-- Mudar, selecionar e navegar
-- Transições, destaque e tempo de resposta
-- O primeiro app em Dash: layout, componentes e callbacks
+::: {.content-visible when-format="html"}
+<iframe src="figuras/int-ordem.html" data-codigo="depois" title="Barras com o emprego formal de doze municípios e dois botões que mudam a ordem" width="100%" height="480" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible when-format="typst"}
+![Os doze municípios com mais empregos com carteira em dezembro de 2025. No site, os botões trocam a ordem.](figuras/int-ordem.png){fig-alt="Doze barras horizontais em ordem alfabética, de Alfenas a Varginha, com dois botões acima: por nome e por valor."}
+:::
+
+Fonte: Ministério do Trabalho e Emprego, Novo CAGED, dezembro de 2025.
+
+Por nome, Varginha é a última. Por valor, é a terceira. Os dados não mudaram, e as duas ordens são úteis: a primeira para achar uma cidade, a segunda para comparar.
+
+No capítulo 4, era preciso escolher uma. No papel, ainda é. Na tela, a escolha pode ficar com o leitor. Isso é **interação**, e este capítulo trata dela.
+
+## Três famílias
+
+Um gráfico na tela pode responder ao leitor de três modos:
+
+![As três famílias de interação com a mesma série de empregos.](figuras/tres-familias.svg){fig-alt="Três painéis. Mudar: a linha de Varginha em cinza é trocada pela de Extrema em azul. Selecionar: na linha de Varginha, o ponto de junho de 2020 está destacado, com 36.171 empregos. Navegar: a linha de Varginha só de 2025 em diante, mais de perto."}
+
+Fonte: Ministério do Trabalho e Emprego, Novo CAGED.
+
+- **Mudar** (*change*): outro desenho, outra ordem, outros dados.
+- **Selecionar** (*select*): o leitor aponta algo, e o gráfico responde.
+- **Navegar** (*navigate*): os dados ficam onde estão, e o ponto de vista se move.
+
+Quase toda interação que você já usou cabe numa delas ou numa combinação. No aplicativo de mapas, trocar de "ruas" para "satélite" é mudar, tocar num restaurante é selecionar e aproximar com dois dedos é navegar.
+
+## Mudar
+
+Qualquer decisão do capítulo 4 pode virar um botão: a ordem, a cor, o tipo de gráfico, o ano. A tentação é oferecer todas. Resista. Cada controle é uma pergunta que o leitor precisa responder antes de ver alguma coisa. Ofereça só os que respondem a perguntas que ele realmente faz.
+
+Há um custo escondido em toda mudança. O gráfico de antes sumiu, e comparar com ele depende da **memória**. É a regra dos olhos acima da memória, da seção [4.2](4-2-regras-de-design.qmd).
+
+Uma **transição animada** (*animated transition*) ajuda: em vez de um corte, cada barra desliza da posição antiga para a nova, e o olho acompanha. Os botões do começo da seção não fazem isso. A tela muda de repente, e você precisa procurar Varginha de novo. A animação funciona quando poucas coisas se movem, por cerca de um segundo.
+
+## Selecionar
+
+A seleção é um gesto pequeno, com várias decisões por trás:
+
+| Decisão | Opções comuns |
+|---|---|
+| Que gesto? | Passar o mouse, clicar, arrastar uma caixa, tocar |
+| Quantos itens? | Um só, ou vários |
+| O que acontece? | Destacar, mostrar detalhes, filtrar outro gráfico |
+| Como desfazer? | Clicar de novo, clicar fora, um botão "limpar" |
+
+: {tbl-colwidths="[30,70]"}
+
+Três cuidados:
+
+- **Responda na hora.** O item selecionado precisa mudar de aparência. Sem isso, a pessoa não sabe se o clique funcionou e clica de novo.
+- **Não apague o que a cor já dizia.** Se a cor mostra a microrregião, destaque com contorno ou tamanho, e não com outra cor.
+- **O celular não tem mouse.** Nada essencial pode depender de "passar por cima".
+
+## Navegar
+
+Navegar é mover uma câmera imaginária: aproximar (*zoom*), deslocar para os lados (*pan*) e, no 3D, girar.
+
+O perigo é se perder. Quem já aproximou demais um mapa e ficou olhando um retângulo azul no meio do mar sabe como é. Dê sempre um caminho de volta. No Plotly, ele existe: dois cliques no gráfico. Mas o leitor só vai saber se você escrever.
+
+## A pressa do leitor
+
+A paciência não acaba aos poucos. Ela cai em degraus:
+
+| Demora | O que a pessoa sente | O que fazer |
+|---|---|---|
+| Até 0,1 segundo | É instantâneo, como se ela movesse o objeto com a mão | Ideal para arrastar e destacar |
+| Até 1 segundo | Nota a espera, mas não perde o fio | Bom para trocar um gráfico |
+| Até 10 segundos | Espera, impaciente | Mostre que o programa está trabalhando |
+| Mais que isso | Vai fazer outra coisa | Calcule antes, ou avise |
+
+: {tbl-colwidths="[24,40,36]"}
+
+Os números são aproximados, mas a ideia é firme: um gráfico lento é um gráfico que ninguém explora.
+
+## O primeiro aplicativo
+
+Os botões do começo da seção guardam as duas ordens prontas. E se eu quiser que o leitor escolha **qualquer** um dos 146 municípios? Para isso, o Python precisa ficar ligado, esperando a escolha. É o que faz o **Dash**, uma biblioteca irmã do Plotly.
+
+Um aplicativo em Dash tem duas partes:
+
+- o **layout**: o que aparece na página;
+- os **callbacks**: o que deve ser refeito quando o leitor mexe em algo.
+
+::: {.callout-note}
+## Um garçom chamado callback
+
+*Callback* quer dizer, mais ou menos, "chamar de volta". Pense num restaurante. O cliente (o leitor) faz o pedido, e o garçom (o Dash) leva até a cozinha (a sua função) e volta com o prato (o gráfico). Você escreve a receita. Quem chama a cozinha é o garçom, e não você.
+:::
+
+Comece pelos dados. No Colab, rode antes `!pip install dash` numa célula separada.
+
+```python
+import pandas as pd
+import plotly.express as px
+from dash import Dash, Input, Output, dcc, html
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+emprego["data"] = pd.to_datetime(
+    dict(year=emprego["ano"], month=emprego["mes"], day=1)
+)
+municipios = sorted(emprego["municipio"].unique())
+```
+
+Nada aqui é novo. O `to_datetime` junta ano e mês numa data só, para o eixo sair em ordem. Agora o layout:
+
+```python
+app = Dash()
+
+app.layout = html.Div([
+    html.H1("Emprego com carteira no Sul de Minas"),
+    dcc.Dropdown(id="cidade", options=municipios, value="Varginha", clearable=False),
+    dcc.Graph(id="linha"),
+    html.P("Fonte: Ministério do Trabalho e Emprego, Novo CAGED."),
+])
+```
+
+É uma lista de peças, na ordem em que aparecem na página. As que começam com `html` são texto. As que começam com `dcc` são interativas: `Dropdown` é a lista de escolha, e `Graph` é o lugar do gráfico.
+
+O `id` é o nome da peça, e cada uma tem o seu. O `value` é o que está escolhido agora. Repare que o `Graph` está vazio. Quem o preenche é o callback:
+
+```python
+@app.callback(
+    Output("linha", "figure"),
+    Input("cidade", "value"),
+)
+def desenhar(nome):
+    escolhida = emprego[emprego["municipio"] == nome]
+    fig = px.line(
+        escolhida,
+        x="data",
+        y="estoque",
+        title=nome,
+        labels={"data": "", "estoque": "Empregos"},
+        template="plotly_white",
+    )
+    fig.update_yaxes(rangemode="tozero")
+    return fig
+
+
+app.run()
+```
+
+Leia de cima para baixo: *quando o `value` da peça `cidade` mudar, chame a função e ponha o resultado no `figure` da peça `linha`*.
+
+O `@app.callback` fica colado na função, sem nada no meio. O valor da entrada (`Input`) chega como argumento, aqui chamado `nome`. O que a função devolve com `return` vai para a saída (`Output`).
+
+![O aplicativo aberto, com Varginha escolhida.](figuras/app-emprego.png){fig-alt="Página com o título Emprego com carteira no Sul de Minas, uma lista com Varginha escolhida e um gráfico de linha que vai de cerca de 38 mil empregos em 2020 a cerca de 47 mil em 2026."}
+
+O callback roda uma vez ao abrir, com o valor inicial, e depois a cada escolha. O zoom e a caixa do mouse continuam funcionando, porque o gráfico é do Plotly.
+
+## Quando não funciona
+
+Vai acontecer, então guarde esta tabela:
+
+| Sintoma | Causa mais comum |
+|---|---|
+| Escolho outra cidade e nada muda | O `@app.callback` está separado da função |
+| Aparece "nonexistent object" | O `id` do callback é diferente do `id` do layout |
+| O gráfico fica em branco | Faltou o `return fig` |
+| Erro sobre o número de argumentos | Há mais entradas que argumentos, ou menos |
+
+: {tbl-colwidths="[44,56]"}
+
+Antes de culpar o Dash, teste a função sozinha:
+
+```python
+desenhar("Extrema").show()
+```
+
+Se o gráfico aparecer, a receita está certa, e o problema é do garçom: olhe os `id`.
+
+## Botões sem aplicativo
+
+O gráfico do começo não precisa de Dash, porque só troca a ordem do que já está na tela. É Plotly puro, com `updatemenus`:
+
+```python
+dezembro = emprego[(emprego["ano"] == 2025) & (emprego["mes"] == 12)]
+doze = dezembro.nlargest(12, "estoque")
+
+fig = px.bar(
+    doze,
+    x="estoque",
+    y="municipio",
+    labels={"estoque": "Empregos com carteira", "municipio": ""},
+    template="plotly_white",
+)
+por_nome = {"yaxis.categoryorder": "category descending"}
+por_valor = {"yaxis.categoryorder": "total ascending"}
+fig.update_layout(
+    separators=",.",
+    yaxis_categoryorder="category descending",
+    updatemenus=[dict(
+        type="buttons",
+        direction="right",
+        x=0, y=1.15, xanchor="left",
+        buttons=[
+            dict(label="Por nome", method="relayout", args=[por_nome]),
+            dict(label="Por valor", method="relayout", args=[por_valor]),
+        ],
+    )],
+)
+fig.update_xaxes(tickformat=",.0f")
+fig.show()
+```
+
+Cada botão troca uma opção da figura. A ordem parece invertida (`descending` para "de A a Z") porque o eixo vertical é desenhado de baixo para cima.
+
+Quando usar um e quando usar o outro? Se todas as respostas possíveis **já estão** na página, use o Plotly: o arquivo funciona sozinho, sem servidor. Se é preciso **calcular** uma resposta nova, use o Dash.
+
+## Pratique
+
+1. Mudar, selecionar ou navegar? (a) Arrastar para ver só 2024. (b) Trocar barras por mapa. (c) Clicar numa cidade para ler os detalhes. (d) Escolher outro município na lista.
+2. No aplicativo, faça a página abrir com a sua cidade.
+3. Troque `estoque` por `admissoes`, no gráfico e no rótulo. O que a linha nova mostra que a antiga escondia?
+4. Um aplicativo leva 6 segundos para redesenhar o gráfico a cada escolha. Que duas providências você tomaria?
+5. Acrescente ao layout um `dcc.RadioItems(id="medida", options=["estoque", "admissoes", "desligamentos"], value="estoque")` e use-o no callback como segunda entrada.
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** (a) Navegar. (b) Mudar. (c) Selecionar. (d) Mudar: são outros dados no mesmo desenho.
+
+**2.** Troque `value="Varginha"` pelo nome da cidade, escrito como na tabela.
+
+**3.** As admissões sobem e descem ao longo do ano, com meses de muita contratação. O total de empregos é suave e esconde esse vaivém.
+
+**4.** Calcular fora do callback tudo o que não depende da escolha, como a leitura do arquivo e os totais, e mostrar um aviso de que o programa está trabalhando.
+
+**5.** O callback ganha `Input("medida", "value")` logo abaixo da primeira entrada, a função passa a ser `def desenhar(nome, medida):` e o gráfico usa `y=medida`. A ordem dos argumentos é a ordem das entradas. Retire o rótulo de `estoque`, ou ele só valerá para uma das medidas.
+:::
+
+## Resumo
+
+- Interação é mudar, selecionar ou navegar.
+- Cada controle custa atenção. Ofereça poucos.
+- Toda seleção pede resposta visível, e toda navegação pede caminho de volta.
+- Até um segundo, o leitor não perde o fio.
+- Um aplicativo Dash é layout mais callbacks. Quem chama a sua função é o Dash.
+- Se a resposta já está na página, o Plotly basta.
+
+## Fontes
+
+Para os dados:
+
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged).
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization Analysis and Design*. Boca Raton: CRC Press, 2014. Capítulo 11 e seção 6.8. (De onde vêm as três famílias e os degraus de tempo. Em inglês.)
+- HEER, Jeffrey; ROBERTSON, George. Animated transitions in statistical data graphics. *IEEE Transactions on Visualization and Computer Graphics*, v. 13, n. 6, p. 1240–1247, 2007. (Experimentos sobre quando a animação ajuda. Em inglês.)
+- PLOTLY. *Dash in 20 minutes*. Disponível em: <https://dash.plotly.com/tutorial>. (O tutorial oficial. Em inglês.)

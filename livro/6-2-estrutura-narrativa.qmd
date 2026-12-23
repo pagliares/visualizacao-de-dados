@@ -1,13 +1,209 @@
 ---
 title: "6.2 Estrutura narrativa"
-subtitle: "Capítulo 6 · Storytelling"
+subtitle: "Capítulo 6 · Storytelling com dados"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [32](../aulas/aula-32/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [32](../aulas/aula-32/index.qmd).
 
-## O que vem nesta seção
+Em 2010, as empresas de Varginha exportaram 483 mil toneladas de café e receberam US\$ 1,5 bilhão. Em 2025, exportaram 489 mil toneladas, quase o mesmo peso, e receberam US\$ 3,2 bilhões.
 
-- Pensar como designer
-- O arco narrativo
-- Gêneros de visualização narrativa
-- Reformular um gráfico, passo a passo
+Você descobriu isso e vai contar a uma cooperativa que está planejando os próximos anos. Por onde começa?
+
+Se mostrar só o número, vão comemorar. Se mostrar a tabela, vão se perder. Entre os dois, existe uma **história**, com começo, meio e fim. Esta seção mostra como montá-la, sem inventar nada.
+
+## Uma história em três quadros
+
+![O preço médio do café exportado por Varginha, em três momentos da história.](figuras/exportacao-arco.svg){fig-alt="Três cópias da mesma linha, de 2005 a 2025. No primeiro quadro, destaque para a subida de 2,20 em 2020 a 6,58 em 2025. No segundo, para o pico de 4,83 em 2011 e a queda até 2,78 em 2013. No terceiro, uma reta tracejada na média de 2012 a 2020, 2,77."}
+
+Fonte: MDIC, Comex Stat. Valor exportado dividido pelo peso, em dólares de cada ano, sem descontar a inflação.
+
+Leia só os títulos, em sequência:
+
+1. *Em 2025, o quilo valeu o triplo de 2020.*
+2. *Em 2011 também houve um pico.*
+3. *Planeje com o preço de um ano comum.*
+
+Isso é uma história. Os três quadros têm os mesmos dados, e em cada um a cor aponta para uma parte. O primeiro mostra a situação. O segundo a complica: já vimos isso antes, e em dois anos o preço caiu 42%. O terceiro faz um pedido.
+
+## O arco
+
+Quase toda narrativa tem três partes, do teatro grego ao filme da semana:
+
+| Parte | O que faz | A pergunta do público |
+|---|---|---|
+| **Começo** | Mostra onde estamos e o que mudou | "Do que se trata?" |
+| **Meio** | Traz a tensão: o risco, a dúvida, a comparação | "E daí?" |
+| **Fim** | Diz o que fazer | "O que eu faço com isso?" |
+
+: {tbl-colwidths="[16,48,36]"}
+
+A parte que mais falta nas apresentações é a **tensão**. "O preço subiu" é uma notícia. "O preço subiu, e da última vez que subiu assim caiu em dois anos" é um problema, e problemas prendem a atenção.
+
+A segunda parte que mais falta é o **fim**. Muita gente encerra com "e esses foram os dados". Se você estudou o assunto por semanas, está em melhor posição que o público para sugerir um caminho. Sugira, e deixe claro que é uma sugestão.
+
+::: {.callout-warning}
+## Tensão não é exagero
+
+Eu não sei se o preço vai cair. Ninguém sabe. O gráfico mostra que **já caiu** depois de uma alta grande, uma vez. É um motivo para cautela, e não uma previsão. Se a sua história só funciona escondendo um pedaço dos dados, não é uma história: é propaganda.
+:::
+
+## Pelo fim ou pelo começo?
+
+Você viveu a análise em ordem: tive a pergunta, busquei os dados, limpei, tropecei, achei. A tentação é contar assim. Raramente é o melhor.
+
+- **Começar pelo fim** ("Sugiro planejar com US\$ 2,80, e não com US\$ 6,58. Vou mostrar por quê.") serve para quem tem pressa ou já confia em você.
+- **Começar pelo começo** serve para quem desconfia da conclusão e precisa ver o caminho.
+
+Na dúvida, eu começo pelo fim. Se a reunião acabar mais cedo, o principal já foi dito.
+
+## Antes do computador, o papel
+
+O **roteiro em quadros** (*storyboard*) é uma folha com um quadradinho para cada ideia, ou um maço de papéis adesivos. Em cada um, uma frase e um rabisco do gráfico. Nada de números.
+
+Faça à mão. É fácil jogar fora um papel, e doloroso jogar fora um slide que levou uma hora. Troque dois quadros de lugar e leia de novo em voz alta. Cinco ou seis quadros bastam para uma fala de dez minutos.
+
+## Reformar um gráfico, passo a passo
+
+O gráfico dos três quadros não nasceu pronto. Este foi o caminho:
+
+![A reforma do gráfico em quatro passos.](figuras/exportacao-passos.svg){fig-alt="Quatro etapas. Na primeira, barras azuis para o peso e linha vermelha para o valor, com dois eixos verticais. Na segunda, dois painéis, um para o peso, quase estável, e um para o valor, que sobe no fim. Na terceira, uma só linha com o preço em dólares por quilo. Na quarta, a mesma linha em cinza, com as duas subidas em laranja e os valores 4,83, 2,78 e 6,58."}
+
+Fonte: MDIC, Comex Stat.
+
+**Passo 1: o que saiu da planilha.** Barras para o peso, linha para o valor, um eixo de cada lado. Está tudo ali, e é difícil de ler. Qual linha usa qual eixo? E o cruzamento entre a linha e as barras não significa nada: basta mudar uma escala para que ele aconteça em outro ano.
+
+**Passo 2: separar.** Um painel para cada medida, com o mesmo eixo de tempo. Agora se vê: o peso oscila sem rumo, e o valor dispara. O problema dos dois eixos quase sempre se resolve assim.
+
+**Passo 3: calcular o que responde.** Se o peso ficou parado e o valor subiu, o que mudou foi o **preço**. Dividi um pelo outro. Dois painéis viraram uma linha. É a **derivação**, da seção [3.6](3-6-qualidade-e-transformacao.qmd), a serviço da mensagem.
+
+**Passo 4: focar e escrever.** Linha em cinza, as duas subidas em laranja, três números e um título que conclui.
+
+Repare que o passo mais importante, o terceiro, não foi de estética. Foi de **pensamento**.
+
+## Pensar como designer
+
+Um designer parte do uso. Antes de desenhar uma maçaneta, ele pensa na mão que vai abri-la. Quando a peça é boa, ninguém precisa de instruções, porque a forma já diz o que fazer. Essa pista chama-se *affordance*.
+
+No gráfico, as pistas são estas:
+
+- **O que é importante parece importante.** Maior, mais escuro, colorido. Se tudo está em destaque, nada está.
+- **A ordem de leitura é evidente.** Título, destaque, resto. Semicerre os olhos: o que sobra na mancha é o que o leitor vê primeiro.
+- **O que se clica parece clicável.** Num painel, um controle com cara de enfeite não será usado.
+- **As palavras são as do leitor.** "Dólares por quilo", e não "valor FOB dividido por peso líquido". O termo técnico vai para a nota.
+
+A aparência também conta. Um gráfico alinhado, com margens e poucas cores, convida. O bagunçado parece difícil antes mesmo de ser lido. Só não troque a ordem: primeiro funciona, depois fica bonito.
+
+## Gêneros: quem conduz?
+
+A história dos três quadros foi pensada para slides, em que eu falo e você acompanha. Existem outros formatos. O que os separa é uma pergunta: **quem decide o que ver a seguir, o autor ou o leitor?**
+
+| Formato | Quem conduz | Bom para |
+|---|---|---|
+| Gráfico anotado em um texto ou cartaz | O autor, em uma cena só | Jornal, relatório, parede |
+| Slides, quadrinhos, vídeo | O autor, cena por cena | Apresentar, ensinar |
+| Painel com filtros | O leitor | Consultar, explorar |
+
+: {tbl-colwidths="[40,28,32]"}
+
+Edward Segel e Jeffrey Heer analisaram 58 exemplos, muitos deles de jornais, e viram que os melhores costumam **misturar** os dois. Uma das misturas tem nome de drinque: a **taça de martíni** (*martini glass*). Começa estreita, com o autor contando uma história curta, e depois se abre para o leitor explorar à vontade.
+
+É o que recomendo para um painel em Dash. Ele não precisa abrir com filtros vazios à espera de alguém. Pode abrir com um gráfico já destacado, um título que conclui e, abaixo, os controles para quem quiser ver a própria cidade.
+
+## Faça você mesmo
+
+O passo 4 da reforma, a partir dos dados:
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+exportacao = pd.read_csv(endereco + "exportacao_cafe_sul_de_minas_2000_2025.csv")
+varginha = exportacao[
+    (exportacao["municipio"] == "Varginha") & (exportacao["ano"] >= 2005)
+]
+total = varginha.groupby("ano")[["peso_kg", "valor_fob_dolares"]].sum()
+total["preco"] = total["valor_fob_dolares"] / total["peso_kg"]
+
+fig, grafico = plt.subplots(figsize=(8, 4))
+grafico.plot(total.index, total["preco"], color="silver", linewidth=2)
+
+for inicio, fim in [(2009, 2011), (2020, 2025)]:
+    subida = total.loc[inicio:fim, "preco"]
+    grafico.plot(subida.index, subida, color="#f47230", linewidth=3)
+
+for ano in [2011, 2013, 2025]:
+    preco = total.loc[ano, "preco"]
+    texto = f"{preco:.2f}".replace(".", ",")
+    grafico.text(ano, preco + 0.2, texto, ha="center", color="#f47230")
+
+grafico.set_title("O preço já subiu assim, e caiu em dois anos", loc="left")
+grafico.set_ylabel("Dólares por quilo")
+grafico.set_ylim(0, 7.5)
+grafico.set_xticks([2005, 2010, 2015, 2020, 2025])
+grafico.spines[["top", "right"]].set_visible(False)
+plt.show()
+```
+
+Somei o peso e o valor **antes** de dividir. A média dos preços de cada país daria outro número, porque um país que compra pouco pesaria tanto quanto a Alemanha.
+
+O `replace` troca o ponto pela vírgula, à brasileira. O `for` com dois nomes, `inicio` e `fim`, percorre pares.
+
+## Quatro testes antes de apresentar
+
+- **Só os títulos.** Leia-os em sequência. A história fica de pé sozinha?
+- **O colega de fora.** Mostre a quem não conhece o trabalho e peça que diga em voz alta o que entende. Não explique nada.
+- **O "e daí?".** Para cada quadro, responda. Se não houver resposta, o quadro sai.
+- **O contra-argumento.** O que diria quem discorda? Se for um bom argumento, ponha-o na história antes que perguntem.
+
+No nosso caso, o contra-argumento é a inflação: US\$ 4,83 de 2011 valem mais que US\$ 4,83 de 2025. A distância real entre os dois picos é menor do que parece. Isso não derruba a mensagem, mas precisa estar na nota, e por isso está na fonte da primeira figura.
+
+## Pratique
+
+1. Escreva três títulos, começo, meio e fim, para esta descoberta: Extrema passou de 22 mil para 40 mil empregos com carteira entre 2020 e 2025.
+2. Um gráfico tem barras de temperatura, linha de chuva e dois eixos. Descreva os passos que você daria para reformá-lo.
+3. Você tem dois minutos com o prefeito, que está atrasado. Começa pelo começo ou pelo fim? Escreva a primeira frase.
+4. No código, troque `"Varginha"` por `"Guaxupé"`. A mesma história se sustenta?
+5. Monte, no papel, um roteiro de cinco quadros para o seu projeto. Troque dois de lugar. Ficou melhor?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** Um exemplo: "Extrema quase dobrou os empregos em cinco anos"; "A cidade tem 53 mil moradores e já não comporta sozinha essa gente toda"; "Transporte e moradia precisam ser planejados com as cidades vizinhas". O segundo título é uma hipótese e precisaria de dados de deslocamento antes de ser dito em público.
+
+**2.** Separar em dois painéis com o mesmo eixo de tempo; perguntar qual é a mensagem; se for a relação entre as duas, tentar uma dispersão; destacar os meses que importam; escrever um título que conclui.
+
+**3.** Pelo fim. "Prefeito, sugiro que o orçamento não conte com o preço do café deste ano, e tenho um gráfico que mostra por quê."
+
+**4.** Rode e compare a posição dos picos. Se eles caírem nos mesmos anos, a história não é sobre Varginha, e sim sobre o mercado de café. Vale mudar o título.
+
+**5.** Resposta livre. Quase sempre melhora trazer o pedido para o começo.
+:::
+
+## Fim de conversa
+
+Este é o último capítulo. Começamos com uma pergunta sobre o que é visualizar, passamos pelos dados, pelas marcas, pela cor, pelos mapas e pelos cliques, e chegamos à pessoa do outro lado da tela.
+
+Se você guardar uma coisa só, guarde esta pergunta: ***o que esta pessoa precisa entender, e o que estou pondo no caminho dela?*** Quase todas as regras deste livro são respostas para ela.
+
+## Resumo
+
+- História tem começo, tensão e fim. O fim faz um pedido.
+- Os títulos, lidos em sequência, devem contar a história sozinhos.
+- Planeje no papel, com um quadro por ideia.
+- Para reformar um gráfico: separe, calcule o que responde, foque e escreva.
+- Dois eixos verticais quase sempre viram dois painéis ou uma divisão.
+- Decida quem conduz. Num painel, comece contando e depois deixe explorar.
+- Tensão, sim. Exagero, não.
+
+## Fontes
+
+Para os dados:
+
+- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>.
+
+Para ir além:
+
+- KNAFLIC, Cole Nussbaumer. *Storytelling with Data: a data visualization guide for business professionals*. Hoboken: Wiley, 2015. Capítulos 5 a 9. (Pensar como designer, montar a narrativa e vários estudos de caso. Há tradução brasileira: *Storytelling com dados*, Alta Books.)
+- SEGEL, Edward; HEER, Jeffrey. Narrative visualization: telling stories with data. *IEEE Transactions on Visualization and Computer Graphics*, v. 16, n. 6, p. 1139–1148, 2010. (Os gêneros e a taça de martíni. Em inglês.)
+- NORMAN, Donald A. *O design do dia a dia*. Rio de Janeiro: Rocco, 2006. (Maçanetas, fogões e por que a culpa não é do usuário.)

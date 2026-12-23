@@ -3,10 +3,222 @@ title: "5.3 Redução de dados"
 subtitle: "Capítulo 5 · Interação"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [28](../aulas/aula-28/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [28](../aulas/aula-28/index.qmd).
 
-## O que vem nesta seção
+Em 2020, morreram 19.926 moradores do Sul de Minas. De que se morre aqui? A resposta depende de quem você deixa entrar na conta:
 
-- Filtrar itens e atributos
-- Agregar itens e atributos
-- Filtros dinâmicos no Dash
+![As cinco maiores causas de morte em 2020, com e sem filtro de idade.](figuras/filtro-idade.svg){fig-alt="À esquerda, todas as idades: doenças do aparelho circulatório, 4.889; câncer e tumores, 3.508; respiratório, 2.442; infecciosas, 1.897; causas externas, 1.320. À direita, só de 15 a 39 anos: causas externas vem em primeiro, com 449, muito à frente das outras."}
+
+Fonte: Ministério da Saúde, Sistema de Informações sobre Mortalidade (SIM), 2020. "Causas externas" são acidentes e violências.
+
+Entre todas as idades, o coração e a circulação vêm primeiro, e as causas externas ficam em quinto. Dos 15 aos 39 anos, elas saltam para o topo, com quatro em cada dez mortes. Os jovens são 6% do total, e por isso somem no gráfico da esquerda.
+
+Ninguém consegue olhar 19.926 linhas. Alguma redução é inevitável, e cada uma mostra e esconde algo. Esta seção trata de reduzir sem enganar.
+
+## Dois caminhos
+
+Só há duas formas de mostrar menos:
+
+- **Filtrar** (*filter*): tirar da tela uma parte. O resto continua como era.
+- **Agregar** (*aggregate*): trocar muitos por um resumo que represente todos.
+
+E as duas valem para linhas ou para colunas da tabela:
+
+| | Itens (linhas) | Atributos (colunas) |
+|---|---|---|
+| **Filtrar** | Só mortes de 15 a 39 anos | Ficar com idade e causa, e ignorar as outras |
+| **Agregar** | Contar as mortes por causa | Juntar três notas em uma média |
+
+: {tbl-colwidths="[20,40,40]"}
+
+O gráfico da direita usa as duas: filtrou pela idade e depois contou por causa.
+
+## Filtrar
+
+O filtro é fácil de entender, e o seu perigo também é simples: **o que sai da tela sai da cabeça**. Dez minutos depois de escolher "15 a 39 anos", você olha o gráfico e pensa: "no Sul de Minas, morre-se mais de causas externas". Não é verdade. É verdade *para os jovens*.
+
+Por isso, todo filtro ligado precisa estar **escrito** na tela, com a conta do que ficou: "1.138 de 19.926 óbitos". No meu gráfico, está no título.
+
+A **consulta dinâmica** (*dynamic query*) leva o filtro para a mão do leitor. Ele arrasta um controle, e o gráfico responde na hora. A vantagem sobre uma busca escrita é que não é preciso saber o que perguntar. A pessoa mexe, vê e descobre.
+
+Filtrar **colunas** é o que você faz ao escolher três, entre as quatorze do arquivo de óbitos. Tire primeiro as quase vazias, as que variam pouco e as que repetem o que outra já diz.
+
+## Agregar
+
+Agregar não deixa ninguém de fora, mas apaga as diferenças. Este é o saldo de empregos da região, isto é, as contratações menos as demissões:
+
+![Saldo de empregos com carteira no Sul de Minas, por ano e por mês.](figuras/saldo-agregado.svg){fig-alt="À esquerda, cinco barras positivas, de 2021 a 2025; a de 2025 é a menor, com 10,5 mil. À direita, os doze meses de 2025: positivos até junho, com pico de 8,3 mil em maio, e negativos em julho, agosto, setembro, outubro e dezembro, com 9 mil a menos em dezembro."}
+
+Fonte: Ministério do Trabalho e Emprego, Novo CAGED.
+
+Por ano, 2025 parece um ano calmo: 10,5 mil empregos a mais. Mês a mês, a história é outra. A região ganhou empregos até junho, perdeu em cinco dos seis meses seguintes e terminou com 9 mil a menos só em dezembro. O resumo está certo, e quem perdeu o emprego em dezembro não aparece nele.
+
+Ao agregar, são duas escolhas:
+
+- **O grupo.** Por ano, por mês, por microrregião? Na seção [4.4](4-4-mapas.qmd), vimos que mudar o recorte muda a resposta.
+- **O resumo.** Soma, média, mediana, mínimo, máximo ou contagem? A média esconde os extremos. O máximo esconde todo o resto.
+
+Uma boa defesa é mostrar o resumo **e** a variação: a mediana com a caixa, a média com os pontos ao fundo. Outra é deixar o leitor abrir o grupo, assunto da seção [5.4](5-4-foco-e-contexto.qmd).
+
+## Agregar colunas
+
+Às vezes o problema são as colunas. O **IDH**, o Índice de Desenvolvimento Humano, junta renda, escolaridade e expectativa de vida num número só. Isso é agregar atributos. Dá para ordenar cidades e fazer um mapa. E perde-se o motivo: duas cidades com o mesmo IDH podem ter problemas opostos.
+
+Quando são dezenas de colunas, existem métodos que calculam as combinações sozinhos. O nome geral é **redução de dimensionalidade** (*dimensionality reduction*), e o mais conhecido é o **PCA**, a análise de componentes principais. Ele cria poucas colunas novas, misturando as antigas, de modo a perder o mínimo da variação. Os itens parecidos ficam perto uns dos outros no gráfico.
+
+O preço é a leitura do eixo. "Componente 1" não é renda nem idade: é uma mistura. Use para achar grupos, e volte às colunas originais para explicá-los.
+
+## Filtrar ou agregar?
+
+| Se a pergunta é sobre... | Prefira |
+|---|---|
+| Um grupo específico ("e os jovens?") | Filtrar |
+| O conjunto inteiro ("como é a região?") | Agregar |
+| Casos raros ou extremos | Filtrar; a média os apaga |
+| Muitos pontos, um em cima do outro | Agregar em faixas: histograma, heatmap |
+| Algo que você ainda não sabe | Agregar primeiro, filtrar depois |
+
+: {tbl-colwidths="[52,48]"}
+
+A última linha é o lema da seção [3.7](3-7-graficos-interativos-com-plotly.qmd): visão geral primeiro, depois aproximar e filtrar.
+
+## Filtros no Dash
+
+Cada tipo de atributo pede um controle:
+
+| O filtro é... | Controle | O que chega ao callback |
+|---|---|---|
+| Uma categoria | `dcc.Dropdown` | Um texto |
+| Várias categorias | `dcc.Dropdown(multi=True)` | Uma lista de textos |
+| Uma entre poucas | `dcc.RadioItems` | Um texto |
+| Uma faixa de números | `dcc.RangeSlider` | Uma lista com dois números |
+
+: {tbl-colwidths="[30,36,34]"}
+
+Vamos deixar o leitor escolher a faixa de idade e o sexo:
+
+```python
+import pandas as pd
+import plotly.express as px
+from dash import Dash, Input, Output, dcc, html
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+obitos = pd.read_csv(endereco + "obitos_sul_de_minas_2020.csv")
+
+
+def filtrar(idades, sexo):
+    ficam = obitos[obitos["idade_anos"].between(idades[0], idades[1])]
+    if sexo != "Todos":
+        ficam = ficam[ficam["sexo"] == sexo]
+    return ficam
+
+
+print(len(filtrar([15, 39], "Todos")), "de", len(obitos))
+```
+
+```
+1138 de 19926
+```
+
+O filtro mora numa função comum, sem nada de Dash. Dá para testá-la sozinha, como acabei de fazer, e usá-la em quantos callbacks for preciso. Se cada gráfico tivesse a sua cópia do filtro, um dia elas discordariam.
+
+```python
+app = Dash()
+app.layout = html.Div([
+    html.H1("Causas de morte no Sul de Minas, 2020"),
+    html.Label("Idade"),
+    dcc.RangeSlider(
+        id="idades", min=0, max=110, step=5, value=[0, 110],
+        marks={idade: str(idade) for idade in range(0, 111, 10)},
+    ),
+    dcc.RadioItems(
+        id="sexo", options=["Todos", "Feminino", "Masculino"], value="Todos", inline=True
+    ),
+    html.P(id="aviso"),
+    dcc.Graph(id="causas"),
+])
+
+
+@app.callback(
+    Output("causas", "figure"),
+    Output("aviso", "children"),
+    Input("idades", "value"),
+    Input("sexo", "value"),
+)
+def desenhar(idades, sexo):
+    ficam = filtrar(idades, sexo)
+    contagem = ficam["capitulo_cid10"].value_counts().head(8).reset_index()
+    fig = px.bar(
+        contagem,
+        x="count",
+        y="capitulo_cid10",
+        labels={"count": "Óbitos", "capitulo_cid10": ""},
+        template="plotly_white",
+    )
+    fig.update_yaxes(categoryorder="total ascending")
+    aviso = f"Mostrando {len(ficam)} de {len(obitos)} óbitos: de {idades[0]} a {idades[1]} anos, sexo: {sexo}."
+    return fig, aviso
+
+
+app.run()
+```
+
+![O aplicativo com o filtro de 15 a 40 anos.](figuras/app-obitos.png){fig-alt="Página com um controle deslizante de idade entre 15 e 40 anos, botões de sexo com Todos marcado, a frase com a contagem de óbitos mostrados e um gráfico de barras em que as causas externas são a maior."}
+
+Repare em três decisões:
+
+- O filtro **abre todo aberto**, de 0 a 110. O leitor vê o conjunto antes de recortar.
+- O `aviso` é a segunda saída do callback. Diz o que está na tela e quanto ficou de fora.
+- O `value_counts` conta as linhas de cada causa. A coluna da contagem chama-se `count`.
+
+O controle anda de 5 em 5, e os dois limites **entram** na conta. "De 15 a 40" inclui quem tinha 40 anos.
+
+::: {.callout-warning}
+## Quando sobra pouca gente
+
+Ao combinar filtros, você chega depressa a meia dúzia de casos. Aí surgem dois problemas. Um é a conclusão sem base: três mortes não formam uma tendência. O outro é a **privacidade**: numa cidade pequena, idade, sexo e mês podem identificar uma pessoa. O arquivo que usamos não traz o dia da morte por esse motivo. Em um painel público, avise quando restarem poucos casos ou deixe de mostrar o recorte.
+:::
+
+## Pratique
+
+1. Filtrar ou agregar, itens ou atributos? (a) Ficar só com os municípios de mais de 20 mil habitantes. (b) Somar a safra dos 146 municípios. (c) Calcular a média de quatro provas. (d) Tirar da tabela as colunas vazias.
+2. Um painel tem um filtro de microrregião no pé da página, e o título é "Emprego no Sul de Minas". O que pode dar errado?
+3. No aplicativo, compare homens e mulheres de 15 a 39 anos. O que muda na primeira causa?
+4. A média de empregos por município é 4.185. Por que esse número engana? Que resumo você usaria?
+5. Acrescente ao aplicativo um aviso quando sobrarem menos de 30 óbitos.
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** (a) Filtrar itens. (b) Agregar itens. (c) Agregar atributos. (d) Filtrar atributos.
+
+**2.** O leitor pode não ver que há um filtro ligado e concluir sobre a região inteira. O título deveria mudar com o filtro.
+
+**3.** Use o controle de 15 a 40, porque ele anda de 5 em 5. Entre os homens, as causas externas lideram com muita folga: 400 de 848 mortes. Entre as mulheres, são 375 mortes, e o câncer passa à frente, com 76, contra 71 de causas externas.
+
+**4.** Poucas cidades grandes puxam a média para cima: Pouso Alegre tem 61 mil. A maior parte dos municípios está bem abaixo. Use a mediana.
+
+**5.** Antes do `return`, escreva `if len(ficam) < 30:` e, na linha de baixo, com recuo, `aviso = aviso + " Poucos casos: não tire conclusões."`.
+:::
+
+## Resumo
+
+- Reduzir é filtrar ou agregar, linhas ou colunas.
+- O que sai da tela sai da cabeça: escreva o filtro e quanto ficou de fora.
+- O resumo esconde a variação. Escolha com cuidado o grupo e a conta.
+- Comece aberto, com o conjunto, e deixe o leitor recortar.
+- No Dash, ponha o filtro numa função só, usada por todas as visões.
+- Com poucos casos, não conclua e não exponha ninguém.
+
+## Fontes
+
+Para os dados:
+
+- BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*, microdados de 2020. OpenDataSUS. Disponível em: <https://opendatasus.saude.gov.br>.
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged).
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization Analysis and Design*. Boca Raton: CRC Press, 2014. Capítulo 13. (Filtrar e agregar, itens e atributos. Em inglês.)
+- AHLBERG, Christopher; SHNEIDERMAN, Ben. Visual information seeking: tight coupling of dynamic query filters with starfield displays. In: *Proceedings of the ACM Conference on Human Factors in Computing Systems (CHI)*. 1994. p. 313–317. (O FilmFinder, que popularizou os filtros que respondem na hora. Em inglês.)
+- WILLETT, Wesley; HEER, Jeffrey; AGRAWALA, Maneesh. Scented widgets: improving navigation cues with embedded visualizations. *IEEE Transactions on Visualization and Computer Graphics*, v. 13, n. 6, p. 1129–1136, 2007. (Controles que mostram onde há dados antes do clique. Em inglês.)

@@ -3,11 +3,267 @@ title: "5.2 Múltiplas visões"
 subtitle: "Capítulo 5 · Interação"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [27](../aulas/aula-27/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [27](../aulas/aula-27/index.qmd).
 
-## O que vem nesta seção
+Em qual microrregião do Sul de Minas o emprego mais cresceu? E como foi o caminho de cada uma?
 
-- Visões lado a lado e sobrepostas
-- Small multiples
-- Brushing e linking
-- Callbacks encadeados e crossfilter no Dash
+![Empregos com carteira nas dez microrregiões. Dezembro de 2020 vale 100.](figuras/juntas-separadas.svg){fig-alt="À esquerda, dez linhas coloridas no mesmo gráfico; uma delas sobe bem mais que as outras, que se misturam. À direita, dez painéis pequenos, um por microrregião, com a linha dela em azul e as demais em cinza ao fundo. O primeiro é Pouso Alegre."}
+
+Fonte: Ministério do Trabalho e Emprego, Novo CAGED.
+
+A primeira pergunta se responde à esquerda: uma linha se descola das outras. Já a segunda não tem resposta ali, porque as outras nove se embaraçam. À direita, cada microrregião tem o seu quadro. Pouso Alegre dispara. Santa Rita do Sapucaí salta em 2021, volta atrás e segue devagar.
+
+Nenhum dos dois desenhos vence sempre. Quando um gráfico não dá conta, usamos **mais de uma visão**. Esta seção é sobre como fazê-las conversar.
+
+## Três saídas
+
+| Saída | Vantagem | Preço |
+|---|---|---|
+| **Mudar** a mesma visão (seção [5.1](5-1-manipular-a-visao.qmd)) | Usa a tela inteira | Comparar depende da memória |
+| **Lado a lado** (*juxtapose*) | Basta mover os olhos | Cada gráfico fica menor |
+| **Sobrepor** (*superimpose*) | Compara no mesmo lugar | Com muitas camadas, vira novelo |
+
+: {tbl-colwidths="[38,30,32]"}
+
+É uma troca entre três recursos escassos: a tela, a memória e a paciência do leitor.
+
+Sobreponha quando a pergunta for sobre um **ponto**: quem está na frente em 2023? Separe quando for sobre a **forma** de cada série: quem cresceu sem parar?
+
+## Pequenos múltiplos
+
+Os quadros da direita são **pequenos múltiplos** (*small multiples*): o mesmo desenho repetido, com uma parte dos dados em cada quadro. Você já os fez com `facet_col`. Três regras os tornam bons:
+
+**A mesma escala em todos.** Se cada quadro escolhe o seu eixo, uma linha que subiu 10% parece igual a outra que subiu 40%. É a primeira coisa que confiro.
+
+**Uma ordem que ajude.** Os meus estão na ordem do crescimento. Em ordem alfabética, o leitor teria de procurar o maior.
+
+**Um fundo comum.** As linhas cinzentas são as outras nove microrregiões. Com elas, cada quadro mostra também onde a microrregião está em relação ao conjunto.
+
+::: {.callout-tip}
+## Por que "dezembro de 2020 vale 100"?
+
+Pouso Alegre tem muito mais empregos que Andrelândia. Com os números brutos, a menor seria uma linha rente ao chão. O **índice** divide tudo pelo valor de partida e multiplica por 100. Assim, 135 quer dizer "35% a mais que no começo", para qualquer tamanho. O preço é esconder o tamanho. E o ponto de partida é uma escolha: dezembro de 2020 já traz parte da recuperação da pandemia.
+:::
+
+## Visões diferentes dos mesmos dados
+
+Também se podem pôr lado a lado desenhos **diferentes**, cada um bom para uma pergunta. Um exemplo é a dupla **visão geral e detalhe** (*overview and detail*): um mapa grande da rua onde você está, com um mapinha da cidade no canto.
+
+Só que duas visões soltas dividem a tela sem dividir o trabalho. O que as une é a **ligação** (*linking*): o que se marca numa aparece marcado na outra.
+
+![Os oito municípios com mais de 300 empregos por mil habitantes, em duas visões ligadas.](figuras/visoes-ligadas.svg){fig-alt="À esquerda, dispersão da população contra os empregos por mil habitantes, com uma caixa tracejada em volta dos oito pontos mais altos, em laranja. À direita, o mapa do Sul de Minas com os mesmos oito municípios em laranja, espalhados pela região."}
+
+Fonte: Ministério do Trabalho e Emprego, Novo CAGED, dezembro de 2025; IBGE, Censo 2022.
+
+Marquei na dispersão os municípios com mais de 300 empregos por mil habitantes. No mapa, eles aparecem **espalhados** por seis microrregiões. Nenhuma das visões, sozinha, diria isso. O que está junto numa pode estar longe na outra, e é aí que moram as descobertas.
+
+O gesto de marcar vários pontos arrastando o mouse chama-se **pincelar** (*brushing*). Experimente aqui. Arraste uma caixa em volta de alguns pontos e veja onde eles caem nos outros quadros:
+
+::: {.content-visible when-format="html"}
+<iframe src="figuras/int-matriz-ligada.html" data-codigo="depois" title="Matriz de dispersão interativa com três atributos; marcar pontos em um quadro os destaca nos outros" width="100%" height="560" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible when-format="typst"}
+![Os mesmos municípios marcados em todos os quadros. No site, o gráfico é interativo.](figuras/int-matriz-ligada.png){fig-alt="Matriz com três quadros de dispersão entre crescimento da população, PIB por habitante e receita por habitante. Uma caixa num dos quadros marca alguns pontos, que continuam fortes nos outros quadros, enquanto o resto fica apagado."}
+:::
+
+Fonte: IBGE, Censos 2010 e 2022 e PIB dos Municípios 2022; Tesouro Nacional, SICONFI 2024.
+
+```python
+import numpy as np
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+cidades = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+cidades["PIB por hab. (log)"] = np.log10(cidades["pib_per_capita_2022_reais"])
+cidades["Receita por hab. (log)"] = np.log10(cidades["receita_corrente_per_capita_2024_reais"])
+cidades["Crescimento (% ao ano)"] = cidades["cresc_pop_2010_2022_pct_aa"]
+
+fig = px.scatter_matrix(
+    cidades,
+    dimensions=["Crescimento (% ao ano)", "PIB por hab. (log)", "Receita por hab. (log)"],
+    hover_name="municipio",
+    template="plotly_white",
+)
+fig.update_traces(diagonal_visible=False, showupperhalf=False, marker_size=5)
+fig.update_layout(dragmode="select")
+fig.show()
+```
+
+Na matriz de dispersão, o Plotly liga os quadros sozinho. O `dragmode="select"` faz o arrastar do mouse marcar pontos, em vez de aproximar. Com dois cliques, a seleção some.
+
+## Controles em cadeia
+
+No Dash, quem faz a ligação é você, com callbacks. O caso mais simples é um controle que muda **outro controle**. Uma lista com 146 nomes é longa. Melhor escolher primeiro a microrregião.
+
+```python
+from dash import Dash, Input, Output, dcc, html
+
+emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+emprego["data"] = pd.to_datetime(
+    dict(year=emprego["ano"], month=emprego["mes"], day=1)
+)
+
+app = Dash()
+app.layout = html.Div([
+    html.H1("Emprego com carteira no Sul de Minas"),
+    dcc.Dropdown(
+        id="micro",
+        options=sorted(cidades["microrregiao"].unique()),
+        value="Varginha",
+        clearable=False,
+    ),
+    dcc.Dropdown(id="cidade", clearable=False),
+    dcc.Graph(id="linha"),
+])
+
+
+@app.callback(
+    Output("cidade", "options"),
+    Output("cidade", "value"),
+    Input("micro", "value"),
+)
+def listar_cidades(micro):
+    nomes = sorted(cidades[cidades["microrregiao"] == micro]["municipio"])
+    return nomes, nomes[0]
+
+
+@app.callback(
+    Output("linha", "figure"),
+    Input("cidade", "value"),
+)
+def desenhar(nome):
+    escolhida = emprego[emprego["municipio"] == nome]
+    fig = px.line(escolhida, x="data", y="estoque", title=nome, template="plotly_white")
+    fig.update_yaxes(rangemode="tozero", title="Empregos")
+    return fig
+
+
+app.run()
+```
+
+São dois elos. O primeiro callback recebe a microrregião e devolve **dois** valores: a lista nova e o município escolhido nela. O segundo é o da seção [5.1](5-1-manipular-a-visao.qmd). Ele só espera a cidade mudar, e não sabe por que mudou.
+
+Por que devolver também o `nomes[0]`? Sem ele, a lista mudaria, e o gráfico continuaria mostrando uma cidade da microrregião anterior.
+
+## Um gráfico que controla o outro
+
+O passo seguinte é marcar pontos num gráfico e refazer o outro. Quando a marcação **filtra** a outra visão, o nome é *crossfilter*, filtro cruzado.
+
+```python
+dezembro = emprego[(emprego["ano"] == 2025) & (emprego["mes"] == 12)]
+base = cidades.merge(dezembro[["cod_ibge", "estoque"]], on="cod_ibge")
+base["por_mil"] = base["estoque"] / base["populacao_2022"] * 1000
+
+pontos = px.scatter(
+    base,
+    x="populacao_2022",
+    y="por_mil",
+    log_x=True,
+    hover_name="municipio",
+    custom_data=["municipio"],
+    labels={"populacao_2022": "População", "por_mil": "Empregos por mil hab."},
+    template="plotly_white",
+)
+pontos.update_layout(dragmode="select")
+
+app = Dash()
+app.layout = html.Div([
+    html.H1("Marque municípios à esquerda"),
+    html.Div(
+        [
+            dcc.Graph(id="pontos", figure=pontos, style={"width": "50%"}),
+            dcc.Graph(id="soma", style={"width": "50%"}),
+        ],
+        style={"display": "flex"},
+    ),
+])
+
+
+@app.callback(
+    Output("soma", "figure"),
+    Input("pontos", "selectedData"),
+)
+def somar(selecao):
+    nomes = list(base["municipio"])
+    if selecao and selecao["points"]:
+        nomes = [ponto["customdata"][0] for ponto in selecao["points"]]
+    marcados = emprego[emprego["municipio"].isin(nomes)]
+    total = marcados.groupby("data", as_index=False)["estoque"].sum()
+    fig = px.line(
+        total,
+        x="data",
+        y="estoque",
+        title=f"Municípios somados: {len(nomes)}",
+        template="plotly_white",
+    )
+    fig.update_yaxes(rangemode="tozero", title="Empregos")
+    return fig
+
+
+app.run()
+```
+
+![O aplicativo com os oito municípios de cima marcados.](figuras/app-ligado.png){fig-alt="Página com dois gráficos. À esquerda, dispersão com uma caixa em volta dos oito pontos mais altos. À direita, linha com a soma dos empregos dos oito municípios marcados."}
+
+Três novidades:
+
+- O `custom_data` guarda o nome da cidade **dentro** de cada ponto. É assim que o outro gráfico descobre quem foi marcado.
+- A entrada é `selectedData`: a lista dos pontos dentro da caixa.
+- O `if` trata o caso em que **nada** foi marcado. Aqui, decidi que "nada marcado" quer dizer "a região toda". Sem essa linha, o aplicativo abriria com erro.
+
+Pensar no vazio é parte do projeto. O que a tela mostra quando ninguém escolheu nada é a **primeira** coisa que o leitor vê.
+
+## Quantas visões?
+
+Um painel com doze gráficos impressiona quem faz e cansa quem lê. Duas a quatro visões bem ligadas respondem quase tudo. Para arrumá-las:
+
+- a visão mais importante fica no alto, à esquerda, e é a maior;
+- a mesma coisa tem a mesma cor em todas;
+- o que se compara fica perto;
+- uma visão que não responde a nenhuma pergunta sai.
+
+## Pratique
+
+1. Sobrepor ou separar? (a) O emprego de Varginha e de Pouso Alegre, mês a mês. (b) A forma da série nos 16 municípios da microrregião de Varginha. (c) Quem tinha mais empregos em junho de 2022, entre três cidades.
+2. Num painel de pequenos múltiplos, cada quadro tem o seu próprio eixo vertical. Quando isso engana? Quando é aceitável?
+3. Na matriz interativa, marque o ponto com maior crescimento da população. Ele também se destaca nos outros quadros? Depois, marque os dois pontos de receita muito baixa. Quem são, e o que você suspeita?
+4. No aplicativo em cadeia, apague `nomes[0]` do `return` e o segundo `Output`. O que acontece quando você troca a microrregião?
+5. No filtro cruzado, mude o título para mostrar os nomes quando houver até três municípios marcados.
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** (a) Sobrepor: são só duas linhas. (b) Separar: 16 linhas viram novelo. (c) Sobrepor, porque a pergunta é sobre um ponto.
+
+**2.** Engana quando o leitor compara a altura ou a subida entre os quadros. É aceitável quando só a forma interessa, com um aviso bem visível.
+
+**3.** É Extrema, que também tem o maior PIB por habitante. Os dois de baixo são Bandeira do Sul, com R$ 266 por habitante, e Carmo do Rio Claro, com R$ 1.715, enquanto quase todos passam de R$ 4 mil. É mais provável um erro na declaração do que uma prefeitura vinte vezes mais pobre. Antes de afirmar, seria preciso conferir na fonte.
+
+**4.** O gráfico não acompanha: a lista muda, e a linha fica vazia ou continua com a cidade antiga até você escolher outra.
+
+**5.** Antes do `px.line`, escreva `titulo = ", ".join(nomes) if len(nomes) <= 3 else f"Municípios somados: {len(nomes)}"` e use `title=titulo`.
+:::
+
+## Resumo
+
+- Mudar custa memória, separar custa espaço, sobrepor custa clareza.
+- Pequenos múltiplos pedem a mesma escala, uma ordem útil e um fundo comum.
+- Visões lado a lado precisam de ligação: o que se marca numa aparece na outra.
+- No Dash, a saída de um callback pode ser outro controle, e um gráfico pode ser a entrada.
+- Decida o que mostrar quando nada foi escolhido.
+
+## Fontes
+
+Para os dados:
+
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged).
+- IBGE. *Censo Demográfico 2022*, tabela 4709, e *Produto Interno Bruto dos Municípios*, tabela 5938. Disponíveis em: <https://sidra.ibge.gov.br>.
+- BRASIL. Secretaria do Tesouro Nacional. *SICONFI: Declaração de Contas Anuais*. Disponível em: <https://siconfi.tesouro.gov.br>.
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization Analysis and Design*. Boca Raton: CRC Press, 2014. Capítulo 12. (As escolhas entre separar e sobrepor, em detalhe. Em inglês.)
+- JAVED, Waqas; MCDONNEL, Bryan; ELMQVIST, Niklas. Graphical perception of multiple time series. *IEEE Transactions on Visualization and Computer Graphics*, v. 16, n. 6, p. 927–934, 2010. (O experimento que comparou linhas juntas e separadas. Em inglês.)
+- PLOTLY. *Interactive Visualizations*. Disponível em: <https://dash.plotly.com/interactive-graphing>. (Tudo o que um gráfico pode avisar ao Dash: clique, seleção, zoom. Em inglês.)

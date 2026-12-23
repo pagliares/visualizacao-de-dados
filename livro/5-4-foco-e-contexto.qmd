@@ -3,11 +3,217 @@ title: "5.4 Foco+contexto"
 subtitle: "Capítulo 5 · Interação"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [29](../aulas/aula-29/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [29](../aulas/aula-29/index.qmd).
 
-## O que vem nesta seção
+Quantos empregos o Sul de Minas perdeu no começo da pandemia? Arraste a janela da faixa de baixo até 2020:
 
-- Omitir, sobrepor e distorcer
-- O preço da distorção
-- Zoom semântico
-- Range slider e zoom no Plotly e no Dash
+::: {.content-visible when-format="html"}
+<iframe src="figuras/int-janela.html" data-codigo="depois" title="Empregos com carteira no Sul de Minas, com uma faixa embaixo para escolher o período" width="100%" height="460" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible when-format="typst"}
+![Empregos com carteira no Sul de Minas. No site, a faixa de baixo escolhe o período.](figuras/int-janela.png){fig-alt="Gráfico de linha de janeiro de 2025 a outubro de 2026. Embaixo, uma faixa mais fina mostra a série inteira desde 2020, com a janela escolhida em destaque."}
+:::
+
+Fonte: Ministério do Trabalho e Emprego, Novo CAGED.
+
+De fevereiro a maio de 2020, foram quase 20 mil empregos a menos, de 508 mil para 489 mil. Com a série inteira na tela, a queda parece um dente pequeno no começo da linha. De perto, ocupa o gráfico todo.
+
+Quem só vê de perto não sabe se aquilo é muito ou pouco. Quem só vê de longe não enxerga os meses. A faixa de baixo resolve: em cima fica o **foco**, o trecho em detalhe; embaixo, o **contexto**, o lugar desse trecho no todo. Juntar os dois é o assunto desta seção.
+
+## Três jeitos de juntar
+
+Na seção [5.2](5-2-multiplas-visoes.qmd), o detalhe e a visão geral ficavam em gráficos separados. A ideia de **foco+contexto** (*focus+context*) é pôr os dois no **mesmo** desenho. Há três caminhos:
+
+![A microrregião de Varginha como foco, de três modos.](figuras/mapa-foco.svg){fig-alt="Três mapas do Sul de Minas. Omitir: a microrregião de Varginha tem os municípios desenhados, e as outras são manchas cinzentas só com o nome. Sobrepor: uma lente redonda aumenta a microrregião e cobre o que está em volta. Distorcer: a microrregião cresce e o resto do mapa é espremido nas bordas."}
+
+Fonte: malha municipal do IBGE.
+
+**Omitir** (*elide*). Fora do foco, os detalhes saem e fica um resumo. À esquerda, as outras microrregiões perderam as divisas internas e viraram manchas com nome. É o que faz o índice de um livro com um capítulo aberto e os outros fechados.
+
+**Sobrepor** (*superimpose*). Uma lente passeia sobre o desenho e aumenta o que está embaixo dela. O resto não muda, mas a lente **cobre** os vizinhos, justamente o contexto mais próximo.
+
+**Distorcer** (*distort*). O foco cresce, e o entorno é espremido, como no olho mágico de uma porta. Nada some e nada é coberto. Em compensação, nada mais tem o tamanho certo.
+
+## O preço de distorcer
+
+A distorção fascina, e já rendeu muitos trabalhos de pesquisa. Na prática, aparece pouco, por três motivos:
+
+- **Comprimento e área passam a mentir.** No mapa da direita, Guapé parece enorme. Se a tarefa é comparar tamanhos, a distorção a estraga.
+- **O leitor pode não notar.** Quem não conhece a forma original toma a torta por verdadeira. O mapa do Brasil todos reconhecem. O gráfico de barras de uma empresa, não.
+- **Tudo anda.** Ao mover o foco, cada item muda de lugar e de forma, e é difícil não perder de vista o que se acompanhava.
+
+Ela funciona melhor em redes e árvores, em que a pergunta é "quem se liga a quem". Seguir uma linha torta é tão fácil quanto seguir uma reta.
+
+A minha ordem de preferência é: primeiro, visão geral e detalhe em dois gráficos, como a faixa do começo. Depois, omitir. Sobrepor, quando a tela é pequena. Distorcer, por último, e com um aviso.
+
+## Zoom que muda o desenho
+
+O zoom comum, o **geométrico**, só amplia, como uma lupa. No **zoom semântico** (*semantic zoom*), o que aparece **muda** conforme o espaço disponível:
+
+![O mesmo município, com três espaços diferentes.](figuras/zoom-semantico.svg){fig-alt="Da esquerda para a direita: um quadradinho azul; um quadro médio com o nome Varginha e uma linha simples; um gráfico grande, com título, eixos e o último valor, 46.781."}
+
+Fonte: Ministério do Trabalho e Emprego, Novo CAGED.
+
+Com um centímetro, cabe uma cor. Com três, cabem o nome e a forma da linha. Com a tela toda, cabem eixos e números. Os aplicativos de mapa fazem isso o tempo todo: de longe, estados; mais perto, cidades; mais perto ainda, ruas e padarias. A rua não estava pequena demais para ler. Ela **não estava desenhada**.
+
+A pergunta que guia o zoom semântico é boa mesmo sem zoom: *neste espaço, o que vale a pena mostrar?*
+
+## A faixa de período
+
+O gráfico do começo é o `rangeslider` do Plotly. Basta uma linha a mais:
+
+```python
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+emprego["data"] = pd.to_datetime(
+    dict(year=emprego["ano"], month=emprego["mes"], day=1)
+)
+regiao = emprego.groupby("data", as_index=False)["estoque"].sum()
+
+fig = px.line(
+    regiao,
+    x="data",
+    y="estoque",
+    markers=True,
+    labels={"data": "", "estoque": "Empregos"},
+    template="plotly_white",
+)
+fig.update_xaxes(rangeslider_visible=True, range=["2024-12-20", "2026-10-15"], tickformat="%m/%Y")
+fig.update_yaxes(tickformat=",.0f", range=[480000, 635000])
+fig.update_layout(separators=",.")
+fig.show()
+```
+
+O `range` é o trecho mostrado ao abrir. A faixa aparece com `rangeslider_visible=True`. O leitor pode arrastar a janela ou só uma das bordas.
+
+O eixo vertical não começa em zero. É uma linha, e não uma barra, então pode, como vimos na seção [4.2](4-2-regras-de-design.qmd). Fixei os limites de propósito: sem isso, a escala poderia mudar a cada trecho, e o leitor não saberia se a queda é grande ou se a lente é que é forte.
+
+::: {.callout-tip}
+## Botões de período
+
+Para saltos comuns, como "último ano" ou "tudo", acrescente botões com `fig.update_xaxes(rangeselector_buttons=[dict(count=1, label="1 ano", step="year", stepmode="backward"), dict(label="Tudo", step="all")])`.
+:::
+
+## Níveis no Dash
+
+O Plotly não faz zoom semântico sozinho. No Dash, uma versão simples é deixar o leitor escolher o **nível**: a região, as microrregiões ou os municípios de uma delas. É omitir e revelar, com um clique.
+
+```python
+from dash import Dash, Input, Output, dcc, html
+
+dezembro = emprego[(emprego["ano"] == 2025) & (emprego["mes"] == 12)]
+
+app = Dash()
+app.layout = html.Div([
+    html.H1("Empregos com carteira, dezembro de 2025"),
+    html.P("Clique numa microrregião para ver os municípios."),
+    html.Button("Voltar às microrregiões", id="voltar"),
+    dcc.Graph(id="barras"),
+])
+
+
+@app.callback(
+    Output("barras", "figure"),
+    Output("barras", "clickData"),
+    Input("barras", "clickData"),
+    Input("voltar", "n_clicks"),
+)
+def desenhar(clique, _):
+    micros = list(dezembro["microrregiao"].unique())
+    nome = clique["points"][0]["y"] if clique else None
+    if nome in micros:
+        parte = dezembro[dezembro["microrregiao"] == nome]
+        nivel, titulo = "municipio", f"Municípios da microrregião de {nome}"
+    else:
+        parte = dezembro
+        nivel, titulo = "microrregiao", "Microrregiões do Sul de Minas"
+    total = parte.groupby(nivel, as_index=False)["estoque"].sum()
+    fig = px.bar(total, x="estoque", y=nivel, title=titulo, template="plotly_white")
+    fig.update_yaxes(categoryorder="total ascending", title="")
+    fig.update_xaxes(title="Empregos")
+    return fig, None
+
+
+app.run()
+```
+
+![O aplicativo depois de um clique na barra de Varginha.](figuras/app-niveis.png){fig-alt="Página com um botão Voltar às microrregiões e um gráfico de barras com os 16 municípios da microrregião de Varginha, em ordem de empregos. Varginha é a maior barra, seguida de Três Corações."}
+
+Aqui, o próprio gráfico é o controle:
+
+- O `clickData` traz o ponto clicado, e o `y` dele é o nome da barra.
+- Se o nome é de uma microrregião, a função desenha os municípios. Senão, desenha as microrregiões.
+- A segunda saída apaga o clique guardado, devolvendo `None`. Sem isso, o botão de voltar encontraria o clique antigo e não sairia do lugar.
+- O `_` recebe o número de cliques do botão, que não usamos. É um costume do Python para dizer "este valor não importa".
+
+Esse vaivém entre o resumo e o detalhe chama-se *drill-down*, em inglês, "perfurar". O botão de voltar não é enfeite: sem ele, o leitor fica preso no fundo do poço.
+
+::: {.callout-warning}
+## Um problema de quem usa duas palavras iguais
+
+Existem a microrregião de Varginha e o município de Varginha. Ao clicar na **barra do município**, o nome também é o de uma microrregião, e o aplicativo redesenha a mesma tela. Clicar em Três Corações, que não dá nome a nenhuma, volta às microrregiões. Não é um erro grave, mas é o tipo de detalhe que só aparece quando alguém usa. Teste com outra pessoa.
+:::
+
+## O capítulo em uma tabela
+
+Diante de dados demais para um gráfico só, você agora tem cinco saídas:
+
+| Saída | Ideia | Seção |
+|---|---|:-:|
+| Derivar | Calcular uma coluna que responda melhor | [3.6](3-6-qualidade-e-transformacao.qmd) |
+| Manipular | Mudar a visão com o tempo | [5.1](5-1-manipular-a-visao.qmd) |
+| Separar em visões | Vários gráficos ligados | [5.2](5-2-multiplas-visoes.qmd) |
+| Reduzir | Filtrar ou agregar | [5.3](5-3-reducao-de-dados.qmd) |
+| Foco+contexto | Detalhe e resumo no mesmo desenho | 5.4 |
+
+: {tbl-colwidths="[26,58,16]"}
+
+Um bom painel combina duas ou três. Raramente precisa das cinco.
+
+## Pratique
+
+1. Omitir, sobrepor ou distorcer? (a) Uma pasta do computador aberta, com as outras fechadas. (b) A lupa que passeia sobre a foto de um produto numa loja virtual. (c) O espelho convexo da garagem.
+2. Num gráfico de barras, um programa alarga a barra sob o mouse e espreme as outras. O que se perde? E o que não se perde?
+3. Ajuste a janela do primeiro gráfico para começar em 2020, e use os dados para responder: em que mês o total voltou a passar o de fevereiro de 2020?
+4. Você tem o preço diário do café em 10 anos e quer mostrar a semana de uma geada. Que solução escolheria?
+5. No aplicativo, apague o `None` do `return` e a segunda saída. Clique numa microrregião e depois em "Voltar". O que acontece?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** (a) Omitir. (b) Sobrepor: a lupa cobre os vizinhos. (c) Distorcer: cabe mais coisa no espelho, com o tamanho errado.
+
+**2.** Se só a largura muda, a comparação das alturas continua valendo, mas as barras largas parecem mais importantes. Se a altura também mudasse, o gráfico deixaria de informar os valores.
+
+**3.** Com `range=["2020-01-01", "2021-06-01"]` e o mouse sobre os pontos, vê-se que o total supera o de fevereiro de 2020 (508.200) em janeiro de 2021, com 509 mil.
+
+**4.** O `rangeslider`: a semana em cima, os dez anos embaixo. Um texto deve marcar a data da geada.
+
+**5.** O botão chama a função, que encontra o clique antigo ainda guardado e desenha de novo os municípios. O leitor fica preso.
+:::
+
+## Resumo
+
+- Foco é o detalhe, contexto é o lugar dele no todo. O leitor precisa dos dois.
+- Três caminhos: omitir, sobrepor e distorcer.
+- Distorcer estraga a comparação de tamanhos. Tente os outros antes.
+- No zoom semântico, o desenho muda conforme o espaço.
+- O `rangeslider` põe foco e contexto numa linha de código.
+- Todo caminho para o detalhe precisa de um caminho de volta.
+
+## Fontes
+
+Para os dados:
+
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged).
+- IBGE. *Malhas territoriais*, obtidas pela API de serviços de dados. Disponível em: <https://servicodados.ibge.gov.br/api/docs/malhas?versao=3>.
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization Analysis and Design*. Boca Raton: CRC Press, 2014. Capítulo 14. (Omitir, sobrepor e distorcer, e o custo de cada um. Em inglês.)
+- FURNAS, George W. Generalized fisheye views. In: *Proceedings of the ACM Conference on Human Factors in Computing Systems (CHI)*. 1986. p. 16–23. (A origem da ideia, com o cálculo do grau de interesse. Em inglês.)
+- COCKBURN, Andy; KARLSON, Amy; BEDERSON, Benjamin B. A review of overview+detail, zooming, and focus+context interfaces. *ACM Computing Surveys*, v. 41, n. 1, artigo 2, 2008. (Uma revisão do que os experimentos mostraram. Em inglês.)
