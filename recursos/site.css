@@ -24,9 +24,12 @@
   letter-spacing: 0.01em;
 }
 
-/* Foto do professor: menor, apoiada na base da capa, à esquerda */
+/* Foto do professor: à esquerda, com o alto da cabeça na altura do título.
+   A posição parte do topo da capa, para ser igual nos modos claro e escuro e
+   à do site pessoal. Para mover a foto: top (altura) e left (distância da
+   borda esquerda). */
 #title-block-header.quarto-title-block .quarto-title-banner::after {
-  content: ""; position: absolute; left: 4%; bottom: 0; height: 66%;
+  content: ""; position: absolute; top: 2rem; left: calc(27% - 288px); height: 9.2rem;
   aspect-ratio: 1060 / 950;
   background: url("capa/professor.png") no-repeat left bottom / contain;
   pointer-events: none;
@@ -113,7 +116,7 @@ body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::be
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
 }
-body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::after {
+#title-block-header.quarto-title-block .quarto-title-banner::after {
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
@@ -121,8 +124,7 @@ body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::af
 /* Modo claro: o texto da capa é branco, então ela fica opaca atrás dele e só
    se dissolve no branco numa faixa curta abaixo do texto, em degradê suave.
    Essa faixa já serve de respiro, por isso as margens entre a capa e o
-   conteúdo somem. A foto mantém o tamanho e a posição do modo escuro: a
-   conta desconta a faixa extra (4.6rem - 2.4rem = 2.2rem). */
+   conteúdo somem. */
 body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner {
   padding-bottom: 4.6rem; margin-bottom: 0;
 }
@@ -139,12 +141,6 @@ body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-bann
     rgba(0,0,0,0.85) calc(100% - 3.5rem), rgba(0,0,0,0.6) calc(100% - 2.6rem),
     rgba(0,0,0,0.34) calc(100% - 1.7rem), rgba(0,0,0,0.13) calc(100% - 0.8rem),
     transparent 100%);
-}
-body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner::after {
-  bottom: 2.2rem;
-  height: calc((100% - 2.2rem) * 0.66);
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
 /* Marcadores de texto que o professor ainda vai escrever. Remover a
