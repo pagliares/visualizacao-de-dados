@@ -337,7 +337,7 @@ def montar():
         tabela_avaliacao(w),
         Spacer(1, 2),
         Paragraph("(*) Datas de avaliação sujeitas à alteração posterior. Os exercícios são entregues "
-                  "nas aulas 17, 25 e 31; o projeto é apresentado nas aulas 34 e 35.", MINI),
+                  "nas aulas 17, 25 e 31; o projeto é entregue na aula 34 e apresentado na 35.", MINI),
         Spacer(1, 8),
     ]))
     h += [Paragraph(x, NOTA) for x in NOTAS_AVALIACAO]

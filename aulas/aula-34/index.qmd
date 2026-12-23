@@ -1,19 +1,19 @@
 ---
-title: "Aula 34 · Apresentação dos projetos I"
+title: "Aula 34 · Oficina final do projeto"
 subtitle: "Ter 06/07/2027 · 19h · Projeto final"
 ---
 
 ## Conteúdo
 
-Demonstração dos dashboards e crítica coletiva: 15 minutos por grupo (8 de apresentação, 5 de perguntas e crítica, 2 de troca). As regras estão no [enunciado do projeto](../../projeto/index.qmd#apresentações).
+Oficina final do projeto: teste do app do zero, ensaio da apresentação e retorno entre os grupos. As apresentações são na [aula 35](../aula-35/index.qmd).
 
 ## Materiais
 
-- —
+- [Enunciado do projeto](../../projeto/index.qmd)
 
 ## Entregas
 
-Versão final do projeto, de **todos** os grupos, até as 19h. Dois grupos apresentam hoje.
+Versão final do projeto, de todos os grupos, até as 19h
 
 Prova Especial
 

@@ -27,8 +27,8 @@ Em grupo, escolher um conjunto de dados real, definir um público e um conjunto 
 | Proposta | 26 | Qua 09/06 · 21h | Dados escolhidos, público, abstração de dados e de tarefas, esboços |
 | Protótipo | 29 | Sex 18/06 · 19h | App Dash com duas visões funcionando, ainda sem coordenação entre elas |
 | Oficina | 30 | Qua 23/06 · 21h | Acompanhamento dos grupos e retorno sobre o protótipo |
-| Apresentação | 34 | Ter 06/07 · 19h | Dashboard final de **todos** os grupos; apresentação e crítica coletiva dos dois primeiros grupos |
-| Apresentação | 35 | Qua 07/07 · 21h | Apresentação e crítica coletiva dos outros três grupos |
+| Versão final | 34 | Ter 06/07 · 19h | Dashboard final de todos os grupos; oficina final em aula |
+| Apresentação | 35 | Qua 07/07 · 21h | Apresentação e crítica coletiva dos cinco grupos |
 
 ## Tempo previsto
 
@@ -99,8 +99,8 @@ A nota é a mesma para todo o grupo, menos no critério **Apresentação**, que 
 
 ## Apresentações
 
-- **Entrega única:** todos os grupos entregam a versão final até **Ter 06/07 · 19h**, mesmo os que apresentam na quarta. Assim, ninguém ganha um dia a mais.
-- **Divisão:** sorteio na oficina (aula 30, 23/06), dois grupos na terça (aula 34) e três na quarta (aula 35). Dois grupos podem trocar de lugar entre si, se me avisarem até a Prova 2 (02/07).
+- **Entrega:** todos os grupos entregam a versão final até **Ter 06/07 · 19h**, no início da aula 34, que é a oficina final.
+- **Dia e ordem:** os cinco grupos apresentam na **Qua 07/07 · 21h** (aula 35). A ordem sai por sorteio na oficina da aula 30 (23/06). Dois grupos podem trocar de lugar entre si, se me avisarem até a Prova 2 (02/07).
 - **Tempo:** 15 minutos por grupo.
 
 | Parte | Tempo |

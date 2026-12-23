@@ -19,7 +19,7 @@ Prova 2
 
 **Semana 18** · Qua 30/06 a Ter 06/07 · aulas 32, 33 e 34 · total: **3h20**
 
-Semana de trabalho avaliado: depois da prova, as 3h20 vão para a versão final do [projeto](../../projeto/index.qmd), que todos os grupos entregam até terça, 06/07, às 19h. A apresentação é na terça ou na quarta, 07/07, conforme o sorteio.
+Semana de trabalho avaliado: depois da prova, as 3h20 vão para a versão final do [projeto](../../projeto/index.qmd), que todos os grupos entregam até terça, 06/07, às 19h. As apresentações são na quarta, 07/07.
 
 | Atividade | Tempo |
 |---|:-:|

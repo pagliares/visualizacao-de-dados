@@ -1,5 +1,5 @@
 ---
-title: "Aula 35 · Apresentação dos projetos II"
+title: "Aula 35 · Apresentação dos projetos"
 subtitle: "Qua 07/07/2027 · 21h · Projeto final"
 ---
 
@@ -13,4 +13,4 @@ Demonstração dos dashboards e crítica coletiva: 15 minutos por grupo (8 de ap
 
 ## Entregas
 
-Três grupos apresentam hoje. A versão final foi entregue na aula 34.
+Os cinco grupos apresentam hoje, na ordem do sorteio da aula 30. A versão final foi entregue na aula 34.
