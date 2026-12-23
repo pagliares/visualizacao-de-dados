@@ -18,7 +18,21 @@ Construir um pequeno app em Dash com duas ou mais visões coordenadas, aplicando
 
 O exercício foi dimensionado para **3h20 de trabalho em casa**, o tempo de estudo da [semana 16](../estudo.qmd) (16/06 a 22/06). Os tempos abaixo são uma referência.
 
-Fornecerei um `app.py` modelo que já carrega um dataset, monta o layout e mostra uma visão. O dataset do modelo é a série das despesas por função dos 146 municípios do Sul/Sudoeste de Minas, de 2015 a 2024 (Tesouro Nacional, FINBRA/SICONFI; 23.357 linhas), a mesma fonte de um dos datasets do exercício 1. Você pode trocar o dataset pelo do projeto do seu grupo: assim, o que fizer aqui serve também para o projeto.
+O ponto de partida é um app modelo, que já carrega um dataset, monta o layout e mostra uma visão. O dataset do modelo é a série das despesas por função dos 146 municípios do Sul/Sudoeste de Minas, de 2015 a 2024 (Tesouro Nacional, FINBRA/SICONFI; 23.357 linhas), a mesma fonte de um dos datasets do exercício 1. Você pode trocar o dataset pelo do projeto do seu grupo: assim, o que fizer aqui serve também para o projeto.
+
+## O app modelo
+
+- Para baixar: [app.py](exercicio-03/app.py)
+
+![O app modelo ao abrir: uma visão pronta e, ao lado, o espaço para a segunda.](exercicio-03/app-modelo.png){fig-alt="Tela do app modelo. À esquerda, um gráfico de dispersão com um ponto por município: população no eixo horizontal, em escala logarítmica, e gasto com educação por habitante em 2024 no eixo vertical. A metade direita está vazia."}
+
+**No computador:** com o [ambiente](../ambiente.qmd) instalado, rode `python app.py` na pasta do arquivo e abra no navegador o endereço que aparece.
+
+**No Colab:** rode `!pip install -q dash` numa célula, cole o código inteiro do app em outra e rode. No fim, copie o código para um arquivo `app.py`, que é o que você entrega.
+
+Os comentários `PASSO 3`, `PASSO 4` e `PASSO 5` do código mostram onde entram as tarefas de mesmo número da tabela abaixo.
+
+**Cuidado com os dados:** Varginha declarou ao Tesouro valores errados em 2022 e 2023, cerca de nove vezes maiores que os dos anos vizinhos. Se a sua segunda visão usar esses anos, decida o que fazer e explique no README.
 
 ## Tarefas
 

@@ -31,6 +31,7 @@ aulas/
     notebook.ipynb        notebook da aula prática, quando houver
     app*.py               app em Dash (aulas 26 a 28), gerado pelos slides
 exercicios/               enunciados dos exercícios
+  exercicio-03/app.py     app modelo do exercício 3
 projeto/                  enunciado do projeto final
 dados/                    conjuntos de dados pequenos usados nas aulas
 DECISOES.md               registro das decisões de planejamento da disciplina
