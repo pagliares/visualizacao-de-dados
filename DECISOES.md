@@ -639,3 +639,20 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - As figuras do livro não têm licença aberta e não entram no repositório. As ideias foram refeitas com dados do Sul de Minas, por `scripts/gerar_figuras_storytelling.py`. Os textos são resumos próprios.
 - Atividade em casa da semana 17: em vez de "rever Knaflic caps. 1 a 4", o aluno revê os slides da aula 31 e reescreve o título e as anotações de um gráfico seu, com os mesmos 50 min. Só o capítulo 4 tinha sido leitura obrigatória. Os capítulos 1, 2, 3 e 5 passam a leitura opcional.
 - Continuam em construção na aula 32: arco narrativo, gêneros de visualização narrativa, estudos de caso e a oficina de reformulação.
+
+## 2026-12-23 · Aula 32 completa: Knaflic caps. 7 a 9 e Segel e Heer (2010)
+
+**Decidido.** Os quatro tópicos que faltavam na aula 32 ficam prontos. Não há mais slides em construção nas aulas 31 e 32.
+
+| Fonte | Slides |
+|---|---|
+| Knaflic cap. 7 (167–184) | Arco narrativo; Em que ordem contar?; A história está clara? |
+| Segel e Heer §4.3 e 4.4 (1145–1146) | Sete gêneros; Quem conduz: o autor ou o leitor?; Três jeitos de misturar |
+| Knaflic cap. 9, casos 2 e 4 (210–218, 227–234) | Caso 1: um gráfico, vários momentos; Caso 2: o espaguete |
+| Segel e Heer §3.5 (1143) | Caso 3: o dashboard sem história |
+| Knaflic cap. 8 (187–205) | Oficina: refaça o gráfico; Uma reformulação possível |
+
+- Para o projeto final, a aula sugere a estrutura "taça de martíni": o dashboard abre com uma mensagem e só depois oferece os filtros.
+- A oficina leva 25 minutos, em trios e no papel, com um gráfico feito para ter defeitos.
+- Ficam fora: os casos 1 (fundo escuro), 3 (ordem das categorias, já na aula 15) e 5 (alternativas à pizza, já na aula 16) do capítulo 9, e a tabela completa de táticas do artigo (Fig. 7).
+- As figuras do livro e do artigo não entram no repositório. As ideias foram refeitas por `scripts/gerar_figuras_storytelling.py`, com dados do IBGE. O livro da Duarte não foi usado; aparece só como leitura complementar.

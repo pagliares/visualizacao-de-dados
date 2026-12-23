@@ -195,20 +195,267 @@ Projetar as duas áreas antes de votar o orçamento
 
 **No projeto final:** montem o storyboard do grupo com cinco papéis. Troquem dois de lugar: a história melhora?
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+## Arco narrativo: começo, meio e fim {.smaller}
 
-## Arco narrativo
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 7, p. 167–174
+| *Constructing the story*
+:::
 
-*Em construção.*
+Uma sequência de gráficos ainda não é uma história. História tem **tensão**: algo saiu do equilíbrio e alguém precisa agir. A divisão em três atos vem do teatro grego.
 
-## Gêneros de visualização narrativa
+| Ato | O que faz | No café do Sul de Minas |
+|---|---|---|
+| **Começo** | mostra a situação e **o que mudou** | até 2020, a tonelada valia de 6,6 a 8,1 mil reais; em 2022, passou de 20 mil |
+| **Meio** | desenvolve o problema e as saídas: contexto, comparação, o que ocorre se nada for feito | em 2023 o valor caiu um terço, e em 2024 voltou a subir |
+| **Fim** | **pede uma ação** e retoma o começo | planejar a safra com o valor de um ano ruim, e não com o do pico |
 
-*Em construção.*
+- **O protagonista é o público**, e não você nem os dados. Aqui, a cooperativa que vai planejar a safra.
+- **"Meus dados não têm conflito."** Procure a distância entre **o que é** e **o que poderia ser**.
+- **Tensão não é exagero.** Se só existe história escondendo parte dos dados, não há história.
 
-## Estudos de caso
+::: {style="font-size: 0.55em; color: #666;"}
+Exemplo próprio. Valor da produção dividido pela quantidade, em reais correntes. Fonte: IBGE, Produção Agrícola Municipal.
+:::
 
-*Em construção.*
+## Em que ordem contar? {.smaller}
 
-## Oficina de reformulação de um gráfico
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 7, p. 175–179
+| *The narrative structure*
+:::
 
-*Em construção.*
+| | **Na ordem em que aconteceu** | **Pelo fim** |
+|---|---|---|
+| Começa com | o problema, os dados, a análise | o que você pede ao público |
+| Funciona quando | o público ainda não confia em você ou quer saber como chegou lá | o público tem pressa ou já confia |
+| Risco | perder a atenção antes da conclusão | parecer afirmação sem prova |
+
+- Quem analisou tende à primeira, porque foi assim que viveu o trabalho. **O público não precisa refazer seu caminho.**
+- **Avise a ordem.** "Vou começar pelo pedido e depois mostro os dados" deixa todos à vontade.
+- **Ao vivo**, a fala liga um gráfico ao outro. **Por escrito**, quem liga é o texto: cada página precisa dizer por que está ali.
+
+**No projeto final:** vocês têm poucos minutos. Eu começaria pelo fim.
+
+## A história está clara? {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 7, p. 179–184
+| *Tactics to help ensure that your story is clear*
+:::
+
+Quatro testes para fazer antes de apresentar:
+
+| Teste | Como fazer | Reprovado se |
+|---|---|---|
+| **Só os títulos** | leia os títulos dos slides em sequência | eles não contam a história sozinhos |
+| **Slide por slide** | compare título, gráfico e texto de cada slide | algum deles fala de outra coisa |
+| **Storyboard ao contrário** | com tudo pronto, anote a ideia de cada slide | a lista não bate com o plano que você fez |
+| **Olhos novos** | mostre a alguém de fora | a pessoa resume outra mensagem |
+
+- O primeiro teste só funciona com **títulos que concluem** (aula 31).
+- **Repita o principal:** anuncie o que vai mostrar, mostre e retome no fim. Para você parece redundante. Para quem ouve pela primeira vez, ajuda a guardar.
+
+## Sete gêneros de visualização narrativa {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Segel e Heer (2010)
+| §4.3, p. 1145–1146
+:::
+
+![](figuras/generos.svg){fig-alt="Esquemas dos sete gêneros: estilo revista, gráfico anotado, pôster em partes, fluxograma, quadrinhos, slides e vídeo ou animação" .nostretch style="width: 92%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada na Fig. 8 do artigo (p. 1145), gerada por `scripts/gerar_figuras_storytelling.py`. 
+:::
+
+Edward Segel e Jeffrey Heer analisaram **58 exemplos**, a maioria do jornalismo on-line. Os gêneros diferem em duas coisas: **quantas cenas** há e **quão fixa** é a ordem.
+
+- **Uma cena:** estilo revista (um gráfico no meio do texto) e gráfico anotado.
+- **Várias cenas, ordem solta:** pôster em partes. Um dashboard costuma cair aqui.
+- **Várias cenas, ordem marcada:** fluxograma, quadrinhos, slides e vídeo.
+
+Eles **se combinam**: slides com gráficos anotados, por exemplo. Nenhum é o melhor sempre: depende dos dados, do público e do meio.
+
+## Quem conduz: o autor ou o leitor? {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Segel e Heer (2010)
+| §4.4, p. 1146
+:::
+
+| | **Conduzida pelo autor** | **Conduzida pelo leitor** |
+|---|---|---|
+| Ordem das cenas | uma só, fixa | nenhuma sugerida |
+| Texto que explica | muito | nenhum |
+| Interação | nenhuma | livre |
+| Exemplo | vídeo, slides sem interação | ferramenta de análise |
+| Serve para | **comunicar** uma mensagem | **descobrir** padrões e criar hipóteses |
+
+- São dois **extremos**. Quase toda visualização narrativa fica no meio.
+- É a dupla **apresentar** e **descobrir** da aula 31, agora como escolha de projeto.
+- Texto demais polui. Interação demais desvia da mensagem. O equilíbrio é sua decisão.
+
+**Onde está o dashboard do seu grupo?** Marquem um ponto entre os dois extremos.
+
+## Três jeitos de misturar {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Segel e Heer (2010)
+| §4.4.1–4.4.3, p. 1146
+:::
+
+![](figuras/tres-estruturas.svg){fig-alt="Três esquemas: uma haste que se abre em taça; três slides com pontos de interação; um tema que se divide em três casos" .nostretch style="width: 78%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nos esquemas da p. 1146 do artigo, gerada por `scripts/gerar_figuras_storytelling.py`. 
+:::
+
+| Estrutura | Como funciona | No Dash |
+|---|---|---|
+| **Taça de martíni** | o autor conta primeiro e depois libera a exploração | abre com título, destaque e anotação; os filtros vêm depois |
+| **Slides interativos** | cada etapa tem uma mensagem e um pouco de exploração | abas numeradas, com um controle em cada uma |
+| **Detalhamento** (*drill-down*) | o leitor escolhe um caso dentro de um tema | clicar no município abre a história dele |
+
+**Para o projeto final, sugiro a taça de martíni.** É a estrutura mais comum entre os exemplos interativos do artigo e pede pouco a mais: o dashboard já **abre** contando algo, antes do primeiro clique.
+
+## Caso 1: um gráfico, vários momentos {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 9, p. 210–218
+| *Case study 2: leveraging animation*
+:::
+
+![](figuras/caso-sequencia.svg){fig-alt="Valor do café por tonelada em quatro quadros: até 2020, a subida até 2022, a queda de 2023 e a versão completa anotada" .nostretch style="width: 70%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 9.4 a 9.11 do livro (p. 211–218), gerada por `scripts/gerar_figuras_storytelling.py`. Mil reais correntes por tonelada, valor da produção dividido pela quantidade. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- **Ao vivo (1 a 3):** se o gráfico aparece inteiro, o público corre para o pico e para de ouvir. Mostre **uma parte por vez**, com os eixos **fixos**.
+- **Por escrito (4):** ninguém está lá para narrar. As anotações fazem o papel da fala.
+
+## Caso 2: o espaguete {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 9, p. 227–234
+| *Case study 4: avoiding the spaghetti graph*
+:::
+
+![](figuras/caso-espaguete.svg){fig-alt="À esquerda, seis linhas coloridas que se cruzam. À direita, seis painéis, cada um com um município em azul e os demais em cinza" .nostretch style="width: 80%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 9.21 a 9.27 do livro (p. 228–233), gerada por `scripts/gerar_figuras_storytelling.py`. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+Três saídas, que podem ser combinadas:
+
+1. **Destacar uma linha por vez.** Boa ao vivo, com um slide para cada linha.
+2. **Separar em painéis**, com a mesma escala. Boa quando importa a forma de cada linha.
+3. **Fazer as duas coisas**, como à direita. É densa: melhor num texto que num telão.
+
+Os painéis são os *small multiples* da [aula 27](../aula-27/slides.qmd). **Antes de tudo:** precisa de todas as linhas?
+
+## Caso 3: o dashboard sem história {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Segel e Heer (2010)
+| §3.5, p. 1143
+:::
+
+Em 2008, uma rádio pública de Minnesota (EUA) pôs no site um painel interativo de emprego por setor, com espaço para comentários. A ideia era que os moradores contassem **suas** histórias a partir dos dados.
+
+**O que aconteceu:** 23 pessoas escreveram 62 comentários, 25 deles dos próprios criadores. A maior parte dos participantes era de entusiastas de visualização, e não de moradores.
+
+::: {.fragment}
+**Por que falhou, segundo os autores:**
+
+1. **Sem orientação:** o leitor caía direto nos dados, sem um exemplo do que dava para descobrir.
+2. **Sem ligação com as reportagens:** o assunto era a crise de 2008, e os dados paravam em 2007.
+3. **Mal localizado:** ficava no pé da página.
+:::
+
+::: {.fragment}
+**A lição para o projeto:** interação não substitui narrativa. Comece com uma história pronta. Depois, convide a explorar.
+:::
+
+## Oficina: refaça o gráfico {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 8, p. 187–205
+| *Pulling it all together*
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+![](figuras/oficina-original.svg){fig-alt="Barras agrupadas em cinco cores com a produção de café de cinco microrregiões, de 2020 a 2024, com moldura, grade escura e legenda separada" width="100%"}
+
+| Mil t | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|--:|--:|--:|--:|--:|
+| Varginha | 289 | 175 | 136 | 188 | 187 |
+| S. S. do Paraíso | 188 | 115 | 118 | 137 | 143 |
+| Alfenas | 158 | 87 | 87 | 121 | 125 |
+| Passos | 113 | 61 | 60 | 81 | 92 |
+| Poços de Caldas | 93 | 53 | 50 | 62 | 68 |
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+:::
+::: {.column width="48%"}
+Em trios, no papel, **25 minutos**. Uma lição por passo:
+
+1. **Contexto** (5 min): quem vai ver? Escrevam a grande ideia.
+2. **Visual:** barras são o melhor?
+3. **Entulho:** o que sai?
+4. **Foco:** o que fica colorido?
+5. **Design:** alinhamento e ordem.
+6. **História:** título que conclui e uma anotação. (2 a 6: 10 min)
+
+**Troquem** com outro trio, sem explicar (5 min): que mensagem eles leram? Depois, **discussão** com a turma (5 min).
+:::
+::::
+
+## Uma reformulação possível {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+![](figuras/oficina-refeito.svg){fig-alt="Linhas da produção de café de cinco microrregiões de 2020 a 2024. Varginha em azul cai de 289 para 187 mil toneladas; as outras quatro em cinza" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 8.1 a 8.20 do livro (p. 188–205), gerada por `scripts/gerar_figuras_storytelling.py`. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+:::
+::: {.column width="44%"}
+- **Público:** cooperativas da região.
+- **Visual:** linhas, porque a pergunta é sobre o tempo.
+- **Saíram:** moldura, grade, legenda, cinco cores e zeros.
+- **Foco:** só Varginha.
+
+::: {.fragment}
+**Esta história é justa?** 2020 foi o ano de **maior** produção da série, que começa em 2000. Com 2019 como base, Varginha, Alfenas e Passos estariam **acima**.
+
+Escolher o ano de partida é escolher a história. Diga ao público qual foi o critério.
+:::
+:::
+::::
+
+::: {.notes}
+Produção de 2019, em mil toneladas: Varginha, 180; S. S. do Paraíso, 160; Alfenas, 120; Passos, 74; Poços de Caldas, 70. Em 2024: 187, 143, 125, 92 e 68. Varginha é a mais distante de 2020 em percentual (35% abaixo) e em toneladas. Não há resposta única: aceitar outras mensagens, desde que os dados as sustentem.
+:::
+
+## Resumo {.smaller}
+
+1. **Design:** destaque pouco, corte o que distrai e marque a ordem de leitura.
+2. **Arco:** começo com tensão, meio que desenvolve, fim que pede uma ação.
+3. **Ordem:** a do acontecimento ou a partir do fim, conforme o público.
+4. **Gênero e controle:** decida quanto o autor conduz e quanto o leitor explora.
+5. **Honestidade:** a história não pode dizer mais que os dados.
+
+**Próxima aula:** Prova 2, sexta, 02/07, às 19h, sobre as aulas 24 a 32.
+
+## Para saber mais {.smaller}
+
+- KNAFLIC, C. N. *Storytelling com dados*. Alta Books, 2019. Capítulos 5 e 7 a 9. As páginas indicadas nos slides são as da edição em inglês (*Storytelling with Data*, Wiley, 2015).
+- SEGEL, E.; HEER, J. Narrative visualization: telling stories with data. *IEEE Transactions on Visualization and Computer Graphics*, v. 16, n. 6, p. 1139–1148, 2010. [DOI](https://doi.org/10.1109/TVCG.2010.179).
+- DUARTE, N. *Data story*. Alta Books, 2021.

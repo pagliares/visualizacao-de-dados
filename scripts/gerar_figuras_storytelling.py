@@ -1,6 +1,7 @@
 """Gera as figuras próprias das aulas 31 e 32 (storytelling), em SVG, só com a biblioteca padrão.
 
-As ideias são dos capítulos 2, 3 e 5 de C. N. Knaflic, *Storytelling with Data*.
+As ideias são dos capítulos 2, 3, 5, 8 e 9 de C. N. Knaflic, *Storytelling with Data*, e
+de Segel e Heer (2010), "Narrative visualization: telling stories with data".
 Os dados são os do Sul de Minas, em dados/ (IBGE e Tesouro Nacional/SICONFI).
 
 Aula 31
@@ -14,6 +15,11 @@ Aula 31
 Aula 32
 7. barras-ou-linhas.svg: ideia das Figs. 5.2 a 5.5.
 8. hierarquia-quadrantes.svg: ideia da Fig. 5.6.
+9. generos.svg: os sete gêneros de Segel e Heer, em esquemas próprios.
+10. tres-estruturas.svg: taça de martíni, slides interativos e detalhamento.
+11. caso-sequencia.svg: ideia das Figs. 9.4 a 9.11.
+12. caso-espaguete.svg: ideia das Figs. 9.21 a 9.27.
+13. oficina-original.svg e oficina-refeito.svg: ideia das Figs. 8.1 a 8.20.
 
 Uso: python3 scripts/gerar_figuras_storytelling.py
 """
@@ -362,6 +368,225 @@ def hierarquia_quadrantes():
     return svg(640, 450, partes)
 
 
+def quadro(x, y, w, h, cor=CINZA, fundo="#ffffff", raio=4):
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{raio}" '
+            f'fill="{fundo}" stroke="{cor}" stroke-width="1.5"/>')
+
+
+def barrinhas(x, y, w, h, cor=AZUL, alturas=(0.45, 0.7, 0.55, 1)):
+    passo = w / len(alturas)
+    return [retangulo(x + passo * i + 1, y + h * (1 - a), passo - 3, h * a, cor) for i, a in enumerate(alturas)]
+
+
+def linhinhas(x, y, w, n, passo=8):
+    return [reta(x, y + passo * i, x + w * (0.7 if i == n - 1 else 1), y + passo * i, CINZA, 2.5) for i in range(n)]
+
+
+def seta(x1, y1, x2, y2, cor=CINZA_ESCURO):
+    """Seta horizontal ou vertical, com ponta triangular."""
+    if y1 == y2:
+        d = 7 if x2 > x1 else -7
+        ponta = f"{x2},{y2} {x2 - d},{y2 - 5} {x2 - d},{y2 + 5}"
+        fim = (x2 - d, y2)
+    else:
+        d = 7 if y2 > y1 else -7
+        ponta = f"{x2},{y2} {x2 - 5},{y2 - d} {x2 + 5},{y2 - d}"
+        fim = (x2, y2 - d)
+    return reta(x1, y1, *fim, cor, 2) + f'<polygon points="{ponta}" fill="{cor}"/>'
+
+
+def generos():
+    nomes = [["Estilo", "revista"], ["Gráfico", "anotado"], ["Pôster em", "partes"], ["Fluxograma"],
+             ["Quadrinhos"], ["Slides"], ["Vídeo ou", "animação"]]
+    partes = []
+    for i, nome in enumerate(nomes):
+        x, y = 4 + 143 * i, 4
+        partes.append(quadro(x, y, 128, 92))
+        if i == 0:
+            partes += linhinhas(x + 10, y + 14, 48, 9) + barrinhas(x + 68, y + 28, 50, 44)
+        elif i == 1:
+            partes += [poligonal([(x + 12, y + 74), (x + 42, y + 60), (x + 70, y + 66), (x + 112, y + 26)], AZUL, 3),
+                       circulo(x + 112, y + 26, 5, AZUL), reta(x + 78, y + 22, x + 103, y + 25, CINZA_ESCURO)]
+            partes += linhinhas(x + 22, y + 18, 50, 2)
+        elif i == 2:
+            partes += [quadro(x + 8, y + 8, 64, 48), quadro(x + 80, y + 8, 40, 76), quadro(x + 8, y + 64, 64, 20)]
+            partes += barrinhas(x + 14, y + 16, 52, 34) + linhinhas(x + 87, y + 20, 26, 7) + linhinhas(x + 14, y + 71, 50, 2)
+        elif i == 3:
+            partes += [quadro(x + 8, y + 34, 30, 24, AZUL), quadro(x + 58, y + 12, 26, 22, AZUL),
+                       quadro(x + 58, y + 58, 26, 22, AZUL), quadro(x + 100, y + 34, 22, 24, AZUL),
+                       poligonal([(x + 38, y + 46), (x + 48, y + 46), (x + 48, y + 23), (x + 58, y + 23)], CINZA_ESCURO, 1.5),
+                       poligonal([(x + 48, y + 46), (x + 48, y + 69), (x + 58, y + 69)], CINZA_ESCURO, 1.5),
+                       poligonal([(x + 84, y + 23), (x + 92, y + 23), (x + 92, y + 46), (x + 100, y + 46)], CINZA_ESCURO, 1.5),
+                       poligonal([(x + 84, y + 69), (x + 92, y + 69), (x + 92, y + 46)], CINZA_ESCURO, 1.5)]
+        elif i == 4:
+            for k in range(4):
+                qx, qy = x + 8 + 58 * (k % 2), y + 8 + 40 * (k // 2)
+                partes += [quadro(qx, qy, 54, 36)] + barrinhas(qx + 10, qy + 8, 34, 24, alturas=(0.3, 0.45, 0.6, 1)[:k + 1])
+        elif i == 5:
+            partes += [quadro(x + 26, y + 10, 92, 56), quadro(x + 18, y + 18, 92, 56), quadro(x + 10, y + 26, 92, 56)]
+            partes += barrinhas(x + 20, y + 40, 40, 34) + linhinhas(x + 68, y + 44, 26, 4)
+        else:
+            partes += [f'<polygon points="{x + 50},{y + 24} {x + 50},{y + 60} {x + 82},{y + 42}" fill="{AZUL}"/>',
+                       reta(x + 12, y + 80, x + 116, y + 80, CINZA, 4), reta(x + 12, y + 80, x + 52, y + 80, AZUL, 4)]
+        partes += [texto(x + 64, y + 114 + 17 * j, l, 15, "middle", "bold") for j, l in enumerate(nome)]
+    return svg(996, 142, partes)
+
+
+def tres_estruturas():
+    partes = []
+    for i, titulo in enumerate(("Taça de martíni", "Slides interativos", "Detalhamento")):
+        partes.append(texto(165 + 335 * i, 20, titulo, 18, "middle", "bold"))
+    # Taça deitada: haste (autor conduz), depois a boca (leitor explora).
+    partes += [reta(15, 95, 150, 95, AZUL, 6), circulo(40, 95, 9, AZUL), circulo(85, 95, 9, AZUL), circulo(130, 95, 9, AZUL),
+               f'<polygon points="150,95 310,38 310,152" fill="#fde3d6" stroke="{LARANJA}" stroke-width="2"/>']
+    partes += [circulo(x, y, 6, LARANJA) for x, y in ((215, 95), (250, 78), (250, 112), (288, 62), (288, 95), (288, 128))]
+    # Slides: cada quadro tem um trecho do autor e um espaço de interação.
+    for k in range(3):
+        x = 352 + 105 * k
+        partes += [quadro(x, 55, 84, 80, CINZA_ESCURO), retangulo(x + 10, 68, 64, 8, AZUL), retangulo(x + 10, 82, 46, 8, AZUL)]
+        partes += [circulo(x + 22 + 20 * j, 114, 7, LARANJA) for j in range(3)]
+        if k < 2:
+            partes.append(seta(x + 86, 95, x + 104, 95))
+    # Detalhamento: um tema e várias histórias à escolha.
+    partes += [quadro(785, 40, 100, 30, AZUL, AZUL), texto(835, 60, "tema", 15, "middle", "bold", "#ffffff")]
+    for k in range(3):
+        x = 700 + 100 * k
+        partes += [reta(835, 71, x + 35, 108, CINZA_ESCURO, 1.5), quadro(x, 108, 70, 36, LARANJA, "#fde3d6"),
+                   texto(x + 35, 131, f"caso {k + 1}", 14, "middle")]
+    partes += [circulo(345, 180, 7, AZUL), texto(358, 185, "o autor conduz", 15),
+               circulo(505, 180, 7, LARANJA), texto(518, 185, "o leitor explora", 15)]
+    return svg(1000, 194, partes)
+
+
+def valor_por_tonelada():
+    """Valor da produção dividido pela quantidade, em mil reais por tonelada."""
+    reais, toneladas = dict.fromkeys(ANOS, 0.0), dict.fromkeys(ANOS, 0.0)
+    for l in ler("cafe_sul_de_minas_2000_2024.csv"):
+        if int(l["ano"]) in reais and l["valor_producao_mil_reais"] and l["quantidade_t"]:
+            reais[int(l["ano"])] += float(l["valor_producao_mil_reais"])
+            toneladas[int(l["ano"])] += float(l["quantidade_t"])
+    return [reais[a] / toneladas[a] for a in ANOS]
+
+
+def caso_sequencia():
+    serie = valor_por_tonelada()
+    minimo, maximo = min(serie[:6]), max(serie[:6])
+    # Título, primeiro e último ano em destaque, anos com valor escrito, até que ano desenhar.
+    cenas = [(f"1. Até 2020, entre {virgula(minimo)} e {virgula(maximo)}", 2015, 2020, (2015, 2020), 2020),
+             ("2. Em dois anos, o valor sobe duas vezes e meia", 2020, 2022, (2020, 2022), 2022),
+             ("3. Em 2023, recua ao nível de 2021", 2022, 2023, (2021, 2023), 2023),
+             ("4. Versão escrita: o valor subiu e ficou instável", 2015, 2024, (2015, 2020, 2022, 2023, 2024), 2024)]
+    partes = []
+    for i, (titulo, de, ate, rotulos, fim) in enumerate(cenas):
+        x0, y0 = 505 * (i % 2), 215 * (i // 2)
+        x1, x2, y1, y2 = x0 + 14, x0 + 440, y0 + 46, y0 + 180
+
+        def ponto(a):
+            return escala(a, 2015, 2024, x1, x2), escala(serie[a - 2015], 0, 24, y2, y1)
+
+        partes += [texto(x0, y0 + 18, titulo, 17, peso="bold"), reta(x0, y2, x2 + 12, y2, CINZA_CLARO)]
+        partes += [texto(ponto(a)[0], y2 + 18, a, 13, "middle", cor=APOIO) for a in (2015, 2018, 2021, 2024)]
+        partes += [poligonal([ponto(a) for a in range(2015, fim + 1)], CINZA, 3),
+                   poligonal([ponto(a) for a in range(de, ate + 1)], AZUL, 4.5)]
+        for a in rotulos:
+            x, y = ponto(a)
+            dy = 22 if a == 2023 else -11
+            partes += [circulo(x, y, 5, AZUL), texto(x - (12 if a == 2021 else 0), y + dy, virgula(serie[a - 2015]), 14, "middle", "bold")]
+        if i == 3:
+            partes += [texto(x0 + 40, y0 + 62, "Até 2020, o valor", 13, cor=APOIO), texto(x0 + 40, y0 + 78, "quase não muda.", 13, cor=APOIO),
+                       texto(x0 + 200, y0 + 62, "Em dois anos,", 13, cor=APOIO), texto(x0 + 200, y0 + 78, "sobe 2,5 vezes...", 13, cor=APOIO),
+                       texto(x0 + 372, y0 + 154, "...mas oscila.", 13, cor=APOIO)]
+    return svg(960, 420, partes)
+
+
+def caso_espaguete():
+    cafe = cafe_por_ano()
+    nomes = [m for _, m, _ in cafe[2024][:6]]
+    series = {m: [next(t for t, n, _ in cafe[a] if n == m) / 1000 for a in ANOS] for m in nomes}
+    cores = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#7b52ab"]
+    partes = [texto(0, 20, "Espaguete", 18, peso="bold"), texto(0, 43, "Mil toneladas de café", 14, cor=APOIO)]
+
+    def pontos(m, x1, x2, y1, y2):
+        return [(escala(a, 2015, 2024, x1, x2), escala(v, 0, 62, y2, y1)) for a, v in zip(ANOS, series[m])]
+
+    for v in (0, 20, 40, 60):
+        y = escala(v, 0, 62, 300, 60)
+        partes += [reta(26, y, 400, y, CINZA_CLARO), texto(18, y + 5, v, 13, "end", cor=APOIO)]
+    partes += [texto(escala(a, 2015, 2024, 34, 392), 320, a, 13, "middle", cor=APOIO) for a in ANOS[::3]]
+    for i, m in enumerate(nomes):
+        partes += [poligonal(pontos(m, 34, 392, 60, 300), cores[i], 3),
+                   retangulo(16 + 135 * (i % 3), 336 + 21 * (i // 3), 12, 12, cores[i]),
+                   texto(33 + 135 * (i % 3), 347 + 21 * (i // 3), m, 13)]
+
+    x0 = 470
+    partes += [texto(x0, 20, "Um painel por município, os outros em cinza", 18, peso="bold"),
+               texto(x0, 43, "Mil toneladas de café, mesma escala em todos", 14, cor=APOIO)]
+    for i, m in enumerate(nomes):
+        x1, y1 = x0 + 178 * (i % 3), 84 + 160 * (i // 3)
+        x2, y2 = x1 + 150, y1 + 100
+        partes += [texto(x1, y1 - 8, m, 14, peso="bold"), reta(x1, y2, x2, y2, CINZA_CLARO)]
+        partes += [poligonal(pontos(n, x1 + 6, x2 - 6, y1, y2), "#d5dae0", 1.5) for n in nomes if n != m]
+        p = pontos(m, x1 + 6, x2 - 6, y1, y2)
+        partes += [poligonal(p, AZUL, 3), circulo(*p[-1], 4, AZUL),
+                   texto(x2 + 2, p[-1][1] + 5, f"{series[m][-1]:.0f}", 13, peso="bold"),
+                   texto(x1 + 6, y2 + 16, 2015, 12, "middle", cor=APOIO), texto(x2 - 6, y2 + 16, 2024, 12, "middle", cor=APOIO)]
+    return svg(1010, 376, partes)
+
+
+def microrregioes():
+    """As cinco maiores em 2024: {nome: [mil toneladas em 2019, ..., 2024]}."""
+    cafe = cafe_por_ano()
+    somas = {}
+    for i, a in enumerate(range(2019, 2025)):
+        for t, _, r in cafe[a]:
+            somas.setdefault(r, [0.0] * 6)[i] += t / 1000
+    return dict(sorted(somas.items(), key=lambda r: -r[1][-1])[:5])
+
+
+def curto(nome):
+    return nome.replace("São Sebastião do", "S. S. do")
+
+
+def oficina_original():
+    cores = ["#e53935", "#fdd835", "#2e9e44", "#1e88e5", "#7b1fa2"]
+    partes = [f'<rect x="1" y="1" width="658" height="348" fill="#ffffff" stroke="#333333" stroke-width="2"/>',
+              texto(330, 27, "Produção de café por microrregião e ano", 18, "middle", "bold")]
+    for v in range(0, 301, 50):
+        y = escala(v, 0, 300, 270, 45)
+        partes += [reta(62, y, 645, y, "#8a8f98"), texto(55, y + 5, f"{v}.000,0" if v else "0,0", 12, "end")]
+    for i, (nome, serie) in enumerate(microrregioes().items()):
+        x = 72 + 116 * i
+        for j, v in enumerate(serie[1:]):
+            h = 225 * v / 300
+            partes.append(f'<rect x="{x + 20 * j}" y="{270 - h:.1f}" width="20" height="{h:.1f}" fill="{cores[j]}" stroke="#333333"/>')
+        partes.append(texto(x + 50, 290, curto(nome), 13, "middle"))
+    for j, a in enumerate(range(2020, 2025)):
+        partes += [retangulo(150 + 80 * j, 318, 13, 13, cores[j]), texto(168 + 80 * j, 330, a, 14)]
+    return svg(660, 350, partes)
+
+
+def oficina_refeito():
+    regioes = microrregioes()
+    perda = {m: 100 * (1 - s[-1] / s[1]) for m, s in regioes.items()}
+    pior = max(perda, key=perda.get)
+    assert all(v > 0 for v in perda.values()) and pior == "Varginha"
+    partes = [texto(0, 20, "Nenhuma microrregião voltou à colheita de 2020,", 18, peso="bold"),
+              texto(0, 43, f"e {pior} é a mais distante: {perda[pior]:.0f}% abaixo", 18, peso="bold"),
+              texto(0, 68, "Cinco maiores do Sul de Minas, mil toneladas de café", 14, cor=APOIO)]
+    x = [56, 146, 236, 326, 416]
+    ajuste = {"São Sebastião do Paraíso": -4, "Alfenas": 3, "Passos": 2, "Poços de Caldas": 6}
+    for m, s in sorted(regioes.items(), key=lambda r: r[0] == pior):
+        forte = m == pior
+        cor, peso, cor_texto = (AZUL, "bold", "#1b64be") if forte else (CINZA, "normal", "#666c75")
+        p = [(a, escala(v, 0, 300, 330, 90)) for a, v in zip(x, s[1:])]
+        partes += [poligonal(p, cor, 4.5 if forte else 2.5), circulo(*p[0], 5, cor), circulo(*p[-1], 5, cor),
+                   texto(p[0][0] - 12, p[0][1] + 5, f"{s[1]:.0f}", 14, "end", peso, cor_texto),
+                   texto(p[-1][0] + 12, p[-1][1] + 5 + ajuste.get(m, 0), f"{s[-1]:.0f}  {curto(m)}", 14, "start", peso, cor_texto)]
+    partes += [reta(40, 330, 430, 330, CINZA_CLARO)]
+    partes += [texto(a, 349, ano, 13, "middle", cor=APOIO) for a, ano in zip(x, range(2020, 2025))]
+    return svg(600, 356, partes)
+
+
 if __name__ == "__main__":
     for caminho, conteudo in {
         "aula-31/figuras/basta-o-numero.svg": basta_o_numero(),
@@ -373,6 +598,12 @@ if __name__ == "__main__":
         "aula-31/figuras/palavras-no-grafico.svg": palavras_no_grafico(),
         "aula-32/figuras/barras-ou-linhas.svg": barras_ou_linhas(),
         "aula-32/figuras/hierarquia-quadrantes.svg": hierarquia_quadrantes(),
+        "aula-32/figuras/generos.svg": generos(),
+        "aula-32/figuras/tres-estruturas.svg": tres_estruturas(),
+        "aula-32/figuras/caso-sequencia.svg": caso_sequencia(),
+        "aula-32/figuras/caso-espaguete.svg": caso_espaguete(),
+        "aula-32/figuras/oficina-original.svg": oficina_original(),
+        "aula-32/figuras/oficina-refeito.svg": oficina_refeito(),
     }.items():
         destino = RAIZ / "aulas" / caminho
         destino.parent.mkdir(exist_ok=True)

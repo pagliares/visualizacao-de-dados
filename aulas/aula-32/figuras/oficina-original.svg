@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" width="660" height="350">
+<rect x="1" y="1" width="658" height="348" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="330.0" y="27.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#333333">Produção de café por microrregião e ano</text>
+<line x1="62.0" y1="270.0" x2="645.0" y2="270.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="275.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#333333">0,0</text>
+<line x1="62.0" y1="232.5" x2="645.0" y2="232.5" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="237.5" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#333333">50.000,0</text>
+<line x1="62.0" y1="195.0" x2="645.0" y2="195.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="200.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#333333">100.000,0</text>
+<line x1="62.0" y1="157.5" x2="645.0" y2="157.5" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="162.5" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#333333">150.000,0</text>
+<line x1="62.0" y1="120.0" x2="645.0" y2="120.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="125.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#333333">200.000,0</text>
+<line x1="62.0" y1="82.5" x2="645.0" y2="82.5" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="87.5" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#333333">250.000,0</text>
+<line x1="62.0" y1="45.0" x2="645.0" y2="45.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="55.0" y="50.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#333333">300.000,0</text>
+<rect x="72" y="53.3" width="20" height="216.7" fill="#e53935" stroke="#333333"/>
+<rect x="92" y="139.0" width="20" height="131.0" fill="#fdd835" stroke="#333333"/>
+<rect x="112" y="168.0" width="20" height="102.0" fill="#2e9e44" stroke="#333333"/>
+<rect x="132" y="128.8" width="20" height="141.2" fill="#1e88e5" stroke="#333333"/>
+<rect x="152" y="129.9" width="20" height="140.1" fill="#7b1fa2" stroke="#333333"/>
+<text x="122.0" y="290.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#333333">Varginha</text>
+<rect x="188" y="129.0" width="20" height="141.0" fill="#e53935" stroke="#333333"/>
+<rect x="208" y="183.8" width="20" height="86.2" fill="#fdd835" stroke="#333333"/>
+<rect x="228" y="181.3" width="20" height="88.7" fill="#2e9e44" stroke="#333333"/>
+<rect x="248" y="167.5" width="20" height="102.5" fill="#1e88e5" stroke="#333333"/>
+<rect x="268" y="163.0" width="20" height="107.0" fill="#7b1fa2" stroke="#333333"/>
+<text x="238.0" y="290.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#333333">S. S. do Paraíso</text>
+<rect x="304" y="151.3" width="20" height="118.7" fill="#e53935" stroke="#333333"/>
+<rect x="324" y="204.8" width="20" height="65.2" fill="#fdd835" stroke="#333333"/>
+<rect x="344" y="204.7" width="20" height="65.3" fill="#2e9e44" stroke="#333333"/>
+<rect x="364" y="179.2" width="20" height="90.8" fill="#1e88e5" stroke="#333333"/>
+<rect x="384" y="176.3" width="20" height="93.7" fill="#7b1fa2" stroke="#333333"/>
+<text x="354.0" y="290.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#333333">Alfenas</text>
+<rect x="420" y="185.5" width="20" height="84.5" fill="#e53935" stroke="#333333"/>
+<rect x="440" y="224.4" width="20" height="45.6" fill="#fdd835" stroke="#333333"/>
+<rect x="460" y="224.7" width="20" height="45.3" fill="#2e9e44" stroke="#333333"/>
+<rect x="480" y="209.4" width="20" height="60.6" fill="#1e88e5" stroke="#333333"/>
+<rect x="500" y="200.7" width="20" height="69.3" fill="#7b1fa2" stroke="#333333"/>
+<text x="470.0" y="290.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#333333">Passos</text>
+<rect x="536" y="200.0" width="20" height="70.0" fill="#e53935" stroke="#333333"/>
+<rect x="556" y="230.0" width="20" height="40.0" fill="#fdd835" stroke="#333333"/>
+<rect x="576" y="232.5" width="20" height="37.5" fill="#2e9e44" stroke="#333333"/>
+<rect x="596" y="223.9" width="20" height="46.1" fill="#1e88e5" stroke="#333333"/>
+<rect x="616" y="219.0" width="20" height="51.0" fill="#7b1fa2" stroke="#333333"/>
+<text x="586.0" y="290.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#333333">Poços de Caldas</text>
+<rect x="150.0" y="318.0" width="13.0" height="13.0" rx="0" fill="#e53935"/>
+<text x="168.0" y="330.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#333333">2020</text>
+<rect x="230.0" y="318.0" width="13.0" height="13.0" rx="0" fill="#fdd835"/>
+<text x="248.0" y="330.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#333333">2021</text>
+<rect x="310.0" y="318.0" width="13.0" height="13.0" rx="0" fill="#2e9e44"/>
+<text x="328.0" y="330.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#333333">2022</text>
+<rect x="390.0" y="318.0" width="13.0" height="13.0" rx="0" fill="#1e88e5"/>
+<text x="408.0" y="330.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#333333">2023</text>
+<rect x="470.0" y="318.0" width="13.0" height="13.0" rx="0" fill="#7b1fa2"/>
+<text x="488.0" y="330.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#333333">2024</text>
+</svg>

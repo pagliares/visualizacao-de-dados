@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 376" width="1010" height="376">
+<text x="0.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#333333">Espaguete</text>
+<text x="0.0" y="43.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666666">Mil toneladas de café</text>
+<line x1="26.0" y1="300.0" x2="400.0" y2="300.0" stroke="#dfe2e6" stroke-width="1"/>
+<text x="18.0" y="305.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#666666">0</text>
+<line x1="26.0" y1="222.6" x2="400.0" y2="222.6" stroke="#dfe2e6" stroke-width="1"/>
+<text x="18.0" y="227.6" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#666666">20</text>
+<line x1="26.0" y1="145.2" x2="400.0" y2="145.2" stroke="#dfe2e6" stroke-width="1"/>
+<text x="18.0" y="150.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#666666">40</text>
+<line x1="26.0" y1="67.7" x2="400.0" y2="67.7" stroke="#dfe2e6" stroke-width="1"/>
+<text x="18.0" y="72.7" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#666666">60</text>
+<text x="34.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="153.3" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2018</text>
+<text x="272.7" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2021</text>
+<text x="392.0" y="320.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<polyline points="34.0,258.3 73.8,181.7 113.6,230.1 153.3,166.5 193.1,229.9 232.9,155.9 272.7,244.8 312.4,232.3 352.2,209.6 392.0,179.0" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="16.0" y="336.0" width="12.0" height="12.0" rx="0" fill="#257de0"/>
+<text x="33.0" y="347.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">Ibiraci</text>
+<polyline points="34.0,247.7 73.8,151.2 113.6,191.3 153.3,146.9 193.1,200.9 232.9,70.5 272.7,190.8 312.4,203.3 352.2,173.4 392.0,181.5" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="151.0" y="336.0" width="12.0" height="12.0" rx="0" fill="#f47230"/>
+<text x="168.0" y="347.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">Campos Gerais</text>
+<polyline points="34.0,224.8 73.8,151.0 113.6,195.7 153.3,132.4 193.1,186.8 232.9,136.8 272.7,211.8 312.4,240.2 352.2,185.5 392.0,205.6" fill="none" stroke="#00b894" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="286.0" y="336.0" width="12.0" height="12.0" rx="0" fill="#00b894"/>
+<text x="303.0" y="347.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">Três Pontas</text>
+<polyline points="34.0,248.2 73.8,206.2 113.6,243.6 153.3,194.5 193.1,221.8 232.9,215.8 272.7,248.1 312.4,264.5 352.2,214.1 392.0,219.1" fill="none" stroke="#f2a600" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="16.0" y="357.0" width="12.0" height="12.0" rx="0" fill="#f2a600"/>
+<text x="33.0" y="368.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">Alfenas</text>
+<polyline points="34.0,238.7 73.8,207.5 113.6,193.2 153.3,161.0 193.1,223.9 232.9,185.0 272.7,244.8 312.4,253.0 352.2,217.2 392.0,219.9" fill="none" stroke="#ee7fac" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="151.0" y="357.0" width="12.0" height="12.0" rx="0" fill="#ee7fac"/>
+<text x="168.0" y="368.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">Machado</text>
+<polyline points="34.0,248.8 73.8,211.0 113.6,235.2 153.3,210.2 193.1,223.9 232.9,194.5 272.7,241.9 312.4,232.4 352.2,232.0 392.0,221.5" fill="none" stroke="#7b52ab" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="286.0" y="357.0" width="12.0" height="12.0" rx="0" fill="#7b52ab"/>
+<text x="303.0" y="368.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333333">Carmo do Rio Claro</text>
+<text x="470.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#333333">Um painel por município, os outros em cinza</text>
+<text x="470.0" y="43.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666666">Mil toneladas de café, mesma escala em todos</text>
+<text x="470.0" y="76.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#333333">Ibiraci</text>
+<line x1="470.0" y1="184.0" x2="620.0" y2="184.0" stroke="#dfe2e6" stroke-width="1"/>
+<polyline points="476.0,162.2 491.3,122.0 506.7,138.7 522.0,120.2 537.3,142.7 552.7,88.4 568.0,138.5 583.3,143.7 598.7,131.3 614.0,134.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,152.7 491.3,121.9 506.7,140.5 522.0,114.2 537.3,136.9 552.7,116.0 568.0,147.3 583.3,159.1 598.7,136.3 614.0,144.7" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,162.4 491.3,144.9 506.7,160.5 522.0,140.0 537.3,151.4 552.7,148.9 568.0,162.4 583.3,169.2 598.7,148.2 614.0,150.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,158.5 491.3,145.4 506.7,139.5 522.0,126.1 537.3,152.3 552.7,136.1 568.0,161.0 583.3,164.4 598.7,149.5 614.0,150.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,162.7 491.3,146.9 506.7,157.0 522.0,146.6 537.3,152.3 552.7,140.0 568.0,159.8 583.3,155.8 598.7,155.7 614.0,151.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,166.6 491.3,134.7 506.7,154.9 522.0,128.4 537.3,154.8 552.7,123.9 568.0,161.0 583.3,155.8 598.7,146.3 614.0,133.6" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="614.0" cy="133.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="622.0" y="138.6" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#333333">31</text>
+<text x="476.0" y="200.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="614.0" y="200.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<text x="648.0" y="76.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#333333">Campos Gerais</text>
+<line x1="648.0" y1="184.0" x2="798.0" y2="184.0" stroke="#dfe2e6" stroke-width="1"/>
+<polyline points="654.0,166.6 669.3,134.7 684.7,154.9 700.0,128.4 715.3,154.8 730.7,123.9 746.0,161.0 761.3,155.8 776.7,146.3 792.0,133.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,152.7 669.3,121.9 684.7,140.5 700.0,114.2 715.3,136.9 730.7,116.0 746.0,147.3 761.3,159.1 776.7,136.3 792.0,144.7" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,162.4 669.3,144.9 684.7,160.5 700.0,140.0 715.3,151.4 730.7,148.9 746.0,162.4 761.3,169.2 776.7,148.2 792.0,150.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,158.5 669.3,145.4 684.7,139.5 700.0,126.1 715.3,152.3 730.7,136.1 746.0,161.0 761.3,164.4 776.7,149.5 792.0,150.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,162.7 669.3,146.9 684.7,157.0 700.0,146.6 715.3,152.3 730.7,140.0 746.0,159.8 761.3,155.8 776.7,155.7 792.0,151.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,162.2 669.3,122.0 684.7,138.7 700.0,120.2 715.3,142.7 730.7,88.4 746.0,138.5 761.3,143.7 776.7,131.3 792.0,134.6" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="792.0" cy="134.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="800.0" y="139.6" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#333333">31</text>
+<text x="654.0" y="200.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="792.0" y="200.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<text x="826.0" y="76.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#333333">Três Pontas</text>
+<line x1="826.0" y1="184.0" x2="976.0" y2="184.0" stroke="#dfe2e6" stroke-width="1"/>
+<polyline points="832.0,166.6 847.3,134.7 862.7,154.9 878.0,128.4 893.3,154.8 908.7,123.9 924.0,161.0 939.3,155.8 954.7,146.3 970.0,133.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,162.2 847.3,122.0 862.7,138.7 878.0,120.2 893.3,142.7 908.7,88.4 924.0,138.5 939.3,143.7 954.7,131.3 970.0,134.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,162.4 847.3,144.9 862.7,160.5 878.0,140.0 893.3,151.4 908.7,148.9 924.0,162.4 939.3,169.2 954.7,148.2 970.0,150.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,158.5 847.3,145.4 862.7,139.5 878.0,126.1 893.3,152.3 908.7,136.1 924.0,161.0 939.3,164.4 954.7,149.5 970.0,150.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,162.7 847.3,146.9 862.7,157.0 878.0,146.6 893.3,152.3 908.7,140.0 924.0,159.8 939.3,155.8 954.7,155.7 970.0,151.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,152.7 847.3,121.9 862.7,140.5 878.0,114.2 893.3,136.9 908.7,116.0 924.0,147.3 939.3,159.1 954.7,136.3 970.0,144.7" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="970.0" cy="144.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="978.0" y="149.7" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#333333">24</text>
+<text x="832.0" y="200.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="970.0" y="200.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<text x="470.0" y="236.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#333333">Alfenas</text>
+<line x1="470.0" y1="344.0" x2="620.0" y2="344.0" stroke="#dfe2e6" stroke-width="1"/>
+<polyline points="476.0,326.6 491.3,294.7 506.7,314.9 522.0,288.4 537.3,314.8 552.7,283.9 568.0,321.0 583.3,315.8 598.7,306.3 614.0,293.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,322.2 491.3,282.0 506.7,298.7 522.0,280.2 537.3,302.7 552.7,248.4 568.0,298.5 583.3,303.7 598.7,291.3 614.0,294.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,312.6 491.3,281.9 506.7,300.5 522.0,274.2 537.3,296.9 552.7,276.0 568.0,307.3 583.3,319.1 598.7,296.3 614.0,304.7" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,318.5 491.3,305.4 506.7,299.5 522.0,286.1 537.3,312.3 552.7,296.1 568.0,321.0 583.3,324.4 598.7,309.5 614.0,310.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,322.7 491.3,306.9 506.7,317.0 522.0,306.6 537.3,312.3 552.7,300.0 568.0,319.8 583.3,315.8 598.7,315.7 614.0,311.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.0,322.4 491.3,304.9 506.7,320.5 522.0,300.0 537.3,311.4 552.7,308.9 568.0,322.4 583.3,329.2 598.7,308.2 614.0,310.3" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="614.0" cy="310.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="622.0" y="315.3" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#333333">21</text>
+<text x="476.0" y="360.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="614.0" y="360.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<text x="648.0" y="236.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#333333">Machado</text>
+<line x1="648.0" y1="344.0" x2="798.0" y2="344.0" stroke="#dfe2e6" stroke-width="1"/>
+<polyline points="654.0,326.6 669.3,294.7 684.7,314.9 700.0,288.4 715.3,314.8 730.7,283.9 746.0,321.0 761.3,315.8 776.7,306.3 792.0,293.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,322.2 669.3,282.0 684.7,298.7 700.0,280.2 715.3,302.7 730.7,248.4 746.0,298.5 761.3,303.7 776.7,291.3 792.0,294.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,312.6 669.3,281.9 684.7,300.5 700.0,274.2 715.3,296.9 730.7,276.0 746.0,307.3 761.3,319.1 776.7,296.3 792.0,304.7" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,322.4 669.3,304.9 684.7,320.5 700.0,300.0 715.3,311.4 730.7,308.9 746.0,322.4 761.3,329.2 776.7,308.2 792.0,310.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,322.7 669.3,306.9 684.7,317.0 700.0,306.6 715.3,312.3 730.7,300.0 746.0,319.8 761.3,315.8 776.7,315.7 792.0,311.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654.0,318.5 669.3,305.4 684.7,299.5 700.0,286.1 715.3,312.3 730.7,296.1 746.0,321.0 761.3,324.4 776.7,309.5 792.0,310.6" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="792.0" cy="310.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="800.0" y="315.6" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#333333">21</text>
+<text x="654.0" y="360.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="792.0" y="360.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<text x="826.0" y="236.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#333333">Carmo do Rio Claro</text>
+<line x1="826.0" y1="344.0" x2="976.0" y2="344.0" stroke="#dfe2e6" stroke-width="1"/>
+<polyline points="832.0,326.6 847.3,294.7 862.7,314.9 878.0,288.4 893.3,314.8 908.7,283.9 924.0,321.0 939.3,315.8 954.7,306.3 970.0,293.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,322.2 847.3,282.0 862.7,298.7 878.0,280.2 893.3,302.7 908.7,248.4 924.0,298.5 939.3,303.7 954.7,291.3 970.0,294.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,312.6 847.3,281.9 862.7,300.5 878.0,274.2 893.3,296.9 908.7,276.0 924.0,307.3 939.3,319.1 954.7,296.3 970.0,304.7" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,322.4 847.3,304.9 862.7,320.5 878.0,300.0 893.3,311.4 908.7,308.9 924.0,322.4 939.3,329.2 954.7,308.2 970.0,310.3" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,318.5 847.3,305.4 862.7,299.5 878.0,286.1 893.3,312.3 908.7,296.1 924.0,321.0 939.3,324.4 954.7,309.5 970.0,310.6" fill="none" stroke="#d5dae0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="832.0,322.7 847.3,306.9 862.7,317.0 878.0,306.6 893.3,312.3 908.7,300.0 924.0,319.8 939.3,315.8 954.7,315.7 970.0,311.3" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="970.0" cy="311.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="978.0" y="316.3" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#333333">20</text>
+<text x="832.0" y="360.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="970.0" y="360.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+</svg>
