@@ -35,10 +35,10 @@ Encontrou um erro ou uma explicação confusa? Me avise na aula ou use o link **
 
 | Seção | Aulas | Situação |
 |---|:-:|:-:|
-| [2.1 Abstração de dados](2-1-abstracao-de-dados.qmd) | 3 | [Em breve]{.selo .selo-breve} |
-| [2.2 Abstração de tarefas e validação](2-2-abstracao-de-tarefas.qmd) | 4 | [Em breve]{.selo .selo-breve} |
-| [2.3 Marcas e canais](2-3-marcas-e-canais.qmd) | 5 | [Em breve]{.selo .selo-breve} |
-| [2.4 Percepção visual](2-4-percepcao-visual.qmd) | 6 | [Em breve]{.selo .selo-breve} |
+| [2.1 Abstração de dados](2-1-abstracao-de-dados.qmd) | 3 | [Em construção]{.selo .selo-construcao} |
+| [2.2 Abstração de tarefas e validação](2-2-abstracao-de-tarefas.qmd) | 4 | [Em construção]{.selo .selo-construcao} |
+| [2.3 Marcas e canais](2-3-marcas-e-canais.qmd) | 5 | [Em construção]{.selo .selo-construcao} |
+| [2.4 Percepção visual](2-4-percepcao-visual.qmd) | 6 | [Em construção]{.selo .selo-construcao} |
 
 : {tbl-colwidths="[62,16,22]"}
 
@@ -95,5 +95,6 @@ Encontrou um erro ou uma explicação confusa? Me avise na aula ou use o link **
 |:-:|---|
 | 23/12/2026 | Primeira versão do sumário e do PDF |
 | 23/12/2026 | Seção 1.1 publicada, que completa o capítulo 1 |
+| 23/12/2026 | Rascunho das seções 2.1 a 2.4, o capítulo 2 completo |
 
 : {tbl-colwidths="[22,78]"}

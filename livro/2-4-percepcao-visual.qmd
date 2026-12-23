@@ -3,11 +3,192 @@ title: "2.4 Percepção visual"
 subtitle: "Capítulo 2 · Abstrações"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [6](../aulas/aula-06/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [6](../aulas/aula-06/index.qmd).
 
-## O que vem nesta seção
+Em cada quadro abaixo há um único **círculo laranja**. Ache os três, um de cada vez, e repare em quanto esforço cada um pede.
 
-- Processamento pré-atentivo
-- As leis da Gestalt
-- A lei de Weber
-- Separabilidade de canais
+![Em cada quadro, 46 figuras e um só círculo laranja.](figuras/destaque.svg){fig-alt="Três quadros com 46 figuras cada. No primeiro, um círculo laranja entre círculos azuis. No segundo, um círculo laranja entre quadrados laranja. No terceiro, um círculo laranja entre círculos azuis e quadrados laranja misturados."}
+
+No primeiro, você não procurou: ele apareceu. No segundo, apareceu também, talvez um pouco depois. No terceiro, você provavelmente teve de percorrer o quadro, conferindo figura por figura.
+
+Os três quadros têm o mesmo número de figuras. O que mudou foi o tipo de trabalho que os seus olhos tiveram de fazer. A seção [2.3](2-3-marcas-e-canais.qmd) mostrou que alguns canais são mais precisos do que outros. Esta trata de como a visão **procura**, **agrupa** e **compara**, e dos lugares em que ela falha.
+
+## O que salta aos olhos
+
+A visão trabalha em duas velocidades. Uma parte examina a cena inteira de uma vez e percebe diferenças simples, como uma cor, um tamanho ou uma inclinação que destoa. Outra parte olha com atenção para uma coisa de cada vez.
+
+Quando a diferença é simples, o item "salta" (*popout*). Os pesquisadores chamam isso de processamento **pré-atentivo** (*preattentive*). Na prática, é o que se resolve em menos de 200 a 250 milésimos de segundo, antes que dê tempo de mover os olhos. O sinal mais claro é que a quantidade de figuras não importa: achar o círculo laranja entre 20 ou entre 200 círculos azuis leva quase o mesmo tempo.
+
+Hoje se sabe que o nome não é perfeito, porque a atenção participa um pouco mesmo nessa fase. O termo ficou porque descreve bem a rapidez.
+
+No terceiro quadro, nem "laranja" nem "círculo" bastam. É preciso combinar os dois, e a visão não faz essa combinação de uma vez. Resta a **busca item por item** (*serial search*), e aí cada figura a mais custa tempo.
+
+### Como usar
+
+O destaque imediato é a ferramenta mais forte para guiar o leitor, e a mais fácil de estragar:
+
+- **Destaque uma coisa.** Uma barra laranja entre barras cinza é vista na hora. Cinco barras de cinco cores não destacam nenhuma.
+- **Use um canal por vez.** Se o leitor precisa achar "os triângulos vermelhos", a busca volta a ser item por item.
+- **Deixe a diferença grande.** Um azul um pouco mais escuro do que os outros azuis não salta.
+- **Reserve a cor forte.** Se tudo é vivo, nada chama a atenção. O cinza é um grande aliado.
+
+Foi o que fiz na seção [1.1](1-1-o-que-e-visualizacao.qmd), com Passos em laranja e Poços de Caldas em cinza.
+
+## O que parece estar junto
+
+A visão também junta as coisas em grupos, e faz isso antes de você decidir se quer. No começo do século XX, um grupo de psicólogos alemães estudou esse comportamento. *Gestalt*, a palavra que ficou, quer dizer algo como "forma" ou "configuração".
+
+Os quatro quadros a seguir partem da mesma grade de pontos, com seis linhas e seis colunas:
+
+![A mesma grade de 36 pontos, com quatro pistas de agrupamento.](figuras/gestalt.svg){fig-alt="Quatro quadros com seis linhas e seis colunas de pontos. Proximidade: as colunas estão aproximadas em três pares. Semelhança: as linhas alternam entre laranja e azul. Conexão: traços ligam os pontos de três em três. Região comum: duas molduras cinza envolvem nove pontos cada."}
+
+- **Proximidade** (*proximity*): o que está perto parece junto. Você vê três faixas verticais.
+- **Semelhança** (*similarity*): o que se parece fica junto. Agora você vê linhas horizontais.
+- **Conexão** (*connection*): o que está ligado por um traço fica junto, mesmo que haja vizinhos mais parecidos ou tão próximos quanto.
+- **Região comum** (*common region*): o que está dentro da mesma moldura fica junto.
+
+Em geral, a moldura e o traço vencem a distância, e a distância vence a cor. Há outras pistas. Pela **continuidade** (*continuity*), seguimos uma linha que cruza outra sem nos perder. Pelo **fechamento** (*closure*), completamos uma figura a que falta um pedaço.
+
+### Como usar
+
+Você não escolhe se o leitor vai agrupar. Escolhe **o que** ele vai agrupar:
+
+- Ponha o rótulo **ao lado** da linha que ele descreve. A legenda distante obriga o leitor a ir e voltar.
+- Ligue com uma linha só o que tem sequência, como os anos. Uma linha entre "Varginha", "Alfenas" e "Passos" sugere um caminho que não existe.
+- Use a mesma cor para a mesma coisa em todos os gráficos do trabalho. Se Varginha é azul na primeira página e verde na segunda, o leitor acha que mudou de assunto.
+- Antes de desenhar uma moldura, tente só aumentar o espaço. A proximidade resolve de graça.
+
+A proximidade também decide que comparação fica fácil. Num gráfico de barras com três municípios e três anos, pôr lado a lado as barras de um município ajuda a ver a evolução dele. Pôr lado a lado as barras de um ano ajuda a comparar os municípios. O dado é o mesmo, e a pergunta respondida é outra.
+
+## O que parece maior
+
+Outro teste. Olhe rapidamente para cada quadro:
+
+![Quantos pontos a mais?](figuras/weber.svg){fig-alt="Quatro quadros com pontos espalhados. A tem 10 pontos e B tem 20. C tem 110 pontos e D tem 120. A diferença entre A e B é evidente, e a diferença entre C e D quase não se nota."}
+
+B tem mais pontos do que A, e isso é evidente. E entre C e D, qual tem mais? É D. A diferença é a mesma nos dois pares: **dez pontos**. A tem 10 e B tem 20. C tem 110 e D tem 120.
+
+Dez a mais sobre dez é o dobro. Dez a mais sobre 110 é um acréscimo de 9%. O que percebemos é a **proporção**, e não a quantidade absoluta. Essa é a **lei de Weber**, descoberta no século XIX com pesos: notamos um livro a mais numa mochila vazia, e não numa mochila cheia.
+
+### Como usar
+
+Se a visão compara proporções, o seu trabalho é oferecer uma boa referência:
+
+- **Alinhe.** Duas barras com a mesma base mostram a diferença na ponta. Com bases diferentes, o leitor precisa comparar os comprimentos inteiros, e a diferença some no meio deles.
+- **Use linhas de grade discretas.** A distância até a linha mais próxima é pequena, e uma pequena mudança nela é uma grande proporção.
+- **Ponha perto o que deve ser comparado**, e ordene as barras por tamanho. Valores parecidos viram vizinhos.
+- **Mostre a diferença**, se ela for o assunto. Em vez de duas linhas quase coladas, desenhe a distância entre elas.
+
+É por isso que a posição numa mesma escala fica no topo da classificação da seção anterior. A escala comum é uma referência pronta.
+
+## O que se mistura
+
+Você tem dois atributos para mostrar em cada item e escolhe dois canais. O leitor vai conseguir ler um de cada vez? Depende do par.
+
+Desenhei cinco municípios como retângulos. A **largura** é a área plantada, e a **altura** é o rendimento:
+
+![Café em 2024: a largura mostra a área colhida e a altura, o rendimento por hectare. Fonte: IBGE, Produção Agrícola Municipal.](figuras/retangulos.svg){fig-alt="Cinco retângulos. Três Pontas é o mais largo e tem altura média. Coqueiral é estreito e baixo. Alfenas é largo e um pouco mais alto. Alpinópolis é o mais estreito e o mais alto. Boa Esperança é estreito e baixo."}
+
+O que você notou primeiro? Provavelmente que Três Pontas e Alfenas são **grandes** e que Coqueiral é **pequeno**. "Grande" não é a largura nem a altura. É a área, que o seu olho calculou sozinho. Para saber só o rendimento, você precisa se esforçar para ignorar a largura.
+
+Dizemos que largura e altura são canais **integrais** (*integral*): eles se fundem. Posição e matiz são **separáveis** (*separable*): num gráfico de dispersão colorido, dá para olhar só a posição ou só a cor. Entre os dois extremos há casos intermediários. O tamanho e o matiz, por exemplo, convivem bem até que o ponto fique tão pequeno que não se enxergue mais a cor.
+
+Fundir não é sempre um defeito. No nosso exemplo, largura vezes altura é área plantada vezes rendimento, ou seja, a **produção total**. O tamanho que o seu olho calculou sem querer é justamente quanto cada município colheu. Se a pergunta for essa, o retângulo funciona. Se a pergunta for sobre o rendimento, use a posição.
+
+A pergunta a fazer é: **o leitor precisa ler cada atributo sozinho, ou o conjunto?**
+
+## Quantas diferenças cabem
+
+Um último limite. Cada canal tem um número de degraus que conseguimos distinguir. Com três espessuras de linha, todo mundo sabe qual é a grossa, a média e a fina. Com dez, ninguém sabe se aquela é a sexta ou a sétima.
+
+Com o matiz acontece o mesmo. As dez microrregiões do Sul de Minas em dez cores obrigariam você a consultar a legenda a cada ponto. Foi por isso que mostrei só quatro na seção 2.3. Quando há categorias demais, há três saídas:
+
+1. **Juntar** as menos importantes em "outras".
+2. **Destacar** uma ou duas e deixar o resto em cinza.
+3. **Separar** em painéis, um para cada categoria.
+
+Os canais espaciais sofrem menos com isso, e é mais uma razão para gastar bem a posição.
+
+## Um diagnóstico em quatro perguntas
+
+Quando um gráfico não funciona e você não sabe por quê, pergunte:
+
+1. **O que salta?** É o que deveria saltar?
+2. **O que parece junto?** É o que deveria estar junto?
+3. **O que o leitor precisa comparar?** Está alinhado e perto?
+4. **Algum par de canais se mistura, ou algum tem degraus demais?**
+
+Um truque para a primeira pergunta: afaste-se da tela ou aperte os olhos até perder os detalhes. O que ainda aparece é o que o leitor verá primeiro.
+
+## Faça você mesmo
+
+Este código destaca um município entre todos os outros, com o cinza trabalhando a favor:
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
+safra = cafe[cafe["ano"] == 2024]
+escolhido = safra[safra["municipio"] == "Varginha"]
+
+plt.scatter(safra["area_colhida_ha"], safra["rendimento_kg_ha"], color="lightgray")
+plt.scatter(escolhido["area_colhida_ha"], escolhido["rendimento_kg_ha"], color="darkorange", s=80)
+plt.xlabel("Área colhida (hectares)")
+plt.ylabel("Rendimento (kg por hectare)")
+plt.title("Varginha planta mais do que a maioria, com rendimento um pouco menor")
+plt.show()
+```
+
+Troque "Varginha" pelo seu município. Depois troque `"lightgray"` por `"red"` e veja o destaque desaparecer.
+
+## Pratique
+
+1. Num gráfico com 12 linhas coloridas, o professor pede que você ache a de Alfenas. Que tipo de busca você vai fazer? Como o autor poderia ter ajudado?
+2. Que pista de agrupamento está em ação?
+    a. Num formulário, o espaço entre as perguntas é maior do que o espaço entre a pergunta e a resposta.
+    b. Num mapa do metrô, as estações da mesma linha estão unidas por um traço.
+    c. Num campo de futebol, você reconhece os times pela camisa.
+3. Um relatório mostra as vendas de duas lojas em barras: R$ 1.020 mil e R$ 1.050 mil. O leitor não vê diferença, e a diferença é o assunto. O que você faria? E o que **não** faria?
+4. Você quer mostrar, para cada município, a população e a renda. Compare duas opções: (i) um retângulo com largura e altura, (ii) um ponto com posição horizontal e vertical. Quando cada uma seria melhor?
+5. Faça o teste de apertar os olhos num gráfico de jornal ou de um relatório. O que sobrou era a mensagem principal?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** Item por item: ler a legenda, guardar a cor e conferir as linhas. O autor poderia escrever os nomes ao lado das linhas ou deixar só Alfenas colorida e as outras em cinza.
+
+**2.** a) Proximidade. b) Conexão. c) Semelhança.
+
+**3.** Mostre a diferença: um gráfico só com ela, ou a frase "a loja B vendeu R$ 30 mil a mais, cerca de 3%". O que não fazer é começar o eixo das barras em R$ 1.000 mil: a barra maior pareceria ter mais do que o dobro da outra, quando a diferença é de 3%.
+
+**4.** O ponto é melhor para ler cada atributo e a relação entre eles, porque as duas posições são separáveis. O retângulo só ajudaria se a área tivesse sentido. Se a renda for por pessoa, ela tem: população vezes renda por pessoa é a renda total.
+
+**5.** Não há resposta única. Se o que sobrou foi a moldura, o fundo colorido ou o logotipo, o destaque está no lugar errado.
+:::
+
+## Resumo
+
+- Diferenças simples de cor, forma ou tamanho saltam aos olhos. Combinações exigem procurar item por item.
+- Para destacar, mude um canal só, em poucos itens, e deixe o resto discreto.
+- A visão agrupa sozinha, por proximidade, semelhança, conexão e região comum. Use isso para juntar o que deve ser lido junto.
+- Percebemos proporções. Alinhar, aproximar e oferecer uma escala comum ajuda a comparar.
+- Alguns pares de canais se fundem, como largura e altura. Escolha conforme o leitor precise dos atributos separados ou do conjunto.
+- Cada canal tem poucos degraus. Categorias demais pedem junção, destaque ou painéis.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Área e rendimento do café em 2024.)
+- HEALEY, Christopher G.; ENNS, James T. Attention and visual memory in visualization and computer graphics. *IEEE Transactions on Visualization and Computer Graphics*, v. 18, n. 7, p. 1170–1188, 2012. [Disponível em PDF](https://www.csc2.ncsu.edu/faculty/healey/download/tvcg.12a.pdf). (O que salta aos olhos e por quê. Em inglês, com [exemplos interativos](https://www.csc2.ncsu.edu/faculty/healey/PP/index.html).)
+- TREISMAN, Anne M.; GELADE, Garry. A feature-integration theory of attention. *Cognitive Psychology*, v. 12, n. 1, p. 97–136, 1980. (Por que combinar cor e forma exige atenção. Em inglês.)
+- WAGEMANS, Johan *et al.* A century of Gestalt psychology in visual perception: I. *Psychological Bulletin*, v. 138, n. 6, p. 1172–1217, 2012. [Texto completo gratuito](https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/). (Cem anos de pesquisa sobre agrupamento. Em inglês, avançado.)
+- CLEVELAND, William S.; MCGILL, Robert. Graphical perception. *Journal of the American Statistical Association*, v. 79, n. 387, p. 531–554, 1984. (A lei de Weber aplicada aos gráficos. Em inglês.)
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 5, seções 5.5 e 5.6. (Destaque, agrupamento, canais separáveis e julgamento relativo. Em inglês.)
+- WARE, Colin. *Information visualization: perception for design*. 3. ed. Waltham: Morgan Kaufmann, 2013. Caps. 5 e 6. (A percepção explicada em detalhe. Em inglês.)
+- KNAFLIC, Cole Nussbaumer. *Storytelling com dados*. Rio de Janeiro: Alta Books, 2019. Caps. 3 e 4. (Gestalt e destaque em gráficos de empresas. Em português.)

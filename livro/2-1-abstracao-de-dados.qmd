@@ -3,11 +3,199 @@ title: "2.1 Abstração de dados"
 subtitle: "Capítulo 2 · Abstrações"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [3](../aulas/aula-03/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [3](../aulas/aula-03/index.qmd).
 
-## O que vem nesta seção
+Abri a tabela de indicadores do Sul de Minas, com uma linha por município, e pedi ao computador a média de duas colunas. A média da população foi 17.754 habitantes, uma informação útil. A média da coluna `cod_ibge` foi 3.133.838,77.
 
-- Tipos de dataset: tabelas, redes, campos e geometria
-- Tipos de atributo: categórico, ordinal e quantitativo
-- Chaves e valores
-- Dados no tempo
+O que é esse segundo número? Nada. A coluna guarda o código que o IBGE dá a cada município. O de Varginha é 3170701. Ele é escrito com algarismos, mas funciona como um nome. Calcular a média dos códigos faz tanto sentido quanto calcular a média de "Varginha" e "Alfenas".
+
+O computador fez a conta sem reclamar, porque para ele as duas colunas são números. Cabe a você saber o que os dados **são** antes de desenhar. Esta seção traz um vocabulário para isso. Ele vem de Tamara Munzner, autora do nosso livro-texto, e serve para qualquer assunto, do café à astronomia.
+
+## Duas perguntas para cada coluna
+
+Diante de uma coluna, faça duas perguntas separadas:
+
+- **O que isto significa?** É a **semântica** (*semantics*). Esta coluna é a produção de café, em toneladas, no ano da colheita.
+- **O que posso fazer com isto?** É o **tipo** (*type*). Posso somar? Posso pôr em ordem? Ou só posso dizer se dois valores são iguais?
+
+A primeira resposta quase nunca está nos números. Ela está na documentação, no nome da coluna ou na cabeça de quem coletou os dados. Pular essa etapa custa caro, e tenho um exemplo de casa.
+
+O governo publica quanto café cada município exporta. Em 2024, **Varginha exportou 464 mil toneladas**. No mesmo ano, segundo o IBGE, os cafezais da cidade renderam **11 mil toneladas**. Alguém errou por 453 mil?
+
+Ninguém errou. Na tabela de exportação, "município" é o endereço da empresa que exporta. Na do IBGE, é o lugar da lavoura. Varginha é um centro de comércio de café e vende o que a região inteira colhe. As duas colunas têm o mesmo nome e significados diferentes. Um gráfico que as misturasse sairia bonito e errado.
+
+Trocar as palavras da área por esse vocabulário geral se chama **abstração de dados** (*data abstraction*). O ganho é prático: quando você percebe que a safra dos municípios e as notas de uma turma têm a mesma estrutura, um gráfico que funciona para uma tem boa chance de funcionar para a outra.
+
+## Quatro formas de dataset
+
+Um **conjunto de dados** (*dataset*) costuma ter uma de quatro formas. Aqui estão as quatro, em volta de Varginha:
+
+![Quatro formas de olhar para o mesmo pedaço do mapa. Tabela: café em 2024 (IBGE). Rede: quem faz divisa com quem. Campo: altitudes em metros, inventadas para o exemplo. Geometria: o contorno dos municípios (IBGE).](figuras/quatro-tipos.svg){fig-alt="Quatro painéis. Tabela com área e produção de café de seis municípios. Rede com seis pontos ligados por linhas, em que Varginha se liga aos outros cinco. Campo com uma grade de altitudes coloridas do claro ao escuro. Geometria com o mapa dos seis municípios."}
+
+**Tabela** (*table*). Cada linha é um **item**, aqui um município. Cada coluna é um **atributo** (*attribute*), algo que se registrou sobre ele. É a forma mais comum, e quase todo o capítulo 3 trata dela.
+
+**Rede** (*network*). O que interessa são as **ligações** entre os itens. No desenho, dois municípios estão ligados quando fazem divisa. Poderia ser quem segue quem numa rede social. Os itens de uma rede se chamam **nós**. Quando ela tem uma hierarquia sem voltas, como o organograma da universidade, vira uma **árvore** (*tree*).
+
+**Campo** (*field*). Aqui se mede algo que existe em **todo lugar**, como a altitude, a temperatura ou a chuva. Não dá para medir em todos os pontos, então medimos numa grade e estimamos o que há entre eles. Essa é a diferença para a tabela: entre duas medidas de altitude existe outra altitude, mas entre Varginha e Três Pontas não existe um município intermediário.
+
+**Geometria** (*geometry*). O dado é a própria **forma**: o contorno de um município, o traçado de uma estrada. Sozinha, ela só mostra onde as coisas estão. Fica interessante quando recebe atributos, como num mapa colorido pela produção de café.
+
+Na vida real as formas se misturam. Um mapa de ônibus tem geometria (as ruas), rede (as linhas e os pontos) e tabela (os horários). E o mesmo assunto pode ser visto de mais de um jeito: o Sul de Minas da figura é um só. A forma que você escolhe depende da pergunta.
+
+Também vale notar se os dados estão **parados** ou **chegando**. A safra de 2024 é um arquivo pronto. A posição dos ônibus muda enquanto você olha, e o gráfico precisa mudar junto.
+
+## Três tipos de atributo
+
+Agora a segunda pergunta: o que posso fazer com esta coluna? Há três respostas principais.
+
+| Tipo | O que faz sentido | O que não faz | Exemplos |
+|---|---|---|---|
+| **Categórico** (*categorical*) | Dizer se são iguais ou diferentes | Pôr em ordem, somar | Município, microrregião, código do IBGE |
+| **Ordinal** (*ordinal*) | O anterior e pôr em ordem | Somar, medir a distância entre dois valores | Escolaridade, posição num campeonato, "pouco, médio, muito" |
+| **Quantitativo** (*quantitative*) | Os anteriores e fazer contas | | Toneladas, idade, reais, temperatura |
+
+: {tbl-colwidths="[20,27,24,29]"}
+
+Os dois últimos têm ordem e por isso são chamados de **ordenados**.
+
+O ordinal é o que mais engana. Numa pesquisa de satisfação, é comum trocar "ruim, regular, bom, ótimo" por 1, 2, 3 e 4 e calcular a média. Mas quem garante que a distância entre "ruim" e "regular" é a mesma que entre "bom" e "ótimo"? A conta supõe isso sem avisar. Às vezes a suposição é aceitável, e nesse caso diga ao leitor que a fez.
+
+Um teste rápido: pegue dois valores e pergunte se a **diferença** entre eles quer dizer alguma coisa. De 11 mil para 24 mil toneladas, sim: são 13 mil toneladas a mais. Do município 3169406 para o 3170701, não.
+
+### O tipo depende da pergunta
+
+O mês parece categórico, porque tem nome. Também tem ordem. E, se você contar os dias desde o começo do ano, vira quantitativo. Quem decide é a pergunta:
+
+- Vendi mais em maio ou em dezembro? Dois rótulos bastam.
+- As vendas crescem ao longo do ano? Preciso da ordem.
+- Quantos dias se passaram entre a compra e a entrega? Preciso da conta.
+
+## Três jeitos de ter ordem
+
+Entre os atributos ordenados, ainda há uma diferença que mais tarde vai decidir as cores e os eixos:
+
+![Três direções de ordem. Fontes: IBGE, Censos de 2010 e 2022; Ministério do Trabalho e Emprego, Novo CAGED (média de 2021 a 2025).](figuras/tres-ordens.svg){fig-alt="Três gráficos. Sequencial: barras da população, de Varginha, com 136 mil, a Monsenhor Paulo, com 8 mil. Divergente: barras de crescimento que partem do zero, com Extrema crescendo 5,4% ao ano para a direita e Cabo Verde caindo 1,6% para a esquerda. Cíclico: gráfico circular com os doze meses, em que maio e junho se destacam."}
+
+- **Sequencial** (*sequential*): vai do menor ao maior. A população começa perto de zero e só cresce.
+- **Divergente** (*diverging*): tem um **meio** importante, e os valores se afastam dele para dois lados. No crescimento da população, o zero separa quem ganhou de quem perdeu gente. Extrema cresceu 5,4% ao ano, e Cabo Verde encolheu 1,6%. Dos 146 municípios da região, 43 encolheram.
+- **Cíclico** (*cyclic*): dá a volta e recomeça. Depois de dezembro vem janeiro. As horas do dia e a direção do vento também são assim.
+
+Quem trata um atributo divergente como sequencial esconde o zero, que era o mais importante. Quem trata um cíclico como sequencial põe dezembro e janeiro em pontas opostas, como se estivessem longe um do outro.
+
+## Chaves e valores
+
+Uma tabela serve para consultar. Você entra com algo que sabe e sai com algo que quer saber. O que você usa para entrar é a **chave** (*key*). O que você encontra é o **valor** (*value*).
+
+Na tabela de indicadores, a chave é o município: digo "Varginha" e recebo 136.467 habitantes. Cada município aparece numa linha só.
+
+Agora pegue a tabela de café, de 2000 a 2024. Se eu perguntar "quanto Varginha colheu?", a tabela devolve 25 respostas. Falta o ano. Essa tabela precisa de **duas chaves juntas**, município e ano. São 146 municípios vezes 25 anos, que dão as 3.650 linhas do arquivo.
+
+Isso importa para o desenho. Os valores são o que você mostra, e as chaves são o que organiza o espaço. Com uma chave, um gráfico de barras costuma resolver. Com duas, é preciso decidir: uma linha para cada município ao longo dos anos? Um painel para cada ano? Boa parte da seção [4.1](4-1-arranjo-de-tabelas.qmd) trata dessa escolha.
+
+Uma chave precisa ser única. O nome da pessoa parece uma boa chave até surgirem duas Marias na turma. Por isso existem códigos como o do IBGE: são feios, e nunca se repetem.
+
+## O tempo pede atenção
+
+O tempo pode ser chave, como o ano da safra, ou valor, como a hora em que cada aluno chegou à aula. Em qualquer papel, tem manias próprias:
+
+- **Tem escalas dentro de escalas.** Dias formam semanas, que formam meses, que formam anos. Um padrão que não aparece no ano pode saltar aos olhos no dia da semana.
+- **É sequencial e cíclico ao mesmo tempo.** Os anos seguem em frente e os meses se repetem. As vendas de sorvete crescem de um ano para outro e também sobem todo verão.
+- **As partes não são iguais.** Fevereiro tem menos dias, e alguns meses têm cinco sábados. Uma queda em fevereiro pode ser só o calendário.
+
+Repare que "tempo" não é um tipo a mais na tabela dos três tipos. É um significado. Um atributo quantitativo pode ser temporal ou não.
+
+## Criar dados a partir dos dados
+
+Você não precisa desenhar as colunas como chegaram. **Derivar** (*derive*) é calcular uma coluna nova a partir das que existem, e muitas vezes é o passo que faz o gráfico funcionar.
+
+A tabela do café tem área colhida e produção. Três Pontas colheu 24 mil toneladas e Três Corações, 14 mil. Três Pontas é mais eficiente? Divida a produção pela área:
+
+| Município | Produção (t) | Área (ha) | Rendimento (kg/ha) |
+|---|:-:|:-:|:-:|
+| Três Pontas | 24.375 | 17.571 | 1.387 |
+| Três Corações | 13.572 | 8.700 | 1.560 |
+
+: {tbl-colwidths="[31,23,20,26]"}
+
+A ordem se inverte. Três Pontas colhe mais porque planta mais. O rendimento não estava à vista, e era a resposta para a pergunta.
+
+## Faça você mesmo
+
+Este código lê a tabela de indicadores, direto do site da disciplina, e repete o erro do começo da seção. Execute no Colab:
+
+```python
+import pandas as pd
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+dados = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+
+print(dados.dtypes)                    # o tipo que o computador vê
+print(dados["populacao_2022"].mean())  # faz sentido
+print(dados["cod_ibge"].mean())        # não faz sentido
+```
+
+Repare que `cod_ibge` aparece como `int64`, um número inteiro, igual à população. O tipo que o computador vê diz como o dado está **guardado**. O tipo de que falamos aqui diz o que ele **permite**. Para avisar ao pandas, transforme o código em texto:
+
+```python
+dados["cod_ibge"] = dados["cod_ibge"].astype(str)
+```
+
+Agora `dados["cod_ibge"].mean()` dá um erro ou um resultado absurdo, conforme a versão do pandas. Um erro na sua cara é melhor do que um número errado no relatório.
+
+## Pratique
+
+1. Diga se cada atributo é categórico, ordinal ou quantitativo:
+    a. CEP
+    b. Tamanho de camiseta (P, M, G)
+    c. Distância de casa até a universidade
+    d. Curso
+    e. Número da camisa de um jogador
+2. Que forma de dataset combina com cada caso?
+    a. Quem trocou mensagens com quem numa turma
+    b. A umidade do solo numa fazenda
+    c. As notas dos alunos em quatro provas
+3. Sequencial, divergente ou cíclico?
+    a. Saldo de gols
+    b. Hora do nascimento
+    c. Salário
+4. A tabela de presença da turma tem as colunas aluno, data e presente (sim ou não). Qual é a chave?
+5. Uma tabela traz o número de casos de dengue e a população de cada município. Você quer saber onde a situação é mais grave. Que coluna derivaria?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Categórico: é um código, e somar dois CEPs não faz sentido. b) Ordinal. c) Quantitativo. d) Categórico. e) Categórico: o 10 não é o dobro do 5.
+
+**2.** a) Rede. b) Campo, porque existe umidade em todos os pontos do terreno. c) Tabela.
+
+**3.** a) Divergente, em torno do zero. b) Cíclico, porque depois das 23h vem a meia-noite. c) Sequencial.
+
+**4.** Aluno e data, juntos. Só o aluno devolve várias linhas, e só a data também.
+
+**5.** Casos por 100 mil habitantes: casos divididos pela população, vezes 100 mil. Sem isso, a cidade maior quase sempre parece a pior.
+:::
+
+## Resumo
+
+- Antes de desenhar, pergunte o que cada coluna significa e o que ela permite fazer.
+- Colunas com o mesmo nome podem ter significados diferentes. Leia a documentação.
+- As formas básicas de dataset são tabela, rede, campo e geometria.
+- Um atributo é categórico, ordinal ou quantitativo. Ser escrito com algarismos não o torna quantitativo.
+- A ordem pode ser sequencial, divergente ou cíclica.
+- Chaves servem para encontrar, e valores são o que se encontra. Algumas tabelas precisam de duas chaves.
+- Derivar uma coluna nova pode ser o passo que responde à pergunta.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Área, produção e rendimento do café.)
+- IBGE. *Censo Demográfico 2022*. Tabela 4709. Disponível em: <https://sidra.ibge.gov.br/tabela/4709>. (População e crescimento desde 2010.)
+- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>. (Exportação de café por município da empresa exportadora.)
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Admissões por mês em Carmo da Cachoeira.)
+- As tabelas usadas aqui estão na [pasta de dados](https://github.com/pagliares/visualizacao-de-dados/tree/main/dados) da disciplina, com a descrição de cada coluna.
+
+Para os conceitos e para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 2. (A origem do vocabulário desta seção, com mais tipos e detalhes. Em inglês, com [roteiro de estudo](../aulas/aula-03/munzner-cap2.qmd) em português neste site.)
+- STEVENS, S. S. On the theory of scales of measurement. *Science*, v. 103, n. 2684, p. 677–680, 1946. (O artigo clássico sobre o que cada tipo de medida permite calcular. Em inglês.)
