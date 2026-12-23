@@ -18,25 +18,73 @@ format:
 
 ## Roteiro da aula
 
-- Formação de grupos
-- Escolha dos dados
-- Abstração de dados e de tarefas
-- Partir do problema ou da técnica
-- Público e contexto do projeto
+| Parte | Tempo |
+|---|:-:|
+| O projeto: objetivo, etapas e requisitos | 15 min |
+| Formação de grupos | 10 min |
+| Partir do problema; público e contexto | 15 min |
+| Escolha dos dados | 15 min |
+| Abstração de dados e de tarefas; do papel ao painel | 20 min |
+| Oficina: primeiro rascunho da proposta | 20 min |
+| Fechamento | 5 min |
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+## O projeto em uma frase {.smaller}
 
-## Formação de grupos
+Em grupo, vocês vão construir um **dashboard em Dash que conta uma história** com dados reais, para um público definido. Vale **20%** da nota.
 
-*Em construção.*
+| O projeto precisa ter | Onde vimos ou veremos |
+|---|---|
+| Abstração de dados e de tarefas documentada | aulas 3 e 4 |
+| Pelo menos **três visões**, com pelo menos **duas coordenadas** | aulas 10 a 16, 20, 25 e 27 |
+| Cores justificadas e acessíveis | aulas 18 e 19 |
+| Narrativa clara: título, anotações e ordem de leitura | aulas 31 e 32 |
+| Código em repositório Git, com README de execução | hoje |
 
-## Escolha dos dados
+Vocês ainda não viram Dash, e isso não atrapalha: a proposta se faz com **lápis e papel**.
 
-*Em construção.*
+O texto completo está no [enunciado do projeto](../../projeto/index.qmd).
 
-## Abstração de dados e de tarefas
+## As etapas {.smaller}
 
-*Em construção.*
+| Etapa | Aula | Data | O que entregar |
+|---|:-:|:-:|------|
+| **Lançamento** | 24 | hoje, 02/06 | grupos formados |
+| **Proposta** | 26 | Qua 09/06 · 21h | dados, público, abstração e esboços |
+| **Protótipo** | 29 | Sex 18/06 · 19h | app Dash com duas visões, ainda sem coordenação |
+| **Oficina** | 30 | Qua 23/06 · 21h | retorno sobre o protótipo |
+| **Apresentação** | 34 e 35 | Ter 06/07 e Qua 07/07 | dashboard final, apresentação e crítica coletiva |
+
+: {tbl-colwidths="[14,10,24,52]"}
+
+- O projeto ocupa **três semanas** de estudo em casa (14, 15 e 18), com 3h20 por pessoa em cada uma.
+- O [exercício 3](../../exercicios/exercicio-03.qmd), na semana 16, pode usar os dados do projeto. O filtro e as visões coordenadas feitos ali entram na versão final.
+- **Nesta sexta, 04/06**, também vence o [exercício 2](../../exercicios/exercicio-02.qmd).
+
+::: {.notes}
+O prazo do exercício 2 cai no meio da semana da proposta. A semana de trabalho dele era a 13, então quem está em dia já terminou. Vale perguntar à turma como está.
+:::
+
+## Formação de grupos {.smaller}
+
+O tempo do enunciado foi calculado para grupos de **três ou quatro** pessoas. Procurem quem tem **interesse no mesmo tema**, e não só quem senta perto.
+
+**Em 10 minutos:**
+
+1. Circulem pela sala e digam a três colegas qual tema vocês escolheriam.
+2. Formem o grupo e me passem os nomes.
+3. Respondam juntos às perguntas abaixo.
+
+| Combinem agora | Por quê |
+|---|---|
+| Em que horário todos podem se reunir nesta semana? | a proposta vence em sete dias, e a primeira reunião leva 1h |
+| Onde ficam os arquivos? | o projeto pede repositório Git: dá para criar um e enviar arquivos pelo site do GitHub, sem linha de comando |
+| Quem cuida de cada parte, e quem **confere**? | dois olhares acham erros que um só não vê |
+
+**Dividam as tarefas, e não o entendimento.** Todos precisam saber explicar cada gráfico.
+
+::: {.notes}
+Quem ficar sem grupo: juntar na hora, com ajuda do professor.
+:::
 
 ## Partir do problema ou da técnica? {.smaller}
 
@@ -75,3 +123,200 @@ Munzner §4.3.1, §4.6.1
 2. Três perguntas específicas que ela faria aos dados.
 3. A abstração de cada pergunta: ação, alvo e tipo de dados.
 :::
+
+## Escolha dos dados: cinco temas {.smaller}
+
+| Tema e fonte | Quem poderia usar | Uma pergunta para começar | Cuidado |
+|---|---|------|------|
+| **1. Café** · IBGE e Comex Stat | cooperativa, produtores | Onde a área de café encolheu? | na exportação, o município é o do **domicílio fiscal** da empresa, e não o da lavoura |
+| **2. Finanças municipais** · Tesouro | vereadores, conselhos | Quanto cada município gasta com educação por morador? | Varginha declarou valores errados em 2022 e 2023 |
+| **3. Mortalidade** · SIM e IBGE | secretarias de saúde | De que se morre em cada faixa de idade? | 2020 foi o primeiro ano da pandemia |
+| **4. Segurança** · SEJUSP-MG | conselhos, jornal local | Que crimes aumentaram, e onde? | o dado conta **registros**: quem não registra não aparece |
+| **5. Emprego formal** · Novo CAGED | associação comercial | Que setores mais contratam? | só emprego **com carteira**: o informal fica fora |
+
+- Fornecerei os arquivos já filtrados para o Sul de Minas. Os de segurança são lidos direto do portal do estado.
+- **Outro tema?** Pode, se os dados forem **abertos**. A fonte e a licença vão no README.
+
+::: {style="font-size: 0.55em; color: #666;"}
+Sobre o domicílio fiscal: MDIC, [base de dados do Comex Stat](https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta). Sobre os registros de crimes: [Portal de Dados Abertos de Minas Gerais](https://dados.mg.gov.br/dataset/crimes-violentos).
+:::
+
+## Os dados servem? Teste antes {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+Reserve 15 minutos no Colab, **antes** de fechar o tema:
+
+```python
+import pandas as pd
+
+pasta = ("https://raw.githubusercontent.com/"
+         "pagliares/visualizacao-de-dados/main/dados/")
+arquivo = "cafe_sul_de_minas_2000_2024.csv"
+cafe = pd.read_csv(pasta + arquivo)
+
+cafe.shape                # (3650, 8)
+cafe.isna().mean() * 100  # 13,7% vazio nos valores
+cafe.duplicated(["cod_ibge", "ano"]).sum()  # 0
+cafe.describe()           # há valor absurdo?
+```
+
+Aqui, o vazio quer dizer "não produz café" ou "o IBGE não divulgou". Não é zero.
+:::
+::: {.column width="42%"}
+| Pergunta | Se a resposta for ruim |
+|---|---|
+| O que é **uma linha**? | leia a descrição do arquivo |
+| Que colunas formam a **chave**? | pode haver linhas repetidas |
+| Os anos e lugares **bastam** para a pergunta? | mude a pergunta ou o tema |
+| Quantos **faltantes**, e por quê? | decida e registre (aula 13) |
+| Dá para calcular uma **taxa**? | procure a população |
+| De quem é o dado, e sob que **licença**? | sem isso, não use |
+:::
+::::
+
+**Um tema de que o grupo gosta, com dados que não respondem a nada, continua sendo uma escolha ruim.**
+
+## Abstração de dados: a ficha {.smaller}
+
+::: {.secao-livro}
+Munzner cap. 2, §4.3.2
+:::
+
+É a mesma classificação da [aula 3](../aula-03/munzner-cap2.qmd), agora com os dados do grupo. Exemplo com o café:
+
+| Campo da ficha | No café |
+|---|------|
+| **Tipo de dataset** | tabela (e geometria, se houver mapa) |
+| **Item** | um município em um ano |
+| **Chaves** | município (categórico) e ano (ordenado) |
+| **Valores** | área, quantidade, rendimento e valor da produção (quantitativos) |
+| **Hierarquia** | município dentro de microrregião |
+| **Dado derivado** | variação da área: média de 2022 a 2024 menos a média de 2015 a 2017 |
+
+**Por que médias de três anos?** Em Boa Esperança, a área passou de 17,5 para 10,5 mil hectares entre 2016 e 2017 e voltou a 15,7 mil em 2018. Comparar só dois anos pode mostrar a oscilação, e não a mudança.
+
+O dado derivado é a parte mais **criativa** da ficha. Se ela ficou vazia, desconfie.
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+## Abstração de tarefas: a tabela {.smaller}
+
+::: {.secao-livro}
+Munzner cap. 3
+:::
+
+Cada pergunta do público vira **ação + alvo**, como na [aula 4](../aula-04/slides.qmd). Para uma cooperativa de café:
+
+| Pergunta do público | Buscar | Consultar | Alvo | Visão possível |
+|------|---|---|---|---|
+| Em que parte da região a área encolheu? | *explore* | resumir | distribuição no espaço | mapa |
+| Que municípios mudaram mais? | *explore* | identificar | extremos | barras ordenadas |
+| Em Boa Esperança, a queda foi constante? | *lookup* | resumir | tendência | linhas |
+
+- As três servem para **apresentar** algo que o grupo já descobriu. Antes disso, o grupo passou pela tarefa de **descobrir**, na análise exploratória.
+- A coluna da visão vem **por último**. Se vocês a preencheram primeiro, voltem à pergunta.
+- Três perguntas, três visões: é o mínimo que o projeto pede.
+
+## Consertem a tarefa {.smaller}
+
+Em duplas, 4 minutos. O que há de errado em cada uma, e como ficaria melhor?
+
+| | O grupo escreveu |
+|:-:|------|
+| 1 | "Fazer um mapa interativo da segurança pública" |
+| 2 | "Analisar o emprego na região" |
+| 3 | "Mostrar que a prefeitura gasta mal com educação" |
+| 4 | "Comparar o número de óbitos de Varginha e de Cristina" |
+
+. . .
+
+**Caminhos possíveis:**
+
+| | Problema | Uma versão melhor |
+|:-:|---|------|
+| 1 | já é um **gráfico**, sem pergunta | Em que municípios os roubos aumentaram nos últimos três anos? |
+| 2 | **vaga**: não tem alvo | Em que meses os desligamentos superam as admissões? |
+| 3 | a **conclusão** veio antes dos dados | Quanto cada município gasta com educação por morador, frente aos vizinhos? |
+| 4 | falta **derivar**: os tamanhos são muito diferentes | Quantos óbitos por mil habitantes há em cada um, na mesma faixa de idade? |
+
+: {tbl-colwidths="[5,35,60]"}
+
+## Do papel ao painel {.smaller}
+
+![](figuras/esboco-painel.svg){fig-alt="Esboço de um painel. No topo, a mensagem: o café cresceu na região, mas encolheu em 52 de 113 municípios. Abaixo, mapa, barras divergentes e linha de Boa Esperança. No rodapé, os filtros" .nostretch style="width: 88%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, gerada por `scripts/gerar_figuras_projeto.py`. Entram os 113 municípios com área informada em todos os seis anos. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+O esboço de vocês é **à mão** e pode ser feio. Ele só precisa mostrar o que vai em cada lugar.
+
+::: {.notes}
+A região passou de 415 para 449 mil hectares na soma desses 113 municípios, 8% a mais. Vale perguntar: a mensagem é justa? Um município que perdeu 10 hectares conta igual a Boa Esperança, que perdeu 2,6 mil. As cores laranja e azul se distinguem no daltonismo (aula 19).
+:::
+
+## Duas sugestões para a história {.smaller}
+
+São sugestões minhas, e não requisitos. As duas voltam na [aula 32](../aula-32/slides.qmd).
+
+- **No dashboard, abram com a mensagem** e deixem os filtros para depois. No esboço, é a ordem de 1 a 5. Quem chega ao painel já aprende algo antes do primeiro clique.
+- **Na apresentação, comecem pela conclusão** e usem o resto do tempo para mostrar por que ela se sustenta.
+
+**Já dá para testar hoje.** Completem a frase, com o que vocês **imaginam** encontrar:
+
+> "Olhando os dados, vimos que ______, e por isso ______ deveria ______."
+
+É só uma hipótese. Os dados podem desmenti-la, e aí a mensagem muda junto. O que não pode é escolher os dados para salvar a frase.
+
+## O que vai na proposta {.smaller}
+
+De **uma a duas páginas**, para quarta, **09/06, às 21h**, na aula 26:
+
+| Parte | O que escrever | Tempo por pessoa |
+|---|------|:-:|
+| **Dados e público** | tema, fonte, licença; quem vai usar o painel e com quem vocês conversaram | 1h (reunião) |
+| **Abstração** | a ficha dos dados e a tabela com as três perguntas | 50 min |
+| **Esboços** | três visões, à mão, fotografadas ou escaneadas | 50 min |
+| **Texto** | juntar tudo e revisar | 40 min |
+
+: {tbl-colwidths="[20,60,20]"}
+
+A proposta é um **ponto de partida**. Voltar atrás depois dela é esperado: o projeto é iterativo.
+
+**Sinais de que está pronta:**
+
+- alguém de fora lê e consegue dizer para quem é o painel e o que ele responde;
+- cada esboço aponta para **uma** das perguntas;
+- o grupo já abriu os dados e viu que eles respondem ao que foi perguntado.
+
+## Oficina: o primeiro rascunho {.smaller}
+
+Em grupo, no papel, **20 minutos**:
+
+1. **Tema** (3 min): cada um defende o seu em 30 segundos. Escolham um e um reserva.
+2. **Público** (3 min): escrevam o **nome** de uma pessoa com quem dá para conversar até domingo.
+3. **Perguntas** (6 min): cada um escreve três, sozinho. Juntem tudo e fiquem com as três melhores.
+4. **Abstração** (4 min): ação e alvo da primeira pergunta. Que dado precisa ser derivado?
+5. **Troca** (4 min): leiam as perguntas a outro grupo. Ele consegue imaginar a resposta? Se não, a pergunta está vaga.
+
+Vou passar de mesa em mesa. Antes de sair, me digam o **tema** e o **público** escolhidos.
+
+## Resumo {.smaller}
+
+1. **Do problema ao gráfico:** público, perguntas, abstração e, só então, o desenho.
+2. **Teste os dados** antes de se apaixonar pelo tema.
+3. **Uma pergunta, uma ação, um alvo.** Se não couber nesse formato, ainda está vaga.
+4. **Comece pela mensagem**, e depois ofereça a exploração.
+
+**Até sexta, 04/06:** entrega do [exercício 2](../../exercicios/exercicio-02.qmd) e aula sobre redes e árvores.
+
+**Até quarta, 09/06:** proposta do projeto. O passo a passo da semana está no [Estudo da semana](../aula-25/index.qmd#estudo-da-semana).
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015. Capítulo 2 (abstração de dados), capítulo 3 (abstração de tarefas) e §4.3, §4.4 e §4.6.1 (partir do problema e conhecer o público).
+- KNAFLIC, C. N. *Storytelling com dados*. Alta Books, 2019. Capítulo 1: a importância do contexto.
+- Descrição de cada arquivo de dados: [`dados/README.md`](https://github.com/pagliares/visualizacao-de-dados/blob/main/dados/README.md).

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 302" width="1104" height="302">
+<path d="M4 4 h162 l14 34 l-14 34 h-162 z" fill="#123a63"/>
+<text x="87.0" y="33.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#ffffff">Para quem?</text>
+<text x="87.0" y="56.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#cfe3fa">público e problema</text>
+<rect x="4.0" y="82.0" width="162.0" height="158.0" rx="6" fill="#f4f7fb"/>
+<text x="16.0" y="110.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">domínio</text>
+<text x="16.0" y="138.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">contexto</text>
+<text x="16.0" y="166.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">entrevista</text>
+<text x="16.0" y="226.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#666666">aulas 4, 24, 31</text>
+<path d="M188 4 h162 l14 34 l-14 34 h-162 z" fill="#123a63"/>
+<text x="271.0" y="33.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#ffffff">O quê?</text>
+<text x="271.0" y="56.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#cfe3fa">dados</text>
+<rect x="188.0" y="82.0" width="162.0" height="158.0" rx="6" fill="#f4f7fb"/>
+<text x="200.0" y="110.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">dataset</text>
+<text x="200.0" y="138.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">tipo de atributo</text>
+<text x="200.0" y="166.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">chave e valor</text>
+<text x="200.0" y="194.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">dado derivado</text>
+<text x="200.0" y="226.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#666666">aulas 3, 9 a 13</text>
+<path d="M372 4 h162 l14 34 l-14 34 h-162 z" fill="#123a63"/>
+<text x="455.0" y="33.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#ffffff">Por quê?</text>
+<text x="455.0" y="56.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#cfe3fa">tarefa</text>
+<rect x="372.0" y="82.0" width="162.0" height="158.0" rx="6" fill="#f4f7fb"/>
+<text x="384.0" y="110.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">ação + alvo</text>
+<text x="384.0" y="138.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">descobrir</text>
+<text x="384.0" y="166.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">apresentar</text>
+<text x="384.0" y="226.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#666666">aulas 4, 11, 12</text>
+<path d="M556 4 h162 l14 34 l-14 34 h-162 z" fill="#123a63"/>
+<text x="639.0" y="33.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#ffffff">Como mostrar?</text>
+<text x="639.0" y="56.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#cfe3fa">codificação visual</text>
+<rect x="556.0" y="82.0" width="162.0" height="158.0" rx="6" fill="#f4f7fb"/>
+<text x="568.0" y="110.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">marcas e canais</text>
+<text x="568.0" y="138.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">arranjo</text>
+<text x="568.0" y="166.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">cor</text>
+<text x="568.0" y="194.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">mapa e rede</text>
+<text x="568.0" y="226.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#666666">aulas 5, 6, 10, 14 a 21, 25</text>
+<path d="M740 4 h162 l14 34 l-14 34 h-162 z" fill="#123a63"/>
+<text x="823.0" y="33.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#ffffff">Como explorar?</text>
+<text x="823.0" y="56.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#cfe3fa">interação</text>
+<rect x="740.0" y="82.0" width="162.0" height="158.0" rx="6" fill="#f4f7fb"/>
+<text x="752.0" y="110.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">mudar e selecionar</text>
+<text x="752.0" y="138.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">ligar visões</text>
+<text x="752.0" y="166.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">filtrar, agregar</text>
+<text x="752.0" y="194.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">foco+contexto</text>
+<text x="752.0" y="226.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#666666">aulas 26 a 29</text>
+<path d="M924 4 h162 l14 34 l-14 34 h-162 z" fill="#123a63"/>
+<text x="1007.0" y="33.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#ffffff">Como contar?</text>
+<text x="1007.0" y="56.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#cfe3fa">narrativa</text>
+<rect x="924.0" y="82.0" width="162.0" height="158.0" rx="6" fill="#f4f7fb"/>
+<text x="936.0" y="110.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">mensagem</text>
+<text x="936.0" y="138.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">foco da atenção</text>
+<text x="936.0" y="166.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">arco</text>
+<text x="936.0" y="194.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#333333">ordem de leitura</text>
+<text x="936.0" y="226.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#666666">aulas 31 e 32</text>
+<rect x="4.0" y="254.0" width="1096.0" height="44.0" rx="6" fill="#fdeee6"/>
+<text x="552.0" y="282.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#333333">Em todas as etapas: o gráfico é honesto? dá para ler sem enxergar todas as cores? (aulas 13, 17 e 19)</text>
+</svg>
