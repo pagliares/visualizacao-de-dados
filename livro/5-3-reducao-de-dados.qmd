@@ -75,19 +75,21 @@ Um cuidado: o que vale para o grupo pode não valer para quem está nele. A micr
 
 ## Agregar atributos: muitas colunas em duas
 
-Dez colunas de gasto por habitante fariam uma matriz de dispersão com 45 quadros. A **redução de dimensionalidade** (*dimensionality reduction*) cria poucas colunas **novas**, cada uma uma mistura das antigas, tentando manter longe quem é diferente e perto quem é parecido.
+Sete colunas de gasto por habitante fariam uma matriz de dispersão com 21 quadros. A **redução de dimensionalidade** (*dimensionality reduction*) cria poucas colunas **novas**, cada uma uma mistura das antigas, tentando manter longe quem é diferente e perto quem é parecido.
 
 O método mais conhecido é a **análise de componentes principais** (*principal component analysis*, PCA). O cálculo fica para outra disciplina. Aqui, interessa ler o resultado:
 
-![Dez colunas de gasto por habitante reduzidas a duas. Cada ponto é um município. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/duas-dimensoes.svg){fig-alt="Dispersão sem números nos eixos. Os municípios de até 5 mil habitantes ficam mais à direita, os de mais de 20 mil, mais à esquerda, e os intermediários, no meio. Carmo do Rio Claro está isolado na ponta esquerda. Fortaleza de Minas, um município pequeno, está isolado embaixo."}
+![Sete colunas de gasto por habitante reduzidas a duas. Cada ponto é um município. Entraram só as áreas em que todos os 146 declararam gasto. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/duas-dimensoes.svg){fig-alt="Dispersão sem números nos eixos. Os municípios de até 5 mil habitantes ficam mais à direita, os de mais de 20 mil, mais à esquerda, e os intermediários, no meio. Carmo do Rio Claro está isolado na ponta esquerda. Consolação, um município pequeno, está na ponta direita."}
 
-O método não recebeu a população, e mesmo assim os pequenos foram para um lado e os grandes, para o outro: municípios de porte parecido gastam de forma parecida. E há dois pontos isolados. Carmo do Rio Claro, à esquerda, declarou gastos muito baixos em quase tudo. Fortaleza de Minas, embaixo, não tem gasto declarado em três das dez áreas. Os dois casos merecem uma conferência na fonte.
+O método não recebeu a população, e mesmo assim os pequenos foram para um lado e os grandes, para o outro: municípios de porte parecido gastam de forma parecida. E há dois pontos isolados. Carmo do Rio Claro, à esquerda, declarou gastos muito baixos em quase tudo, o que merece uma conferência na fonte. Consolação, à direita, está entre os que mais gastam por habitante em todas as sete áreas.
+
+Por que só sete áreas? Porque são as que **todos** declararam. Trocar o que falta por zero inventaria municípios diferentes dos outros, e o método os separaria por isso. É a regra da seção [4.4](4-4-mapas.qmd): sem dado não é zero.
 
 Leia com cuidado:
 
 - Os eixos **não têm unidade** nem nome. São misturas.
 - Procure **grupos** e **isolados**. "Mais alto" não quer dizer nada.
-- Só distâncias **grandes** são de confiança. As duas colunas novas guardam cerca de metade da variação original, e o resto se perdeu.
+- Só distâncias **grandes** são de confiança. As duas colunas novas guardam cerca de dois terços da variação original, e o resto se perdeu.
 - Ao achar um grupo, volte às colunas originais para saber o que ele tem em comum.
 
 ## No Dash: um filtro que avisa

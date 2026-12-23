@@ -159,8 +159,8 @@ def niveis():
 
 
 def duas_dimensoes():
-    t = d24.pivot_table(index="municipio", columns="funcao", values="por_habitante", aggfunc="sum").fillna(0)
-    t = t[t.columns[(t > 0).mean() > 0.9]]
+    t = d24.pivot_table(index="municipio", columns="funcao", values="por_habitante", aggfunc="sum")
+    t = t.dropna(axis="columns")  # só as áreas que todos declararam: sem dado não é zero
     z = np.log1p(t)
     z = (z - z.mean()) / z.std()
     u, s, v = np.linalg.svd(z, full_matrices=False)
@@ -172,9 +172,9 @@ def duas_dimensoes():
                               (20000, 1e9, LARANJA, "mais de 20 mil")]:
         m = ((pop > lo) & (pop <= hi)).to_numpy()
         ax.scatter(xy[m, 0], xy[m, 1], s=34, color=cor, label=nome, edgecolors="white", linewidths=0.5, zorder=2 if cor != "#c3c8d0" else 1)
-    for n in ["Carmo do Rio Claro", "Fortaleza de Minas"]:
+    for n, dx, ha in [("Carmo do Rio Claro", -4, "left"), ("Consolação", 4, "right")]:
         i = list(z.index).index(n)
-        ax.annotate(n, xy[i], xytext=(8, 4), textcoords="offset points", fontsize=10, color=APOIO)
+        ax.annotate(n, xy[i], xytext=(dx, 9), textcoords="offset points", ha=ha, fontsize=10, color=APOIO)
     ax.legend(frameon=False, fontsize=10, loc="lower left")
     ax.set(xticks=[], yticks=[], xlabel="Primeira coluna nova", ylabel="Segunda coluna nova", aspect="equal")
     fig.tight_layout()

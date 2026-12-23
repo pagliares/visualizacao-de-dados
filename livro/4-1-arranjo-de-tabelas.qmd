@@ -159,9 +159,9 @@ O treemap aproveita todo o espaço e mostra mais de cem itens de uma vez. O pre�
 
 Numa dispersão cabem dois atributos, um em cada eixo. Para quatro ou cinco, uma ideia é pôr os eixos **em pé, lado a lado**. Cada município vira uma linha que cruza todos eles. São as **coordenadas paralelas** (*parallel coordinates*):
 
-![Quatro atributos dos 146 municípios do Sul de Minas, e quatro deles em destaque. Cada eixo vai do menor ao maior valor. A população e o PIB estão em escala logarítmica. Fontes: IBGE, Censo 2022, PIB dos Municípios e Produção Agrícola Municipal.](figuras/paralelas.svg){fig-alt="Quatro eixos verticais: população, PIB por habitante, crescimento da população e território com café. Extrema está no alto dos três primeiros e desce ao zero no café. Varginha é alta em população e média nos outros. Ibiraci cai no crescimento e sobe no café. Senador José Bento é baixo em população."}
+![Quatro atributos dos 146 municípios do Sul de Minas, e quatro deles em destaque. Cada eixo vai do menor ao maior valor. A população e o PIB estão em escala logarítmica. Em 26 municípios não há dado de café, e a linha para no terceiro eixo. Fontes: IBGE, Censo 2022, PIB dos Municípios e Produção Agrícola Municipal.](figuras/paralelas.svg){fig-alt="Quatro eixos verticais: população, PIB por habitante, crescimento da população e território com café. Extrema está no alto dos três primeiros e desce quase ao zero no café. Varginha é alta em população e média nos outros. Ibiraci cai no crescimento e sobe no café. Senador José Bento é baixo em população."}
 
-Siga a linha laranja. Extrema tem o maior PIB por habitante, cresce mais do que todos e não tem café registrado. A linha é um **perfil**: em que o município é alto e em que é baixo.
+Siga a linha laranja. Extrema tem o maior PIB por habitante, cresce mais do que todos e quase não tem café: 2 hectares em 2024. A linha é um **perfil**: em que o município é alto e em que é baixo.
 
 Entre dois eixos vizinhos, o desenho mostra a relação:
 
