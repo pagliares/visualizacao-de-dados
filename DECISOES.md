@@ -770,3 +770,11 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - **Entrega** da versão final em 7/7, às 21h, no início das apresentações, para que os grupos aproveitem a oficina da véspera.
 
 Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. O professor ainda não sabe o horário. O PDF oficial do programa de ensino ainda diz que o projeto é apresentado nas aulas 34 e 35: corrigir no sistema acadêmico e trocar o arquivo.
+
+## 2026-12-23 · Notebooks modelo dos exercícios 1 e 2
+
+**Em avaliação.** Os dois notebooks prometidos nos enunciados ficam em `exercicios/exercicio-01/modelo.ipynb` e `exercicios/exercicio-02/modelo.ipynb`, com link para o Colab na página de cada exercício.
+
+- **Exercício 1:** carrega um dos três datasets, à escolha do aluno, e traz uma seção para cada tarefa. Nenhum gráfico vem pronto.
+- **Exercício 2:** carrega a tabela e a malha, confere se os 146 municípios foram ligados e desenha um mapa de uma cor só. O indicador, a normalização e o mapa de cor ficam para o aluno.
+- Os modelos rodam do início ao fim antes de o aluno preencher qualquer coisa.
