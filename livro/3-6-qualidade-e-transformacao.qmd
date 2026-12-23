@@ -3,11 +3,266 @@ title: "3.6 Qualidade e transformação dos dados"
 subtitle: "Capítulo 3 · Ferramental e EDA"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [13](../aulas/aula-13/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [13](../aulas/aula-13/index.qmd).
 
-## O que vem nesta seção
+Em 2021, a Prefeitura de Varginha declarou ao Tesouro Nacional uma despesa de R\$ 589 milhões. Em 2022, declarou **R\$ 8,3 bilhões**.
 
-- Dados faltantes e outliers
-- Escala logarítmica
-- Agrupar e agregar com `groupby`
-- Viés de seleção
+![Despesa total de cada ano. Fonte: Tesouro Nacional, SICONFI.](figuras/varginha-despesa.svg){fig-alt="Gráfico de barras de 2015 a 2024. As barras ficam entre 0,3 e 0,9 bilhão, menos as de 2022 e 2023, que chegam a 8,3 bilhões."}
+
+A cidade não ficou catorze vezes mais rica e depois empobreceu. É um erro de declaração. Os valores de 2022 e 2023 são idênticos até o último centavo, o que por si só já é estranho. O dado está publicado assim, num site oficial.
+
+Quem calculasse a despesa média por habitante da região em 2023, sem olhar, chegaria a R\$ 6.615. Sem Varginha, seriam R\$ 6.244. Um único erro, entre 146 municípios, acrescentou R\$ 371 à média de todos.
+
+Todo arquivo real tem problemas. Esta seção mostra como achá-los, o que fazer com eles e como dar aos dados a forma de que o gráfico precisa.
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+obitos = pd.read_csv(endereco + "obitos_sul_de_minas_2020.csv")
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
+despesas = pd.read_csv(endereco + "despesas_funcao_sul_de_minas_2015_2024.csv")
+municipios = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+```
+
+## O que falta
+
+Uma célula vazia aparece no pandas como `NaN` (*not a number*). A primeira providência é **contar**:
+
+```python
+(obitos.isna().mean() * 100).round(1)
+```
+
+No arquivo de óbitos, a idade e o sexo estão quase completos. A escolaridade está vazia em **24%** das linhas. A circunstância da morte, em 94%.
+
+O pandas não avisa. `mean`, `sum` e os gráficos simplesmente **pulam** os vazios. Um gráfico de escolaridade feito com esse arquivo mostraria três em cada quatro pessoas, e o leitor não saberia.
+
+### O vazio tem significado
+
+Antes de decidir o que fazer, descubra o que o vazio quer dizer:
+
+| Significado | Exemplo no arquivo | O que fazer |
+|---|---|---|
+| **Não se aplica** | Circunstância da morte: só se preenche em acidentes e violências | Nada. O vazio está certo |
+| **Não foi informado** | Escolaridade de um adulto | Contar, mostrar e procurar um padrão |
+| **É zero, ou não existe** | Município sem café em 2024 | Ler a documentação antes de trocar por zero |
+
+: {tbl-colwidths="[24,42,34]"}
+
+Uma mesma coluna pode ter mais de um. Vejo a escolaridade por idade:
+
+```python
+crianca = obitos["idade_anos"] < 10
+print(obitos.groupby(crianca)["escolaridade"].apply(lambda c: c.isna().mean()).round(2))
+```
+
+```
+idade_anos
+False    0.23
+True     0.97
+```
+
+Nas crianças de menos de 10 anos, 97% estão vazios, e é natural: um bebê não tem escolaridade. Entre os demais, 23% vazios são informação que alguém deixou de preencher.
+
+Procure também os vazios **disfarçados**: 0, 99, −1, "ignorado", "não informado". O pandas os trata como valores comuns, e uma idade 999 estraga qualquer média.
+
+### Decidir
+
+- **Manter e avisar.** É o ponto de partida. "Escolaridade não informada em 24% dos óbitos" cabe na legenda.
+- **Virar categoria**: `obitos["escolaridade"].fillna("Não informada")`. A barra aparece no gráfico, e o leitor vê o tamanho do buraco.
+- **Apagar as linhas**: `obitos.dropna(subset=["escolaridade"])`. Serve quando são poucas e sem padrão. Se faltar mais num grupo do que em outro, você muda quem está na análise.
+- **Preencher** com um valor, como a média. Raramente vale a pena no nosso caso: inventa dados e faz tudo parecer mais uniforme do que é.
+
+Nunca use `dropna()` sem dizer a coluna. Ele apaga toda linha com **qualquer** vazio, e no arquivo de óbitos sobrariam 3% das pessoas.
+
+Seja qual for a escolha, escreva no notebook quantos faltavam, o que você fez e por quê.
+
+## O que sobra: erro ou achado?
+
+Um *outlier* é um valor muito diferente dos outros. Pode ser o erro que estraga a análise ou a descoberta que a justifica. Para saber, investigue, como fizemos com Varginha:
+
+1. **Quem é?** Ache a linha: `tabela.nlargest(5, "por_habitante")`.
+2. **Como era antes?** Um salto de 14 vezes de um ano para o outro é suspeito.
+3. **E os parecidos?** Municípios do mesmo tamanho gastam quanto?
+4. **A unidade está certa?** Reais ou mil reais, quilos ou toneladas, vírgula no lugar do ponto.
+5. **O que diz a fonte?** Leia a documentação ou pergunte.
+
+Daí saem quatro decisões:
+
+| Conclusão | O que fazer |
+|---|---|
+| É erro, e conheço o valor certo | Corrigir e registrar |
+| É erro, e não conheço o valor certo | Tratar como dado faltante e registrar |
+| É verdadeiro | **Manter** |
+| Não sei | Mostrar o resultado com e sem ele |
+
+: {tbl-colwidths="[46,54]"}
+
+Extrema, com PIB de R\$ 327 mil por habitante, é um *outlier* verdadeiro: tem um polo industrial e pouca gente. Varginha em 2022 é um erro. Os dois passam do bigode do boxplot do mesmo jeito. O gráfico aponta, e você julga.
+
+Se um valor verdadeiro esconder o resto, há opções melhores do que apagá-lo: usar a mediana, ampliar uma parte do gráfico ou trocar a escala.
+
+## Trocar a escala
+
+![A população dos 146 municípios em duas escalas. Fonte: IBGE, Censo 2022.](figuras/populacao-log.svg){fig-alt="Dois histogramas. Na escala linear, quase todos os municípios se amontoam à esquerda, abaixo de 25 mil habitantes, e uns poucos se espalham até 160 mil. Na escala logarítmica, as barras formam um monte com o centro perto de 10 mil habitantes."}
+
+À esquerda, a história é "há muitos municípios pequenos e uns poucos grandes". À direita, na escala logarítmica, vemos a **forma** da distribuição: a maioria perto de 10 mil habitantes, com caudas dos dois lados.
+
+```python
+sns.histplot(data=municipios, x="populacao_2022", log_scale=True)
+```
+
+Use a escala logarítmica quando os valores vão de unidades a milhares, ou quando a pergunta é "quantas **vezes** maior?". Não use com zero, com negativos ou em gráfico de barras: a barra mede a partir do zero, e o zero não existe nessa escala.
+
+## Criar a coluna que falta
+
+A tabela raramente chega com o número de que você precisa. Boa parte do trabalho é **derivar**:
+
+- **uma razão**: despesa dividida pela população, café dividido pela área;
+- **uma diferença**: admissões menos desligamentos, o saldo de empregos;
+- **uma faixa**: `pd.cut(obitos["idade_anos"], [0, 20, 40, 60, 80, 120], right=False)` transforma idade em faixa etária;
+- **um ranking**: `tabela["valor"].rank(ascending=False)`.
+
+Se a mensagem é a diferença, desenhe a diferença. Se o leitor precisar fazer a conta de cabeça, faça-a por ele.
+
+## Agrupar
+
+Quanto café cada microrregião colheu em 2024? A tabela tem uma linha por município. É preciso juntar as linhas de cada microrregião e somar. O `groupby` faz isso em três passos:
+
+1. **divide** a tabela em grupos;
+2. **aplica** uma conta a cada grupo;
+3. **combina** os resultados numa tabela nova.
+
+```python
+safra = cafe.query("ano == 2024")
+safra.groupby("microrregiao")["quantidade_t"].sum()
+```
+
+Leia da esquerda para a direita: "da safra, para cada microrregião, pegue a quantidade e some". Para várias contas de uma vez, use `agg` e dê nome a cada uma:
+
+```python
+resumo = safra.groupby("microrregiao").agg(
+    municipios=("rendimento_kg_ha", "count"),
+    rendimento_medio=("rendimento_kg_ha", "mean"),
+    producao_t=("quantidade_t", "sum"),
+    area_ha=("area_colhida_ha", "sum"),
+).round(0)
+
+resumo.sort_values("rendimento_medio", ascending=False).head(3)
+```
+
+| microrregiao | municipios | rendimento_medio | producao_t | area_ha |
+|---|:-:|:-:|:-:|:-:|
+| Passos | 14 | 1622 | 92441 | 51014 |
+| Andrelândia | 4 | 1576 | 755 | 501 |
+| Santa Rita do Sapucaí | 15 | 1572 | 50886 | 33000 |
+
+: {tbl-colwidths="[30,17,21,16,16]"}
+
+**Peça sempre a contagem.** Andrelândia aparece em segundo lugar, com quatro municípios e 501 hectares ao todo. Sem a primeira coluna, eu a compararia com Passos como se fossem do mesmo porte.
+
+O que era município virou microrregião. A tabela nova responde a perguntas novas e já não responde às antigas. Agregar é jogar detalhe fora de propósito, e por isso vale voltar ao boxplot de cada grupo antes de concluir.
+
+### A média das médias
+
+Em Passos, a média dos rendimentos é 1.622 kg por hectare. Agora divido a produção total pela área total:
+
+```python
+print(92441 / 51014 * 1000)   # 1812.07...
+```
+
+São 1.812. Qual está certo? **Os dois**, para perguntas diferentes.
+
+A média de 1.622 trata todos os municípios como iguais: um com 10 hectares pesa tanto quanto Ibiraci, com 15.800. Ela responde "como vai o **município** típico?". A divisão dos totais responde "quanto rende um **hectare** da microrregião?".
+
+Isso vale para toda taxa, porcentagem ou valor por habitante. Ao tirar a média de uma coluna que já é uma divisão, pare e pergunte do que você quer a média.
+
+## Quem não está na tabela
+
+Um último exemplo. Este gráfico é verdadeiro:
+
+![Óbitos de pessoas de 25 anos ou mais com escolaridade informada, Sul de Minas, 2020. Fonte: Ministério da Saúde, SIM.](figuras/idade-escolaridade.svg){fig-alt="Barras horizontais. Quem não tinha nenhum estudo morreu em média aos 78 anos. Com 1 a 3 anos de estudo, aos 73. Com 4 a 7, aos 71. Com 8 a 11, aos 63. Com 12 anos ou mais, aos 67."}
+
+Quem não estudou morreu, em média, aos 78 anos. Quem tem 12 anos ou mais de estudo, aos 67. Estudar encurta a vida em onze anos?
+
+Não. O arquivo só tem **quem morreu em 2020**. Quem hoje tem 80 anos foi criança quando havia pouca escola. Quem estudou muito é, em geral, mais jovem, e a maioria está viva e **fora do arquivo**. O gráfico compara gerações.
+
+Isso é **viés de seleção** (*selection bias*): quem entrou na tabela não representa o grupo sobre o qual queremos falar. Nenhuma conta com essa tabela conserta o problema, e juntar mais linhas do mesmo tipo só dá mais confiança à conclusão errada.
+
+O viés aparece em muitos lugares:
+
+- a pesquisa de satisfação que só os muito contentes e os muito irritados respondem;
+- o formulário na internet sobre acesso à internet;
+- a lista de hábitos dos empresários de sucesso, sem os que tinham os mesmos hábitos e quebraram;
+- o seu próprio `dropna`, se ele tirar um grupo inteiro.
+
+Diante de qualquer dataset, faça três perguntas. **Quem está aqui? Quem ficou de fora? Isso muda a conclusão?**
+
+## Um roteiro para dados novos
+
+1. Leia a documentação. Que linha é essa? Quem coletou, quando e por quê?
+2. Confira `shape`, `head` e `dtypes`.
+3. Conte os vazios e descubra o que significam.
+4. Veja a distribuição de cada coluna importante e investigue os extremos.
+5. Derive as colunas de que precisa.
+6. Pergunte quem não está ali.
+7. Só então faça o gráfico para responder à pergunta.
+
+É a parte menos glamorosa do trabalho e costuma ser a mais demorada. É também a que separa um gráfico bonito de um gráfico certo.
+
+## Pratique
+
+1. O que o vazio provavelmente quer dizer em cada caso?
+    a. A coluna "data de saída" no cadastro de funcionários.
+    b. A coluna "renda" num questionário.
+    c. A coluna "chuva em mm" num dia em que o sensor quebrou.
+2. Numa turma, a média é 7,2. Dois alunos têm nota 0 porque desistiram da disciplina. Você os incluiria?
+3. Calcule a despesa por habitante de cada município em 2023 e liste os cinco maiores valores. Todos são erros?
+4. A turma A tem 10 alunos e 90% de aprovação. A turma B tem 90 alunos e 50%. Qual é a aprovação geral? Por que não é 70%?
+5. Uma escola mostra que 95% dos seus formados estão empregados, com base nos 40 ex-alunos que responderam a um e-mail. O que perguntar?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Não se aplica: a pessoa ainda trabalha lá. b) Não informado, e provavelmente com padrão, porque quem ganha muito ou muito pouco responde menos. c) Não medido. Trocar por zero diria que não choveu.
+
+**2.** Depende da pergunta. Para saber como foram os que fizeram a disciplina, não. Para avaliar a disciplina, a desistência é um dado importante e merece aparecer à parte. Nos dois casos, avise.
+
+**3.** Varginha é erro. Extrema arrecada muito. Os outros três têm cerca de 2 mil habitantes ou menos, e o valor é plausível, porque os gastos fixos se dividem por pouca gente:
+
+```python
+d = despesas.query("ano == 2023").groupby("municipio").agg(
+    total=("despesa_empenhada_reais", "sum"), populacao=("populacao", "first"))
+d["por_habitante"] = d["total"] / d["populacao"]
+print(d.nlargest(5, "por_habitante").round(0))
+```
+
+**4.** São 9 + 45 = 54 aprovados em 100 alunos, ou 54%. A média simples de 90% e 50% dá o mesmo peso a uma turma de 10 e a uma de 90.
+
+**5.** Quantos se formaram? Quem está desempregado respondeu na mesma proporção? É um caso de viés de seleção.
+:::
+
+## Resumo
+
+- Dados oficiais também têm erros. Olhe antes de calcular.
+- Conte os vazios e descubra o que significam antes de decidir o que fazer com eles.
+- Um valor extremo pode ser erro ou achado. A regra aponta, e a investigação decide.
+- Derivar e agrupar dão aos dados a forma que a pergunta pede.
+- Peça a contagem junto com a média. E cuidado com a média das médias.
+- Pergunte sempre quem ficou fora da tabela.
+
+## Fontes
+
+Para os dados:
+
+- BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E. Disponível em: <https://siconfi.tesouro.gov.br>. (Despesas declaradas pelas prefeituras, com o erro de Varginha.)
+- BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*, 2020. Disponível em: <https://opendatasus.saude.gov.br>. (Óbitos, com os vazios como foram publicados.)
+- IBGE. *Produção Agrícola Municipal*, 2024, e *Censo Demográfico 2022*. Disponíveis em: <https://sidra.ibge.gov.br>. (Café e população.)
+
+Para ir além:
+
+- WICKHAM, Hadley. The split-apply-combine strategy for data analysis. *Journal of Statistical Software*, v. 40, n. 1, p. 1–29, 2011. [Texto gratuito](https://www.jstatsoft.org/article/view/v040i01). (Dividir, aplicar e combinar. Em inglês.)
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Caps. 3 e 13. (Derivar, filtrar e agregar como decisões de projeto. Em inglês.)
+- MCKINNEY, Wes. *Python for data analysis*. 3. ed. Sebastopol: O'Reilly, 2022. [Leitura gratuita](https://wesmckinney.com/book/). Caps. 7 e 10. (Limpeza e `groupby`. Em inglês.)

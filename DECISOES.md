@@ -770,3 +770,11 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - **Entrega** da versão final em 7/7, às 21h, no início das apresentações, para que os grupos aproveitem a oficina da véspera.
 
 Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. O professor ainda não sabe o horário. O PDF oficial do programa de ensino ainda diz que o projeto é apresentado nas aulas 34 e 35: corrigir no sistema acadêmico e trocar o arquivo.
+
+## 2026-12-23 · Capítulos 3 a 6 do livro
+
+**Em avaliação.** Nesta primeira passagem, o professor faz só revisões por cima, até o livro ficar completo. A releitura com calma, desde o início, vem depois. Por isso, as seções dos capítulos 3 a 6 saem com o selo "Em construção", no tom e no formato do capítulo 1.
+
+- Todo o código das seções foi executado com os arquivos da pasta `dados/`, e os números do texto foram conferidos com o resultado.
+- **Capítulo 3:** os exemplos usam café, educação, óbitos e emprego do Sul de Minas. O erro de declaração de Varginha (2022 e 2023) abre a seção 3.6. O paradoxo de Simpson usa os pinguins de Palmer e uma tabela inventada de dois hospitais. A seção 3.7 tem gráficos interativos no site e uma versão parada deles no PDF.
+- As figuras são geradas por `scripts/gerar_figuras_livro_cap3.py`, com o estilo comum de `scripts/livro_comum.py`. As interativas saem de `scripts/gerar_figuras_plotly.py`, que passou a aceitar uma seção do livro.

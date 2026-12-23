@@ -3,10 +3,216 @@ title: "3.3 Gráficos com seaborn"
 subtitle: "Capítulo 3 · Ferramental e EDA"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [10](../aulas/aula-10/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [10](../aulas/aula-10/index.qmd).
 
-## O que vem nesta seção
+Quem gasta mais com educação por habitante: uma cidade grande ou uma cidade pequena? Eu apostaria na grande, que tem mais dinheiro. Vamos ver o que dizem os 146 municípios do Sul de Minas.
 
-- Das colunas da tabela às marcas e aos canais
-- Cor, tamanho e facetas
-- Eixos e sistemas de coordenadas
+Um gráfico responde. E, para fazê-lo, você precisa tomar decisões que já conhece da seção [2.3](2-3-marcas-e-canais.qmd): que marca usar, e que atributo vai para que canal. A biblioteca **seaborn** foi pensada desse jeito. Você diz qual coluna vai para qual canal, e ela cuida do desenho.
+
+## Preparar os dados
+
+As despesas das prefeituras estão num arquivo com uma linha para cada município, área de governo e ano. Fico com a educação em 2024 e derivo o gasto por habitante:
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.set_theme(style="whitegrid")
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+despesas = pd.read_csv(endereco + "despesas_funcao_sul_de_minas_2015_2024.csv")
+
+educacao = despesas.query("ano == 2024 and funcao == 'Educação'").copy()
+educacao["por_habitante"] = educacao["despesa_empenhada_reais"] / educacao["populacao"]
+```
+
+O `set_theme` escolhe a aparência geral. Ponha-o uma vez, no alto do notebook.
+
+## Colunas viram canais
+
+```python
+sns.scatterplot(data=educacao, x="populacao", y="por_habitante")
+```
+
+![O primeiro resultado, sem nenhum ajuste. Cada ponto é um município. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/educacao-primeiro.svg){fig-alt="Gráfico de dispersão. Quase todos os pontos estão espremidos à esquerda, com menos de 25 mil habitantes, e os rótulos dos eixos são os nomes das colunas."}
+
+Leia a linha de código como uma frase: "com a tabela `educacao`, desenhe pontos, com a população na posição horizontal e o gasto na vertical". A **função** escolhe a marca. Os **argumentos** ligam colunas a canais:
+
+| Canal | Argumento | Serve para |
+|---|:-:|---|
+| Posição | `x`, `y` | Qualquer atributo |
+| Matiz ou luminância | `hue` | Categórico ou quantitativo |
+| Tamanho | `size` | Quantitativo |
+| Forma | `style` | Categórico, com poucas categorias |
+| Região do espaço | `col`, `row` | Categórico |
+
+: {tbl-colwidths="[30,20,50]"}
+
+O seaborn também cria a **escala** (*scale*), a regra que transforma valor em posição ou cor. Ela aparece no eixo e na legenda.
+
+E a resposta? Minha aposta parece errada: os valores mais altos estão nas cidades **pequenas**. Mas o gráfico ainda está ruim de ler. Mais da metade dos municípios se espremem num canto, porque Poços de Caldas, com 173 mil habitantes, estica o eixo.
+
+## Esticar o canto
+
+Quando poucos valores são muito maiores do que os outros, a **escala logarítmica** (*log scale*) ajuda. Nela, distâncias iguais são **multiplicações** iguais. De 2 mil para 20 mil habitantes é o mesmo passo que de 20 mil para 200 mil: dez vezes.
+
+```python
+sns.scatterplot(data=educacao, x="populacao", y="por_habitante")
+plt.xscale("log")
+plt.xlabel("População (escala logarítmica)")
+plt.ylabel("Educação, reais por habitante")
+```
+
+![O mesmo dado, com a população em escala logarítmica, eixos com nome e quatro municípios identificados. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/educacao-log.svg){fig-alt="Dispersão em escala logarítmica. A nuvem desce da esquerda para a direita: municípios de 2 mil habitantes gastam de 1.700 a 3.600 reais, e os de 50 mil ou mais, perto de 1.200. Extrema, com 53 mil habitantes, gasta 3.079. Carmo do Rio Claro aparece isolado, com 436."}
+
+Agora se vê. A nuvem **desce** da esquerda para a direita. Entre os municípios de até 5 mil habitantes, o do meio da fila gasta R\$ 1.969 por pessoa. Entre os de mais de 50 mil, R\$ 1.214.
+
+Por quê? O gráfico não diz. Um palpite razoável é que uma escola tem custos que não diminuem muito quando há poucos alunos, e em cidade pequena eles se dividem por menos gente. É uma hipótese para investigar, e não uma conclusão.
+
+Dois pontos fogem da nuvem. **Extrema** gasta como uma cidade de 2 mil habitantes, e já vimos que o PIB dela é muito alto. **Carmo do Rio Claro** declarou R\$ 436 por habitante, quando no ano anterior eram R\$ 1.318. Desconfie. A seção [3.6](3-6-qualidade-e-transformacao.qmd) trata disso.
+
+A escala logarítmica tem dois cuidados. Ela não aceita zero nem valor negativo. E muita gente lê o eixo como se fosse comum, por isso o aviso no nome dele.
+
+## Um atributo a mais
+
+Será que a relação é a mesma em toda parte? Posso dar a microrregião ao matiz:
+
+```python
+tres = educacao[educacao["microrregiao"].isin(["Varginha", "Pouso Alegre", "Itajubá"])]
+
+sns.scatterplot(data=tres, x="populacao", y="por_habitante",
+                hue="microrregiao", style="microrregiao", s=70)
+plt.xscale("log")
+```
+
+![Três microrregiões, separadas por cor e por forma. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/educacao-cor.svg){fig-alt="Dispersão com três grupos: Varginha em círculos azuis, Pouso Alegre em xis laranja, Itajubá em quadrados verdes. Os três grupos descem com a população e se misturam no meio."}
+
+Dei a mesma coluna a **dois** canais, `hue` e `style`. Quem não distingue bem as cores, ou imprimir em preto e branco, ainda separa os grupos pela forma.
+
+O `s=70` é diferente dos outros. Não está ligado a uma coluna: é só o tamanho de todos os pontos. Essa distinção evita muita confusão:
+
+- **ligar** um canal a uma coluna, com `hue="microrregiao"`: a aparência muda conforme o dado;
+- **fixar** uma aparência, com `color="gray"`, `s=70` ou `alpha=0.5`: vale para todos.
+
+Quem escreve `hue="gray"` recebe um erro, porque o seaborn procura uma coluna chamada `gray`.
+
+### O tipo da coluna decide a cor
+
+Se `hue` recebe um texto, o seaborn usa matizes diferentes, um para cada categoria. Se recebe um número, usa uma rampa do claro ao escuro. É a regra da expressividade, aplicada sozinha.
+
+Ele só olha o tipo **guardado**. Se você der `hue="cod_ibge"` ou `hue="ano"`, vai receber uma rampa, porque são números. Para ter um matiz por ano, transforme em texto: `df["ano"].astype(str)`.
+
+## Um painel para cada grupo
+
+Três cores funcionam. Com dez microrregiões, não. A saída é a **região do espaço**: um painel para cada uma. No seaborn, isso se chama **faceta** (*facet*):
+
+```python
+g = sns.relplot(data=educacao, x="populacao", y="por_habitante",
+                col="microrregiao", col_wrap=5, height=2)
+g.set(xscale="log")
+g.set_titles("{col_name}")
+```
+
+![Um painel por microrregião, com os mesmos eixos. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/educacao-facetas.svg){fig-alt="Dez pequenas dispersões em duas linhas de cinco. Em quase todas, os pontos descem da esquerda para a direita."}
+
+A descida aparece em quase todos os painéis. Isso dá mais confiança do que uma nuvem só: o padrão não vem de uma parte da região.
+
+Os painéis têm os **mesmos eixos**, e é isso que permite compará-los. Se cada um tivesse a sua escala, dois pontos na mesma altura poderiam valer coisas diferentes.
+
+Repare que a função mudou. `scatterplot` desenha **um** gráfico. `relplot` desenha **uma figura** com um ou vários gráficos, e só ela aceita `col` e `row`. Cada família tem a sua:
+
+| Pergunta | Figura inteira | Um gráfico só |
+|---|:-:|---|
+| Como dois atributos se relacionam? | `relplot` | `scatterplot`, `lineplot` |
+| Como os valores se distribuem? | `displot` | `histplot`, `kdeplot` |
+| Como as categorias se comparam? | `catplot` | `barplot`, `boxplot`, `stripplot` |
+
+: {tbl-colwidths="[38,20,42]"}
+
+## Um cuidado com as barras
+
+O `barplot` tem um comportamento que engana quem começa. Se uma categoria tiver várias linhas na tabela, ele desenha a **média** delas:
+
+```python
+sns.barplot(data=educacao, x="por_habitante", y="microrregiao")
+```
+
+A barra de Varginha não é o gasto da cidade nem o total da microrregião. É a média dos 16 municípios, e o risco na ponta mostra o quanto essa média é incerta. Se você quer a soma, some antes, com o pandas, ou passe `estimator="sum"`.
+
+Antes de desenhar, responda: **quantas linhas da tabela formam cada marca?** Na dispersão, uma linha, um ponto. Nas barras, muitas vezes, várias linhas, uma barra.
+
+## Acabamento
+
+O seaborn é feito sobre o matplotlib, então os comandos de `plt` ajustam o que ele desenhou:
+
+```python
+plt.figure(figsize=(8, 4))                    # largura e altura, antes do gráfico
+sns.scatterplot(data=educacao, x="populacao", y="por_habitante", color="steelblue")
+plt.xscale("log")
+plt.title("Cidade pequena gasta mais com educação por habitante")
+plt.xlabel("População (escala logarítmica)")
+plt.ylabel("Reais por habitante, 2024")
+plt.savefig("educacao.png", dpi=200, bbox_inches="tight")
+```
+
+Duas regras me poupam de muitos problemas:
+
+- **Eixo com nome e unidade.** `por_habitante` é um bom nome de coluna e um péssimo nome de eixo. Quem lê precisa saber que são reais e que é por ano.
+- **Tamanho antes, salvar depois.** O `plt.figure` vem antes do gráfico, e o `savefig`, antes do `plt.show`. Na ordem errada, sai um arquivo em branco.
+
+A proporção também comunica. O mesmo sobe e desce parece um terremoto num gráfico estreito e alto e uma marolinha num largo e baixo. Para séries ao longo do tempo, prefira mais largo do que alto.
+
+## Pratique
+
+1. Escreva a chamada do seaborn para cada pedido, usando a tabela `cafe` da seção [3.2](3-2-tabelas-com-pandas.qmd):
+    a. A produção de Varginha ao longo dos anos.
+    b. A relação entre área colhida e valor da produção em 2024, com o tamanho do ponto mostrando o rendimento.
+2. Ache o erro: `sns.scatterplot(data=educacao, x=populacao, y=por_habitante)`.
+3. Este código deveria pintar todos os pontos de laranja e dá erro. Por quê? `sns.scatterplot(data=educacao, x="populacao", y="por_habitante", hue="orange")`
+4. Troque `funcao == 'Educação'` por `'Saúde'` e refaça o gráfico com escala logarítmica. O padrão se repete?
+5. Você quer um gráfico com o total gasto em educação em cada ano, na região inteira. Um colega usou `sns.barplot(data=despesas.query("funcao == 'Educação'"), x="ano", y="despesa_empenhada_reais")`. O que ele está mostrando?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.**
+
+```{.python .nao-executar}
+# a
+sns.lineplot(data=cafe[cafe["municipio"] == "Varginha"], x="ano", y="quantidade_t")
+# b
+sns.scatterplot(data=cafe[cafe["ano"] == 2024], x="area_colhida_ha",
+                y="valor_producao_mil_reais", size="rendimento_kg_ha")
+```
+
+**2.** Faltam as aspas. Sem elas, o Python procura variáveis chamadas `populacao` e `por_habitante` e dá `NameError`.
+
+**3.** `hue` liga a cor a uma coluna, e não existe uma coluna `orange`. Para fixar a cor, use `color="orange"`.
+
+**4.** Só em parte. O gasto desce das cidades pequenas até as de uns 50 mil habitantes e volta a **subir** nas maiores. Uma hipótese: são elas que têm os hospitais que atendem os vizinhos, e a divisão pelos próprios habitantes não conta essa gente de fora.
+
+**5.** A **média** por município em cada ano, e não o total. Ele poderia acrescentar `estimator="sum"` e `errorbar=None`.
+:::
+
+## Resumo
+
+- Fazer um gráfico no seaborn é dizer que coluna vai para que canal.
+- A função escolhe a marca, e os argumentos `x`, `y`, `hue`, `size`, `style` e `col` recebem nomes de colunas.
+- Ligar um canal a uma coluna é diferente de fixar uma aparência para todos.
+- A escala logarítmica abre espaço quando poucos valores são muito maiores do que os outros.
+- Com muitas categorias, troque a cor por painéis com os mesmos eixos.
+- `barplot` mostra a média quando há várias linhas por categoria.
+- Todo eixo precisa de nome e unidade.
+
+## Fontes
+
+Para os dados:
+
+- BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E. Disponível em: <https://siconfi.tesouro.gov.br>. (Despesas por área de governo, como cada prefeitura declarou.)
+
+Para ir além:
+
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. [Cap. 2](https://clauswilke.com/dataviz/aesthetic-mapping.html) e [cap. 3](https://clauswilke.com/dataviz/coordinate-systems-axes.html). (Canais, escalas e sistemas de coordenadas. Leitura gratuita, em inglês.)
+- WASKOM, Michael. *Seaborn: user guide and tutorial*. Disponível em: <https://seaborn.pydata.org/tutorial.html>. (O tutorial oficial. Em inglês.)
+- WASKOM, Michael. seaborn: statistical data visualization. *Journal of Open Source Software*, v. 6, n. 60, 3021, 2021. (O artigo a citar quando você usar a biblioteca. Em inglês.)
