@@ -3,10 +3,188 @@ title: "1.1 O que é visualização e por que usá-la"
 subtitle: "Capítulo 1 · Abertura"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [2](../aulas/aula-02/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [2](../aulas/aula-02/index.qmd).
 
-## O que vem nesta seção
+Areado e Monsenhor Paulo são dois municípios produtores de café no Sul de Minas. De 2000 a 2024, Areado colheu em média 4,2 mil toneladas por ano, e Monsenhor Paulo, 4,3 mil. O desvio padrão, que mede quanto os valores se espalham em torno da média, também é igual nos dois: 1,2 mil toneladas.
 
-- O quarteto de Anscombe: por que não bastam os números
-- Visualização para análise
-- Visualização para comunicação
+Com esses números, você diria que os dois municípios têm a mesma história no café. Guarde essa resposta. Daqui a pouco vamos desenhar os dados e ver se ela se sustenta.
+
+## Quando os números escondem
+
+A média e o desvio padrão são **resumos**: trocam muitos valores por um só. Todo resumo joga informação fora, e essa é a sua utilidade. O problema é não saber o que foi jogado fora.
+
+O exemplo mais conhecido foi criado em 1973 pelo estatístico inglês Francis Anscombe. Ele montou quatro conjuntos pequenos, com 11 pares de valores (x, y) cada um, e com os mesmos resumos:
+
+| Conjunto | I | II | III | IV |
+|---|:-:|:-:|:-:|:-:|
+| Média de x | 9,0 | 9,0 | 9,0 | 9,0 |
+| Média de y | 7,5 | 7,5 | 7,5 | 7,5 |
+| Desvio padrão de x | 3,32 | 3,32 | 3,32 | 3,32 |
+| Desvio padrão de y | 2,03 | 2,03 | 2,03 | 2,03 |
+| Correlação entre x e y | 0,82 | 0,82 | 0,82 | 0,82 |
+
+: {tbl-colwidths="[32,17,17,17,17]"}
+
+A correlação mede o quanto os pontos se aproximam de uma reta e vai de −1 a 1. A reta que melhor se ajusta aos pontos também é a mesma nos quatro. Pela tabela, os conjuntos são iguais. Agora veja os desenhos:
+
+![O quarteto de Anscombe. A reta cinza, ajustada aos pontos, é praticamente a mesma nos quatro. Dados: Anscombe (1973).](figuras/anscombe.svg){fig-alt="Quatro gráficos de dispersão com a mesma reta. No conjunto I, os pontos se espalham em torno da reta. No II, formam uma curva que sobe e desce. No III, formam uma reta quase perfeita, menos um ponto muito acima. No IV, todos têm x igual a 8, menos um, em x igual a 19."}
+
+- No **conjunto I**, os pontos se espalham em torno da reta. É o que quase todo mundo imagina ao ler a tabela.
+- No **conjunto II**, os pontos formam uma curva. A reta é o modelo errado para eles.
+- No **conjunto III**, os pontos formam uma reta quase perfeita, mas um valor fora do padrão (*outlier*) puxa a reta ajustada para cima.
+- No **conjunto IV**, x tem o mesmo valor em todos os pontos menos um. A inclinação da reta depende desse único ponto.
+
+Anscombe escreveu isso numa época em que muita gente via o cálculo como o trabalho sério e o gráfico como enfeite. A lição dele continua atual: faça as contas **e** desenhe os dados.
+
+Em 2017, Justin Matejka e George Fitzmaurice levaram a ideia adiante e criaram doze conjuntos com os mesmos resumos até a segunda casa decimal. Os desenhos vão de um círculo a uma estrela, e o ponto de partida foi um dinossauro desenhado por Alberto Cairo.
+
+## Dois municípios, a mesma média
+
+O quarteto foi fabricado para provar um argumento. Será que isso acontece com dados de verdade? Vamos voltar a Areado e Monsenhor Paulo.
+
+![Produção anual de café em dois municípios do Sul de Minas, de 2000 a 2024. Fonte: IBGE, Produção Agrícola Municipal.](figuras/duas-cidades.svg){fig-alt="Dois gráficos de linha na mesma escala. Areado oscila forte entre 2 e 6 mil toneladas durante todo o período, sem subir nem descer. Monsenhor Paulo varia menos e sobe aos poucos, com um pico de quase 8 mil toneladas em 2020."}
+
+As histórias são diferentes. **Areado** oscila com força, num ano muito e no outro pouco, em torno de um nível que não sobe nem desce. **Monsenhor Paulo** cresce aos poucos: produzia em média 3,6 mil toneladas de 2000 a 2011 e passou a 4,8 mil de 2013 a 2024, com um pico em 2020.
+
+O desvio padrão é igual por motivos diferentes. Em Areado, ele vem do sobe e desce. Em Monsenhor Paulo, vem do crescimento e do pico. O resumo não distingue uma coisa da outra, porque não leva em conta a ordem dos anos. O gráfico leva.
+
+Se você fosse abrir um armazém de café, os dois municípios pediriam planos diferentes. Quem lesse só a média e o desvio não saberia disso.
+
+## O que é visualização de dados
+
+Neste livro, vou usar esta definição:
+
+> **Visualização de dados** (*data visualization*) é a representação de dados por meio de elementos visuais, como posição, comprimento e cor, para ajudar uma pessoa a entender algo ou a tomar uma decisão.
+
+Três partes merecem atenção.
+
+**Representação de dados.** Existe uma regra que liga cada dado a um elemento do desenho. Nos gráficos do café, a altura do ponto é a produção e a posição horizontal é o ano. Quem conhece a regra faz o caminho de volta, do desenho ao dado. Sem regra, é ilustração.
+
+**Ajudar uma pessoa.** O gráfico só existe para quem o lê. Se o computador consegue decidir sozinho e ninguém precisa entender o porquê, não é preciso gráfico. Ele faz falta quando a pergunta ainda não está clara, quando é preciso desconfiar do resultado ou quando a decisão é de gente. O argumento é de Tamara Munzner, no primeiro capítulo do nosso livro-texto.
+
+**Entender algo ou decidir.** Um gráfico bonito que não ajuda em nada falhou. Um gráfico simples que responde à pergunta cumpriu o papel. Por isso, antes de escolher cores e formatos, pergunte: quem vai ler, e para fazer o quê?
+
+### Por que o desenho funciona
+
+Tente achar o ano de maior produção nesta lista, de Monsenhor Paulo entre 2015 e 2024, em toneladas:
+
+3.780 · 5.346 · 3.440 · 4.500 · 3.750 · 7.875 · 5.217 · 4.551 · 5.108 · 5.867
+
+Você precisou ler os números um a um, guardar o maior na memória e comparar com o seguinte. No gráfico, o pico de 2020 aparece de imediato.
+
+A diferença está em quem faz o esforço. Com a lista, a comparação acontece na memória, que guarda poucas coisas de cada vez. Com o gráfico, os valores ficam no papel ou na tela, todos à vista, e a comparação vira uma tarefa para os olhos, que são rápidos em notar o que é mais alto, mais longo ou diferente dos vizinhos. Na seção [2.4](2-4-percepcao-visual.qmd), veremos o que os olhos fazem bem e onde eles se enganam.
+
+## Visualizar para analisar
+
+Há duas grandes razões para fazer um gráfico. A primeira é **descobrir**: o leitor é você, e você ainda não sabe o que vai encontrar. Esse uso se chama análise exploratória de dados (*exploratory data analysis*, ou EDA), nome que o estatístico John Tukey popularizou em 1977.
+
+Suponha que a pergunta seja "como a produção de café mudou nas diferentes partes do Sul de Minas?". Não sei ainda qual parte interessa, então desenho todas:
+
+![Produção de café nas dez microrregiões do Sul de Minas, da maior para a menor média, na mesma escala, de 2000 a 2024. Fonte: IBGE, Produção Agrícola Municipal.](figuras/cafe-analise.svg){fig-alt="Dez pequenos gráficos de linha, um por microrregião. Varginha tem os maiores valores, seguida de São Sebastião do Paraíso e Alfenas, todas em ziguezague. Poços de Caldas começa alta e se mantém mais baixa depois. Passos começa baixa e cresce. Pouso Alegre, Itajubá e Andrelândia ficam perto de zero."}
+
+Esse gráfico não tem mensagem, e nem deveria. Ele serve para procurar. Em alguns segundos, surgem observações e novas perguntas:
+
+- As microrregiões maiores sobem e descem juntas. O que há em comum entre elas?
+- Pouso Alegre, Itajubá e Andrelândia quase não produzem café. Vale a pena mantê-las na análise?
+- Passos cresceu, e Poços de Caldas não. Em que ano uma passou a outra?
+
+Gráficos de análise são feitos depressa e em quantidade, e quase todos vão para o lixo. Não gaste tempo com acabamento. Gaste testando outra escala, outro recorte, outro tipo de gráfico.
+
+A análise também serve para **conferir** uma suspeita que você já tem e para achar erros nos dados. Um valor nove vezes maior do que os vizinhos pula aos olhos num gráfico e passa despercebido numa tabela com milhares de linhas.
+
+## Visualizar para comunicar
+
+A segunda razão é **mostrar**. Agora você já sabe o que encontrou, e o leitor é outra pessoa, que não acompanhou a análise e tem pouco tempo. Da exploração anterior, escolho uma descoberta e refaço o gráfico só para ela:
+
+![O mesmo dado, agora com uma mensagem. Fonte: IBGE, Produção Agrícola Municipal.](figuras/cafe-comunicacao.svg){fig-alt="Gráfico com duas linhas, de 2000 a 2024. Poços de Caldas, em cinza, começa em 109 mil toneladas e termina em 68 mil. Passos, em laranja, começa em 61 mil e termina em 92 mil. Uma linha vertical em 2018 marca o ano a partir do qual Passos produz mais em todos os anos."}
+
+Compare com o gráfico anterior. Das dez microrregiões, sobraram as duas que contam a história. O título diz a conclusão, em vez de só nomear o assunto. A cor forte vai para Passos, e o cinza, para a referência. Os nomes estão ao lado das linhas, e uma anotação marca o ano que importa.
+
+Escolher também é uma responsabilidade. Ao mostrar só duas microrregiões, deixei de fora que nenhuma delas é a maior produtora: esse lugar é de Varginha. Se o leitor puder se enganar com o que ficou de fora, diga isso no texto ou no próprio gráfico.
+
+## Dois usos, dois gráficos
+
+| | Para analisar | Para comunicar |
+|---|---|---|
+| Quem lê | Você e a sua equipe | Alguém que não viu a análise |
+| Ponto de partida | Uma pergunta | Uma resposta |
+| Quantidade | Muitos gráficos, feitos depressa | Poucos, refeitos com cuidado |
+| Título | Nomeia o que está no gráfico | Diz a conclusão |
+| Cor | Distingue os grupos | Destaca o que importa |
+| Erro mais comum | Parar no primeiro gráfico | Mostrar tudo o que foi feito |
+
+: {tbl-colwidths="[22,39,39]"}
+
+O engano mais frequente de quem começa é levar o gráfico de análise direto para a apresentação. O leitor recebe dez painéis e precisa refazer sozinho o trabalho que você já fez. O capítulo 3 cuida dos gráficos de análise, e o capítulo 6, dos gráficos para comunicar.
+
+A fronteira nem sempre é nítida. Um painel interativo (*dashboard*), por exemplo, comunica alguns números e deixa o leitor explorar o resto.
+
+## Quando não fazer um gráfico
+
+- **São um ou dois números.** "A produção caiu 40%" cabe numa frase.
+- **O leitor precisa do valor exato.** Para consultar a produção do seu município, uma tabela é melhor.
+- **Ninguém vai ler.** Se o sistema bloqueia sozinho uma compra suspeita, não há a quem mostrar o gráfico. Ele volta a fazer falta quando alguém precisa conferir se o sistema acerta.
+
+## Faça você mesmo
+
+O quarteto de Anscombe vem com a biblioteca seaborn. Você vai aprender Python no capítulo 3. Por enquanto, copie o código para uma célula do Colab e execute:
+
+```python
+import seaborn as sns
+
+dados = sns.load_dataset("anscombe")
+
+# média e desvio padrão de cada conjunto
+print(dados.groupby("dataset").agg(["mean", "std"]).round(2))
+
+# um gráfico para cada conjunto, com a reta ajustada
+sns.lmplot(data=dados, x="x", y="y", col="dataset", col_wrap=2, ci=None, height=3)
+```
+
+O resultado traz a tabela de resumos, igual para os quatro, e os quatro desenhos.
+
+## Pratique
+
+1. Quais destas situações pedem um gráfico para analisar, quais pedem um gráfico para comunicar e qual não pede gráfico?
+    a. A secretária de saúde vai apresentar à câmara municipal a queda na mortalidade infantil.
+    b. Você recebeu uma planilha com as vendas de uma loja e ainda não sabe o que há nela.
+    c. Um colega pergunta quantos habitantes Varginha tem.
+2. No conjunto III de Anscombe, um ponto está fora do padrão. Você o apagaria?
+3. O título de um gráfico é "Matrículas por curso, 2015 a 2024". O gráfico mostra que Ciência de Dados foi o curso que mais cresceu. Reescreva o título para uma apresentação à reitoria.
+4. Dois alunos têm média 7 em quatro provas. Invente notas para que um tenha melhorado ao longo do semestre e o outro tenha piorado. Que gráfico mostraria a diferença?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Comunicar: ela já sabe a conclusão, e o público não acompanhou a análise. b) Analisar. c) Nenhum gráfico, porque a resposta é um número só.
+
+**2.** Não antes de investigar. Pode ser um erro de digitação, que se corrige, ou um caso verdadeiro e interessante. Se decidir retirá-lo, conte isso ao leitor.
+
+**3.** Uma possibilidade: "Ciência de Dados foi o curso que mais cresceu em matrículas desde 2015". O período e a unidade podem ir para uma linha menor, logo abaixo.
+
+**4.** Por exemplo, 4, 6, 8 e 10 para um, e 10, 8, 6 e 4 para o outro. As médias e os desvios são iguais, e só a ordem muda. Um gráfico de linha, com as provas em ordem no eixo horizontal, mostra a diferença.
+:::
+
+## Resumo
+
+- Resumos como a média jogam informação fora. Conjuntos muito diferentes podem ter os mesmos resumos.
+- Visualização de dados é a representação de dados por elementos visuais para ajudar uma pessoa a entender ou a decidir.
+- O gráfico funciona porque troca o esforço da memória pelo trabalho dos olhos.
+- Para analisar, faça muitos gráficos, depressa, em busca de perguntas e padrões.
+- Para comunicar, escolha uma mensagem e refaça o gráfico para quem não viu a análise.
+- Às vezes uma frase ou uma tabela resolve melhor.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- ANSCOMBE, F. J. Graphs in statistical analysis. *The American Statistician*, v. 27, n. 1, p. 17–21, 1973. (O artigo original do quarteto. Em inglês.)
+- MATEJKA, Justin; FITZMAURICE, George. Same stats, different graphs. In: *Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems*. New York: ACM, 2017. p. 1290–1294. [Página do artigo](https://www.research.autodesk.com/publications/same-stats-different-graphs/). (Os doze conjuntos e o dinossauro. Em inglês, com animações.)
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Produção de café por município.)
+- TUKEY, John W. *Exploratory data analysis*. Reading: Addison-Wesley, 1977. (O livro que deu nome à análise exploratória. Em inglês.)
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 1. (Uma definição de visualização discutida parte por parte. Em inglês, com [roteiro de estudo](../aulas/aula-02/munzner-cap1.qmd) em português neste site.)
+- CAIRO, Alberto. *The functional art*. Berkeley: New Riders, 2012. Caps. 1 e 2. (O gráfico como ferramenta para o leitor, por um jornalista. Em inglês.)
+- KNAFLIC, Cole Nussbaumer. *Storytelling com dados*. Rio de Janeiro: Alta Books, 2019. (Do gráfico de análise ao gráfico para comunicar. Em português.)
