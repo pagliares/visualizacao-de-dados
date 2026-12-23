@@ -3,11 +3,245 @@ title: "3.4 Distribuições"
 subtitle: "Capítulo 3 · Ferramental e EDA"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [11](../aulas/aula-11/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [11](../aulas/aula-11/index.qmd).
 
-## O que vem nesta seção
+Em 2020, morreram 19.926 moradores do Sul de Minas. A idade média foi de **69 anos**. Se eu lhe perguntasse com que idade as pessoas morrem, você responderia "por volta dos 69"?
 
-- Estatísticas-resumo
-- Histograma e densidade
-- Boxplot e violino
-- A abordagem de Tukey
+Seria uma resposta fraca. A idade mais comum foi 81. Um terço das pessoas tinha 80 anos ou mais. E 287 eram bebês que não chegaram ao primeiro aniversário. O número 69 não conta nada disso.
+
+A pergunta certa é sobre a **distribuição** (*distribution*): que valores aparecem, e com que frequência. Nesta seção, olhamos **um atributo de cada vez**, que é por onde toda análise deveria começar.
+
+O assunto é delicado. Cada linha desse arquivo foi uma pessoa. Vale lembrar disso enquanto olhamos os desenhos.
+
+## Poucos números para muitos valores
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+obitos = pd.read_csv(endereco + "obitos_sul_de_minas_2020.csv")
+
+obitos["idade_anos"].describe()
+```
+
+```
+count    19926.000000
+mean        68.718358
+std         19.106752
+min          0.000000
+25%         59.000000
+50%         72.000000
+75%         83.000000
+max        112.000000
+```
+
+Imagine todas essas pessoas em fila, da mais nova à mais velha:
+
+- a **mediana** (*median*), na linha `50%`, é a idade de quem está no meio da fila: 72 anos;
+- o **primeiro quartil**, `25%`, é a idade de quem está a um quarto do caminho: 59;
+- o **terceiro quartil**, `75%`, é a de quem está a três quartos: 83.
+
+Entre 59 e 83 anos está a metade central das pessoas. Essa distância, 24 anos, se chama **intervalo interquartil** (*interquartile range*, IQR) e mede o espalhamento.
+
+### Média ou mediana?
+
+A média soma tudo e divide. Por isso, um valor extremo a puxa. A mediana só olha a posição na fila e quase não se mexe.
+
+O PIB por habitante dos nossos municípios mostra a diferença. A média é R\$ 34.565, e a mediana, R\$ 28.803. A média está mais alta por causa de poucas cidades muito ricas, como Extrema, com R\$ 327 mil. O resultado é curioso: 99 dos 146 municípios estão **abaixo da média**.
+
+Quando as duas são parecidas, tanto faz. Quando são diferentes, é aviso de que a distribuição é torta, e a mediana descreve melhor o caso comum. Nas idades, a média é menor do que a mediana, porque as mortes de crianças e jovens a puxam para baixo.
+
+## Histograma: contar em faixas
+
+O **histograma** (*histogram*) corta o eixo em faixas iguais (*bins*) e conta quantos valores caem em cada uma:
+
+```python
+sns.histplot(data=obitos, x="idade_anos", binwidth=5)
+```
+
+A largura da faixa é uma decisão sua, e muda o que se vê:
+
+![O mesmo dado com três larguras de faixa. Fonte: Ministério da Saúde, SIM, 2020.](figuras/idades-larguras.svg){fig-alt="Três histogramas da idade ao morrer. Com faixas de 1 ano, o contorno é irregular e há um pico alto e estreito no zero. Com faixas de 5 anos, a curva é regular, sobe até perto dos 80 anos e ainda há um pequeno pico no zero. Com faixas de 25 anos, há quatro degraus e o pico do zero sumiu."}
+
+Com faixas de 25 anos, o pico dos bebês desapareceu, misturado com os jovens. Com faixas de 1 ano, ele salta aos olhos, mas o resto fica nervoso. Com 5 anos, dá para ver as duas coisas.
+
+Não existe a largura certa. **Teste três ou quatro**, sempre. Se uma característica aparece em todas, confie nela. Se só aparece em uma, desconfie.
+
+Diante de um histograma, procure cinco coisas:
+
+1. **Centro.** Onde está o grosso dos valores? Aqui, entre 60 e 90 anos.
+2. **Espalhamento.** Estão juntos ou espalhados?
+3. **Assimetria.** Um lado tem uma cauda mais longa? Aqui, o esquerdo.
+4. **Picos.** Há mais de um? Dois picos costumam indicar dois grupos misturados.
+5. **Buracos e valores isolados.** Falta alguma coisa? Quase ninguém morreu entre 1 e 10 anos.
+
+### Histograma não é gráfico de barras
+
+Parecem iguais, e não são. No gráfico de barras, cada barra é uma categoria, e posso trocar a ordem. No histograma, o eixo é uma escala contínua, cortada em pedaços. As barras se encostam porque uma faixa começa onde a outra termina.
+
+## Densidade: uma curva no lugar das barras
+
+A **curva de densidade** (*kernel density estimate*, KDE) é uma versão alisada do histograma. Ela funciona bem para comparar dois ou três grupos, porque curvas se sobrepõem sem se esconder:
+
+```python
+sns.kdeplot(data=obitos, x="idade_anos", hue="sexo", common_norm=False, cut=0)
+```
+
+![Idade ao morrer de homens e mulheres. Fonte: Ministério da Saúde, SIM, 2020.](figuras/idades-sexo.svg){fig-alt="Duas curvas de densidade. A dos homens tem o topo perto dos 73 anos e uma cauda mais alta entre 20 e 60. A das mulheres tem o topo mais alto, perto dos 83 anos."}
+
+As mulheres morreram mais velhas: mediana de 76 anos, contra 69 dos homens. E a curva dos homens é mais alta entre os 20 e os 60, a idade de trabalhar e criar filhos. A diferença entre as medianas, sozinha, não mostraria isso.
+
+Os dois argumentos do final merecem explicação:
+
+- `common_norm=False` dá a cada grupo a sua própria área. Sem ele, o grupo com mais gente fica com a curva maior, e você compara tamanhos em vez de formas.
+- `cut=0` faz a curva parar no menor e no maior valor. Sem ele, o alisamento passa do zero e inventa idades negativas.
+
+A altura da curva não é uma contagem. O que vale é a **área** embaixo dela. Compare as formas e não tente ler o eixo vertical.
+
+E um aviso: a curva sai sempre bonita, até com seis valores. Se houver poucos dados, ela promete uma certeza que não existe.
+
+## Boxplot: cinco números desenhados
+
+Com cinco ou dez grupos, as curvas se embaraçam. O **boxplot**, ou diagrama de caixa, resolve, porque reduz cada grupo a um desenho pequeno:
+
+![As partes de um boxplot, com 15 valores inventados.](figuras/boxplot-partes.svg){fig-alt="Um boxplot horizontal com rótulos. A caixa vai do primeiro ao terceiro quartil, com a mediana marcada por dentro. Os bigodes saem da caixa para os dois lados. Um ponto isolado à esquerda está rotulado como candidato a outlier. Embaixo, os 15 valores que geraram o desenho."}
+
+- A **caixa** guarda a metade central dos valores.
+- A **linha** dentro dela é a mediana.
+- Os **bigodes** (*whiskers*) vão até o último valor que está a no máximo 1,5 intervalo interquartil da caixa.
+- O que passa disso vira um **ponto**: um candidato a *outlier*.
+
+"Candidato" é a palavra importante. A regra do 1,5 aponta quem merece uma olhada. Ela não diz que o valor está errado. Nas nossas idades, ela marca as 578 pessoas que morreram antes dos 23 anos. Nenhuma delas é um erro.
+
+## Violino: a forma de volta
+
+O boxplot esconde a forma. Um grupo com dois picos e outro com um só podem ter a mesma caixa. O **violino** (*violin plot*) desenha a densidade dos dois lados de um eixo e devolve essa informação:
+
+```python
+causas = ["Doenças do aparelho circulatório", "Neoplasias", "Doenças do aparelho respiratório",
+          "Causas externas", "Transtornos mentais"]
+
+sns.boxplot(data=obitos, x="idade_anos", y="capitulo_cid10", order=causas)
+plt.figure()
+sns.violinplot(data=obitos, x="idade_anos", y="capitulo_cid10", order=causas, cut=0)
+```
+
+![Idade ao morrer em cinco grupos de causas, com boxplot e com violino. Fonte: Ministério da Saúde, SIM, 2020.](figuras/causas-idade.svg){fig-alt="Dois painéis com as mesmas cinco causas. Doenças do aparelho circulatório, neoplasias e doenças respiratórias concentram-se entre 60 e 90 anos. Causas externas se espalham de 20 a 90, com mediana de 49. Transtornos mentais se concentram em torno dos 53."}
+
+Três causas têm perfil parecido, com a maioria entre 60 e 90 anos. As outras duas contam outra história:
+
+- **Causas externas** são os acidentes e as violências. A mediana é 49 anos, e o violino quase não tem barriga: atingem jovens, adultos e idosos.
+- **Transtornos mentais** têm mediana de 53. Nesse grupo entram as mortes associadas ao álcool, o que ajuda a entender a idade.
+
+Escolha pelo leitor. O boxplot é compacto e conhecido de quem estudou estatística. O violino mostra mais e pede mais explicação. Para um público geral, um histograma em painéis costuma ser mais seguro.
+
+## Poucos valores? Mostre todos
+
+Resumir faz sentido quando há muita coisa. A microrregião de Andrelândia tem só **quatro** municípios com café. Um violino com quatro valores seria ficção. Melhor mostrar os pontos:
+
+```python
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
+safra = cafe[cafe["ano"] == 2024]
+
+sns.stripplot(data=safra, x="rendimento_kg_ha", y="microrregiao", alpha=0.7)
+```
+
+![Rendimento do café em 2024, um ponto por município, da maior para a menor mediana. Fonte: IBGE, Produção Agrícola Municipal.](figuras/rendimento-pontos.svg){fig-alt="Dez linhas de pontos, uma por microrregião. Muitos pontos se empilham nos mesmos valores, como 1.500 e 1.800 quilos por hectare. Andrelândia tem quatro pontos."}
+
+O `stripplot` afasta os pontos um pouco na vertical para que não se cubram. Esse tremor (*jitter*) não significa nada.
+
+E olhe o que apareceu: os pontos se **empilham** em certos valores, como 1.500 e 1.800. A natureza não faz isso. Se você resolveu o exercício 4 da seção [3.2](3-2-tabelas-com-pandas.qmd), já sabe a provável explicação: 1.500 kg são 25 sacas, e 1.800 são 30. São estimativas em sacas inteiras. Nenhum boxplot mostraria isso.
+
+## Trabalho de detetive
+
+John Tukey, que criou o boxplot e deu nome à análise exploratória, comparava a exploração ao trabalho de um **detetive**: juntar pistas, sem saber ainda quem é o culpado. O juiz vem depois, com outros métodos.
+
+Na prática, é um ciclo. Uma pergunta leva a um gráfico, o gráfico traz uma surpresa, e a surpresa vira outra pergunta. A nossa surpresa foi o pico no zero:
+
+```python
+bebes = obitos[obitos["idade_anos"] == 0]
+bebes["capitulo_cid10"].value_counts().head(3)
+```
+
+| Causa | Óbitos |
+|---|:-:|
+| Afecções perinatais | 173 |
+| Malformações congênitas | 69 |
+| Causas mal definidas | 12 |
+
+: {tbl-colwidths="[70,30]"}
+
+Das 287 mortes, 173 têm origem na gestação, no parto ou nos primeiros dias de vida. A próxima pergunta seria se a proporção é parecida entre os municípios, e qual é o acesso ao pré-natal em cada um. O arquivo não responde a tudo, mas agora sabemos o que perguntar.
+
+Nenhum dos oito números do `describe` avisou sobre os bebês. Foi o desenho.
+
+## Que gráfico usar
+
+| Situação | Comece por | Função |
+|---|---|:-:|
+| Uma distribuição | Histograma, com três larguras | `histplot` |
+| Dois ou três grupos | Densidade | `kdeplot` |
+| Muitos grupos | Boxplot | `boxplot` |
+| Muitos grupos, e a forma importa | Violino ou histogramas em painéis | `violinplot`, `displot` |
+| Poucos valores por grupo | Pontos | `stripplot` |
+
+: {tbl-colwidths="[36,38,26]"}
+
+Ao explorar, não escolha um só. Faça dois e veja se contam a mesma história.
+
+## Pratique
+
+1. Sem calcular: em cada caso, a média é maior, menor ou parecida com a mediana?
+    a. Salários de uma empresa com um diretor muito bem pago.
+    b. Altura dos alunos da turma.
+    c. Notas de uma prova fácil, em que dois alunos tiraram zero.
+2. Um histograma de notas tem dois picos, um perto de 3 e outro perto de 8. O que você investigaria?
+3. Um colega apagou do arquivo de óbitos todos os pontos fora dos bigodes, "para limpar os dados". O que ele perdeu?
+4. Faça o histograma do PIB por habitante dos municípios, na coluna `pib_per_capita_2022_reais` de `indicadores_sul_de_minas.csv`, com faixas de 2 mil, 10 mil e 50 mil reais. Qual conta melhor a história?
+5. Refaça a comparação entre homens e mulheres só com as causas externas. As curvas continuam com a mesma relação?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Maior, puxada pelo diretor. b) Parecida. c) Menor, puxada pelos zeros.
+
+**2.** Se há dois grupos misturados: duas turmas, dois turnos, quem fez e quem não fez os exercícios. A média, perto de 5 ou 6, não descreveria quase ninguém.
+
+**3.** As mortes de pessoas com menos de 23 anos, inclusive as dos bebês. Eram dados verdadeiros e talvez os mais importantes para uma política de saúde.
+
+**4.** A de 10 mil costuma funcionar melhor. Com 2 mil, há muitos degraus vazios. Com 50 mil, quase tudo cai na primeira faixa. Em todas, Extrema aparece sozinha à direita.
+
+**5.** Não. O perfil é muito diferente do geral:
+
+```python
+externas = obitos[obitos["capitulo_cid10"] == "Causas externas"]
+print(externas.groupby("sexo")["idade_anos"].describe().round(0))
+sns.kdeplot(data=externas, x="idade_anos", hue="sexo", common_norm=False, cut=0)
+```
+
+Os homens são 1.016 das 1.320 mortes e se concentram nas idades mais jovens. Entre as mulheres, pesam mais as idosas.
+:::
+
+## Resumo
+
+- Um resumo como a média não mostra a forma da distribuição. Desenhe.
+- A mediana resiste a valores extremos. Quando ela e a média diferem, a distribuição é torta.
+- O histograma depende da largura da faixa. Teste várias.
+- A densidade compara poucos grupos. Boxplot e violino comparam muitos.
+- Com poucos valores, mostre todos os pontos.
+- Fora do bigode não é errado. É uma pista.
+- Explorar é um ciclo: pergunta, gráfico, surpresa, nova pergunta.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*, 2020. Disponível em: <https://opendatasus.saude.gov.br>. (Óbitos de residentes, sem identificação das pessoas.)
+- IBGE. *Produto Interno Bruto dos Municípios*, 2022, e *Produção Agrícola Municipal*, 2024. Disponíveis em: <https://sidra.ibge.gov.br>. (PIB por habitante e rendimento do café.)
+- TUKEY, John W. *Exploratory data analysis*. Reading: Addison-Wesley, 1977. (O boxplot e o detetive. Em inglês.)
+
+Para ir além:
+
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. [Cap. 7](https://clauswilke.com/dataviz/histograms-density-plots.html) e [cap. 9](https://clauswilke.com/dataviz/boxplots-violins.html). (Histogramas, densidade, boxplots e violinos. Leitura gratuita, em inglês.)

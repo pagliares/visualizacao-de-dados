@@ -3,10 +3,181 @@ title: "4.5 Campos espaciais"
 subtitle: "Capítulo 4 · Encoding e design"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [21](../aulas/aula-21/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [21](../aulas/aula-21/index.qmd).
 
-## O que vem nesta seção
+Uma produtora quer conhecer o relevo da fazenda antes de plantar. Ela mede a altitude em doze lugares, põe tudo num mapa e enxerga um morro largo. Está errado: são **dois** morros.
 
-- Campos escalares: isolinhas e mapas de calor
-- Campos vetoriais: glifos e linhas de fluxo
-- Dados de simulações e sensores
+![O mesmo terreno desenhado com 12, 60 e 400 medidas. Dados inventados.](figuras/campo-amostras.svg){fig-alt="Três mapas em tons do amarelo ao marrom, com pontos nas posições medidas. Com 12 medidas, aparece uma mancha larga só. Com 60, dois morros angulosos. Com 400, dois morros arredondados e nítidos."}
+
+O programa não avisou. Ele coloriu o mapa inteiro com a mesma segurança, inclusive onde ninguém mediu nada. Este é o assunto da seção: dados que existem **em todo lugar** e que só conhecemos em alguns pontos.
+
+## O que é um campo
+
+Pergunte a altitude de qualquer ponto da fazenda, e há uma resposta. Pergunte a de um ponto entre dois já medidos, e também há. O mesmo vale para a temperatura do ar, a umidade do solo e a pressão. Um atributo que tem valor em cada lugar de um espaço é um **campo** (*field*).
+
+Compare com a tabela de municípios. Entre Varginha e Alfenas, não existe "município e meio". Itens são separados. Um campo é **contínuo**.
+
+Há dois tipos que você vai encontrar:
+
+- **campo escalar** (*scalar field*): um número em cada lugar, como a altitude;
+- **campo vetorial** (*vector field*): uma **direção** e uma **força** em cada lugar, como o vento.
+
+### Amostrar e interpolar
+
+Ninguém mede tudo. Medimos alguns pontos, a **amostra** (*sample*), e o programa calcula o resto a partir dos vizinhos. Esse cálculo é a **interpolação** (*interpolation*).
+
+A mais simples é uma média: um lugar na metade do caminho entre 900 e 1.000 metros recebe 950. É um palpite razoável, e continua sendo um palpite. Duas consequências:
+
+1. Um morro entre dois pontos medidos **não aparece**. Nenhum mapa de cores conserta isso.
+2. O leitor precisa saber **onde se mediu**. Desenhe os pontos, como fiz acima, ou diga quantos são.
+
+## Mapa de calor e isolinhas
+
+Temos dois jeitos principais de desenhar um campo escalar:
+
+![O mesmo relevo de três maneiras. Os números são altitudes em metros. Dados inventados.](figuras/campo-desenhos.svg){fig-alt="Três quadros. No primeiro, um mapa de calor contínuo com dois morros. No segundo, linhas azuis fechadas, umas dentro das outras, com os números 850, 950 e 1050. No terceiro, faixas de cor separadas por linhas brancas."}
+
+O **mapa de calor** pinta cada lugar conforme o valor. Mostra o conjunto de relance e é ruim para ler números. Valem todas as regras da seção [4.3](4-3-cor.qmd): sequencial, sem arco-íris.
+
+As **isolinhas** (*isolines*) ligam os lugares de mesmo valor. No relevo, são as **curvas de nível** (*contour lines*). No mapa do tempo, as de pressão se chamam isóbaras, e as de temperatura, isotermas. Elas permitem ler um valor: quem está em cima da linha de 950 está a 950 metros.
+
+Juntar os dois costuma ser a melhor escolha: a cor dá a impressão, e a linha dá o número.
+
+### Ler curvas de nível
+
+![O relevo visto de cima, com um corte, e o mesmo corte visto de lado. Dados inventados.](figuras/campo-corte.svg){fig-alt="Em cima, curvas de nível de dois morros, atravessadas por uma linha laranja horizontal. Embaixo, o perfil ao longo da linha: um morro alto e estreito, de cerca de 1.100 metros, e outro mais baixo e largo, de cerca de 990."}
+
+Ponha o dedo na linha laranja, em cima, e ande da esquerda para a direita, acompanhando embaixo:
+
+- **linhas juntas** são subida forte, porque em pouco espaço a altitude muda muito;
+- **linhas afastadas** são terreno suave;
+- uma linha **fechada**, com outras fechadas dentro, é um topo ou um buraco. Os números dizem qual;
+- duas linhas de valores diferentes **nunca se cruzam**, pois um lugar não tem duas altitudes.
+
+É a mesma leitura do mapa topográfico do IBGE e de um aplicativo de trilha. O da esquerda é o morro difícil de subir.
+
+## Faça você mesmo
+
+Um campo cabe numa grade de números, com uma linha para cada posição vertical e uma coluna para cada horizontal. O `meshgrid`, do numpy, monta as posições:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# posições: 6 km na horizontal, 4 km na vertical
+x, y = np.meshgrid(np.linspace(0, 6, 121), np.linspace(0, 4, 81))
+
+# um relevo inventado: a base e dois morros
+morro_1 = 300 * np.exp(-((x - 1.6)**2 + (y - 2.3)**2) / 0.55)
+morro_2 = 200 * np.exp(-((x - 4.3)**2 / 2 + (y - 1.7)**2))
+altitude = 820 + morro_1 + morro_2
+
+print(altitude.shape)    # (81, 121)
+
+plt.contourf(x, y, altitude, levels=8, cmap="YlOrBr")              # faixas pintadas
+plt.colorbar(label="Altitude, m")
+linhas = plt.contour(x, y, altitude, levels=8, colors="white", linewidths=0.8)
+plt.clabel(linhas, fontsize=8)                                     # os números
+plt.gca().set_aspect("equal")
+```
+
+Não se preocupe com a fórmula dos morros. Ela só fabrica os números, que na vida real viriam de um arquivo. O que importa é a sequência: `contourf` pinta as faixas, `contour` traça as linhas, e `clabel` escreve os valores.
+
+O `set_aspect("equal")` faz um quilômetro ter o mesmo tamanho nas duas direções. Sem ele, os morros ficam esticados.
+
+Quantas faixas usar? Experimente `levels=3` e `levels=30`. Poucas escondem os detalhes, e muitas viram um borrão. É o mesmo dilema do número de faixas do histograma, da seção [3.4](3-4-distribuicoes.qmd).
+
+## Campos vetoriais: o vento
+
+Em cada lugar, o vento tem força **e** direção. Uma cor não basta para as duas coisas.
+
+![O mesmo vento de três maneiras. Dados inventados.](figuras/campo-vento.svg){fig-alt="Três quadros. No primeiro, setas pequenas em grade apontam em geral para a direita e giram em dois lugares. No segundo, linhas contínuas com setas formam dois redemoinhos. No terceiro, um mapa em azul mostra só a velocidade, com manchas escuras em volta dos redemoinhos."}
+
+- **Setas** (*glyphs*, símbolos): uma em cada lugar, com o tamanho mostrando a força. Lê-se bem um ponto, e é difícil ver o conjunto. Muitas setas se atropelam, e poucas perdem os detalhes.
+- **Linhas de corrente** (*streamlines*): o caminho que uma folha seguiria se fosse levada pelo vento. Os dois redemoinhos aparecem de imediato. A força, porém, não aparece.
+- **Só a velocidade**: um mapa de calor da força. A direção se perdeu.
+
+Os dois redemoinhos, repare, giram para lados opostos. Descubra isso no primeiro quadro, e veja quanto tempo leva. No segundo, basta seguir as setas.
+
+No matplotlib, são duas funções, e as duas pedem a posição e as duas partes do vento, a horizontal e a vertical:
+
+```python
+# um vento inventado, que gira em torno do ponto (3, 2)
+horizontal = -(y - 2)
+vertical = x - 3
+
+plt.figure()
+plt.quiver(x[::8, ::8], y[::8, ::8], horizontal[::8, ::8], vertical[::8, ::8])
+plt.figure()
+plt.streamplot(x, y, horizontal, vertical, density=0.8)
+```
+
+O `[::8, ::8]` pega uma posição a cada oito, nas duas direções. Sem isso, seriam quase dez mil setas.
+
+## De onde vêm esses dados
+
+**De sensores.** Estações do tempo, sondas de umidade no solo, satélites, tomógrafos. As perguntas a fazer:
+
+- Quantos sensores são, e onde estão? As estações do tempo costumam ficar em cidades e aeroportos, e o alto da serra fica sem medida.
+- Algum está quebrado? Um sensor travado em 0 °C faz um buraco gelado no mapa. É o valor impossível da seção [3.6](3-6-qualidade-e-transformacao.qmd), agora com contorno e cor.
+- As medidas são do mesmo horário?
+
+**De simulações.** A previsão do tempo é calculada num computador que divide a atmosfera em cubos e avança no tempo aos poucos. O resultado é um campo completo, sem buracos, e é um **modelo**, e não uma medida. Um mapa de previsão deveria sempre dizer de quando é a previsão e para quando ela vale.
+
+A diferença entre medir, interpolar e simular desaparece quando tudo vira cor. Está nas suas mãos escrevê-la na legenda.
+
+### Três dimensões
+
+Uma tomografia é um campo com três dimensões de espaço. O recurso mais usado é o mais simples: mostrar **fatias**, uma ao lado da outra ou uma de cada vez. É o que o médico faz. Lembre da seção [4.2](4-2-regras-de-design.qmd): aqui o 3D se justifica, porque o assunto tem forma, e ainda assim a fatia plana costuma ser melhor para medir.
+
+## Pratique
+
+1. Campo ou itens? a) Temperatura do ar em Minas Gerais. b) Lojas de Varginha. c) Ruído numa rua movimentada. d) Nota dos alunos de uma turma.
+2. Num mapa, as curvas de nível estão muito juntas entre a estrada e o rio. O que esperar do caminho?
+3. Um mapa da chuva de Minas foi feito com 20 estações e mostra uma mancha seca exatamente em volta de uma delas. Dê duas explicações.
+4. No relevo desta seção, sorteie 12 posições com `np.random` e marque com `plt.plot(..., "o")` onde você teria medido. Algum ponto caiu perto do topo do morro mais alto?
+5. O que você usaria para mostrar a) onde o vento é forte o bastante para uma usina; b) para onde a fumaça de uma queimada vai?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Campo. b) Itens. c) Campo: em qualquer lugar da rua há um nível de ruído. d) Itens.
+
+**2.** Uma descida íngreme.
+
+**3.** Choveu menos ali, ou o aparelho está com defeito. Uma terceira: a medida é de outro dia. O contorno redondo em volta de um ponto só é um sinal de alerta, porque mostra que nenhum vizinho confirma o valor.
+
+**4.** Uma forma de fazer, depois do código do relevo:
+
+```python
+sorteio = np.random.default_rng(1)
+px, py = sorteio.uniform(0, 6, 12), sorteio.uniform(0, 4, 12)
+plt.plot(px, py, "o", color="black")
+```
+
+Troque o 1 por outros números. Em vários sorteios, nenhum ponto cai perto do topo, em (1,6; 2,3), e o morro mais alto sairia mais baixo do que é.
+
+**5.** a) Mapa de calor da velocidade, com uma isolinha no valor mínimo. b) Linhas de corrente.
+:::
+
+## Resumo
+
+- Um campo tem valor em todo lugar. Nós o conhecemos em alguns pontos, e o resto é interpolação.
+- Diga onde e quantas foram as medidas.
+- Mapa de calor para a impressão, isolinhas para ler valores.
+- Linhas juntas querem dizer mudança rápida.
+- No vento, setas mostram cada lugar, e linhas de corrente mostram o conjunto.
+- Medida, interpolação e simulação são coisas diferentes. Escreva qual é.
+
+## Fontes
+
+Para os conceitos:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 8. (Campos escalares e vetoriais. Em inglês.)
+- TELEA, Alexandru C. *Data visualization: principles and practice*. 2. ed. Boca Raton: CRC Press, 2015. (O livro da bibliografia que mais se dedica a campos, e o capítulo 3 trata da amostragem. Em inglês.)
+
+Para ir além:
+
+- INMET. *Mapa de estações*. Disponível em: <https://mapas.inmet.gov.br>. (Onde estão as estações do tempo no Brasil.)
+- BECCARIO, Cameron. *earth: a global map of wind, weather, and ocean conditions*. Disponível em: <https://earth.nullschool.net>. (O vento do planeta em linhas de corrente animadas. Vem de um modelo, e não de medidas. Em inglês.)
+- MATPLOTLIB. *Contour demo*. Disponível em: <https://matplotlib.org/stable/gallery/images_contours_and_fields/contour_demo.html>. (Opções das isolinhas, com código. Em inglês.)

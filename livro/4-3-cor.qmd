@@ -3,11 +3,185 @@ title: "4.3 Cor"
 subtitle: "Capítulo 4 · Encoding e design"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [18](../aulas/aula-18/index.qmd) e [19](../aulas/aula-19/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [18](../aulas/aula-18/index.qmd) e [19](../aulas/aula-19/index.qmd).
 
-## O que vem nesta seção
+Entre 2010 e 2022, a população de alguns municípios do Sul de Minas cresceu, e a de outros encolheu. Os dois mapas mostram isso, com os mesmos dados e as mesmas faixas. Em qual deles você descobre **quem encolheu**?
 
-- Luminância, saturação e matiz
-- Mapas de cor categóricos, sequenciais e divergentes
-- Daltonismo e acessibilidade
-- Cor de destaque e cor com propósito
+![Crescimento anual da população de 2010 a 2022, em porcentagem. Fonte: IBGE, Censos de 2010 e 2022.](figuras/crescimento-mapas.svg){fig-alt="Dois mapas do Sul de Minas. À esquerda, tons de azul, do claro ao escuro. À direita, tons de laranja para quem encolheu e de roxo para quem cresceu. No da direita, os municípios que encolheram se destacam, com um grupo no noroeste."}
+
+No da esquerda, o zero está escondido entre dois azuis. No da direita, ele é uma fronteira: laranja encolheu, roxo cresceu. São 43 dos 146 municípios em laranja.
+
+A cor é o canal mais tentador e o mais fácil de errar. Esta seção dá um jeito de escolher que não depende de bom gosto.
+
+## Três canais num só
+
+Você já viu na seção [2.3](2-3-marcas-e-canais.qmd) que "cor" são três coisas:
+
+![Os três canais da cor. Os dois primeiros têm ordem. O terceiro, não.](figuras/cor-tres-canais.svg){fig-alt="Três fileiras de sete quadrados. Luminância: do azul muito claro ao muito escuro, com a pergunta quanto. Saturação: do cinza ao azul vivo, com a pergunta quanto. Matiz: azul, laranja, verde, roxo, amarelo, vermelho e cinza, com a pergunta qual."}
+
+- A **luminância** (*luminance*) é o quanto a cor é clara ou escura. O olho enxerga detalhes por ela, e por isso texto precisa de contraste de luminância com o fundo.
+- A **saturação** (*saturation*) é o quanto a cor é viva.
+- O **matiz** (*hue*) é o que chamamos de cor no dia a dia: azul, laranja, verde.
+
+Ponha os quadrados da primeira fileira em ordem: fácil. Agora, os da terceira. Verde vem antes ou depois de roxo? O arco-íris tem uma sequência na física, mas o olho não vê o verde como "mais" do que o roxo.
+
+Daí sai a escolha principal. **Luminância e saturação para quanto. Matiz para qual.**
+
+## Que mapa de cores usar
+
+Um **mapa de cores** (*colormap*) diz que cor corresponde a cada valor. Há três famílias, e a pergunta que escolhe é: que tipo de atributo é este?
+
+| Atributo | Família | Exemplo | No seaborn |
+|---|---|---|---|
+| Categorias sem ordem | **Categórico** | Microrregião | `"colorblind"`, `"tab10"` |
+| Do pouco ao muito | **Sequencial** | População, produção | `"Blues"`, `"viridis"` |
+| Dois lados de um ponto central | **Divergente** | Crescimento, saldo | `"PuOr"`, `"RdBu"` |
+
+: {tbl-colwidths="[28,18,24,30]"}
+
+### Categórico
+
+Os matizes devem ser bem diferentes entre si e ter força parecida, para nenhum gritar mais do que os outros. Pare em **seis ou sete**. Além disso, o leitor confunde as cores e não acha mais nada na legenda. Se houver doze categorias, junte as pequenas em "outras", faça painéis ou destaque poucas.
+
+Mantenha a cor de cada coisa no trabalho inteiro. Se Varginha é azul na primeira figura, ela é azul na última.
+
+### Sequencial
+
+Vai do claro ao escuro. Em fundo branco, o costume é o **escuro para o muito**, porque o que é claro some no papel.
+
+### Divergente
+
+Dois matizes que escurecem para lados opostos, com um tom claro no meio. Só faz sentido se o meio **quer dizer alguma coisa**: zero, a média, a meta. E o meio da cor precisa cair no meio do dado:
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+
+grade = emprego[emprego["ano"] <= 2025].pivot_table(index="ano", columns="mes", values="saldo", aggfunc="sum")
+
+sns.heatmap(grade, cmap="RdBu", center=0)    # o branco fica no zero
+```
+
+O `center=0` é a parte importante. Sem ele, o branco cairia no meio entre o menor e o maior valor, e meses com vagas fechadas poderiam aparecer em azul. Rode e olhe a última coluna: dezembro fecha vagas em todos os anos.
+
+### Contínuo ou em faixas?
+
+O mapa de cores pode variar aos poucos ou em **degraus**. O contínuo mostra nuances. Os degraus permitem dizer em que faixa cada item está. Os mapas do começo desta seção usam seis degraus, e por isso dá para responder "quem encolheu mais de 1% ao ano?".
+
+## O problema do arco-íris
+
+Durante décadas, muitos programas científicos usaram o arco-íris como padrão. Ele ainda aparece em previsões do tempo e em exames médicos.
+
+![O mesmo dado com dois mapas de cores. Embaixo, a rampa de cada um e como ela fica em cinza. Dados inventados.](figuras/arco-iris.svg){fig-alt="Duas manchas com dois morros. No arco-íris, há anéis bem marcados em ciano e amarelo. Em cinza, a rampa vai do escuro ao claro e volta ao escuro. No viridis, a passagem é suave, e a rampa em cinza clareia do começo ao fim."}
+
+Olhe a tira de cinza embaixo do arco-íris: ela escurece, clareia e escurece de novo. O máximo e o mínimo ficam parecidos. Há três defeitos:
+
+- **não tem ordem** natural, então é preciso consultar a legenda;
+- **inventa fronteiras**: os anéis em ciano e amarelo parecem mudanças bruscas, e o dado sobe devagar;
+- **some** em preto e branco e para muitos daltônicos.
+
+O **viridis**, à direita, foi feito para corrigir isso. Ele muda de matiz, o que ajuda a distinguir valores, e clareia sem parar do começo ao fim. É o padrão do matplotlib desde a versão 2.0, de 2017. Na dúvida, use-o.
+
+## Quem não vê como você
+
+Cerca de **1 em cada 12 homens** e 1 em cada 250 mulheres confundem o vermelho e o verde, segundo estudos feitos principalmente com europeus. Numa sala com 40 alunos, é provável que haja um ou dois. Esse é o tipo mais comum de **daltonismo**.
+
+![Saldo de empregos com carteira em cada mês de 2025, no Sul de Minas. À direita, uma simulação de deuteranopia, um dos tipos de daltonismo. Fonte: Ministério do Trabalho e Emprego, Novo CAGED.](figuras/daltonismo.svg){fig-alt="Quatro gráficos de barras iguais. Em verde e vermelho, a simulação deixa as barras positivas e negativas no mesmo tom de oliva. Em azul e laranja, a simulação deixa as positivas azuis e as negativas em amarelo escuro, bem diferentes."}
+
+Verde para bom e vermelho para ruim é a combinação mais popular e a que mais falha. Na simulação, as duas viram o mesmo marrom. Azul e laranja continuam separados.
+
+Repare que, mesmo na pior versão, o gráfico ainda funciona. As barras negativas estão **para baixo**. Essa é a melhor proteção: **nunca deixe a informação só na cor**. Repita-a na posição, na forma, no tipo de linha ou num nome escrito ao lado.
+
+Duas verificações rápidas:
+
+1. **Teste do cinza.** Veja o gráfico em preto e branco. Se ainda dá para ler, a luminância está fazendo o trabalho.
+2. **Simulador.** Ferramentas como o [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/) mostram a imagem como um daltônico a veria.
+
+No seaborn, `sns.set_palette("colorblind")` já troca as cores padrão por um conjunto mais seguro.
+
+## Cor com propósito
+
+Vamos agora ao erro mais comum, e ele não está na escolha da paleta. Está em pintar sem motivo:
+
+![Crescimento anual da população, de 2010 a 2022, em porcentagem, nos municípios com mais de 40 mil habitantes, fora Extrema. Fonte: IBGE.](figuras/cor-destaque.svg){fig-alt="Dois gráficos de barras iguais, com treze municípios. À esquerda, cada barra tem uma cor. À direita, todas são cinza e só a de Varginha, com 0,86, é laranja, em segundo lugar, atrás de Pouso Alegre, com 1,28."}
+
+À esquerda, treze barras com sete cores, que se repetem sem querer dizer nada. O leitor vai procurar o que Alfenas e Pouso Alegre, as duas em azul, têm em comum. À direita, há uma pergunta: como vai Varginha?
+
+O **cinza** é a cor mais útil da paleta. Tudo o que é contexto fica cinza, e a cor vai para quem é o assunto. Um elemento colorido entre cinzas salta aos olhos antes de qualquer leitura, como você viu na seção [2.4](2-4-percepcao-visual.qmd).
+
+```python
+municipios = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+grandes = municipios[(municipios["populacao_2022"] > 40000) & (municipios["municipio"] != "Extrema")]
+grandes = grandes.sort_values("cresc_pop_2010_2022_pct_aa", ascending=False)
+
+cores = ["#f47230" if nome == "Varginha" else "#b8bdc6" for nome in grandes["municipio"]]
+plt.barh(grandes["municipio"], grandes["cresc_pop_2010_2022_pct_aa"], color=cores)
+plt.gca().invert_yaxis()    # o maior em cima
+```
+
+A lista `cores` tem uma cor para cada barra: laranja se for Varginha, cinza se não for. Trocar o nome é trocar o assunto do gráfico.
+
+Tirei Extrema, que cresceu 5,35% ao ano e deixaria todas as outras barras curtas, e avisei na legenda. Quando esconder alguém, conte ao leitor.
+
+### Três perguntas antes de pintar
+
+1. **O que esta cor quer dizer?** Se a resposta for "nada", use uma cor só.
+2. **Ela combina com o tipo do atributo?** Matiz para qual, luminância para quanto.
+3. **Alguém vai perder a informação sem ela?** Se sim, repita-a em outro canal.
+
+E lembre que cores têm significado antes do seu gráfico. Vermelho já é perigo, prejuízo, um time e um partido. Isso varia de um lugar para outro. Use a favor quando der, e não brigue com o costume: água em laranja e fogo em azul fazem o leitor tropeçar.
+
+### Áreas grandes, cores suaves
+
+O tamanho da marca muda a cor que você enxerga. Num ponto pequeno ou numa linha fina, tons claros somem, e é preciso uma cor viva. Num mapa ou num fundo, a mesma cor viva cansa. A regra é **viva no pequeno, suave no grande**.
+
+## Pratique
+
+1. Que família de cores você usaria? a) Partido do prefeito de cada município. b) Chuva acumulada no mês. c) Diferença entre a temperatura do dia e a média histórica. d) Nível de escolaridade.
+2. Um mapa de lucro e prejuízo das lojas usa o viridis. O leitor não acha quem teve prejuízo. O que você muda?
+3. Um painel de ônibus usa uma bolinha verde para "no horário" e uma vermelha para "atrasado". Melhore-o sem trocar as cores.
+4. Um gráfico de linhas tem 15 municípios em 15 cores. O leitor quer saber da cidade dele, Machado. O que você faz?
+5. Rode o mapa de calor desta seção com `cmap="viridis"`, sem o `center`. O que ficou mais difícil de ver?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Categórica. b) Sequencial. c) Divergente, com o centro no zero. d) Sequencial: a escolaridade tem ordem.
+
+**2.** Troco por um mapa divergente com o centro no zero. O sinal passa a ser a primeira coisa que se vê.
+
+**3.** Trocar a forma, com ✓ e ✗, ou escrever a palavra ao lado da bolinha. A cor vira um reforço.
+
+**4.** Todas em cinza e Machado em cor viva, com o nome escrito ao lado da linha.
+
+**5.** A fronteira entre abrir e fechar vagas. O viridis mostra que dezembro é o menor, mas não que ele é negativo.
+:::
+
+## Resumo
+
+- Cor são três canais. Luminância e saturação dizem quanto, e matiz diz qual.
+- O tipo do atributo escolhe a família: categórica, sequencial ou divergente.
+- O divergente precisa de um centro com significado, no lugar certo.
+- O arco-íris inventa fronteiras e não tem ordem. Prefira o viridis.
+- Não deixe a informação só na cor. Evite depender de verde contra vermelho.
+- Cinza para o contexto, cor para o assunto.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- IBGE. *Censo Demográfico 2022*. Tabela 4709. Disponível em: <https://sidra.ibge.gov.br/tabela/4709>. (População e taxa de crescimento.)
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Saldo de empregos por mês.)
+- BIRCH, Jennifer. Worldwide prevalence of red-green color deficiency. *Journal of the Optical Society of America A*, v. 29, n. 3, p. 313–320, 2012. (Quantos são os daltônicos. Em inglês.)
+- MACHADO, Gustavo M.; OLIVEIRA, Manuel M.; FERNANDES, Leandro A. F. A physiologically-based model for simulation of color vision deficiency. *IEEE Transactions on Visualization and Computer Graphics*, v. 15, n. 6, p. 1291–1298, 2009. (O modelo da simulação, de pesquisadores da UFRGS. Em inglês.)
+- BORLAND, David; TAYLOR II, Russell M. Rainbow color map (still) considered harmful. *IEEE Computer Graphics and Applications*, v. 27, n. 2, p. 14–17, 2007. (Os defeitos do arco-íris. Em inglês.)
+
+Para ir além:
+
+- BREWER, Cynthia; HARROWER, Mark. *ColorBrewer 2.0*. Disponível em: <https://colorbrewer2.org>. (Paletas prontas das três famílias. Em inglês.)
+- STRACHNYI, Kate. *A cor dos dados*. São Paulo: Novatec, 2023. (Um livro em português só sobre cor em gráficos.)
+- WARE, Colin. *Information visualization: perception for design*. 3. ed. Waltham: Morgan Kaufmann, 2013. Cap. 4. (Como o olho vê a cor. Em inglês.)

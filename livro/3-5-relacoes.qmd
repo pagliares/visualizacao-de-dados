@@ -3,11 +3,222 @@ title: "3.5 Relações"
 subtitle: "Capítulo 3 · Ferramental e EDA"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [12](../aulas/aula-12/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [12](../aulas/aula-12/index.qmd).
 
-## O que vem nesta seção
+Nos municípios do Sul de Minas, quanto mais empregos com carteira assinada, mais mortes. A relação é fortíssima. Numa escala em que o máximo é 1, ela chega a 0,94. Trabalhar mata?
 
-- Dispersão e correlação
-- Matriz de dispersão
-- Séries temporais
-- O paradoxo de Simpson
+![Empregos e óbitos em 2020: um ponto por município. Fontes: Ministério do Trabalho e Emprego, Novo CAGED (dezembro de 2020); Ministério da Saúde, SIM; IBGE, Censo 2022.](figuras/obitos-empregos.svg){fig-alt="Duas dispersões. À esquerda, com os totais, os pontos formam uma reta que sobe, com r igual a 0,94. À direita, com os mesmos dados por mil habitantes, os pontos formam uma nuvem sem direção clara, com r igual a menos 0,16."}
+
+O gráfico da esquerda é verdadeiro, e a conclusão é absurda. Poços de Caldas tem muitos empregos e muitas mortes pelo mesmo motivo: tem muita **gente**. No da direita, dividi os dois totais pela população, e a relação praticamente sumiu.
+
+Na seção anterior, olhamos um atributo de cada vez. Agora a pergunta é como dois atributos **variam juntos**. É a pergunta mais interessante da análise de dados e a que mais produz bobagem.
+
+## Ler uma dispersão
+
+O **gráfico de dispersão** (*scatter plot*) põe cada atributo num eixo. Diante de um, faça quatro perguntas:
+
+1. **Direção.** Quando um cresce, o outro cresce, diminui ou não muda?
+2. **Forma.** A nuvem acompanha uma reta ou faz uma curva?
+3. **Força.** Os pontos estão juntos ou muito espalhados?
+4. **Exceções.** Alguém foge do padrão? Quem é?
+
+Este é o código do gráfico da direita. A primeira parte junta três tabelas, e o `merge` usa o código do IBGE como chave:
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+municipios = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+obitos = pd.read_csv(endereco + "obitos_sul_de_minas_2020.csv")
+emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+
+# uma linha por município, com o total de óbitos
+mortes = obitos.groupby("cod_ibge_residencia").size().reset_index(name="obitos")
+vagas = emprego.query("ano == 2020 and mes == 12")[["cod_ibge", "estoque"]]
+
+tabela = municipios.merge(mortes, left_on="cod_ibge", right_on="cod_ibge_residencia")
+tabela = tabela.merge(vagas, on="cod_ibge")
+
+tabela["obitos_mil"] = tabela["obitos"] / tabela["populacao_2022"] * 1000
+tabela["vagas_mil"] = tabela["estoque"] / tabela["populacao_2022"] * 1000
+
+sns.scatterplot(data=tabela, x="vagas_mil", y="obitos_mil")
+```
+
+Veremos o `groupby` com calma na seção [3.6](3-6-qualidade-e-transformacao.qmd).
+
+## Correlação: um número para a nuvem
+
+O **coeficiente de correlação** (*correlation coefficient*), chamado de **r**, resume a nuvem num número entre −1 e 1:
+
+- o **sinal** dá a direção: positivo quando sobem juntos, negativo quando um sobe e o outro desce;
+- o **tamanho** diz o quanto os pontos se aproximam de uma **reta**.
+
+```python
+tabela["estoque"].corr(tabela["obitos"])          # 0.94
+tabela["vagas_mil"].corr(tabela["obitos_mil"])    # -0.16
+```
+
+![Cinco conjuntos simulados e o seu r.](figuras/correlacoes.svg){fig-alt="Cinco pequenas dispersões. Com r igual a 0,95, os pontos quase formam uma reta que sobe. Com 0,5, uma nuvem alongada que sobe. Com zero, uma nuvem redonda. Com menos 0,8, uma faixa que desce. A última também tem r zero, mas os pontos formam uma curva perfeita em forma de U."}
+
+Olhe o último quadro. Existe uma relação perfeita ali, em forma de U, e o r é **zero**. O coeficiente só enxerga retas. "r perto de zero" quer dizer "sem relação **em linha reta**", e não "sem relação".
+
+O quarteto de Anscombe, da seção [1.1](1-1-o-que-e-visualizacao.qmd), dá o mesmo recado por outro lado: quatro desenhos diferentes com o mesmo r. Calcule o número, e nunca sem o gráfico.
+
+## Correlação não é causa
+
+Se A e B andam juntos, há pelo menos quatro explicações:
+
+| Explicação | Exemplo |
+|---|---|
+| A causa B | Mais área plantada, mais café colhido |
+| B causa A | Bairros com mais policiais têm mais crimes, porque a polícia foi mandada para lá |
+| Um terceiro fator causa os dois | População, no exemplo dos empregos e das mortes |
+| Coincidência | Compare séries suficientes, e alguma vai combinar |
+
+: {tbl-colwidths="[42,58]"}
+
+O terceiro caso é o mais comum e tem nome: **variável de confusão** (*confounding variable*). Com dados de municípios, ela quase sempre é a população. Antes de correlacionar dois totais, divida os dois pelo número de habitantes. Boa parte das descobertas espantosas desaparece ali.
+
+Um gráfico não prova uma causa. Ele pode sugerir uma, e a frase honesta é "municípios com mais X **também têm** mais Y", em vez de "X **aumenta** Y".
+
+## Muitos atributos de uma vez
+
+Quando chega uma tabela com cinco ou seis colunas numéricas, a **matriz de dispersão** (*scatter plot matrix*, SPLOM) cruza todas com todas:
+
+```python
+colunas = ["populacao_2022", "pib_per_capita_2022_reais",
+           "cresc_pop_2010_2022_pct_aa", "receita_corrente_per_capita_2024_reais"]
+sns.pairplot(municipios[colunas], corner=True, height=2)
+```
+
+Ela é ótima para o primeiro olhar e ruim para apresentar. Com mais de seis colunas, os quadros ficam ilegíveis. Nesse caso, troque os pontos pelo r de cada par, num **mapa de calor**:
+
+```python
+r = municipios[colunas].corr()
+sns.heatmap(r, vmin=-1, vmax=1, cmap="RdBu", annot=True)
+```
+
+Os limites `vmin=-1` e `vmax=1` põem o branco no zero. O mapa serve de índice: ele diz em que pares vale a pena olhar a dispersão. Lembre-se de que cada quadrinho esconde uma nuvem.
+
+### Pontos demais
+
+Com milhares de linhas, os pontos se cobrem e viram uma mancha. Tente, nesta ordem:
+
+1. pontos menores e **transparentes**, com `s=10, alpha=0.3`;
+2. um **pequeno deslocamento** ao acaso, quando os valores são arredondados e caem no mesmo lugar. Avise na legenda;
+3. **contar** em vez de desenhar: um histograma de duas dimensões, com `sns.histplot(data=..., x=..., y=...)`, em que a cor mostra quantos pontos há em cada quadrado.
+
+## Quando o tempo entra
+
+Uma **série temporal** (*time series*) também é uma relação entre dois atributos, e um deles é o tempo. Isso muda o desenho. Os pontos têm ordem, e a **linha** existe para mostrá-la. Entre dois municípios não há caminho. Entre dois meses, há.
+
+Aqui estão as contratações com carteira na região, mês a mês:
+
+![Admissões com carteira nos municípios do Sul de Minas, de janeiro de 2020 a outubro de 2026. Fonte: Ministério do Trabalho e Emprego, Novo CAGED.](figuras/admissoes-serie.svg){fig-alt="Linha cinza em ziguezague, com quedas todo mês de dezembro, e uma linha azul lisa por cima, a média móvel. A linha cinza despenca em abril de 2020, para menos de 9 mil. A azul sobe de 17 mil, em 2020, para cerca de 30 mil em 2025 e se estabiliza."}
+
+Três coisas acontecem ao mesmo tempo nessa linha cinza, e vale separá-las:
+
+- a **tendência** (*trend*), o movimento longo: as admissões subiram de cerca de 17 mil por mês, em 2020, para perto de 30 mil em 2025;
+- a **sazonalidade** (*seasonality*), o que se repete todo ano: há uma queda em cada dezembro e um pico entre fevereiro e maio;
+- os **eventos**, que acontecem uma vez: em abril de 2020, no começo da pandemia, foram 8,5 mil admissões.
+
+### Média móvel
+
+Para enxergar a tendência, a linha azul usa a **média móvel** (*moving average*): cada ponto é a média dos meses em volta.
+
+```python
+mensal = emprego.groupby(["ano", "mes"])["admissoes"].sum()
+movel = mensal.rolling(12, center=True).mean()
+```
+
+Escolhi doze meses de propósito. Uma janela de um ano contém sempre um dezembro, um fevereiro e todos os outros, e a sazonalidade se cancela. Com uma janela de três meses, ela continuaria ali.
+
+O preço são as pontas. A linha azul começa depois e termina antes, porque ali faltam vizinhos. Ao mostrar uma média móvel, diga o tamanho da janela e deixe os dados originais ao fundo.
+
+### Compare o que é comparável
+
+"As admissões caíram 25% em dezembro" é uma notícia velha: caem todo dezembro. Compare dezembro com o **dezembro anterior**. E cuidado com o período incompleto. A nossa série vai até outubro de 2026, e somar o ano de 2026 para compará-lo com 2025 mostraria uma queda que não houve.
+
+## Quando o grupo muda a resposta
+
+Em 342 pinguins da Antártida, foram medidos o comprimento e a altura do bico. Bico mais comprido é bico mais baixo?
+
+![Medidas do bico de pinguins de três espécies. Dados: Horst, Hill e Gorman (2020), domínio público.](figuras/simpson.svg){fig-alt="Duas dispersões com os mesmos pontos. À esquerda, todos em cinza, com uma reta que desce. À direita, coloridos por espécie, com três retas que sobem: Adélia, Barbicha e Gentoo."}
+
+Com todos juntos, a reta desce. Dentro de **cada** espécie, ela sobe. As duas contas estão certas.
+
+Isso se chama **paradoxo de Simpson** (*Simpson's paradox*): uma relação que aparece no total enfraquece, some ou se inverte quando os dados são separados em grupos. Aqui, a espécie Gentoo tem o bico comprido e baixo, e a Adélia, curto e alto. Misturar as duas cria uma descida que nenhum pinguim conhece.
+
+O exemplo dos pinguins é inofensivo. Este, com números inventados, não é:
+
+| | Hospital A | Hospital B |
+|---|:-:|:-:|
+| Casos leves: recuperados | 95 de 100 (**95%**) | 810 de 900 (90%) |
+| Casos graves: recuperados | 540 de 900 (**60%**) | 50 de 100 (50%) |
+| **Total** | 635 de 1.000 (64%) | 860 de 1.000 (**86%**) |
+
+: {tbl-colwidths="[36,32,32]"}
+
+No total, o hospital B parece muito melhor. Nos casos leves, o A é melhor. Nos graves, também. O A perde no total porque recebe os doentes que os outros não querem.
+
+Para qual número olhar? Depende da pergunta, e nenhum gráfico decide por você. É preciso saber como os dados surgiram. O hábito que protege é este: diante de uma relação forte, pergunte **que grupos estão misturados aqui** e refaça o gráfico com `hue` ou `col`.
+
+## Pratique
+
+1. Que explicação é a mais provável?
+    a. Nos meses em que se vende mais sorvete, há mais afogamentos.
+    b. Alunos que faltam mais tiram notas menores.
+    c. Nos municípios com mais igrejas, há mais bares.
+2. O r entre duas colunas é 0,02. Um colega conclui que elas não têm relação. O que você responde?
+3. Uma loja vendeu 30% menos em janeiro do que em dezembro. O gerente quer demitir. Que comparação você sugeriria antes?
+4. Com a tabela desta seção, calcule o r entre `pib_per_capita_2022_reais` e `cresc_pop_2010_2022_pct_aa`, com e sem Extrema. O que aconteceu?
+5. Um curso tem 70% de aprovação à noite e 80% de manhã. A coordenação conclui que o turno da manhã ensina melhor. Que grupos você separaria?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Um terceiro fator: o calor. b) Pode ser causa, nos dois sentidos, ou um terceiro fator, como o trabalho ou uma doença. O gráfico não distingue. c) A população: cidade maior tem mais de tudo.
+
+**2.** Que não têm relação em linha reta. Pode haver uma curva. Falta ver a dispersão.
+
+**3.** Janeiro contra o janeiro anterior. Dezembro tem o Natal, e a queda se repete todo ano.
+
+**4.** Um único município entre 146 muda o resultado:
+
+```python
+x, y = "pib_per_capita_2022_reais", "cresc_pop_2010_2022_pct_aa"
+print(round(tabela[x].corr(tabela[y]), 2))                     # 0.53
+sem = tabela[tabela["municipio"] != "Extrema"]
+print(round(sem[x].corr(sem[y]), 2))                           # 0.23
+```
+
+Extrema não é um erro. O problema é resumir a nuvem num número só.
+
+**5.** Quem trabalha e quem não trabalha, por exemplo, ou as disciplinas de cada turno. Pode ser que, dentro de cada grupo, a diferença suma ou se inverta.
+:::
+
+## Resumo
+
+- Leia uma dispersão pela direção, pela forma, pela força e pelas exceções.
+- O r mede o quanto os pontos se aproximam de uma reta. Não vê curvas e se deixa levar por um único ponto.
+- Dois totais por município quase sempre têm correlação, por causa da população. Divida antes.
+- Correlação sugere, e não prova, uma causa.
+- Numa série temporal, separe tendência, sazonalidade e eventos.
+- Uma relação pode se inverter quando os grupos são separados. Procure os grupos.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Empregos e admissões por município.)
+- BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*, 2020. Disponível em: <https://opendatasus.saude.gov.br>. (Óbitos por município de residência.)
+- HORST, Allison; HILL, Alison; GORMAN, Kristen. *palmerpenguins*. 2020. Disponível em: <https://allisonhorst.github.io/palmerpenguins/>. (Os pinguins. Em inglês.)
+- SIMPSON, E. H. The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society, Series B*, v. 13, n. 2, p. 238–241, 1951. (O paradoxo ganhou o nome do autor deste artigo. Em inglês.)
+
+Para ir além:
+
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. [Cap. 12](https://clauswilke.com/dataviz/visualizing-associations.html), [cap. 13](https://clauswilke.com/dataviz/time-series.html) e [cap. 14](https://clauswilke.com/dataviz/visualizing-trends.html). (Associações, séries e tendências. Leitura gratuita, em inglês.)
+- VIGEN, Tyler. *Spurious correlations*. Disponível em: <https://www.tylervigen.com/spurious-correlations>. (Coincidências reais e engraçadas. Em inglês.)

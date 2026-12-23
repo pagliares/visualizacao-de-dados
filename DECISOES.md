@@ -771,6 +771,17 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 
 Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. O professor ainda não sabe o horário. O PDF oficial do programa de ensino ainda diz que o projeto é apresentado nas aulas 34 e 35: corrigir no sistema acadêmico e trocar o arquivo.
 
+## 2026-12-23 · Capítulos 3 a 6 do livro
+
+**Em avaliação.** Nesta primeira passagem, o professor faz só revisões por cima, até o livro ficar completo. A releitura com calma, desde o início, vem depois. Por isso, as seções dos capítulos 3 a 6 saem com o selo "Em construção", no tom e no formato do capítulo 1.
+
+- Todo o código das seções foi executado com os arquivos da pasta `dados/`, e os números do texto foram conferidos com o resultado.
+- **Capítulo 3:** os exemplos usam café, educação, óbitos e emprego do Sul de Minas. O erro de declaração de Varginha (2022 e 2023) abre a seção 3.6. O paradoxo de Simpson usa os pinguins de Palmer e uma tabela inventada de dois hospitais. A seção 3.7 tem gráficos interativos no site e uma versão parada deles no PDF.
+- **Capítulo 4:** os exemplos são do Sul de Minas, menos três: o mapa-múndi das projeções, o cartograma dos estados e os campos da seção 4.5, em que relevo e vento são inventados, com aviso na legenda. A seção 4.2 calcula o fator de mentira com a receita por habitante de Pouso Alegre e de Varginha.
+- **Capítulo 5:** as quatro seções constroem apps em Dash com os gastos das prefeituras e o emprego. O código sai do próprio texto e vai para `livro/apps/`, com `scripts/gerar_apps_livro.py`, que também faz as telas. As demonstrações em D3 são as das aulas 26, 27 e 29.
+- **Capítulo 6:** a história da seção 6.1 é o café vendido aos Estados Unidos em 2025. A tarifa extra entra como anotação, sem ser tratada como causa. O público, a diretoria de uma cooperativa, é inventado, e o texto avisa.
+- As figuras são geradas por `scripts/gerar_figuras_livro_cap3.py` e pelos scripts dos outros capítulos, com o estilo comum de `scripts/livro_comum.py`. As interativas saem de `scripts/gerar_figuras_plotly.py`, que passou a aceitar uma seção do livro.
+
 ## 2026-12-23 · Notebooks modelo dos exercícios 1 e 2
 
 **Em avaliação.** Os dois notebooks prometidos nos enunciados ficam em `exercicios/exercicio-01/modelo.ipynb` e `exercicios/exercicio-02/modelo.ipynb`, com link para o Colab na página de cada exercício.

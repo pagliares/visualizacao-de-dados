@@ -3,11 +3,193 @@ title: "6.1 Do gráfico à mensagem"
 subtitle: "Capítulo 6 · Storytelling"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [31](../aulas/aula-31/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [31](../aulas/aula-31/index.qmd).
 
-## O que vem nesta seção
+Você tem dez segundos da atenção de alguém. Qual destes dois gráficos você mostra?
 
-- Contexto e público
-- A escolha do visual
-- Eliminar o entulho e focar a atenção
-- Títulos e anotações
+![O café exportado pelo Sul de Minas para seis destinos, de 2015 a 2025, antes e depois da limpeza. Fonte: Ministério do Desenvolvimento, Indústria, Comércio e Serviços, Comex Stat.](figuras/entulho-limpeza.svg){fig-alt="À esquerda, seis linhas coloridas com marcadores diferentes, moldura preta, fundo e grade cinza, datas inclinadas e legenda separada. À direita, as mesmas linhas em cinza, com o nome do país na ponta de cada uma e só três anos no eixo."}
+
+O da direita é mais limpo, e ainda não serve. Ele não diz **nada**. Quem olha pensa "são exportações de café" e vai embora. Falta a mensagem.
+
+Nos capítulos anteriores, o gráfico era para **você** descobrir coisas. Agora ele é para **outra pessoa** entender uma coisa que você já descobriu. São trabalhos diferentes. Na exploração, você faz cinquenta gráficos. Na apresentação, mostra um ou dois.
+
+Contar bem o que os dados dizem tem o nome de **data storytelling**, a narrativa com dados. Começa longe do computador.
+
+## Três perguntas antes do gráfico
+
+Responda nesta ordem:
+
+1. **Quem** vai ver?
+2. **O que** essa pessoa deve saber ou fazer depois?
+3. **Como** os dados ajudam nisso?
+
+A tentação é começar pela terceira. O resultado é um gráfico que mostra tudo o que você tem e não ajuda ninguém.
+
+"O público em geral" não é resposta para a primeira. Veja como o mesmo dado vira três trabalhos:
+
+| Quem | O que deve saber ou fazer | O que mostrar |
+|---|---|---|
+| Diretoria de uma cooperativa de café | decidir em que mercados investir | a queda dos Estados Unidos e a alta de outros países |
+| Produtor de café | entender o preço que recebe | o preço por quilo, ano a ano |
+| Leitor de um jornal da região | saber se a notícia o afeta | um número e uma frase |
+
+: {tbl-colwidths="[30,36,34]"}
+
+Neste capítulo, o público será a **diretoria da cooperativa**. É um exemplo inventado, com dados de verdade.
+
+### A mensagem numa frase
+
+Antes de abrir o Python, escreva a mensagem em **uma frase completa**, com o seu ponto de vista e com o que está em jogo. Nancy Duarte chama isso de **grande ideia** (*big idea*).
+
+- Fraca: "Exportação de café por destino." É um tema.
+- Melhor: "Os Estados Unidos compraram 25% menos café em 2025." É um fato.
+- Boa: "Os Estados Unidos compraram 25% menos, e a cooperativa deve usar o ano de preço alto para ampliar as vendas em outros países." Tem fato, consequência e pedido.
+
+Se a frase não sai, o problema não é o gráfico. Falta decidir o que você quer dizer.
+
+## Às vezes, basta o número
+
+Um ou dois números não precisam de gráfico:
+
+![A mesma informação em barras e em texto. Fonte: Comex Stat.](figuras/basta-numero.svg){fig-alt="À esquerda, duas barras: 238 em 2024 e 178 em 2025. À direita, o número menos 25% em laranja, bem grande, com a frase: foi a queda do café vendido aos Estados Unidos, de 238 mil toneladas, em 2024, para 178 mil, em 2025."}
+
+O texto da direita ganha em rapidez. E repare que, abaixo da porcentagem, estão os **dois valores**. "Caiu 25%" sozinho pode ser de 4 para 3 ou de 4 milhões para 3 milhões.
+
+Quando for o caso de um gráfico, escolha o mais fácil de ler **para aquele público**. Coordenadas paralelas podem ser perfeitas para você e um susto para a diretoria. Na dúvida, linhas para o tempo e barras para categorias resolvem quase tudo.
+
+## Tirar o entulho
+
+**Entulho** (*clutter*) é tudo o que ocupa espaço e não ajuda. Volte à primeira figura. O que saiu do gráfico da esquerda:
+
+| Saiu | Por quê |
+|---|---|
+| Moldura, fundo e grade escura | competem com as linhas |
+| Marcadores em todos os pontos | a linha já mostra o caminho |
+| Casas decimais ("100.00") | precisão que ninguém vai usar |
+| Datas inteiras e inclinadas | o ano basta, e na horizontal |
+| Legenda separada | o nome foi para a ponta da linha |
+
+: {tbl-colwidths="[44,56]"}
+
+É a razão dados-tinta da seção [4.2](4-2-regras-de-design.qmd), agora por outro motivo. Um gráfico que **parece** difícil perde o leitor antes de ele tentar.
+
+## Focar a atenção
+
+Com tudo em cinza, a pergunta fica simples: o que merece cor? Só o que a frase da mensagem cita.
+
+O destaque decide a história. Estes dois gráficos têm exatamente os mesmos dados:
+
+![Um gráfico e duas mensagens. Mil toneladas de café exportado. Fonte: Comex Stat.](figuras/dois-destaques.svg){fig-alt="Dois gráficos iguais de seis linhas. No primeiro, a linha dos Estados Unidos está em laranja, com o título Os Estados Unidos compraram 25% menos. No segundo, a da China está em laranja, com o título A China quadruplicou as compras desde 2022."}
+
+Isso é um poder e uma responsabilidade. Ao destacar uma linha, você **esconde** as outras. Por isso, na exploração, não destaque nada. Destaque só depois de saber o que é verdade.
+
+E um destaque por vez. Se quatro coisas gritam, ninguém ouve nenhuma. Para testar, desvie os olhos, volte ao gráfico e veja onde eles param primeiro. Se não for na mensagem, algo está errado.
+
+## Palavras no gráfico
+
+Agora o gráfico fala:
+
+![O gráfico pronto para a diretoria. Fonte: Comex Stat.](figuras/com-mensagem.svg){fig-alt="Título: Os Estados Unidos compraram 25% menos café em 2025. Subtítulo: Café exportado pelo Sul de Minas, em mil toneladas, para seis destinos. A linha dos Estados Unidos, em laranja, tem os valores 238 e 178 marcados. Uma anotação diz: De agosto a novembro de 2025, o café brasileiro pagou tarifa extra nos Estados Unidos. As outras linhas estão em cinza."}
+
+São quatro textos, cada um com uma função:
+
+- O **título** diz a conclusão. Um bom teste é procurar o **verbo**: "Exportação por destino" não tem, "Os Estados Unidos compraram menos" tem.
+- O **subtítulo** diz o que está desenhado: o quê, onde e em que unidade.
+- A **anotação** conta algo que os dados não mostram e que o leitor vai perguntar.
+- A **fonte** permite conferir.
+
+### O título não pode dizer mais do que os dados
+
+Leia de novo a anotação. Ela diz que houve uma tarifa extra. Ela **não** diz que a tarifa **causou** a queda. Pode ter causado parte. Mas a Bélgica, que não criou tarifa, comprou 38% menos no mesmo ano, e o preço subiu muito para todo mundo.
+
+"A tarifa derrubou as vendas" seria um título mais forte. Este gráfico não o sustenta. É a regra da seção [3.5](3-5-relacoes.qmd): correlação sugere, e não prova.
+
+## Faça você mesmo
+
+No matplotlib, tudo isso é texto e cor. O código é mais comprido do que os outros, e cada parte faz uma coisa:
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+exportacao = pd.read_csv(endereco + "exportacao_cafe_sul_de_minas_2000_2025.csv")
+recente = exportacao[exportacao["ano"] >= 2015]
+
+# uma coluna por país, em mil toneladas
+paises = ["Alemanha", "Estados Unidos", "Bélgica", "Itália", "China"]
+tabela = recente.pivot_table(index="ano", columns="pais_destino",
+                             values="peso_kg", aggfunc="sum")[paises] / 1_000_000
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+for pais in paises:
+    destaque = pais == "Estados Unidos"
+    cor = "#f47230" if destaque else "#9aa3b0"
+    ax.plot(tabela.index, tabela[pais], color=cor, linewidth=3 if destaque else 1.5)
+    ax.text(2025.2, tabela.loc[2025, pais], pais, color=cor, va="center")    # nome na ponta
+
+# tirar o entulho
+ax.spines[["top", "right", "left"]].set_visible(False)
+ax.set(xticks=[2015, 2020, 2025], ylim=(0, 300))
+
+# as palavras
+ax.text(0, 1.12, "Os Estados Unidos compraram 25% menos café em 2025",
+        transform=ax.transAxes, fontsize=14, fontweight="bold")
+ax.text(0, 1.05, "Café exportado pelo Sul de Minas, mil toneladas",
+        transform=ax.transAxes, color="#5f6670")
+fig.text(0.12, 0.01, "Fonte: Comex Stat.", fontsize=9, color="#5f6670")
+plt.show()
+```
+
+- `destaque` vale `True` só para um país, e dele dependem a cor e a espessura. Trocar o nome troca a história, e o título precisa ir junto.
+- `transform=ax.transAxes` faz a posição valer de 0 a 1 dentro do gráfico, em vez de anos e toneladas. Assim, (0, 1.12) é "à esquerda, um pouco acima".
+- Tirei o Japão, que termina quase no mesmo ponto da Itália, para os nomes não se cobrirem. Na figura, mantive o país e afastei os nomes à mão.
+
+## O último teste
+
+Mostre o gráfico a alguém que não conhece o assunto, sem explicar. Pergunte: **o que isto diz?** Se a resposta for a sua frase, está pronto. Se não for, não explique. Conserte o gráfico. Você não estará lá quando a diretoria o abrir.
+
+## Pratique
+
+1. Tema, fato ou grande ideia? a) "A merenda nas escolas municipais." b) "Metade dos alunos joga fora parte da merenda." c) "Metade dos alunos joga fora parte da merenda, e um cardápio escolhido com eles pode reduzir o desperdício."
+2. Reescreva como conclusão: "Número de empregos em Varginha, 2020 a 2026". O estoque passou de 100 para 124, em índice.
+3. Que público, e que ação, para um gráfico do movimento da biblioteca por hora do dia?
+4. Um colega escreveu: "A nova rotatória reduziu os acidentes", com barras de antes e depois. O que falta para sustentar isso?
+5. Mude o código para contar a história da China. Além da cor, o que mais precisa mudar?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Tema. b) Fato. c) Grande ideia: tem fato, ponto de vista e o que fazer.
+
+**2.** "O emprego em Varginha cresceu 24% desde 2020". A descrição vai para o subtítulo.
+
+**3.** Um exemplo: a direção da biblioteca, para decidir se abre mais cedo ou fecha mais tarde.
+
+**4.** Saber se os acidentes caíram também onde não houve rotatória, e se o "antes" não foi um ano ruim. Um título honesto: "Depois da rotatória, os acidentes caíram de X para Y".
+
+**5.** O país no `destaque`, o título e, talvez, o primeiro ano do gráfico. Como a China passa quase despercebida até 2022, o salto de 2023 pede uma marca com os dois valores: 12 e 56 mil toneladas.
+:::
+
+## Resumo
+
+- Explorar é para você. Apresentar é para outra pessoa.
+- Quem, o quê e como, nesta ordem.
+- Escreva a mensagem numa frase antes de desenhar.
+- Um ou dois números dispensam o gráfico.
+- Tire o entulho, ponha tudo em cinza e dê cor ao que a frase cita.
+- O título diz a conclusão, e nunca mais do que os dados sustentam.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>. (Exportação de café por município e destino.)
+- REVISTA CULTIVAR. *Reversão de tarifas dos EUA garante alívio ao café brasileiro*. 2025. [Disponível no site da revista](https://revistacultivar.com.br/noticias/reversao-de-tarifas-dos-eua-garante-alivio-ao-cafe-brasileiro). (A tarifa extra e a retirada dela.)
+- DUARTE, Nancy. *Resonate*: present visual stories that transform audiences. Hoboken: Wiley, 2010. (A origem da "grande ideia", que Knaflic retoma no capítulo 1. Em inglês.)
+
+Para ir além:
+
+- KNAFLIC, Cole Nussbaumer. *Storytelling com dados*. Rio de Janeiro: Alta Books, 2019. Cap. 1 a 5. (O livro que organizou estas ideias: contexto, entulho, foco e texto.)
+- DUARTE, Nancy. *Data story*. Rio de Janeiro: Alta Books, 2021. (Como transformar um dado em recomendação.)
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. [Cap. 22](https://clauswilke.com/dataviz/figure-titles-captions.html). (Títulos e legendas. Leitura gratuita, em inglês.)

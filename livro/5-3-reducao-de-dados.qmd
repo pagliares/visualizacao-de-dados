@@ -1,12 +1,217 @@
 ---
 title: "5.3 Redução de dados"
 subtitle: "Capítulo 5 · Interação"
+resources:
+  - apps/*.py
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [28](../aulas/aula-28/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [28](../aulas/aula-28/index.qmd).
 
-## O que vem nesta seção
+Como foi o emprego no Sul de Minas desde 2020? Os três quadros usam a mesma tabela, com 146 municípios e 82 meses:
 
-- Filtrar itens e atributos
-- Agregar itens e atributos
-- Filtros dinâmicos no Dash
+![Empregos com carteira, com janeiro de 2020 valendo 100, até outubro de 2026. Três municípios saem do quadro da esquerda. Fonte: Ministério do Trabalho e Emprego, Novo CAGED.](figuras/niveis-emprego.svg){fig-alt="Três gráficos de linhas com a mesma escala. À esquerda, 146 linhas cinzas formam um emaranhado. No meio, dez linhas, com a microrregião de Pouso Alegre em laranja, a que mais sobe, até 146. À direita, uma só linha azul, que cai no começo de 2020 e sobe até 124."}
+
+No da esquerda está tudo, e não se vê nada. No da direita, a resposta é clara: caiu no começo da pandemia e depois cresceu 24%. O do meio conta algo que os outros escondem, que a microrregião de Pouso Alegre cresceu quase o dobro da média.
+
+Mostrar menos é uma decisão, e das mais difíceis. Há dois jeitos de fazer isso: **filtrar** e **agregar**.
+
+## Filtrar ou agregar
+
+**Filtrar** (*filter*) é tirar da tela o que não passa numa regra. **Agregar** (*aggregate*) é trocar um grupo por **um** resumo dele. Os dois valem para linhas e para colunas da tabela:
+
+| | Itens (linhas) | Atributos (colunas) |
+|---|---|---|
+| **Filtrar** | só municípios com mais de 20 mil habitantes | só saúde e educação |
+| **Agregar** | a soma de cada microrregião | uma nota única a partir de várias |
+
+: {tbl-colwidths="[18,42,40]"}
+
+Cada um tem o seu risco:
+
+- O que é filtrado **some da cabeça** do leitor. Ele esquece que há um filtro ligado e conclui sobre todos olhando para alguns.
+- O que é agregado **esconde a variação**. A linha da direita não mostra que Extrema dobrou.
+
+## Filtrar itens
+
+No papel, quem filtra é o autor. Na tela, pode ser o leitor: ele mexe num controle e o gráfico responde na hora. Isso se chama **consulta dinâmica** (*dynamic query*), uma ideia de Ben Shneiderman e colegas do começo dos anos 1990. A graça é explorar sem saber de antemão o que procurar.
+
+O problema é que o controle comum é cego:
+
+![Dois controles para escolher a população. O de baixo mostra quantos municípios há em cada faixa. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/controle-pista.svg){fig-alt="Em cima, uma barra deslizante com a faixa de 20 mil a 200 mil selecionada. Embaixo, a mesma barra com um histograma por cima: 33 municípios até 5 mil habitantes, 39 de 5 a 10 mil, 42 de 10 a 20 mil, 21 de 20 a 50 mil e 11 acima de 50 mil. As duas últimas faixas estão em azul."}
+
+O de cima não avisa que a faixa escolhida deixa de fora 114 dos 146 municípios. O de baixo mostra isso antes de a pessoa mexer. É um **controle com pista** (*scented widget*).
+
+### O filtro que engana
+
+Um filtro pode mudar a conclusão. Nos municípios com mais de 50 mil habitantes, o gasto mediano com saúde é de R\$ 2.461 por pessoa. Entre 20 e 50 mil, é de R\$ 1.460. Quem olha só para esses dois grupos diz que "cidade maior gasta mais". Só que nos 33 municípios de até 5 mil habitantes a mediana é de R\$ 2.705, a maior de todas.
+
+Por isso, **escreva sempre o que ficou de fora**: "Mostrando 32 de 146 municípios".
+
+## Filtrar atributos
+
+A tabela de despesas tem 27 áreas de governo. Ninguém lê 27 gráficos. Que colunas manter?
+
+- As que respondem à **pergunta**. Quase sempre são poucas.
+- Entre duas que andam juntas, **uma**.
+- Fora as quase vazias. Defesa Nacional, por exemplo, quase nenhum município declara.
+- Fora as que quase não variam, porque não distinguem ninguém.
+
+A matriz de correlação da seção [3.5](3-5-relacoes.qmd) ajuda a achar as que andam juntas.
+
+## Agregar itens
+
+Você já faz isso desde a seção [3.6](3-6-qualidade-e-transformacao.qmd), com o `groupby`. A pergunta que falta é **qual resumo**. No gasto com saúde de um grupo de municípios:
+
+- a **soma** diz quanto dinheiro circula;
+- a **média** se deixa levar por um valor extremo;
+- a **mediana** diz como é o município do meio;
+- a **contagem** diz se há gente bastante no grupo para falar dele.
+
+O histograma e o diagrama de caixa também são agregações. Um troca 146 valores por algumas barras, e o outro, por cinco números.
+
+A melhor agregação dá para **abrir**. Região, microrregião, município: o leitor começa no resumo e desce até o detalhe quando quiser. O treemap da seção [4.1](4-1-arranjo-de-tabelas.qmd) faz isso com um clique.
+
+Um cuidado: o que vale para o grupo pode não valer para quem está nele. A microrregião de Pouso Alegre cresceu 46%, e a cidade de Pouso Alegre, 32%. Quem puxou o grupo foi Extrema, que dobrou.
+
+## Agregar atributos: muitas colunas em duas
+
+Dez colunas de gasto por habitante fariam uma matriz de dispersão com 45 quadros. A **redução de dimensionalidade** (*dimensionality reduction*) cria poucas colunas **novas**, cada uma uma mistura das antigas, tentando manter longe quem é diferente e perto quem é parecido.
+
+O método mais conhecido é a **análise de componentes principais** (*principal component analysis*, PCA). O cálculo fica para outra disciplina. Aqui, interessa ler o resultado:
+
+![Dez colunas de gasto por habitante reduzidas a duas. Cada ponto é um município. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/duas-dimensoes.svg){fig-alt="Dispersão sem números nos eixos. Os municípios de até 5 mil habitantes ficam mais à direita, os de mais de 20 mil, mais à esquerda, e os intermediários, no meio. Carmo do Rio Claro está isolado na ponta esquerda. Um município pequeno está isolado embaixo."}
+
+O método não recebeu a população, e mesmo assim os pequenos foram para um lado e os grandes, para o outro: municípios de porte parecido gastam de forma parecida. E há dois pontos isolados. Carmo do Rio Claro declarou gastos muito baixos em quase tudo, o que merece uma conferência na fonte.
+
+Leia com cuidado:
+
+- Os eixos **não têm unidade** nem nome. São misturas.
+- Procure **grupos** e **isolados**. "Mais alto" não quer dizer nada.
+- Só distâncias **grandes** são de confiança. As duas colunas novas guardam cerca de metade da variação original, e o resto se perdeu.
+- Ao achar um grupo, volte às colunas originais para saber o que ele tem em comum.
+
+## No Dash: um filtro que avisa
+
+Vamos juntar as duas ideias. O leitor **filtra** os municípios pela população, e as barras mostram a **mediana** do grupo:
+
+![O app com os municípios de 20 mil habitantes ou mais. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/app-5-3.png){fig-alt="Página com um controle deslizante de população, o aviso Mostrando 32 de 146 municípios e barras com a mediana do gasto por habitante em cada área. A saúde é a maior."}
+
+```{.python filename="app.py"}
+from dash import Dash, dcc, html, Input, Output
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+despesas = pd.read_csv(endereco + "despesas_funcao_sul_de_minas_2015_2024.csv")
+
+gastos = despesas[despesas["ano"] == 2024].copy()
+gastos["por_habitante"] = gastos["despesa_empenhada_reais"] / gastos["populacao"]
+total = gastos["municipio"].nunique()
+
+limites = [0, 5000, 10000, 20000, 50000, 200000]
+textos = ["0", "5 mil", "10 mil", "20 mil", "50 mil", "200 mil"]
+```
+
+```{.python filename="app.py"}
+app = Dash()
+
+app.layout = html.Div([
+    html.H1("Para onde vai o dinheiro da prefeitura?"),
+    html.P("População do município:"),
+    dcc.RangeSlider(id="faixa", min=0, max=5, step=1, value=[0, 5],
+                    marks={i: textos[i] for i in range(6)}),
+    html.P(id="aviso"),
+    dcc.Graph(id="barras"),
+])
+
+@app.callback(
+    Output("barras", "figure"),
+    Output("aviso", "children"),
+    Input("faixa", "value"),
+)
+def desenhar_barras(faixa):
+    menor, maior = limites[faixa[0]], limites[faixa[1]]
+    grupo = gastos[(gastos["populacao"] >= menor) & (gastos["populacao"] < maior)]
+    aviso = f"Mostrando {grupo['municipio'].nunique()} de {total} municípios."
+
+    medianas = grupo.groupby("funcao", as_index=False)["por_habitante"].median()
+    fig = px.bar(medianas.nlargest(8, "por_habitante"), x="por_habitante", y="funcao",
+                 range_x=[0, 4200], template="plotly_white",
+                 labels={"por_habitante": "Mediana, reais por habitante", "funcao": ""})
+    fig.update_yaxes(autorange="reversed")
+    return fig, aviso
+
+app.run(debug=True)
+```
+
+O arquivo completo está em [app-5-3.py](apps/app-5-3.py). Veja as escolhas:
+
+- O `RangeSlider` tem **duas** alças, e o `value` é uma lista com dois números.
+- As alças andam de 0 a 5, e cada posição aponta para um item de `limites`. Num controle de 0 a 200 mil, quase todos os municípios ficariam espremidos no canto esquerdo.
+- São **duas saídas**, o gráfico e o aviso, e o `return` devolve os dois na mesma ordem.
+- O filtro começa **aberto**. Primeiro o todo, depois a parte.
+- Se as duas alças ficarem juntas, o grupo é vazio, e o gráfico também. O aviso diz "Mostrando 0 de 146", e o leitor entende o que houve.
+
+Cada tipo de atributo pede um controle:
+
+| Atributo | Controle | O que chega na função |
+|---|---|---|
+| Categoria, uma escolha | `dcc.Dropdown`, `dcc.RadioItems` | um texto |
+| Categoria, várias escolhas | `dcc.Dropdown(multi=True)`, `dcc.Checklist` | uma lista de textos |
+| Número, um limite | `dcc.Slider` | um número |
+| Número, uma faixa | `dcc.RangeSlider` | uma lista com dois números |
+
+: {tbl-colwidths="[30,42,28]"}
+
+E decida o que quer dizer o filtro **vazio**. Lista sem nada escolhido é "todos" ou é "nenhum"? As duas respostas servem. O que não serve é o leitor não saber.
+
+## Pratique
+
+1. Filtrar ou agregar? Itens ou atributos? a) Mostrar só o ano de 2024. b) Trocar vendas diárias por mensais. c) Tirar a coluna "observações". d) Transformar as notas de cinco provas numa média.
+2. "A renda média do bairro é de R\$ 8 mil", e quase todos os moradores ganham R\$ 2 mil. O que houve? Que resumo você usaria?
+3. Um painel de vendas mostra uma queda. Depois se descobre que o filtro estava só na região Sul. O que faltou na tela?
+4. No app, qual é a segunda maior área nos municípios de até 5 mil habitantes? E nos de mais de 50 mil?
+5. Acrescente ao app um `dcc.RadioItems` para escolher entre mediana e média. Em que faixa a diferença é maior?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Filtrar itens. b) Agregar itens. c) Filtrar atributos. d) Agregar atributos.
+
+**2.** Poucos moradores muito ricos puxam a média. A mediana ficaria perto de R\$ 2 mil.
+
+**3.** Um aviso do filtro ligado, perto do gráfico: "Mostrando a região Sul, 1 de 5 regiões".
+
+**4.** A educação, nos dois casos. O que muda é a distância entre ela e a saúde.
+
+**5.** Um caminho: acrescente `Input("resumo", "value")`, um argumento a mais na função e a linha
+
+```{.python .nao-executar}
+medianas = grupo.groupby("funcao", as_index=False)["por_habitante"].agg(resumo)
+```
+
+com `resumo` valendo `"median"` ou `"mean"`. A diferença depende dos extremos de cada faixa. Mude também o texto do eixo, ou ele dirá "Mediana" quando for média.
+:::
+
+## Resumo
+
+- Filtrar tira da tela. Agregar troca o grupo por um resumo. Os dois valem para linhas e colunas.
+- O que é filtrado é esquecido: avise quantos ficaram de fora.
+- O que é agregado esconde a variação: deixe o leitor abrir o grupo.
+- Um controle com pista mostra onde há dados.
+- Na redução de dimensionalidade, procure grupos e isolados. Os eixos não têm nome.
+- No Dash, um filtro é um controle no layout e um `Input` no callback.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Empregos com carteira, mês a mês.)
+- BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E, 2024. Disponível em: <https://siconfi.tesouro.gov.br>. (Gasto das prefeituras por área.)
+- AHLBERG, Christopher; SHNEIDERMAN, Ben. Visual information seeking: tight coupling of dynamic query filters with starfield displays. In: *Proceedings of CHI '94*. New York: ACM, 1994. p. 313–317. (As consultas dinâmicas, num catálogo de filmes. Em inglês.)
+- WILLETT, Wesley; HEER, Jeffrey; AGRAWALA, Maneesh. Scented widgets: improving navigation cues with embedded visualizations. *IEEE Transactions on Visualization and Computer Graphics*, v. 13, n. 6, p. 1129–1136, 2007. (Os controles com pista. Em inglês.)
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 13. (Filtrar e agregar itens e atributos. Em inglês.)
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. [Cap. 12](https://clauswilke.com/dataviz/visualizing-associations.html). (Traz uma explicação curta da PCA. Leitura gratuita, em inglês.)

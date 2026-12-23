@@ -1,13 +1,217 @@
 ---
 title: "5.2 Múltiplas visões"
 subtitle: "Capítulo 5 · Interação"
+resources:
+  - apps/*.py
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [27](../aulas/aula-27/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [27](../aulas/aula-27/index.qmd).
 
-## O que vem nesta seção
+Os municípios que mais plantam café são vizinhos uns dos outros? A dispersão mostra quanto cada um planta. O mapa mostra onde ele fica. Nenhum dos dois responde sozinho. Arraste o mouse sobre a dispersão, marque os pontos da direita e olhe o mapa:
 
-- Visões lado a lado e sobrepostas
-- Small multiples
-- Brushing e linking
-- Callbacks encadeados e crossfilter no Dash
+::: {.content-visible when-format="html"}
+<iframe src="../aulas/aula-27/figuras/d3-brushing.html" title="Dispersão e mapa do café no Sul de Minas ligados: marcar pontos num deles destaca os mesmos municípios no outro" width="100%" height="480" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible unless-format="html"}
+![A dispersão e o mapa ligados. No site, marcar pontos num deles destaca os mesmos municípios no outro.](figuras/d3-brushing.png)
+:::
+
+Fonte: IBGE, Produção Agrícola Municipal, 2024. Demonstração em D3.
+
+São dois gráficos simples. A ligação entre eles responde a uma pergunta que nenhum gráfico complicado responderia tão bem.
+
+## Lado a lado ou por cima?
+
+Quando um desenho não dá conta, você pode:
+
+- **mudar** o gráfico com o tempo, como na seção [5.1](5-1-manipular-a-visao.qmd). Quem compara é a memória;
+- **justapor** (*juxtapose*): pôr gráficos lado a lado. Quem compara são os olhos, e cada gráfico fica menor;
+- **sobrepor** (*superimpose*): pôr tudo no mesmo gráfico. A comparação é direta, e com muita coisa vira confusão.
+
+Veja os dois últimos com o emprego de oito cidades:
+
+![Empregos com carteira, com janeiro de 2020 valendo 100, até outubro de 2026. Fonte: Ministério do Trabalho e Emprego, Novo CAGED.](figuras/juntas-separadas.svg){fig-alt="À esquerda, oito linhas coloridas no mesmo gráfico. Extrema dobra e se separa das outras, que se misturam entre 108 e 133. À direita, oito quadros pequenos, um por cidade, com a cidade em azul e as outras em cinza ao fundo."}
+
+Qual cidade está em segundo lugar no fim? No da esquerda, as linhas chegam ao mesmo eixo, e dá para ver que é Pouso Alegre, com 132. Como foi o caminho de Itajubá? No da direita, basta olhar o quadro dela.
+
+A regra que sai daí:
+
+- comparar valores **num mesmo momento**: sobreponha, com poucas linhas;
+- acompanhar a **história de cada um**: separe.
+
+Usei **índices**: divido o emprego de cada mês pelo de janeiro de 2020 e multiplico por 100. Extrema chega a 200, ou seja, dobrou. Sem isso, as cidades grandes ficariam no alto, e as pequenas, coladas no chão.
+
+## Small multiples
+
+O desenho da direita tem nome: **small multiples**, os pequenos múltiplos. É o mesmo gráfico repetido, com uma parte dos dados em cada quadro. Você já os fez com `col`, no seaborn, e com `facet_col`, no Plotly.
+
+Três cuidados:
+
+1. **A mesma escala em todos.** Se cada quadro tiver a sua, Poços de Caldas e Extrema parecerão ter crescido igual.
+2. **Uma ordem com sentido.** Os quadros estão do maior para o menor crescimento, e não em ordem alfabética.
+3. **As outras linhas em cinza ao fundo.** Elas dão a referência sem disputar a atenção.
+
+### O jeito de dividir muda a pergunta
+
+Os mesmos nove números, divididos de duas maneiras:
+
+![Gasto por habitante em 2024, em reais. Em cima, um quadro por cidade. Embaixo, um quadro por área. Fonte: Tesouro Nacional, SICONFI.](figuras/divisao-pergunta.svg){fig-alt="Em cima, três quadros, Varginha, Pouso Alegre e Extrema, cada um com barras de saúde, educação e urbanismo. Embaixo, três quadros, Saúde, Educação e Urbanismo, cada um com barras das três cidades. No quadro da educação, Extrema tem 3.079, e as outras duas, cerca de 1.300."}
+
+Em cima, a pergunta fácil é "em que cada cidade gasta mais?". Embaixo, "que cidade gasta mais em educação?". Extrema gasta mais do que o dobro das outras, e isso salta aos olhos na fila de baixo.
+
+O que está **perto** é o que o leitor compara. Antes de escolher o `col`, diga em voz alta a pergunta.
+
+## Visões ligadas
+
+Dois gráficos lado a lado só ajudam se conversarem. As combinações mais úteis:
+
+| Combinação | Exemplo |
+|---|---|
+| Mesmos dados, desenhos diferentes | dispersão e mapa dos mesmos municípios |
+| Visão geral e detalhe (*overview and detail*) | todos os municípios, e ao lado um deles por dentro |
+| Mesmo desenho, dados diferentes | small multiples |
+
+: {tbl-colwidths="[46,54]"}
+
+O que liga as visões é a **seleção**. Marcar itens num gráfico, arrastando o mouse, chama-se **brushing**, de pincel. Ver os mesmos itens destacados no outro chama-se **linking**, de ligação. Quando a seleção num gráfico **filtra** o outro, o nome é **crossfilter**.
+
+Sem a ligação, a pessoa vê um ponto estranho à esquerda, decora o nome e o procura à direita. Com ela, o computador faz esse trabalho.
+
+## No Dash: um gráfico comanda o outro
+
+No app da seção [5.1](5-1-manipular-a-visao.qmd), quem disparava o callback era uma lista. Agora será um **clique num ponto**. À esquerda, todos os municípios. À direita, os gastos daquele que foi clicado:
+
+![O app depois de um clique em Extrema. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/app-5-2.png){fig-alt="À esquerda, dispersão com população na horizontal, em escala logarítmica, e gasto total por habitante na vertical. À direita, barras com os gastos de Extrema por área."}
+
+O começo é o de antes, com uma tabela a mais, que tem uma linha por município:
+
+```{.python filename="app.py"}
+from dash import Dash, dcc, html, Input, Output
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+despesas = pd.read_csv(endereco + "despesas_funcao_sul_de_minas_2015_2024.csv")
+
+gastos = despesas[despesas["ano"] == 2024].copy()
+gastos["por_habitante"] = gastos["despesa_empenhada_reais"] / gastos["populacao"]
+totais = gastos.groupby(["municipio", "populacao"], as_index=False)["por_habitante"].sum()
+
+pontos = px.scatter(totais, x="populacao", y="por_habitante", log_x=True,
+                    hover_name="municipio", custom_data=["municipio"],
+                    template="plotly_white", title="Clique num município",
+                    labels={"populacao": "População", "por_habitante": "Gasto total, R$ por habitante"})
+pontos.update_xaxes(tickvals=[2000, 5000, 20000, 50000, 150000])
+```
+
+O `custom_data` guarda o nome do município **dentro** de cada ponto. É o que vamos ler na hora do clique.
+
+```{.python filename="app.py"}
+app = Dash()
+
+app.layout = html.Div([
+    html.H1("Para onde vai o dinheiro da prefeitura?"),
+    html.Div([
+        dcc.Graph(id="pontos", figure=pontos, style={"width": "50%"}),
+        dcc.Graph(id="barras", style={"width": "50%"}),
+    ], style={"display": "flex"}),          # um ao lado do outro
+])
+
+@app.callback(
+    Output("barras", "figure"),
+    Input("pontos", "clickData"),           # o clique num ponto
+)
+def desenhar_barras(clique):
+    nome = "Varginha"                       # antes do primeiro clique
+    if clique:
+        nome = clique["points"][0]["customdata"][0]
+    maiores = gastos[gastos["municipio"] == nome].nlargest(8, "por_habitante")
+    fig = px.bar(maiores, x="por_habitante", y="funcao", range_x=[0, 4200],
+                 template="plotly_white", title=nome,
+                 labels={"por_habitante": "Reais por habitante", "funcao": ""})
+    fig.update_yaxes(autorange="reversed")
+    return fig
+
+app.run(debug=True)
+```
+
+O arquivo completo está em [app-5-2.py](apps/app-5-2.py). A novidade é o `clickData`:
+
+- Antes de qualquer clique, ele vale `None`, que quer dizer "nada". O `if clique:` cuida disso. Sem essa linha, o app abriria com um erro.
+- Depois do clique, ele é um dicionário com tudo sobre o ponto. O caminho `["points"][0]["customdata"][0]` quer dizer: dos pontos clicados, o primeiro; do que guardei nele, o primeiro item. Se tiver dúvida, ponha um `print(clique)` na função e olhe.
+
+Para marcar **vários** pontos, troque `clickData` por `selectedData` e ponha `pontos.update_layout(dragmode="select")`. O dicionário vem com uma lista de pontos, e um `for` passa por eles.
+
+### Callbacks encadeados
+
+A saída de um callback pode ser a entrada de outro. O caso clássico são duas listas: a pessoa escolhe a microrregião, e a segunda lista passa a mostrar só os municípios dela.
+
+```{.python .nao-executar}
+@app.callback(
+    Output("municipio", "options"),
+    Output("municipio", "value"),
+    Input("micro", "value"),
+)
+def listar_municipios(micro):
+    nomes = sorted(gastos[gastos["microrregiao"] == micro]["municipio"].unique())
+    return nomes, nomes[0]
+```
+
+São duas saídas e, no `return`, dois valores, na mesma ordem. Ao trocar o `value` da lista de municípios, esse callback dispara o do gráfico. É uma fila de dominós.
+
+Evite o círculo: se A muda B, e B muda A, o Dash reclama, e com razão.
+
+## O arranjo da tela
+
+Um painel com várias visões também é lido como um desenho:
+
+- **Tamanho é importância.** O gráfico principal deve ser o maior. Tamanhos iguais dizem que a importância é igual.
+- **O alto, à esquerda, é onde a leitura começa.** Ponha ali o que comanda ou o que resume.
+- **A mesma cor é a mesma coisa em todas as visões.** Se Extrema é laranja num gráfico, não pode ser azul no outro.
+- **Poucas visões.** Duas ou três ligadas valem mais do que oito soltas. Cada uma precisa responder a uma pergunta que as outras não respondem.
+
+## Pratique
+
+1. Sobrepor ou separar? a) Temperatura de 2 cidades ao longo do ano: qual é mais quente em julho? b) Vendas de 12 lojas ao longo do ano: alguma tem um padrão estranho?
+2. Um painel tem quatro quadros com escalas diferentes, e o leitor conclui que as quatro lojas venderam igual. Por quê?
+3. Você tem o gasto de 10 cidades em 5 anos. Que divisão ajuda a ver a) como cada cidade mudou; b) quem gastou mais em cada ano?
+4. No app, clique em três municípios bem diferentes. Em qual deles a educação é maior do que a saúde?
+5. Tire o `if clique:` e a linha de dentro dele, deixando só a leitura do nome. O que acontece ao abrir o app?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Sobrepor: duas linhas e um momento. b) Separar, com a mesma escala.
+
+**2.** Cada quadro ajustou o eixo aos seus dados, e todas as linhas ocupam a altura toda. A mesma escala resolve.
+
+**3.** a) Um quadro por cidade, com os anos no eixo horizontal. b) Um quadro por ano, com as cidades em ordem de valor.
+
+**4.** Depende do que você clicou. Passa Vinte, o segundo ponto mais alto, é um caso. São 21 em 146 municípios, e achar todos a cliques demoraria. Uma dispersão de saúde por educação mostra os 21 de uma vez. Se a tarefa pede muitos cliques, falta um gráfico.
+
+**5.** Um erro no callback, porque `None["points"]` não existe. O gráfico da direita fica vazio até o primeiro clique.
+:::
+
+## Resumo
+
+- Mudar usa a memória, justapor usa os olhos, e sobrepor junta tudo no mesmo lugar.
+- Sobreponha para comparar um momento. Separe para seguir cada história.
+- Small multiples pedem a mesma escala e uma ordem com sentido.
+- O que está perto é o que se compara. Divida conforme a pergunta.
+- Seleção num gráfico, destaque ou filtro no outro: brushing, linking e crossfilter.
+- No Dash, `clickData` e `selectedData` transformam um gráfico em controle.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Empregos com carteira, mês a mês.)
+- BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E, 2024. Disponível em: <https://siconfi.tesouro.gov.br>. (Gasto das prefeituras por área.)
+- JAVED, Waqas; MCDONNEL, Bryan; ELMQVIST, Niklas. Graphical perception of multiple time series. *IEEE Transactions on Visualization and Computer Graphics*, v. 16, n. 6, p. 927–934, 2010. (Sobrepor ou separar linhas. Em inglês.)
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 12. (Todas as formas de combinar visões. Em inglês.)
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. [Cap. 21](https://clauswilke.com/dataviz/multi-panel-figures.html). (Figuras com vários quadros. Leitura gratuita, em inglês.)
+- PLOTLY. *Interactive visualizations*. Disponível em: <https://dash.plotly.com/interactive-graphing>. (Clique, seleção e crossfilter no Dash. Em inglês.)

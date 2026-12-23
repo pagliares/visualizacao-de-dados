@@ -1,12 +1,224 @@
 ---
 title: "5.1 Manipular a visão"
 subtitle: "Capítulo 5 · Interação"
+resources:
+  - apps/*.py
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [26](../aulas/aula-26/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [26](../aulas/aula-26/index.qmd).
 
-## O que vem nesta seção
+As barras mostram o café colhido em 2024 na microrregião de Varginha. Elas estão em ordem alfabética. Mude a ordem duas vezes: uma com a animação desligada e outra com ela ligada. Nas duas, tente seguir Varginha.
 
-- Mudar, selecionar e navegar
-- Transições, destaque e tempo de resposta
-- O primeiro app em Dash: layout, componentes e callbacks
+::: {.content-visible when-format="html"}
+<iframe src="../aulas/aula-26/figuras/d3-ordenar.html" title="Barras da produção de café dos municípios da microrregião de Varginha, com botões para mudar a ordem" width="100%" height="450" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible unless-format="html"}
+![As barras em ordem alfabética. No site, os botões mudam a ordem, com ou sem animação.](figuras/d3-ordenar.png)
+:::
+
+Fonte: IBGE, Produção Agrícola Municipal, 2024. Demonstração em D3.
+
+Sem a animação, a tela dá um salto, e você procura tudo de novo. Com ela, dá para ver cada barra andando até o lugar novo.
+
+Até aqui, um gráfico era uma coisa pronta. Neste capítulo, ele passa a **responder**. E você vai fazer isso em Python, com uma biblioteca chamada **Dash**.
+
+## Três maneiras de mexer
+
+Quando não cabe tudo na tela, uma saída é deixar a tela mudar. As mudanças cabem em três famílias:
+
+| Família | O que a pessoa faz | Exemplo |
+|---|---|---|
+| **Mudar** (*change*) | troca a ordem, o desenho ou os dados | escolher outro município |
+| **Selecionar** (*select*) | aponta o que interessa | clicar num ponto |
+| **Navegar** (*navigate*) | muda o ponto de vista | aproximar uma parte |
+
+: {tbl-colwidths="[26,42,32]"}
+
+Tudo isso tem um preço, que você já conhece: o que saiu da tela fica por conta da **memória**. Se a tarefa é comparar o antes com o depois, dois gráficos lado a lado podem ser melhores do que um botão.
+
+### Mudar
+
+Qualquer decisão dos capítulos anteriores pode ir para a mão do leitor: a ordem das barras, a escala, o ano, o tipo de gráfico. A mudança de **ordem** é a que mais rende. Quem procura um nome quer a alfabética, e quem procura o maior quer a ordem de valor.
+
+Na mudança, use uma **transição** (*transition*) curta, de cerca de um segundo. Ela funciona quando poucas coisas se movem. Com cem pontos cruzando a tela, ninguém acompanha nada.
+
+### Selecionar
+
+Quase toda interação começa por apontar alguma coisa. Quem projeta precisa responder:
+
+- Dá para escolher **um** item ou **vários**?
+- Que gesto escolhe: passar o mouse, clicar, arrastar?
+- Como se **desfaz**?
+- O que a tela mostra quando **nada** está escolhido?
+
+E toda escolha precisa de uma resposta visível. O leitor clicou, e algo tem de dizer "entendi". É o **destaque** (*highlighting*):
+
+![Três maneiras de destacar Alfenas, Varginha e Extrema. A cor original mostra o porte: azul até 20 mil habitantes, verde até 50 mil, laranja acima disso. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/destaque-selecao.svg){fig-alt="Três cópias da mesma dispersão de gastos com educação e saúde. Na primeira, os três municípios estão em preto. Na segunda, mantêm a cor laranja e ganham contorno preto. Na terceira, mantêm a cor, e todos os outros pontos ficam quase transparentes."}
+
+No primeiro quadro, o preto apagou uma informação: que porte têm esses municípios? O contorno preserva a cor. **Apagar o resto** preserva a cor e salta mais aos olhos, e é o que muitos sistemas fazem.
+
+### Navegar
+
+Aproximar, afastar e andar para os lados. O Plotly já dá isso de graça. O risco é o leitor se perder num canto vazio. Duas proteções: não deixar que ele saia da área dos dados e ter um jeito óbvio de voltar. No Plotly, são dois cliques. Escreva isso na página, porque quase ninguém sabe.
+
+## Quanto o leitor espera
+
+A paciência não acaba aos poucos. Ela tem degraus:
+
+| Tempo | O que o leitor sente | Serve para |
+|:-:|---|---|
+| **0,1 segundo** | "Fui eu que fiz" | Destacar o que está embaixo do mouse |
+| **1 segundo** | "Respondeu" | Mostrar o resultado de um clique |
+| **10 segundos** | "Travou?" | O limite para manter a atenção |
+
+: {tbl-colwidths="[22,36,42]"}
+
+A partir de um segundo, avise que algo está acontecendo. No Dash, a lição prática é fazer as contas pesadas **antes**, uma vez só, e deixar para a hora do clique apenas o que depende dele.
+
+## O primeiro app em Dash
+
+Com o Plotly, o leitor mexe no gráfico que você fez. Com o **Dash**, o que ele escolhe **roda o seu Python** e traz um gráfico novo. Vamos construir uma página que mostra para onde vai o dinheiro da prefeitura:
+
+![O app desta seção. Fonte: Tesouro Nacional, SICONFI, 2024.](figuras/app-5-1.png){fig-alt="Página com o título Para onde vai o dinheiro da prefeitura, uma lista com Varginha escolhida e oito barras horizontais com o gasto por habitante em cada área. A saúde é a maior, seguida da educação."}
+
+Todo app tem três partes.
+
+### 1. Os dados
+
+```{.python filename="app.py"}
+from dash import Dash, dcc, html, Input, Output
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+despesas = pd.read_csv(endereco + "despesas_funcao_sul_de_minas_2015_2024.csv")
+
+gastos = despesas[despesas["ano"] == 2024].copy()
+gastos["por_habitante"] = gastos["despesa_empenhada_reais"] / gastos["populacao"]
+municipios = sorted(gastos["municipio"].unique())
+```
+
+Só a primeira linha é nova. Tudo o que está aqui roda **uma vez**, quando o app liga.
+
+### 2. O layout: o que aparece
+
+```{.python filename="app.py"}
+app = Dash()
+
+app.layout = html.Div([
+    html.H1("Para onde vai o dinheiro da prefeitura?"),
+    dcc.Dropdown(id="municipio", options=municipios, value="Varginha", clearable=False),
+    dcc.Graph(id="barras"),
+    html.P("Fonte: Tesouro Nacional, SICONFI, 2024."),
+])
+```
+
+O **layout** é uma lista de peças, de cima para baixo. As de `html` são texto. As de `dcc` são interativas: `Dropdown` é a lista de escolha, e `Graph`, o lugar do gráfico.
+
+O `id` é o **nome** da peça, e cada uma tem o seu. O `value` é o que vem escolhido no começo. Repare que o gráfico está vazio. Quem o preenche é a parte 3.
+
+### 3. O callback: o que muda
+
+```{.python filename="app.py"}
+@app.callback(
+    Output("barras", "figure"),       # o que será trocado
+    Input("municipio", "value"),      # o que dispara a troca
+)
+def desenhar_barras(nome):
+    maiores = gastos[gastos["municipio"] == nome].nlargest(8, "por_habitante")
+    fig = px.bar(maiores, x="por_habitante", y="funcao", range_x=[0, 4200],
+                 template="plotly_white", title=nome,
+                 labels={"por_habitante": "Reais por habitante", "funcao": ""})
+    fig.update_yaxes(autorange="reversed")     # a maior em cima
+    return fig
+
+app.run(debug=True)
+```
+
+Leia assim: "quando o `value` de `municipio` mudar, chame a função abaixo e ponha o que ela devolver na `figure` de `barras`". Isso é um **callback**.
+
+Três pontos em que quase todo mundo tropeça:
+
+- **Você não chama a função.** Quem chama é o Dash, na hora certa. A linha que começa com `@` fica colada nela e faz essa ligação.
+- O valor escolhido chega como **argumento**, aqui com o nome `nome`. Você pode chamá-lo como quiser.
+- A função precisa terminar com `return`. Sem ele, o gráfico fica vazio.
+
+O `range_x=[0, 4200]` merece uma explicação. Sem ele, o eixo se ajustaria a cada município, e a maior barra teria sempre o mesmo tamanho. Com o eixo **fixo**, você troca Varginha por Itanhandu e vê a barra da saúde crescer.
+
+### Rodar
+
+O arquivo completo está em [app-5-1.py](apps/app-5-1.py). No Colab, rode `!pip install dash` numa célula, e o app inteiro em outra. No computador, salve o arquivo, rode `python app-5-1.py` e abra o endereço que aparece no terminal, em geral `http://127.0.0.1:8050`.
+
+Um app em Dash precisa do Python ligado. É a diferença em relação ao `write_html` da seção [3.7](3-7-graficos-interativos-com-plotly.qmd): não dá para mandar por e-mail. Para publicá-lo, é preciso um servidor.
+
+### Quando não funciona
+
+| O que acontece | Causa provável |
+|---|---|
+| Nada muda ao escolher | Falta o `@app.callback`, ou há uma linha entre ele e a função |
+| Erro com "nonexistent object" | O `id` do callback não é igual ao do layout |
+| O gráfico fica vazio | Faltou o `return fig` |
+| Erro sobre número de argumentos | Um argumento para cada `Input`, na mesma ordem |
+
+: {tbl-colwidths="[42,58]"}
+
+E a dica que mais economiza tempo: **teste a função sozinha**. Rode `desenhar_barras("Alfenas").show()` numa célula. Se o gráfico sair certo, o problema está na ligação, e não no desenho.
+
+## Pratique
+
+1. Mudar, selecionar ou navegar? a) Arrastar o mapa para ver o estado vizinho. b) Trocar "por habitante" por "total". c) Passar o mouse numa barra e ela ficar mais escura.
+2. Num gráfico, clicar num município o pinta de vermelho, e as cores mostram a microrregião. Que informação se perdeu? Como resolver?
+3. O que acontece se o `Input` for `Input("cidade", "value")` e o layout tiver `id="municipio"`?
+4. Mude o app para abrir no seu município e mostrar as cinco maiores áreas.
+5. Acrescente ao layout um `dcc.RadioItems(id="ano", options=[2015, 2024], value=2024)` e faça o gráfico mostrar o ano escolhido.
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Navegar. b) Mudar. c) Selecionar, com destaque.
+
+**2.** A microrregião do município clicado. Um contorno preto, ou apagar os outros, preserva a cor.
+
+**3.** O Dash avisa que não existe peça com o nome `cidade`. Os `id` precisam ser idênticos.
+
+**4.** Troque o `value` do `Dropdown` e o 8 do `nlargest` por 5.
+
+**5.** São quatro mudanças. O filtro do ano sai da parte 1 e vai para dentro da função, porque agora depende da escolha:
+
+```{.python .nao-executar}
+@app.callback(
+    Output("barras", "figure"),
+    Input("municipio", "value"),
+    Input("ano", "value"),            # um Input a mais...
+)
+def desenhar_barras(nome, ano):       # ...um argumento a mais
+    escolhido = gastos[(gastos["municipio"] == nome) & (gastos["ano"] == ano)]
+    maiores = escolhido.nlargest(8, "por_habitante")
+```
+
+Na parte 1, use `gastos = despesas.copy()`. O resto da função continua igual. Lembre que os reais de 2015 e os de 2024 não têm o mesmo valor.
+:::
+
+## Resumo
+
+- A pessoa pode mudar, selecionar ou navegar. O que sai da tela vai para a memória dela.
+- Uma transição curta ajuda a não perder os itens de vista.
+- Toda seleção pede um destaque na hora, que não apague outra informação.
+- Um app em Dash tem dados, layout e callback.
+- O callback liga uma peça que dispara a uma peça que muda. Quem chama a função é o Dash.
+- Teste a função sozinha antes de culpar o app.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E, 2024. Disponível em: <https://siconfi.tesouro.gov.br>. (Gasto das prefeituras por área.)
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (O café das barras animadas.)
+- HEER, Jeffrey; ROBERTSON, George. Animated transitions in statistical data graphics. *IEEE Transactions on Visualization and Computer Graphics*, v. 13, n. 6, p. 1240–1247, 2007. (Quando a animação ajuda. Em inglês.)
+- NIELSEN, Jakob. *Response times: the 3 important limits*. 1993. Disponível em: <https://www.nngroup.com/articles/response-times-3-important-limits/>. (Os três degraus de espera. Em inglês.)
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 11. (Mudar, selecionar e navegar. Em inglês.)
+- PLOTLY. *Dash in 20 minutes*. Disponível em: <https://dash.plotly.com/tutorial>. (O tutorial oficial. Em inglês.)

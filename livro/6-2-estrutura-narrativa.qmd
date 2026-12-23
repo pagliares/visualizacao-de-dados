@@ -3,11 +3,178 @@ title: "6.2 Estrutura narrativa"
 subtitle: "Capítulo 6 · Storytelling"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [32](../aulas/aula-32/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [32](../aulas/aula-32/index.qmd).
 
-## O que vem nesta seção
+"Em 2025, o Sul de Minas nunca recebeu tanto por café. **Mas** vendeu menos. **E** os maiores clientes foram os que mais recuaram."
 
-- Pensar como designer
-- O arco narrativo
-- Gêneros de visualização narrativa
-- Reformular um gráfico, passo a passo
+São três frases, e você quer saber o que vem depois. Agora a versão que costuma aparecer em apresentações: "Neste slide, o valor exportado. Neste, o volume. Neste, os destinos."
+
+![Três gráficos em sequência. Café exportado pelo Sul de Minas. Fonte: Ministério do Desenvolvimento, Indústria, Comércio e Serviços, Comex Stat.](figuras/sequencia-historia.svg){fig-alt="Três gráficos. 1, A região nunca recebeu tanto: o valor sobe de 5,5 para 8,5 bilhões de dólares entre 2024 e 2025. 2, E vendeu menos café: o volume cai de 1,30 para 1,23 milhão de toneladas. 3, Os maiores clientes recuaram: Estados Unidos menos 59 mil toneladas, Bélgica menos 52, Alemanha menos 24; China mais 11, Países Baixos mais 13 e Japão mais 21."}
+
+Os dados são os mesmos nas duas. A primeira é uma **história**: cada parte existe por causa da anterior. A segunda é uma lista.
+
+A seção [6.1](6-1-do-grafico-a-mensagem.qmd) cuidou de um gráfico. Esta cuida da sequência.
+
+## Começo, meio e fim
+
+Uma história precisa de **tensão**: alguma coisa saiu do lugar, e alguém precisa agir. Uma forma antiga e segura tem três partes:
+
+| Parte | O que faz | No nosso exemplo |
+|---|---|---|
+| **Começo** | mostra a situação e o que mudou | o preço subiu 61%, e a região recebeu 53% mais dólares |
+| **Meio** | aprofunda o problema | o volume caiu 5%, e os Estados Unidos compraram 25% menos |
+| **Fim** | pede uma ação | usar parte do ganho para ampliar as vendas onde a compra cresce |
+
+: {tbl-colwidths="[16,36,48]"}
+
+O protagonista não é você nem os dados. É o **público**. No exemplo, é a diretoria da cooperativa, que tem uma decisão a tomar.
+
+"Mas os meus dados não têm conflito nenhum." Procure a distância entre o que **é** e o que **poderia ser**. Uma meta não atingida, uma surpresa, uma pergunta sem resposta. Se não houver mesmo, talvez baste um número, e está tudo bem.
+
+### Antes dos slides, papel
+
+O jeito mais barato de montar a história é o **storyboard**: uma ideia por papel, em ordem.
+
+![Um storyboard com cinco papéis para a diretoria da cooperativa.](figuras/cartoes-historia.svg){fig-alt="Cinco papéis. 1, Situação: os Estados Unidos e a Alemanha são os dois maiores compradores do café da região. 2, Mudança: em 2025, o preço subiu 61%, e a região recebeu 53% mais. 3, Tensão: o volume caiu, e os Estados Unidos compraram 25% menos. 4, Saída: Japão, Países Baixos e China compraram mais. 5, Pedido: usar parte do ganho para ampliar as vendas nesses mercados."}
+
+Papel é fácil de jogar fora. Um slide que deu trabalho, ninguém tem coragem de apagar. Troque a ordem, tire um e veja se a história continua de pé. Só depois faça os gráficos, e só os que os papéis pedem.
+
+### Em que ordem contar
+
+- **Na ordem dos acontecimentos:** problema, análise, conclusão. Boa quando o público ainda não confia em você e quer ver o caminho.
+- **Pelo fim:** primeiro o pedido, depois os motivos. Boa quando o público tem pressa. Diretorias costumam ter.
+
+A ordem em que **você** descobriu quase nunca é a melhor. O público não precisa refazer a sua viagem.
+
+Um teste rápido: leia **só os títulos**, em sequência. Se eles contam a história sozinhos, a estrutura está boa. Os três títulos do começo desta seção passam no teste.
+
+## Pensar como designer
+
+Uma maçaneta pede para ser girada. Ninguém lê o manual da porta. Essa pista de uso tem nome em design: ***affordance***. Um bom gráfico também dá pistas:
+
+- **Para onde olho?** O que tem cor.
+- **O que posso ignorar?** O que está em cinza.
+- **Em que ordem leio?** Do maior para o menor, do alto para baixo.
+- **Onde posso clicar?** O que parece um botão deve ser um botão, e só ele.
+
+Três hábitos que melhoram qualquer página:
+
+1. **Alinhe.** Textos que começam na mesma linha vertical parecem organizados, porque estão. Prefira à esquerda. O centralizado deixa as bordas soltas.
+2. **Deixe espaço.** A margem vazia não é desperdício. É o que separa um assunto do outro.
+3. **Use palavras comuns.** "Gasto das prefeituras" em vez de "despesa empenhada por função". O termo técnico vai para a nota.
+
+E se a chefia preferir "como sempre foi"? Leve os dois lado a lado e pergunte qual responde mais rápido à pergunta. Costuma funcionar melhor do que um discurso sobre design.
+
+## Quem conduz a história
+
+Numa apresentação, você conduz. Num painel, o leitor. Entre os dois há muito espaço. Em 2010, Edward Segel e Jeffrey Heer analisaram 58 visualizações narrativas, boa parte do jornalismo, e descreveram sete **gêneros**:
+
+| Gênero | Como é |
+|---|---|
+| Estilo revista | um gráfico no meio do texto, como neste livro |
+| Gráfico anotado | um só gráfico, com explicações em cima dele |
+| Pôster em partes | várias cenas numa página, em ordem livre |
+| Fluxograma | cenas ligadas por setas |
+| Quadrinhos | cenas em quadros, em sequência |
+| Slides | uma cena por vez |
+| Vídeo ou animação | o tempo conduz |
+
+: {tbl-colwidths="[28,72]"}
+
+Eles se misturam, e nenhum é o melhor. Slides podem ter gráficos anotados, e uma página pode ter um vídeo.
+
+A outra descoberta do estudo é a mais útil para quem faz um painel. A estrutura mais comum entre as visualizações interativas que eles examinaram é a **taça de martíni** (*martini glass*). A haste é estreita: o autor conta **uma** história, com começo e fim. Depois a taça se abre, e o leitor explora à vontade.
+
+No Dash, isso quer dizer que o painel **abre** com um título que conclui, um destaque e uma anotação. Os filtros vêm depois. É o contrário do painel que abre em branco com seis listas, à espera de que alguém saiba o que perguntar.
+
+Lembre dos apps do capítulo 5. O da seção [5.2](5-2-multiplas-visoes.qmd) dizia só "Clique num município". Ele seria melhor se abrisse com "Os municípios pequenos gastam mais por habitante" e **depois** convidasse a clicar.
+
+## Reformular um gráfico, passo a passo
+
+Hora de juntar o livro inteiro. O ponto de partida é um gráfico comum de relatório, com os empregos em cinco microrregiões. O público é a associação comercial de Varginha, que quer saber como a cidade vai em comparação com os vizinhos.
+
+![Empregos com carteira em dezembro de cada ano, em milhares, nas cinco maiores microrregiões do Sul de Minas. Fonte: Ministério do Trabalho e Emprego, Novo CAGED.](figuras/reforma-passos.svg){fig-alt="Quatro versões. 0, barras agrupadas em seis cores, uma por ano, com moldura, grade e legenda. 1, cinco linhas coloridas com legenda embaixo. 2, linhas cinzas com o nome na ponta. 3, a mesma versão com Pouso Alegre em laranja, de 97 para 131."}
+
+**Passo 0: qual é a pergunta?** No original, as cores marcam os **anos**, e o leitor vê seis degraus em cada grupo. Comparar o crescimento de duas microrregiões dá trabalho.
+
+**Passo 1: outro visual.** A pergunta é sobre mudança no tempo. Linhas.
+
+**Passo 2: tirar o entulho.** Saem a moldura, a grade, a legenda e as cores. Os nomes vão para a ponta.
+
+**Passo 3: um destaque.** Em 2020, Pouso Alegre e Varginha estavam quase juntas: 97 e 94 mil empregos. Em 2025, a diferença era de 18 mil. É essa a história.
+
+**Passo 4: as palavras.** Falta o título. Eu usaria "Em cinco anos, a região de Pouso Alegre criou 34 mil empregos, e a de Varginha, 19 mil".
+
+**Passo 5: conferir se é justo.** Este passo é o mais esquecido, e merece uma seção.
+
+## A história é justa?
+
+Você escolhe onde a história começa, e isso muda tudo:
+
+![Café vendido aos Estados Unidos, em mil toneladas, com dois anos de partida. Fonte: Comex Stat.](figuras/inicio-muda.svg){fig-alt="Dois gráficos de linha. O primeiro, desde 2023, vai de 178 a 238 e volta a 178, com o título tudo como antes. O segundo, desde 2022, vai de 265 a 178, sobe a 238 e volta a 178, com o título queda de um terço."}
+
+Os dois estão certos. "Tudo como antes" e "queda de um terço" saem da mesma série. Qual deles é honesto? O que mostra o **período inteiro** e explica a escolha. No gráfico da seção [6.1](6-1-do-grafico-a-mensagem.qmd), a série começa em 2015, e o leitor vê que 2023 também foi um ano baixo.
+
+Antes de apresentar, faça a si mesmo quatro perguntas:
+
+1. Mudei o ano inicial e a conclusão **continua**?
+2. O que contraria a minha história? Eu **mostrei**?
+3. Alguma frase diz "porque" sem prova?
+4. Quem discorda de mim aceitaria estes **números**?
+
+Na história do café, a segunda pergunta me faz acrescentar uma linha. O valor recorde está em dólares de cada ano, e o recorde se deve ao preço, que sobe e desce. Quem decide precisa saber disso.
+
+Uma história bem contada convence. É por isso que ela precisa ser verdadeira.
+
+## O caminho do livro
+
+Este é o fim do último capítulo, e o começo está mais perto do que parece. No capítulo 1, um gráfico ajudava a ver o que os números escondiam. Desde então, você aprendeu a perguntar que dados tem e que tarefa quer resolver, a escolher marcas e canais, a explorar com Python, a arranjar, colorir e mapear, a deixar o leitor mexer e, agora, a contar.
+
+O roteiro cabe em uma linha: **entenda a pessoa, entenda os dados, desenhe o mais simples que responde, e confira**.
+
+A melhor maneira de continuar é escolher um dado que importe para você e fazer um gráfico para alguém de verdade.
+
+## Pratique
+
+1. Ponha em ordem de história: a) "Sugerimos abrir a biblioteca às 7h." b) "A biblioteca fica cheia das 18h às 21h, e muitos vão embora." c) "Metade desses alunos chega à faculdade antes das 8h." d) "A biblioteca abre às 9h."
+2. Conte a mesma história pelo fim. Para que público?
+3. Seu painel abre com cinco filtros e um mapa vazio. Aplique a taça de martíni.
+4. Um relatório diz que as matrículas "despencaram 20% desde 2021". O que você verificaria?
+5. Escolha um gráfico que você fez durante este livro. Reformule-o nos cinco passos e mostre as duas versões a um colega.
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** Uma boa ordem: b, d, c, a. Situação e problema, o detalhe que o explica, a oportunidade e o pedido.
+
+**2.** a, b, d, c. "Sugerimos abrir às 7h, e estes são os motivos." Serve para a direção, que tem pouco tempo e vai decidir.
+
+**3.** O painel abre com um caso pronto, com título e destaque, e com os filtros em valores que mostram algo. Um convite curto diz como explorar: "Escolha outro município".
+
+**4.** Como foram 2019 e 2020. Se 2021 foi um pico, a queda é uma volta ao normal. Verificaria também se a contagem é feita do mesmo jeito nos dois anos.
+
+**5.** Não há resposta única. Se o colega entender a segunda versão sem a sua ajuda, funcionou.
+:::
+
+## Resumo
+
+- Uma história tem tensão: algo mudou, e alguém precisa agir.
+- Monte a sequência em papel antes de fazer os gráficos.
+- Leia só os títulos: eles devem contar a história.
+- Dê pistas de leitura com cor, ordem, alinhamento e espaço.
+- Num painel, conte uma história primeiro e abra a exploração depois.
+- Confira se a conclusão resiste a outro ano de partida, e mostre o que a contraria.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>. (Exportação de café: peso, valor e destino.)
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Empregos com carteira em dezembro de cada ano.)
+- SEGEL, Edward; HEER, Jeffrey. Narrative visualization: telling stories with data. *IEEE Transactions on Visualization and Computer Graphics*, v. 16, n. 6, p. 1139–1148, 2010. (Os sete gêneros e a taça de martíni. Em inglês.)
+
+Para ir além:
+
+- KNAFLIC, Cole Nussbaumer. *Storytelling com dados*. Rio de Janeiro: Alta Books, 2019. Cap. 5 a 9. (Design, narrativa e vários gráficos reformulados.)
+- DUARTE, Nancy. *Data story*. Rio de Janeiro: Alta Books, 2021. (Estrutura de recomendações com dados.)
+- CAIRO, Alberto. *The functional art*. Berkeley: New Riders, 2012. (Infografia jornalística, com entrevistas. Em inglês.)
