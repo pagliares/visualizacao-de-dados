@@ -1,0 +1,14 @@
+---
+title: "6. Python para visualização"
+subtitle: "Unidade 3 · Ferramental e EDA"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha as aulas [7](../aulas/aula-07/index.qmd) e [8](../aulas/aula-08/index.qmd).
+
+## O que vem neste capítulo
+
+- Jupyter e Colab
+- Variáveis, tipos, textos e listas
+- Dicionários e funções
+- Decisões e repetição
+- Importar e usar bibliotecas

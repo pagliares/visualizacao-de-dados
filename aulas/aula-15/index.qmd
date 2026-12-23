@@ -11,6 +11,7 @@ Chaves e valores; separar, ordenar e alinhar; barras, pontos e linhas; barras em
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-15-slides.pdf"}
 - [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-15/notebook.ipynb)
+- Livro: [capítulo 13, Arranjo de tabelas](../../livro/13-arranjo-de-tabelas.qmd)
 
 ## Entregas
 

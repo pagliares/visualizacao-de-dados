@@ -10,6 +10,7 @@ Processamento pré-atentivo, leis da Gestalt, lei de Weber, separabilidade de ca
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-06-slides.pdf"}
+- Livro: [capítulo 5, Percepção visual](../../livro/05-percepcao-visual.qmd)
 
 ## Entregas
 

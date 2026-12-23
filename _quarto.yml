@@ -34,6 +34,8 @@ website:
     left:
       - text: "Início"
         href: index.qmd
+      - text: "Livro"
+        href: livro/index.qmd
       - text: "Cronograma"
         href: cronograma.qmd
       - text: "Estudo em casa"
@@ -53,6 +55,51 @@ website:
         href: ambiente.qmd
       - icon: github
         href: "https://github.com/pagliares/visualizacao-de-dados"
+  sidebar:
+    # Menu lateral do livro: aparece só nas páginas da pasta livro/.
+    - id: livro
+      title: "Livro"
+      style: docked
+      collapse-level: 2
+      contents:
+        - text: "Sobre o livro"
+          href: livro/index.qmd
+        - section: "Unidade 1 · Abertura"
+          contents:
+            - livro/01-o-que-e-visualizacao.qmd
+        - section: "Unidade 2 · Abstrações"
+          contents:
+            - livro/02-abstracao-de-dados.qmd
+            - livro/03-abstracao-de-tarefas.qmd
+            - livro/04-marcas-e-canais.qmd
+            - livro/05-percepcao-visual.qmd
+        - section: "Unidade 3 · Ferramental e EDA"
+          contents:
+            - livro/06-python-para-visualizacao.qmd
+            - livro/07-tabelas-com-pandas.qmd
+            - livro/08-graficos-com-seaborn.qmd
+            - livro/09-distribuicoes.qmd
+            - livro/10-relacoes.qmd
+            - livro/11-qualidade-e-transformacao.qmd
+            - livro/12-graficos-interativos-com-plotly.qmd
+        - section: "Unidade 4 · Encoding e design"
+          contents:
+            - livro/13-arranjo-de-tabelas.qmd
+            - livro/14-regras-de-design.qmd
+            - livro/15-cor.qmd
+            - livro/16-mapas.qmd
+            - livro/17-campos-espaciais.qmd
+            - livro/18-redes-e-arvores.qmd
+        - section: "Unidade 5 · Interação"
+          contents:
+            - livro/19-manipular-a-visao.qmd
+            - livro/20-multiplas-visoes.qmd
+            - livro/21-reducao-de-dados.qmd
+            - livro/22-foco-e-contexto.qmd
+        - section: "Unidade 6 · Storytelling"
+          contents:
+            - livro/23-do-grafico-a-mensagem.qmd
+            - livro/24-estrutura-narrativa.qmd
   page-footer:
     # Foto do professor em círculo, à esquerda da identificação em duas linhas
     # (disciplina; professor, instituto e semestre). Tamanho, forma e arranjo

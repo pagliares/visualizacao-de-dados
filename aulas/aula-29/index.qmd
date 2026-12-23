@@ -10,6 +10,7 @@ Foco e contexto numa visão só: omitir, sobrepor e distorcer (fisheye); o preç
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-29-slides.pdf"}
+- Livro: [capítulo 22, Foco+contexto](../../livro/22-foco-e-contexto.qmd)
 
 ## Entregas
 

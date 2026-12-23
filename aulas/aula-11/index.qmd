@@ -10,6 +10,7 @@ Estatísticas-resumo, histograma, densidade, boxplot, violino, a abordagem de Tu
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-11-slides.pdf"}
+- Livro: [capítulo 9, Distribuições](../../livro/09-distribuicoes.qmd)
 
 ## Entregas
 

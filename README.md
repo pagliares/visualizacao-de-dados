@@ -6,12 +6,12 @@ Repositório da disciplina Visualização de Dados do Bacharelado em Ciência de
 
 **Site da disciplina:** <https://pagliares.github.io/visualizacao-de-dados/>
 
-Todo o material (cronograma, slides, notebooks, exercícios e projeto) fica neste repositório e é publicado como site pelo GitHub Pages a cada push na branch `main`.
+Todo o material (livro, cronograma, slides, notebooks, exercícios e projeto) fica neste repositório e é publicado como site pelo GitHub Pages a cada push na branch `main`.
 
 ## Estrutura
 
 ```
-_quarto.yml               configuração do site (Quarto)
+_quarto.yml               configuração do site (Quarto), com o menu lateral do livro
 index.qmd                 página inicial
 cronograma.qmd            cronograma do semestre
 avaliacao.qmd             critérios de avaliação
@@ -20,6 +20,10 @@ ambiente.qmd              como configurar o Colab ou o ambiente local
 referencias.qmd           bibliografia
 professor.qmd             apresentação do professor (formação, pesquisa, contato, Lattes)
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
+livro/
+  index.qmd               apresentação, sumário e registro de mudanças
+  NN-nome.qmd             um arquivo por capítulo
+  _modelo-capitulo.qmd    modelo para escrever um capítulo
 aulas/
   aula-NN/
     index.qmd             página da aula: conteúdo, materiais, entregas, estudo da semana
@@ -39,6 +43,23 @@ requirements.txt          dependências Python
 Use o site. Cada notebook tem um botão **Abrir no Colab**, que roda o código no navegador sem instalar nada. Para trabalhar localmente, veja a página [Ambiente](https://pagliares.github.io/visualizacao-de-dados/ambiente.html) do site.
 
 ## Para o professor
+
+### Escrever um capítulo do livro
+
+1. Abra o arquivo do capítulo em `livro/` e use `_modelo-capitulo.qmd` como ponto de partida. Mantenha o número no título (`"4. ..."`).
+2. Escreva texto e exemplos próprios. Os livros da bibliografia são citados em **Fontes**; não traduza nem parafraseie trechos longos deles.
+3. Troque o selo no alto do capítulo e no sumário (`livro/index.qmd`):
+
+   ```markdown
+   [Em breve]{.selo .selo-breve}
+   [Em construção]{.selo .selo-construcao}
+   [Publicado]{.selo .selo-publicado}
+   ```
+
+4. Anote a publicação no **Registro de mudanças** de `livro/index.qmd`.
+5. No **Estudo da semana** correspondente, troque a leitura em inglês pelo capítulo, mantendo o total de 3h20.
+
+Para criar um capítulo novo, inclua o arquivo também no `sidebar` do `_quarto.yml`. O site mostra o código dos capítulos sem executá-lo.
 
 ### Estudo da semana
 

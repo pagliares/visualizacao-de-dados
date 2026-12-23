@@ -11,6 +11,7 @@ Dicionários, funções e seus argumentos, decisões e repetição; importar bib
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-08-slides.pdf"}
 - [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-08/notebook.ipynb)
+- Livro: [capítulo 6, Python para visualização](../../livro/06-python-para-visualizacao.qmd)
 
 ## Entregas
 

@@ -12,6 +12,7 @@ Visões lado a lado ou sobrepostas, visão geral e detalhe, small multiples, bru
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-27-slides.pdf"}
 - [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-27/notebook.ipynb)
 - Apps da aula, para rodar no computador: [app_encadeado.py](app_encadeado.py) e [app_crossfilter.py](app_crossfilter.py)
+- Livro: [capítulo 20, Múltiplas visões](../../livro/20-multiplas-visoes.qmd)
 
 ## Entregas
 

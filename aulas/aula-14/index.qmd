@@ -11,6 +11,7 @@ Do seaborn ao Plotly Express: barras, dispersão e linhas interativas; detalhes 
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-14-slides.pdf"}
 - [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-14/notebook.ipynb)
+- Livro: [capítulo 12, Gráficos interativos com Plotly Express](../../livro/12-graficos-interativos-com-plotly.qmd)
 
 ## Entregas
 

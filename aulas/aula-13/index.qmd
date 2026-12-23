@@ -10,6 +10,7 @@ Dados faltantes, outliers, escala logarítmica, groupby e agregação; viés de 
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-13-slides.pdf"}
+- Livro: [capítulo 11, Qualidade e transformação dos dados](../../livro/11-qualidade-e-transformacao.qmd)
 
 ## Entregas
 

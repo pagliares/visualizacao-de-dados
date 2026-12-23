@@ -1,0 +1,13 @@
+---
+title: "12. Gráficos interativos com Plotly Express"
+subtitle: "Unidade 3 · Ferramental e EDA"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [14](../aulas/aula-14/index.qmd).
+
+## O que vem neste capítulo
+
+- Barras, dispersão e linhas interativas
+- Detalhes ao passar o mouse, zoom e legenda
+- Facetas e animação
+- Quando usar cada biblioteca

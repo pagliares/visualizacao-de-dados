@@ -1,0 +1,13 @@
+---
+title: "10. Relações"
+subtitle: "Unidade 3 · Ferramental e EDA"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [12](../aulas/aula-12/index.qmd).
+
+## O que vem neste capítulo
+
+- Dispersão e correlação
+- Matriz de dispersão
+- Séries temporais
+- O paradoxo de Simpson
