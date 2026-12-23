@@ -594,3 +594,21 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - O Ware (cap. 6) e o Tufte não estavam disponíveis: os slides não citam página nem seção desses livros. Quando houver acesso, vale conferir e completar os selos.
 - Nenhuma imagem de terceiros entra no repositório. Os casos reais são redesenhos próprios, com link para uma página que descreve ou mostra o original.
 - A licença do Wilke (CC BY-NC-ND) não permite adaptar as figuras: os gráficos são próprios, gerados por `scripts/gerar_figuras_integridade.py`.
+
+## 2026-12-23 · Redes e árvores: Munzner cap. 9 (aula 25)
+
+**Decidido.** O capítulo 9 entra só na aula 25, que fica completa. O treemap, já visto na aula 16, volta apenas como desenho de árvore.
+
+| Seção | Slides |
+|---|---|
+| §9.1 | Três formas de dispor uma rede |
+| §9.2 | Árvores em nó-aresta; Distância se conta em passos; Layout de forças; Perto quer dizer ligado?; A bola de pelos |
+| §9.3 | A rede vira tabela; O que cabe na matriz |
+| §9.4 | A bola de pelos (densidade); Padrões para aprender a ver; Nó-aresta ou matriz? |
+| §9.5 | Treemap: a árvore por dentro; Uma árvore, cinco desenhos; Rede composta |
+
+- Só a Fig. 9.1 está no pacote CC BY 4.0. As outras são de outros autores e são citadas com a página. Os textos são resumos próprios, e os exemplos, nossos: `scripts/gerar_figuras_redes.py`.
+- O exemplo é a rede de divisas dos 146 municípios (`dados/vizinhanca_sul_de_minas.csv`), derivada da malha do IBGE por `scripts/gerar_rede_vizinhanca.py`.
+- Na p. 206, o texto do livro inverte a relação entre nós e ligações. Os slides seguem a tabela da mesma página e a §9.4 (até cerca de quatro ligações por nó), com aviso nas notas.
+- Ficam fora: redes dinâmicas, mínimos locais e a parada automática do layout de forças (§9.2).
+- No estudo da semana 14, "abstração de dados e de tarefas" é a aplicação dos caps. 2 a 4 ao projeto, e não leitura nova.

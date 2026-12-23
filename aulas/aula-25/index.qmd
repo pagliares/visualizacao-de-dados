@@ -21,10 +21,12 @@ Entrega do [exercício 2](../../exercicios/exercicio-02.qmd)
 
 Semana de trabalho avaliado: as 3h20 vão para a proposta do [projeto final](../../projeto/index.qmd), que vence na quarta, 09/06, às 21h. O tempo é de cada pessoa do grupo.
 
+Não há leitura nova. Nos 50 min de abstração, o grupo usa o que já estudou nos capítulos 2 a 4 da Munzner para responder: que tipo de dataset e de atributos temos (cap. 2)? Que perguntas o público quer responder, em termos de ação e alvo (cap. 3)? A abstração serve mesmo ao problema (cap. 4)?
+
 | Atividade | Tempo |
 |---|:-:|
 | Reunião do grupo: escolher os dados e o público | 1h |
-| Abstração de dados e de tarefas (Munzner caps. 2 a 4) | 50 min |
+| Aplicar ao projeto a abstração de dados ([aula 3](../aula-03/index.qmd)) e de tarefas ([aula 4](../aula-04/index.qmd)) | 50 min |
 | Esboços à mão de três visões | 50 min |
 | Escrever a proposta (uma a duas páginas) | 40 min |
 | **Total** | **3h20** |

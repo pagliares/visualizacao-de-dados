@@ -21,8 +21,9 @@ Todos os arquivos abaixo cobrem os **146 municípios da mesorregião Sul/Sudoest
 | `indicadores_ufs_2022.csv` | População, área, PIB e PIB por habitante das 27 unidades da federação | 27 × 7 | 2 KB | Aula 20 | IBGE (SIDRA 4709, 4714 e 5938) | 22/12/2026 |
 | `malha_ufs_brasil.geojson` | Polígonos das 27 unidades da federação (`codarea` = código IBGE) | 27 feições | 98 KB | Aula 20 | IBGE, API de malhas, qualidade mínima | 22/12/2026 |
 | `paises_110m.geojson` | Contornos dos países, escala 1:110 milhões | 177 feições | 171 KB | Aula 20 | [Natural Earth](https://www.naturalearthdata.com/), pelo pacote `world-atlas` 2.0.2 | 22/12/2026 |
+| `vizinhanca_sul_de_minas.csv` | Rede de divisas: cada linha é um par de municípios que fazem divisa | 381 × 4 | 16 KB | Aula 25 | Derivado de `malha_sul_de_minas.geojson` (IBGE) por `scripts/gerar_rede_vizinhanca.py` | 23/12/2026 |
 
-Os três últimos fogem do recorte regional: servem para as projeções e para o cartograma da aula 20.
+Os arquivos das unidades da federação e dos países fogem do recorte regional: servem para as projeções e para o cartograma da aula 20.
 
 ## Licença
 
@@ -37,6 +38,11 @@ Os contornos do Natural Earth estão em domínio público.
 ### Malhas (GeoJSON)
 
 - O contorno externo de cada polígono segue o **sentido horário**, que é o que o Plotly espera em `px.choropleth`. As malhas do IBGE vêm no sentido contrário e foram invertidas. Sem isso, o Plotly pinta o mundo inteiro, e não o município. Ao baixar outra malha, faça a mesma correção.
+
+### Rede de divisas
+
+- Só entram pares que compartilham um trecho de divisa. São Tomé das Letras e São Bento Abade se tocam num único ponto da malha e ficaram de fora.
+- As divisas com municípios de fora da região não aparecem. Por isso, quem está na borda tem menos vizinhos aqui do que na realidade.
 
 ### Despesas por função (FINBRA/SICONFI)
 
