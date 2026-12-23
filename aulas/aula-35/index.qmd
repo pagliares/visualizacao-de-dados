@@ -5,7 +5,7 @@ subtitle: "Qua 07/07/2027 · 21h · Projeto final"
 
 ## Conteúdo
 
-Demonstração dos dashboards e crítica coletiva.
+Demonstração dos dashboards e crítica coletiva: 15 minutos por grupo (8 de apresentação, 5 de perguntas e crítica, 2 de troca). As regras estão no [enunciado do projeto](../../projeto/index.qmd#apresentações).
 
 ## Materiais
 
@@ -13,4 +13,4 @@ Demonstração dos dashboards e crítica coletiva.
 
 ## Entregas
 
-Projeto final (segunda metade dos grupos)
+Apresenta a segunda metade dos grupos. A versão final foi entregue na aula 34.

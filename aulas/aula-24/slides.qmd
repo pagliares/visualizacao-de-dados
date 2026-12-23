@@ -52,7 +52,7 @@ O texto completo está no [enunciado do projeto](../../projeto/index.qmd).
 | **Proposta** | 26 | Qua 09/06 · 21h | dados, público, abstração e esboços |
 | **Protótipo** | 29 | Sex 18/06 · 19h | app Dash com duas visões, ainda sem coordenação |
 | **Oficina** | 30 | Qua 23/06 · 21h | retorno sobre o protótipo |
-| **Apresentação** | 34 e 35 | Ter 06/07 e Qua 07/07 | dashboard final, apresentação e crítica coletiva |
+| **Apresentação** | 34 e 35 | Ter 06/07 e Qua 07/07 | versão final de **todos** até 06/07, 19h; apresentação |
 
 : {tbl-colwidths="[14,10,24,52]"}
 
@@ -64,9 +64,29 @@ O texto completo está no [enunciado do projeto](../../projeto/index.qmd).
 O prazo do exercício 2 cai no meio da semana da proposta. A semana de trabalho dele era a 13, então quem está em dia já terminou. Vale perguntar à turma como está.
 :::
 
+## Como o projeto vai ser avaliado {.smaller}
+
+| Critério | O que observo | Peso |
+|---|---|:-:|
+| **Proposta** e **protótipo** | no prazo e completos | 10% + 10% |
+| **Público e abstração** | perguntas específicas, dados e tarefas bem classificados | 15% |
+| **Visões e cor** | cada visão responde a uma pergunta, com honestidade | 20% |
+| **Interação** | duas visões coordenadas, controles que ajudam | 10% |
+| **Narrativa** | uma mensagem clara, sustentada pelos dados | 15% |
+| **Código e README** | o app roda do zero | 5% |
+| **Apresentação** | clareza e domínio do projeto (nota **individual**) | 15% |
+
+: {tbl-colwidths="[28,55,17]"}
+
+- A proposta e o protótipo valem pelo prazo e por estarem completos. **Mudar de ideia depois não tira ponto.**
+- Cada grupo tem **15 minutos**: 8 de apresentação, 5 de perguntas e crítica e 2 de troca. Todos falam.
+- O dia de cada grupo sai por sorteio na oficina (aula 30).
+
+Os níveis de cada critério estão no [enunciado](../../projeto/index.qmd#critérios-de-avaliação).
+
 ## Formação de grupos {.smaller}
 
-O tempo do enunciado foi calculado para grupos de **três ou quatro** pessoas. Procurem quem tem **interesse no mesmo tema**, e não só quem senta perto.
+Grupos de **quatro** pessoas, ou de três quando a divisão da turma não for exata. Procurem quem tem **interesse no mesmo tema**, e não só quem senta perto.
 
 **Em 10 minutos:**
 

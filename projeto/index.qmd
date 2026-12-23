@@ -14,6 +14,12 @@ Rascunho do enunciado.
 
 Em grupo, escolher um conjunto de dados real, definir um público e um conjunto de tarefas, e construir um dashboard interativo em Dash que conte uma história com os dados.
 
+## Grupos
+
+- Cada grupo tem **quatro pessoas**. Se a divisão da turma não for exata, alguns grupos ficam com três.
+- São no máximo **12 grupos**, para que todos caibam nas duas aulas de apresentação.
+- Os grupos se formam na aula 24. Quem ficar sem grupo entra em um dos grupos de três ou forma um novo, com a minha ajuda.
+
 ## Etapas
 
 | Etapa | Aula | Data | O que entregar |
@@ -22,8 +28,8 @@ Em grupo, escolher um conjunto de dados real, definir um público e um conjunto 
 | Proposta | 26 | Qua 09/06 · 21h | Dados escolhidos, público, abstração de dados e de tarefas, esboços |
 | Protótipo | 29 | Sex 18/06 · 19h | App Dash com duas visões funcionando, ainda sem coordenação entre elas |
 | Oficina | 30 | Qua 23/06 · 21h | Acompanhamento dos grupos e retorno sobre o protótipo |
-| Apresentação | 34 | Ter 06/07 · 19h | Dashboard final, apresentação e crítica coletiva (primeira metade dos grupos) |
-| Apresentação | 35 | Qua 07/07 · 21h | Dashboard final, apresentação e crítica coletiva (segunda metade dos grupos) |
+| Apresentação | 34 | Ter 06/07 · 19h | Dashboard final de **todos** os grupos; apresentação e crítica coletiva da primeira metade |
+| Apresentação | 35 | Qua 07/07 · 21h | Apresentação e crítica coletiva da segunda metade |
 
 ## Tempo previsto
 
@@ -59,4 +65,43 @@ Cada grupo escolhe um dos temas abaixo. São dados reais, abertos e públicos, d
 
 ## Critérios de avaliação
 
-*A definir.*
+O projeto vale de 0 a 10 e corresponde a 20% da nota da disciplina.
+
+| Critério | O que observo | Peso |
+|---|---|:-:|
+| Proposta | Entregue no prazo e completa: dados, público, três perguntas, abstração e três esboços | 10% |
+| Protótipo | Entregue no prazo, com duas visões funcionando em Dash | 10% |
+| Público e abstração | As perguntas são específicas do público; dados e tarefas estão bem classificados; os dados derivados fazem sentido | 15% |
+| Visões e cor | Cada visão responde a uma pergunta; canais, eixos e cores são adequados, honestos e acessíveis | 20% |
+| Interação | Pelo menos duas visões coordenadas; os controles ajudam a responder às perguntas | 10% |
+| Narrativa | Há uma mensagem clara, sustentada pelos dados, com título, anotações e ordem de leitura | 15% |
+| Código e README | O app roda do zero seguindo o README, que traz fonte e licença dos dados | 5% |
+| Apresentação (nota individual) | Clareza na fala e domínio do projeto nas respostas | 15% |
+| **Total** | | **100%** |
+
+Em cada critério, a nota segue três níveis:
+
+| Nível | Quando | Vale |
+|---|---|:-:|
+| Atende | Cumpre o que está descrito, com no máximo falhas pequenas | 100% |
+| Atende em parte | Cumpre uma parte, ou tem uma falha que atrapalha a leitura ou o uso | 50% |
+| Não atende | Não foi entregue ou não cumpre o que está descrito | 0% |
+
+A nota é a mesma para todo o grupo, menos no critério **Apresentação**, que é individual. Proposta e protótipo são avaliados pelo prazo e por estarem completos: mudar de ideia depois do retorno não tira ponto.
+
+## Apresentações
+
+- **Entrega única:** todos os grupos entregam a versão final até **Ter 06/07 · 19h**, mesmo os que apresentam na quarta. Assim, ninguém ganha um dia a mais.
+- **Divisão:** sorteio na oficina (aula 30, 23/06), metade dos grupos em cada aula. Se o número for ímpar, a quarta (aula 35) fica com um grupo a mais. Dois grupos podem trocar de lugar entre si, se me avisarem até a Prova 2 (02/07).
+- **Tempo:** 15 minutos por grupo.
+
+| Parte | Tempo |
+|---|:-:|
+| Apresentação, com o dashboard aberto | 8 min |
+| Perguntas e crítica da turma | 5 min |
+| Troca de grupo | 2 min |
+
+- **Todos falam**, e qualquer pessoa do grupo pode receber uma pergunta sobre qualquer parte.
+- Um grupo sorteado na hora abre a crítica, com um ponto forte e uma sugestão, seguindo o roteiro da [aula 17](../aulas/aula-17/slides.qmd).
+
+**Sugestão para os 8 minutos:** 1 para a conclusão e o público, 5 para a demonstração e 2 para explicar uma escolha difícil de projeto.

@@ -729,3 +729,14 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - No cronograma, nas páginas das aulas e no programa de ensino, a divisão da disciplina continua a se chamar "unidade".
 - O selo de situação (em breve, em construção, publicada) fica em cada seção.
 - O PDF é gerado a cada publicação do site por `scripts/livro-pdf.js`, com capa, data da versão, sumário com números de página e links para as páginas das aulas. As seções ainda não escritas aparecem com o selo "Em breve" e os temas previstos.
+
+## 2026-12-23 · Regras do projeto final
+
+**Decidido** com a aprovação do PR que traz esta entrada. Resolve as pendências de grupos, critérios e apresentações da entrada "Slides das aulas 24 e 36".
+
+- **Grupos:** quatro pessoas, ou três quando a divisão não for exata. Mantém a estimativa de 30 a 40 horas por grupo.
+- **Critérios:** etapas intermediárias, 20%; versão final, 65%; apresentação, 15%, com nota individual. Três níveis por critério (100%, 50% e 0%).
+- **Apresentações:** 15 minutos por grupo. Com 10 minutos para abrir e fechar, cabem seis grupos por aula, ou 12 no total (até 48 alunos). O sorteio dos dias é na aula 30.
+- **Entrega única** da versão final, em 6/7 às 19h, para que os grupos da aula 35 não tenham um dia a mais.
+
+Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. A conta de seis grupos supõe os 100 minutos da aula livres para as apresentações.
