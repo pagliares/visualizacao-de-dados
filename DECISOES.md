@@ -739,6 +739,16 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - O mesmo dado aparece em dois gráficos: dez painéis para analisar e um gráfico com mensagem para comunicar.
 - Nenhuma figura vem de Munzner. O quarteto foi redesenhado a partir dos dados do artigo de 1973. As figuras são geradas por `scripts/gerar_figuras_livro.py`.
 
+## 2026-12-23 · Capítulo 2 do livro
+
+**Em avaliação.** Rascunho das seções 2.1 a 2.4, com o selo "Em construção" até a revisão do professor. O tom e o formato são os do capítulo 1.
+
+- O vocabulário e a classificação dos canais são de Munzner, citada no texto. A explicação, os exemplos, os exercícios e todas as figuras são próprios. Nenhuma figura do livro dela foi usada.
+- Seção 2.1: a média do código do IBGE e a diferença entre exportar e colher café em Varginha mostram por que a semântica importa.
+- Seção 2.2: a mesma tabela de café atende a três pedidos. O modelo aninhado é explicado com um caso inventado, a fila da biblioteca.
+- Seção 2.3: um teste com cinco canais abre a seção. As figuras usam a safra de 2024.
+- Seção 2.4: as figuras de destaque, Gestalt e lei de Weber usam pontos inventados. Os retângulos mostram que canais integrais podem ajudar, porque área vezes rendimento é a produção.
+
 ## 2026-12-23 · App modelo do exercício 3 e dados do projeto
 
 **Decidido.** Ficam prontos o `app.py` modelo do exercício 3 e os arquivos que faltavam para os temas 1, 3 e 5 do projeto.

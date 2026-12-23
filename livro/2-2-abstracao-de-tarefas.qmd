@@ -3,11 +3,220 @@ title: "2.2 Abstração de tarefas e validação"
 subtitle: "Capítulo 2 · Abstrações"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [4](../aulas/aula-04/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [4](../aulas/aula-04/index.qmd).
 
-## O que vem nesta seção
+Três pessoas de uma cooperativa pedem a mesma coisa: "faz um gráfico do café?". A tabela também é a mesma, a do IBGE. Você pergunta a cada uma para que ela quer o gráfico:
 
-- Ações: analisar, buscar e consultar
-- Alvos: o que se procura nos dados
-- O modelo aninhado em quatro níveis
-- Como validar cada nível
+- a **diretora** quer saber se a produção da região está subindo ou caindo;
+- o **gerente de Varginha** quer saber se o município dele colhe mais do que os vizinhos;
+- a **agrônoma** quer saber que municípios colhem muito mais ou muito menos do que a área plantada faz esperar.
+
+![A mesma tabela, três perguntas. Fonte: IBGE, Produção Agrícola Municipal.](figuras/tres-tarefas.svg){fig-alt="Três gráficos da mesma tabela. No alto, uma linha com a produção do Sul de Minas de 2000 a 2024, em ziguezague. Embaixo, à esquerda, barras de Varginha e dos cinco vizinhos, com Três Pontas na frente e Varginha em quinto. Embaixo, à direita, pontos com área e produção de cada município, com Ibiraci acima dos demais e Coqueiral abaixo."}
+
+Troque os gráficos de dono e nenhum serve. A linha da diretora não diz nada sobre Varginha, e as barras do gerente não mostram a evolução. Na seção [2.1](2-1-abstracao-de-dados.qmd), perguntamos **o que** são os dados. Agora falta perguntar **por que** alguém vai olhar para eles.
+
+## Uma tarefa é um verbo e um alvo
+
+Cada área pede as coisas do seu jeito. O médico quer saber se o paciente "respondeu ao tratamento". O técnico de futebol quer saber se o time "caiu de rendimento no segundo tempo". O dono da loja quer saber se "a promoção pegou". Por baixo das palavras, os três querem a mesma coisa: **comparar** valores de **antes e depois**.
+
+Traduzir o pedido para palavras gerais é a **abstração de tarefas** (*task abstraction*). A receita, que também vem de Munzner, é formar um par:
+
+> **Tarefa** = uma **ação** (o verbo) + um **alvo** (o que se procura).
+
+Os pedidos da cooperativa ficam assim:
+
+| Quem pediu | Ação | Alvo |
+|---|---|---|
+| Diretora | Resumir | A tendência ao longo dos anos |
+| Gerente | Comparar | Os valores de seis municípios |
+| Agrônoma | Localizar | Os municípios fora do padrão |
+
+: {tbl-colwidths="[24,26,50]"}
+
+Com a tarefa escrita, a escolha do gráfico deixa de ser questão de gosto. Uma tendência pede uma linha. Uma comparação de poucos valores pede barras. Achar quem foge do padrão pede que o padrão esteja visível.
+
+## As ações
+
+Para achar o verbo certo, faça três perguntas, da mais ampla para a mais específica.
+
+### Para que a pessoa vai usar o gráfico?
+
+A resposta mais comum é **consumir** informação, de três maneiras:
+
+- **Descobrir** (*discover*): procurar algo que ainda não se sabe ou conferir uma suspeita. É a visualização para analisar, da seção [1.1](1-1-o-que-e-visualizacao.qmd).
+- **Apresentar** (*present*): contar a alguém algo que já se sabe.
+- **Desfrutar** (*enjoy*): olhar por curiosidade ou prazer. O resumo do ano que o aplicativo de música manda em dezembro é isso.
+
+Em outros casos, a pessoa quer **produzir** algo que fica:
+
+- **Anotar** (*annotate*): escrever sobre o gráfico, como marcar a geada de 2021 na linha da safra.
+- **Registrar** (*record*): guardar o que foi feito, como uma captura de tela ou o próprio notebook.
+- **Derivar** (*derive*): criar dados novos, como o rendimento por hectare da seção anterior.
+
+### O que ela já sabe?
+
+Pense em procurar alguém numa festa. Você pode saber **quem** procura, pode saber **onde** a pessoa está, pode saber as duas coisas ou nenhuma. Num gráfico é igual:
+
+| | Sabe onde está | Não sabe onde está |
+|---|---|---|
+| **Sabe quem procura** | **Consultar um lugar conhecido** (*lookup*): "Quanto Varginha colheu?", para quem já conhece o mapa | **Localizar** (*locate*): "Onde fica Coqueiral neste gráfico?" |
+| **Não sabe quem procura** | **Percorrer** (*browse*): "Entre os maiores produtores, lá no alto, quem rende mais?" | **Explorar** (*explore*): "Há algo estranho aqui?" |
+
+: {tbl-colwidths="[24,38,38]"}
+
+Cada canto da tabela pede uma ajuda diferente. Quem localiza agradece uma ordem alfabética ou uma caixa de busca. Quem explora precisa de uma visão do todo.
+
+### Quantos itens entram na resposta?
+
+- **Um**: **identificar** (*identify*). Quem é o maior produtor?
+- **Alguns**: **comparar** (*compare*). Varginha colheu mais do que Elói Mendes?
+- **Todos**: **resumir** (*summarize*). Como a produção se distribui pela região?
+
+A dificuldade cresce nessa ordem, e o gráfico precisa acompanhar. Para identificar um valor, basta um rótulo. Para comparar, os itens precisam estar perto e na mesma escala. Para resumir, tudo precisa caber na tela.
+
+## Os alvos
+
+O alvo é o que os olhos procuram. Estes são os mais comuns:
+
+| Se os dados são... | A pessoa pode procurar... |
+|---|---|
+| Quaisquer | uma **tendência**, algo **fora do padrão** (*outlier*) ou um **formato** que se repete |
+| Um atributo só | um **valor**, os **extremos** ou a **distribuição** |
+| Dois ou mais atributos | uma **correlação** ou uma **semelhança** entre eles |
+| Uma rede | um **caminho** entre dois pontos ou quem está no **centro** |
+| Um mapa ou um campo | uma **forma** ou uma região |
+
+: {tbl-colwidths="[32,68]"}
+
+Um cuidado com a palavra **correlação**. Quando dois atributos sobem juntos, o gráfico mostra que eles andam lado a lado. Não mostra que um causa o outro.
+
+### Uma pergunta puxa a outra
+
+Na prática, as tarefas vêm em sequência. A agrônoma localizou Coqueiral, que em 2024 colheu 900 kg por hectare, contra cerca de 1.500 na média dos municípios da região. Isso não encerra a conversa. Agora ela quer **comparar** Coqueiral com os anos anteriores dele mesmo, e depois **apresentar** o caso à diretoria. São três tarefas, e talvez três gráficos. Tentar resolver tudo num só é a receita para uma tela que ninguém entende.
+
+## Como saber se deu certo?
+
+Você fez a tabela, escolheu a tarefa, desenhou e programou. Alguém olha e diz: "não ajudou". O que deu errado?
+
+"Não ajudou" é vago demais para consertar. Munzner propõe separar o projeto em quatro níveis, um dentro do outro, e procurar o defeito em cada um. O nome é **modelo aninhado** (*nested model*):
+
+| Nível | O que se decide | O erro típico |
+|---|---|---|
+| **1. Situação** (*domain situation*) | Quem são as pessoas e de que elas precisam | Resolver um problema que ninguém tem |
+| **2. Abstração** (*abstraction*) | Que dados e que tarefas representam essa necessidade | Mostrar a coisa errada |
+| **3. Idioma** (*idiom*) | Que desenho e que interação usar | Mostrar a coisa certa de um jeito que não se lê |
+| **4. Algoritmo** (*algorithm*) | Como o computador produz o desenho | Demorar demais ou travar |
+
+: {tbl-colwidths="[25,39,36]"}
+
+"Aninhado" quer dizer que cada nível recebe o que o anterior decidiu. Por isso, **um erro lá em cima estraga tudo o que vem depois**, por melhor que o resto esteja.
+
+### Um caso inventado
+
+A biblioteca da universidade quer reduzir a fila no balcão de empréstimos. Uma equipe entrega um painel que mostra **quantos livros** foram emprestados por mês, com um gráfico limpo que abre na hora. A fila continua igual.
+
+- O algoritmo está bom: abre na hora.
+- O idioma está bom: qualquer um lê o gráfico.
+- A abstração falhou. Fila é gente esperando **num horário**. Os empréstimos por mês não mostram que o balcão lota às 18h40, antes da aula da noite.
+
+A correção é trocar o dado, de livros por mês para pessoas por faixa de horário. Trocar as cores não adiantaria.
+
+E pode haver um erro mais acima. Uma conversa com os alunos talvez mostrasse que eles só querem renovar um livro, e fazem fila porque o site de renovação não funciona no celular. Nesse caso, o problema nem era de visualização.
+
+### Cada nível tem a sua prova
+
+O método que confirma um nível não serve para os outros:
+
+| Nível | Antes de construir | Depois de pronto |
+|---|---|---|
+| Situação | Conversar e observar as pessoas no trabalho | Ver se elas continuam usando |
+| Abstração | Mostrar a tabela e a tarefa a quem pediu: "é isto que você quer saber?" | Acompanhar o uso com dados reais |
+| Idioma | Justificar a escolha com o que se sabe de percepção | Pedir que leiam o gráfico e medir acertos e tempo |
+| Algoritmo | Estimar o custo da conta | Medir o tempo com o volume real |
+
+: {tbl-colwidths="[18,42,40]"}
+
+O engano clássico é cruzar as linhas: medir a velocidade do programa e concluir que as pessoas precisavam dele, ou perguntar "ficou bonito?" e concluir que a tarefa era aquela.
+
+A prova mais barata está na linha da abstração, antes de construir. Escreva a tarefa numa frase e leia para quem pediu. Um "não, não é bem isso" nessa hora custa cinco minutos. Depois do painel pronto, custa um mês.
+
+## Um roteiro para os seus projetos
+
+Antes de abrir o computador, responda por escrito:
+
+1. **Quem** vai usar e em que situação?
+2. **Que dados** existem? De que tipo é cada atributo e qual é a chave?
+3. **Que tarefa**, em ação e alvo? Se houver mais de uma, qual é a principal?
+4. **Como vou saber** se funcionou?
+
+Você vai usar esse roteiro no projeto final. As seções [2.3](2-3-marcas-e-canais.qmd) e [2.4](2-4-percepcao-visual.qmd) tratam do que falta, que é escolher o desenho.
+
+## Faça você mesmo
+
+O gráfico da agrônoma, com poucas linhas de código:
+
+```python
+import pandas as pd
+import seaborn as sns
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
+safra = cafe[cafe["ano"] == 2024]
+
+sns.scatterplot(data=safra, x="area_colhida_ha", y="quantidade_t")
+```
+
+Para **localizar** o menor rendimento entre os grandes produtores, não é preciso gráfico:
+
+```python
+grandes = safra[safra["area_colhida_ha"] > 8000]
+print(grandes.nsmallest(3, "rendimento_kg_ha")[["municipio", "rendimento_kg_ha"]])
+```
+
+O código acha o que você já sabe pedir. O gráfico mostra também o que você não pensou em pedir.
+
+## Pratique
+
+1. Escreva cada pedido como ação e alvo:
+    a. "Qual foi o dia mais quente do ano?"
+    b. "Os alunos do noturno faltam mais do que os do diurno?"
+    c. "Quem estuda mais horas tira notas maiores?"
+2. Você abre o mapa do campus para achar a sala F-203, que nunca visitou. Que tipo de busca é essa? E se você quiser ver que salas há perto da cantina?
+3. Em que nível está o problema?
+    a. O mapa de calor do hospital leva dois minutos para carregar.
+    b. O aplicativo da prefeitura mostra a localização das lixeiras, e os moradores queriam saber o dia da coleta.
+    c. O gráfico tem 30 linhas da mesma cor, e ninguém sabe qual é qual.
+    d. O diretor quer saber se as notas **melhoraram**. O painel mostra a média deste semestre.
+4. Uma colega testou o painel dela com dez pessoas. Todas leram os valores corretamente. Ela conclui que o painel será útil para a prefeitura. O que falta?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Identificar o extremo. b) Comparar valores de dois grupos (ou as distribuições, se você quiser mais do que a média). c) Resumir a correlação entre horas de estudo e nota.
+
+**2.** Localizar: você sabe o que procura e não sabe onde está. No segundo caso é percorrer: você sabe o lugar e não sabe o que vai encontrar.
+
+**3.** a) Algoritmo. b) Situação: a equipe resolveu um problema que os moradores não tinham. c) Idioma. d) Abstração: "melhorar" é uma comparação no tempo, e o painel mostra um momento só.
+
+**4.** Ela testou o idioma: as pessoas conseguem ler. Falta saber se a prefeitura precisa daquela informação e se vai usá-la no trabalho. São os níveis da situação e da abstração.
+:::
+
+## Resumo
+
+- O mesmo dado pede gráficos diferentes conforme a pergunta.
+- Uma tarefa é uma ação sobre um alvo, escrita em palavras que servem para qualquer área.
+- Para achar a ação, pergunte para que serve o gráfico, o que a pessoa já sabe e quantos itens entram na resposta.
+- Um projeto tem quatro níveis: situação, abstração, idioma e algoritmo. O erro de um nível passa para os seguintes.
+- Cada nível tem a sua própria prova. Ler a tarefa em voz alta para quem pediu é a mais barata.
+
+## Fontes
+
+Para os dados:
+
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Produção, área e rendimento do café por município.)
+
+Para os conceitos e para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Caps. 3 e 4. (A origem das ações, dos alvos e do modelo aninhado, com muitos exemplos de pesquisa. Em inglês.)
+- MUNZNER, Tamara. A nested model for visualization design and validation. *IEEE Transactions on Visualization and Computer Graphics*, v. 15, n. 6, p. 921–928, 2009. (O artigo em que o modelo apareceu. Em inglês.)
+- BREHMER, Matthew; MUNZNER, Tamara. A multi-level typology of abstract visualization tasks. *IEEE Transactions on Visualization and Computer Graphics*, v. 19, n. 12, p. 2376–2385, 2013. (A pesquisa por trás da lista de ações. Em inglês.)

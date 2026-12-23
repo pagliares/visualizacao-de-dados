@@ -3,11 +3,211 @@ title: "2.3 Marcas e canais"
 subtitle: "Capítulo 2 · Abstrações"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [5](../aulas/aula-05/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [5](../aulas/aula-05/index.qmd).
 
-## O que vem nesta seção
+Vamos fazer um teste. A figura mostra cinco valores, de A a E, desenhados de cinco maneiras. Os valores são os mesmos em todas as linhas.
 
-- Marcas e canais visuais
-- Expressividade e efetividade
-- O ranking de canais
-- Os experimentos de Cleveland e McGill
+![Os mesmos cinco valores em cinco canais visuais.](figuras/cinco-canais.svg){fig-alt="Cinco linhas com os itens A a E. Na primeira, pontos em alturas diferentes sobre linhas de grade. Na segunda, barras que começam em alturas diferentes. Na terceira, setores com ângulos diferentes. Na quarta, círculos de tamanhos diferentes. Na quinta, quadrados do azul claro ao escuro."}
+
+Comece pela **última** linha e vá subindo. Em cada uma, responda sem régua:
+
+1. Quem é maior, B ou E?
+2. A é que porcentagem de D?
+
+As respostas são E e 40%. Quase todo mundo acha a primeira linha mais fácil do que a última. O dado não mudou, e o seu olho também não. O que mudou foi o jeito de desenhar.
+
+Esta seção explica por que isso acontece e como usar a favor do seu leitor.
+
+## Todo gráfico se desmonta
+
+Qualquer gráfico, do mais simples ao mais enfeitado, é feito de duas coisas.
+
+**Marcas** (*marks*) são as figuras que representam os itens. Há três tipos básicos: o **ponto**, a **linha** e a **área**. Num mapa, cada município é uma área. Numa dispersão, cada município é um ponto.
+
+**Canais** (*channels*) são as características da marca que mudam conforme o dado: onde ela está, que tamanho tem, que cor tem, que forma tem.
+
+A marca diz "existe um item aqui". O canal diz "e ele é assim". Fazer um gráfico é decidir que atributo vai para que canal, o que se chama **codificar** (*encode*). Ler um gráfico é fazer o caminho de volta.
+
+Veja um gráfico com quatro atributos ao mesmo tempo:
+
+![Café em 2024, nas quatro microrregiões que mais produzem. Cada ponto é um município, e o tamanho mostra o valor da produção em reais. Fonte: IBGE, Produção Agrícola Municipal.](figuras/municipios-cafe.svg){fig-alt="Gráfico de dispersão com a área colhida na horizontal e o rendimento na vertical. As cores indicam as microrregiões de Varginha, São Sebastião do Paraíso, Alfenas e Passos. Campos Gerais tem a maior área. Ibiraci tem área menor e rendimento bem mais alto. Coqueiral tem o rendimento mais baixo."}
+
+| Atributo | Tipo | Canal |
+|---|---|---|
+| Área colhida | Quantitativo | Posição horizontal |
+| Rendimento | Quantitativo | Posição vertical |
+| Microrregião | Categórico | Matiz da cor |
+| Valor da produção | Quantitativo | Tamanho do ponto |
+
+: {tbl-colwidths="[34,30,36]"}
+
+A marca é o ponto. Os canais contam o resto. Compare Ibiraci e Campos Gerais: Campos Gerais está mais à direita, porque plantou mais. Ibiraci está mais alto, porque colheu mais em cada hectare. No fim, Ibiraci colheu 31,3 mil toneladas, um pouco mais do que as 30,6 mil de Campos Gerais, com uma área 17% menor.
+
+Agora tente dizer, só pelo tamanho dos pontos, qual dos dois municípios faturou mais. Difícil, não? Foi Ibiraci, com R$ 677 milhões contra R$ 648 milhões. O tamanho serve para uma impressão geral, e não para essa comparação fina. Eu sabia disso quando o escolhi e pus nele o atributo menos importante.
+
+### "Cor" são três canais
+
+Quando alguém diz "muda a cor", pode estar falando de três coisas:
+
+- **matiz** (*hue*): azul, laranja, verde;
+- **luminância** (*luminance*): do claro ao escuro;
+- **saturação** (*saturation*): do acinzentado ao vivo.
+
+A diferença importa. O matiz separa tipos de coisa, e a luminância mostra quantidade. A seção [4.3](4-3-cor.qmd) é toda sobre isso.
+
+## "Qual?" ou "quanto?"
+
+Os canais respondem a dois tipos de pergunta, e essa é a divisão mais útil da seção:
+
+- **Canais de identidade** respondem **qual?** São o matiz, a forma e a região do espaço. Círculo e triângulo são diferentes, e nenhum é "mais" do que o outro.
+- **Canais de magnitude** respondem **quanto?** São a posição, o comprimento, o ângulo, a área, a luminância e a saturação. Uma barra pode ser mais comprida do que outra.
+
+Você já viu essa divisão em outro lugar. Na seção [2.1](2-1-abstracao-de-dados.qmd), os atributos categóricos só diziam se dois valores eram iguais, e os ordenados diziam qual era maior. As duas metades se encaixam, e disso sai a primeira regra.
+
+## Regra 1: não minta sobre o tipo
+
+O desenho deve mostrar o que está nos dados, **tudo e só isso**. Um atributo categórico pede um canal de identidade. Um atributo ordenado pede um canal de magnitude. Munzner chama essa regra de **princípio da expressividade** (*expressiveness*), uma ideia que Jock Mackinlay formulou em 1986.
+
+Veja o que acontece quando ela é quebrada:
+
+![A mesma tabela com duas escolhas de cor. À esquerda, os tons sugerem que as microrregiões têm uma ordem. Fonte: IBGE, Produção Agrícola Municipal.](figuras/microrregioes-cor.svg){fig-alt="Dois gráficos de barras iguais, com a produção de Alfenas, Passos, São Sebastião do Paraíso e Varginha. À esquerda, as barras vão do azul claro ao escuro sem relação com o comprimento. À direita, cada barra tem uma cor diferente: verde, roxo, laranja e azul."}
+
+À esquerda, Passos está em azul-escuro e São Sebastião do Paraíso, em azul-claro. O leitor procura o significado: Passos tem mais de alguma coisa? Não tem. O gráfico inventou uma ordem. À direita, as cores só dizem que são lugares diferentes.
+
+O erro contrário também existe. Se eu pintar a produção baixa de verde, a média de roxo e a alta de laranja, escondo uma ordem que existe. O leitor precisa ir à legenda a cada olhada, porque ninguém nasce sabendo que laranja é mais do que roxo.
+
+Para ser sincero, nesse gráfico a melhor cor seria **uma só**. O nome da microrregião já está escrito ao lado da barra, e a cor não acrescenta nada.
+
+## Regra 2: o mais importante no melhor lugar
+
+Entre os canais que servem para um atributo, alguns são lidos com mais precisão do que outros. A segunda regra é dar os melhores canais aos atributos mais importantes. É o **princípio da efetividade** (*effectiveness*).
+
+Resumindo a classificação que Munzner montou a partir de vários experimentos:
+
+| Quanto? (magnitude) | Qual? (identidade) |
+|---|---|
+| 1. Posição numa mesma escala | 1. Região do espaço |
+| 2. Posição em escalas separadas | 2. Matiz |
+| 3. Comprimento | 3. Movimento |
+| 4. Ângulo | 4. Forma |
+| 5. Área | |
+| 6. Luminância e saturação | |
+| 7. Curvatura e volume | |
+
+: {tbl-colwidths="[56,44]"}
+
+A **posição** ganha nas duas colunas. Por isso, a primeira pergunta de qualquer projeto é: o que vai para os eixos? O que você põe ali é o que o leitor vai entender primeiro e lembrar depois.
+
+E o que é "importante"? Quem responde é a **tarefa** da seção [2.2](2-2-abstracao-de-tarefas.qmd). No gráfico dos municípios, a tarefa era comparar área e rendimento. Se fosse comparar as microrregiões, eu daria a cada uma o seu próprio painel, e elas passariam do matiz para a região do espaço.
+
+## De onde vem essa ordem
+
+A lista não é opinião. Em 1984, William Cleveland e Robert McGill fizeram um experimento com cerca de 50 pessoas. Elas viam dois valores marcados num gráfico e diziam que porcentagem o menor era do maior, como você fez com A e D. Os pesquisadores mediram o erro.
+
+A posição numa mesma escala foi a mais precisa. Ler comprimentos sem alinhamento deu erros de 1,4 a 2,5 vezes maiores. Ler ângulos deu erros quase duas vezes maiores.
+
+Em 2010, Jeffrey Heer e Michael Bostock refizeram o teste pela internet, com mais gente e mais tipos de gráfico, incluindo bolhas e retângulos. A posição ganhou de novo, e as áreas ficaram entre as piores. Uma parte mudou: o ângulo não foi pior do que o comprimento, ao contrário do que se esperava. É assim que a ciência funciona. O resultado principal se confirma, e um detalhe fica em aberto.
+
+### Por que a área engana
+
+Há uma explicação para o caso da área. A nossa sensação nem sempre cresce no ritmo do estímulo. O psicólogo S. S. Stevens mediu isso para vários sentidos e resumiu o resultado numa potência: a sensação é o estímulo elevado a um expoente.
+
+Para o comprimento, o expoente é perto de 1: uma linha com o dobro do tamanho parece ter o dobro. Para a área, fica em torno de 0,7. A conta é 2^0,7^, que dá cerca de 1,6. Um círculo com o **dobro** da área parece só **60% maior**.
+
+O leitor de um gráfico de bolhas, portanto, subestima as diferenças, e faz isso sem perceber.
+
+Existe um erro ainda pior, que é do autor: dobrar o **raio** do círculo quando o valor dobra. A área fica quatro vezes maior. Quando for desenhar círculos, confira se o programa está ajustando a área.
+
+### Os limites da classificação
+
+Use a lista como ponto de partida, e não como lei:
+
+- Ela mede **precisão** na leitura de valores. Se a tarefa for achar um grupo ou ter uma visão geral, um canal menos preciso pode servir melhor. Um mapa colorido é ruim para ler valores e ótimo para mostrar onde estão os altos.
+- Quase todos os testes usaram gráficos simples, com poucas pessoas de um mesmo tipo.
+- Canais se atrapalham quando aparecem juntos. É um dos assuntos da seção [2.4](2-4-percepcao-visual.qmd).
+
+## Do dado ao desenho, passo a passo
+
+Junto tudo num roteiro curto:
+
+1. Liste os atributos e o tipo de cada um.
+2. Ponha-os em ordem de importância para a tarefa.
+3. Escolha a marca: o que é um item?
+4. Dê ao atributo mais importante a melhor posição. Siga a lista, respeitando o tipo.
+5. Pare quando a tarefa estiver atendida. Sobrar canal não é motivo para usar mais um.
+
+O quinto passo é o mais difícil. Se dois atributos respondem à pergunta, um gráfico com dois é melhor do que um com cinco.
+
+## Faça você mesmo
+
+No seaborn, você escreve a codificação quase como na tabela: cada canal recebe o nome de uma coluna.
+
+```python
+import pandas as pd
+import seaborn as sns
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
+
+regioes = ["Varginha", "São Sebastião do Paraíso", "Alfenas", "Passos"]
+safra = cafe[(cafe["ano"] == 2024) & (cafe["microrregiao"].isin(regioes))]
+
+sns.relplot(
+    data=safra,
+    x="area_colhida_ha",                # posição horizontal
+    y="rendimento_kg_ha",               # posição vertical
+    hue="microrregiao",                 # matiz
+    size="valor_producao_mil_reais",    # tamanho
+    sizes=(10, 300),
+)
+```
+
+Troque as colunas de lugar e veja o que acontece. Com `hue="rendimento_kg_ha"` e `y="valor_producao_mil_reais"`, por exemplo, Ibiraci continua se destacando pelo rendimento?
+
+## Pratique
+
+1. Diga a marca e os canais de cada gráfico, e que atributo cada canal mostra:
+    a. Um gráfico de barras com a população de cinco municípios.
+    b. Um mapa do Brasil com os estados pintados do claro ao escuro conforme a renda.
+2. Um colega usou círculo, triângulo e quadrado para "pouco", "médio" e "muito". Que regra ele quebrou? Sugira um canal melhor.
+3. Uma tabela de alunos tem nota final, horas de estudo, turno (diurno ou noturno) e idade. A tarefa é ver se quem estuda mais tira nota maior e se isso muda conforme o turno. Que canal você daria a cada atributo?
+4. Por que um gráfico de pizza com três fatias quase iguais, de 32%, 33% e 35%, é difícil de ler? O que você usaria no lugar?
+5. Um infográfico mostra que a produção dobrou usando duas xícaras de café, a segunda com o dobro da altura **e** o dobro da largura. O que o leitor vai entender?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) A marca é uma linha grossa, a barra. A altura da barra, ou a posição do topo, mostra a população, e a posição horizontal mostra o município. b) A marca é a área de cada estado. A luminância mostra a renda. A posição e a forma mostram qual é o estado.
+
+**2.** A expressividade: a forma é um canal de identidade, e o atributo tem ordem. A luminância (claro, médio, escuro) ou a posição mostrariam a ordem.
+
+**3.** Horas de estudo na posição horizontal, nota na posição vertical e turno no matiz. A idade não faz parte da tarefa, e é melhor deixá-la de fora.
+
+**4.** A comparação depende do ângulo e da área, e as diferenças são pequenas. Barras alinhadas usam a posição numa mesma escala e mostram a ordem de imediato. Com os números escritos, ficaria ainda mais claro.
+
+**5.** Que a produção quadruplicou, ou quase isso. A área da segunda xícara é quatro vezes maior. Bastaria desenhar duas xícaras iguais, ou duas barras.
+:::
+
+## Resumo
+
+- Um gráfico é feito de marcas, que representam os itens, e de canais, que mostram os atributos.
+- Canais de identidade respondem "qual?", e canais de magnitude respondem "quanto?".
+- Expressividade: o canal precisa combinar com o tipo do atributo. Não invente uma ordem nem esconda uma que existe.
+- Efetividade: o atributo mais importante fica com o canal mais preciso.
+- A posição numa mesma escala é o canal mais preciso, e isso foi medido em experimentos.
+- Áreas parecem crescer menos do que crescem de fato.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Área, rendimento e valor da produção de café em 2024.)
+- CLEVELAND, William S.; MCGILL, Robert. Graphical perception: theory, experimentation, and application to the development of graphical methods. *Journal of the American Statistical Association*, v. 79, n. 387, p. 531–554, 1984. (O experimento original. Em inglês.)
+- HEER, Jeffrey; BOSTOCK, Michael. Crowdsourcing graphical perception: using Mechanical Turk to assess visualization design. In: *Proceedings of CHI 2010*. New York: ACM, 2010. p. 203–212. [Disponível em PDF](https://homes.cs.washington.edu/~jheer/files/2010-MTurk-CHI.pdf). (O teste refeito pela internet. Em inglês.)
+- STEVENS, S. S. *Psychophysics: introduction to its perceptual, neural, and social prospects*. New York: Wiley, 1975. (A relação entre estímulo e sensação. Em inglês.)
+- MACKINLAY, Jock. Automating the design of graphical presentations of relational information. *ACM Transactions on Graphics*, v. 5, n. 2, p. 110–141, 1986. (A origem de expressividade e efetividade. Em inglês.)
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 5. (Marcas, canais e a classificação completa. Em inglês.)
+- BERTIN, Jacques. *Semiology of graphics*. Redlands: Esri Press, 2010. (O cartógrafo francês que propôs pensar gráficos assim, em 1967. Em inglês.)
