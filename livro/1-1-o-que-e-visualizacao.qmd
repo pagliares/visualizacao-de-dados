@@ -179,9 +179,9 @@ O resultado traz a tabela de resumos, igual para os quatro, e os quatro desenhos
 Para os dados e os fatos:
 
 - ANSCOMBE, F. J. Graphs in statistical analysis. *The American Statistician*, v. 27, n. 1, p. 17–21, 1973. (O artigo original do quarteto. Em inglês.)
-- MATEJKA, Justin; FITZMAURICE, George. Same stats, different graphs. In: *Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems*. New York: ACM, 2017. p. 1290–1294. [Página do artigo](https://www.research.autodesk.com/publications/same-stats-different-graphs/). (Os doze conjuntos e o dinossauro. Em inglês, com animações.)
+- MATEJKA, Justin; FITZMAURICE, George. Same stats, different graphs: generating datasets with varied appearance and identical statistics through simulated annealing. In: *Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems*. New York: ACM, 2017. p. 1290–1294. [Página do artigo](https://www.research.autodesk.com/publications/same-stats-different-graphs/). (Os doze conjuntos e o dinossauro. Em inglês, com animações.)
 - IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Produção de café por município.)
-- TUKEY, John W. *Exploratory data analysis*. Reading: Addison-Wesley, 1977. (O livro que deu nome à análise exploratória. Em inglês.)
+- TUKEY, John W. *Exploratory data analysis*. Reading: Addison-Wesley, 1977. (O livro que popularizou o nome "análise exploratória". Em inglês.)
 
 Para ir além:
 

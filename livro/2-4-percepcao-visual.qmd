@@ -184,8 +184,8 @@ Para os dados e os fatos:
 - IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Área e rendimento do café em 2024.)
 - HEALEY, Christopher G.; ENNS, James T. Attention and visual memory in visualization and computer graphics. *IEEE Transactions on Visualization and Computer Graphics*, v. 18, n. 7, p. 1170–1188, 2012. [Disponível em PDF](https://www.csc2.ncsu.edu/faculty/healey/download/tvcg.12a.pdf). (O que salta aos olhos e por quê. Em inglês, com [exemplos interativos](https://www.csc2.ncsu.edu/faculty/healey/PP/index.html).)
 - TREISMAN, Anne M.; GELADE, Garry. A feature-integration theory of attention. *Cognitive Psychology*, v. 12, n. 1, p. 97–136, 1980. (Por que combinar cor e forma exige atenção. Em inglês.)
-- WAGEMANS, Johan *et al.* A century of Gestalt psychology in visual perception: I. *Psychological Bulletin*, v. 138, n. 6, p. 1172–1217, 2012. [Texto completo gratuito](https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/). (Cem anos de pesquisa sobre agrupamento. Em inglês, avançado.)
-- CLEVELAND, William S.; MCGILL, Robert. Graphical perception. *Journal of the American Statistical Association*, v. 79, n. 387, p. 531–554, 1984. (A lei de Weber aplicada aos gráficos. Em inglês.)
+- WAGEMANS, Johan *et al.* A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure-ground organization. *Psychological Bulletin*, v. 138, n. 6, p. 1172–1217, 2012. [Texto completo gratuito](https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/). (Cem anos de pesquisa sobre agrupamento. Em inglês, avançado.)
+- CLEVELAND, William S.; MCGILL, Robert. Graphical perception: theory, experimentation, and application to the development of graphical methods. *Journal of the American Statistical Association*, v. 79, n. 387, p. 531–554, 1984. (A lei de Weber aplicada aos gráficos. Em inglês.)
 
 Para ir além:
 
