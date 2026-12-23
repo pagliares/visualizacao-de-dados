@@ -1,0 +1,6 @@
+/* Alternativas com letra maiúscula. O tema dos slides mostra type="A" como "a.".
+   Nesta aula, toda lista com letras é de alternativas. */
+.reveal .slides ol[type="A"],
+ol[type="A"] {
+  list-style-type: upper-alpha;
+}

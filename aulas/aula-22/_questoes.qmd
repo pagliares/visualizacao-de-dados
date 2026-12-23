@@ -1,0 +1,776 @@
+# Fundamentos e percepção {background-color="#2c3e50"}
+
+Unidades 1 e 2 · aulas 2 a 6 · questões 1 a 8
+
+## Questão 1 · Quando visualizar? {.smaller}
+
+Em quais destas situações a visualização é a solução principal, e para quê?
+
+| | Situação |
+|:-:|------------------------------|
+| I | Um banco bloqueia, em milésimos de segundo, compras que fogem de uma regra já testada |
+| II | Uma cooperativa recebeu dez anos de medições do solo e ainda não sabe o que perguntar |
+| III | A secretária de saúde precisa mostrar à câmara que a cobertura vacinal caiu |
+
+A.  Em I e II, as duas para análise.
+B.  Nas três, sempre para comunicação.
+C.  Em II, para análise, e em III, para comunicação.
+D.  Só em III, porque visualizar é comunicar o que já se sabe.
+
+::: {.resposta}
+
+**Alternativa C.** Em II, o problema é mal especificado, e a pessoa explora para achar as perguntas. Em III, a conclusão já existe e falta explicá-la.
+
+- **A** e **B** incluem a situação I. Ali a pergunta está bem definida, e uma decisão automática é aceitável. A visualização pode ajudar a testar e a monitorar a regra, mas não decide cada compra.
+- **D** esquece a **análise exploratória**, um dos usos centrais da visualização.
+
+**Reveja:** [aula 2](../aula-02/munzner-cap1.qmd), §1.2.
+:::
+
+## Questão 2 · Tipos de atributo e chave {.smaller}
+
+A empresa de ônibus registra **uma linha por dia e por linha de ônibus**:
+
+| data | linha | dia_semana | passageiros | diferenca_meta |
+|---|:-:|---|--:|--:|
+| 03/05/2027 | 101 | segunda | 1.240 | +140 |
+| 03/05/2027 | 205 | segunda | 610 | −90 |
+| 04/05/2027 | 101 | terça | 980 | −120 |
+
+Qual alternativa está **toda** correta?
+
+A.  `linha` é quantitativo; `dia_semana` é ordinal e cíclico; a chave é `data`.
+B.  `linha` é categórico; `diferenca_meta` é divergente; a chave é a combinação de `data` e `linha`.
+C.  `linha` é categórico; `dia_semana` não tem ordem; a chave é a combinação de `data` e `linha`.
+D.  `linha` é categórico; `diferenca_meta` é divergente; a chave é `linha`.
+
+::: {.resposta}
+
+**Alternativa B.** A linha 101 é só um nome, escrito com algarismos. Em `diferenca_meta`, o zero significa cumprir a meta, e os valores se afastam dele para os dois lados.
+
+- **A:** faça o teste da conta: 205 − 101 = 104 não significa nada. E `data` se repete, então não é chave sozinha.
+- **C:** os dias têm ordem, e ela é **cíclica**: depois de domingo vem segunda.
+- **D:** a linha 101 aparece em dois dias. Só a **combinação** é única: é uma tabela multidimensional, com duas chaves.
+
+**Reveja:** [aula 3](../aula-03/munzner-cap2.qmd), §2.5 e §2.6.1.
+:::
+
+## Questão 3 · Do pedido à tarefa abstrata {.smaller}
+
+Um painel mostra o mapa dos municípios com a produção de café de cada um. Uma pessoa pergunta:
+
+> "Quanto Nepomuceno colheu em 2024? Não sei onde fica no mapa."
+
+Qual descrição abstrata corresponde a esse pedido?
+
+A.  Descobrir, *lookup*, identificar um valor.
+B.  Descobrir, *browse*, comparar valores.
+C.  Apresentar, *locate*, resumir uma tendência.
+D.  Descobrir, *locate*, identificar um valor.
+
+::: {.resposta}
+
+**Alternativa D.** Ela conhece o **alvo** (Nepomuceno), mas não o **lugar**: é *locate*. Quer saber de um só item: identificar.
+
+- **A:** no *lookup*, a pessoa já sabe também onde está o alvo.
+- **B:** no *browse*, ela conhece o lugar e procura alguém com certa característica: "entre os vizinhos de Varginha, qual produz mais?".
+- **C:** apresentar é comunicar o que já se sabe, e resumir envolve **todos** os itens.
+
+**Para acertar sempre:** sei **quem** procuro? Sei **onde** está?
+
+**Reveja:** [aula 4](../aula-04/slides.qmd), §3.4 e §3.5.
+:::
+
+## Questão 4 · Em qual nível está o erro? {.smaller}
+
+Os alunos reclamam que não acham lugar na biblioteca nos horários de pico. Uma equipe **entrevistou** os alunos, confirmou o problema e criou um painel com o **número de livros emprestados por mês**. O gráfico de linhas é claro, abre em um segundo e foi lido sem erros num teste de laboratório. Mesmo assim, ninguém usa.
+
+Em qual nível do **modelo aninhado** está o erro, e o que o revelaria?
+
+A.  Na abstração; observar o uso no trabalho real.
+B.  No idioma; repetir o teste de laboratório com mais pessoas.
+C.  Na situação do domínio; medir de novo o tempo de resposta.
+D.  No algoritmo; analisar a complexidade do programa.
+
+::: {.resposta}
+
+**Alternativa A.** Os dados mostrados não respondem à pergunta. O aluno quer a **ocupação por hora**, e não os empréstimos por mês.
+
+- **B:** o teste de laboratório valida o **idioma**, que está bom. O gráfico é fácil de ler, só mostra a coisa errada.
+- **C:** a equipe entrevistou os alunos e entendeu o problema. E medir tempo não valida o domínio, e sim o algoritmo.
+- **D:** o painel abre em um segundo.
+
+O erro de cima **desce** para os níveis de dentro: melhorar cores ou velocidade não resolve.
+
+**Reveja:** [aula 4](../aula-04/slides.qmd), §4.3, §4.5 e §4.6.
+:::
+
+## Questão 5 · Discursiva: canais mal escolhidos {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+A pergunta do leitor é: **quais cidades cresceram mais, e em que microrregião elas ficam?**
+
+1. Que atributo está em cada canal?
+2. Aponte dois erros. Diga se cada um fere a **expressividade** ou a **efetividade**.
+3. Redistribua os canais.
+:::
+::: {.column width="58%"}
+![](figuras/canais-trocados.svg){fig-alt="Dispersão de quinze municípios: área no eixo x, população no eixo y, crescimento em quatro matizes (verde, vermelho, azul e amarelo) e microrregião em três tamanhos de círculo" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Municípios com mais de 15 mil habitantes em três microrregiões. Figura própria. Fonte: IBGE, Censos 2010 e 2022.
+:::
+:::
+::::
+
+::: {.resposta}
+
+:::: {.columns}
+::: {.column width="50%"}
+**Item 1.** Área em x, população em y, crescimento no matiz, microrregião no tamanho.
+
+**Item 2.**
+
+- **Expressividade:** o matiz não tem ordem, mas o crescimento tem. E o tamanho sugere que Varginha é "mais" que Passos, mas microrregião é categórica.
+- **Efetividade:** o crescimento é o mais importante e ficou fora da posição. A área, que ninguém pediu, ocupa um eixo.
+
+**Item 3.** Crescimento em y, população em x, microrregião no matiz.
+:::
+::: {.column width="50%"}
+![](figuras/canais-corrigidos.svg){fig-alt="Os mesmos municípios com população no eixo x, crescimento no eixo y e microrregião em três cores. Extrema aparece isolada no alto" width="100%"}
+:::
+::::
+
+**Erro comum:** corrigir só as cores. O maior ganho vem de dar a **posição** ao atributo principal.
+
+**Reveja:** [aula 5](../aula-05/slides.qmd), §5.4.
+:::
+
+## Questão 6 · Quantas vezes maior? {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+O valor de B é **4 vezes** o de A, e a **área** dos círculos segue essa proporção. Pela lei de Stevens, o expoente da área é 0,7, e o do comprimento, 1. Use 4^0,7^ ≈ 2,6.
+
+O que se espera da percepção do leitor?
+
+A.  B parece 4 vezes maior, em círculos ou em barras.
+B.  B parece 16 vezes maior nos círculos e 4 vezes nas barras.
+C.  B parece cerca de 2,6 vezes maior nos círculos e 4 vezes nas barras.
+D.  B parece cerca de 2,6 vezes maior, em círculos ou em barras.
+:::
+::: {.column width="45%"}
+![](figuras/circulos.svg){fig-alt="Dois círculos azuis: A, pequeno, e B, com o dobro do diâmetro de A" width="100%"}
+:::
+::::
+
+::: {.resposta}
+
+:::: {.columns}
+::: {.column width="55%"}
+**Alternativa C.** Na área, *S* = 4^0,7^ ≈ 2,6: o expoente menor que 1 **comprime** a diferença. No comprimento, 4¹ = 4.
+
+- **A** ignora que a área é percebida com distorção.
+- **B** é o que acontece com a **área** quando se liga o valor ao **raio**: 4² = 16.
+- **D** aplica o expoente da área também às barras.
+:::
+::: {.column width="45%"}
+![](figuras/barras-a-b.svg){fig-alt="Os mesmos valores em barras: B tem quatro vezes o comprimento de A" width="100%"}
+:::
+::::
+
+**Reveja:** [aula 5](../aula-05/slides.qmd), §5.5.1.
+:::
+
+## Questão 7 · O que o olho vê primeiro {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+Considere duas situações:
+
+- **I.** A figura ao lado.
+- **II.** Achar um **triângulo laranja** entre triângulos azuis e círculos laranja. Depois, o número de pontos dobra.
+
+O que se espera?
+
+A.  I: quatro linhas, pela semelhança. II: o tempo de busca cresce.
+B.  I: três colunas, pela proximidade. II: o tempo de busca cresce.
+C.  I: três colunas, pela proximidade. II: o tempo fica igual, porque a cor destaca.
+D.  I: quatro linhas, pela semelhança. II: o tempo cai, porque dois canais se somam.
+:::
+::: {.column width="42%"}
+![](figuras/agrupamento.svg){fig-alt="Círculos em três pares de colunas bem separados; as linhas alternam entre azul e laranja" width="100%"}
+:::
+::::
+
+::: {.resposta}
+
+**Alternativa B.** Em I, a **proximidade** é uma pista mais forte que a semelhança de cor. A ordem é: contenção, conexão, proximidade, semelhança. Em II, o alvo combina cor **e** forma, e nenhum dos dois canais o separa sozinho. Resta a **busca serial**, item por item.
+
+- **A** e **D** põem a semelhança acima da proximidade.
+- **C** valeria se só a cor mudasse: um ponto laranja entre cinzas tem **destaque imediato** (*popout*), com 40 ou com 80 pontos.
+- **D** também supõe que os efeitos se somam. Eles não se somam.
+
+**Na prática:** para destacar um grupo, dê a ele **um** canal só dele.
+
+**Reveja:** [aula 6](../aula-06/slides.qmd), §5.5.4 e §5.5.5.
+:::
+
+## Questão 8 · Gestalt em ação {.smaller}
+
+Qual alternativa identifica a **lei da Gestalt** e o seu efeito corretamente?
+
+A.  Uma linha liga a nota média de cinco cursos: é **conexão**, e ajuda, porque mostra a tendência.
+B.  Há moldura em volta de cada título, legenda e gráfico do painel: é **região comum**, e ajuda, porque destaca tudo.
+C.  Há um bloco de barras por bairro, com 2023 e 2024 lado a lado: é **semelhança**, e facilita comparar os bairros.
+D.  Duas séries se cruzam, e o leitor ainda segue cada uma até o fim: é **continuidade**, e ajuda a leitura.
+
+::: {.resposta}
+
+**Alternativa D.** O olho prefere a curva suave à quina e acompanha cada série depois do cruzamento.
+
+- **A:** a lei está certa, o efeito não. Cursos não têm ordem, e a linha sugere um caminho entre eles que não existe.
+- **B:** com moldura em tudo, tudo vira grupo e nada se destaca.
+- **C:** é **proximidade**, e ela facilita comparar os **anos** dentro de cada bairro. Para comparar bairros, faça um bloco por ano.
+
+**Para levar:** o leitor vai agrupar de qualquer jeito. Você escolhe **o que** ele agrupa.
+
+**Reveja:** [aula 6](../aula-06/slides.qmd), slides sobre Gestalt.
+:::
+
+# Python e análise exploratória {background-color="#2c3e50"}
+
+Unidade 3 · aulas 7 a 14 · questões 9 a 16
+
+## Questão 9 · Leia o código {.smaller}
+
+O que este código mostra?
+
+```python
+notas = [6.0, 9.0, 4.5, 8.0]
+notas[2] = 7.0
+
+def media(valores, casas=1):
+    return round(sum(valores) / len(valores), casas)
+
+print(notas[1:3])
+print(media(notas))
+print(media(notas[:3], casas=2))
+```
+
+A.  `[9.0, 7.0]`, `7.5` e `7.33`
+B.  `[6.0, 9.0]`, `7.5` e `7.33`
+C.  `[9.0, 4.5]`, `6.9` e `6.5`
+D.  `[9.0, 7.0, 8.0]`, `7.5` e `7.3`
+
+::: {.resposta}
+
+**Alternativa A.** A segunda linha troca o 4.5 por 7.0, e as contas usam a lista **já alterada**.
+
+| Comando | Conta |
+|---|------|
+| `notas[1:3]` | posições 1 e 2; o fim da fatia fica de fora |
+| `media(notas)` | 30 ÷ 4 = 7,5, com `casas` valendo 1, o padrão |
+| `media(notas[:3], casas=2)` | 22 ÷ 3 = 7,33, com duas casas |
+
+- **B** conta as posições a partir de 1. Em Python, a contagem começa em **0**.
+- **C** esquece a troca do 4.5 por 7.0.
+- **D** inclui a posição 3 na fatia e ignora o `casas=2`.
+
+**Reveja:** [aula 7](../aula-07/slides.qmd) (listas) e [aula 8](../aula-08/slides.qmd) (funções).
+:::
+
+## Questão 10 · Filtrar no pandas {.smaller}
+
+:::: {.columns}
+::: {.column width="32%"}
+A tabela `df`, com números inventados:
+
+| municipio | ano | producao_t |
+|---|:-:|--:|
+| Alfenas | 2023 | 12000 |
+| Alfenas | 2024 | 15000 |
+| Machado | 2023 | 9000 |
+| Machado | 2024 | 8000 |
+| Passos | 2024 | 3000 |
+:::
+::: {.column width="68%"}
+Quero só as linhas de **2024** com **mais de 5.000 t**. Que comando funciona, e quantas linhas ele devolve?
+
+A.  `df[df["ano"] == 2024 and df["producao_t"] > 5000]`, 2 linhas
+B.  `df[df["ano"] == 2024 & df["producao_t"] > 5000]`, 2 linhas
+C.  `df[(df["ano"] == 2024) & (df["producao_t"] > 5000)]`, 2 linhas
+D.  `df[(df["ano"] == 2024) | (df["producao_t"] > 5000)]`, 3 linhas
+:::
+::::
+
+::: {.resposta}
+
+**Alternativa C.** Sobram Alfenas (15.000) e Machado (8.000).
+
+- **A** dá erro: `and` não compara colunas inteiras. Use `&`.
+- **B** dá erro: sem parênteses, o Python resolve o `&` **antes** das comparações.
+- **D** roda, mas `|` quer dizer **ou**. Devolve as cinco linhas, porque cada uma atende a pelo menos uma das condições.
+
+Outra forma, com a condição escrita como texto:
+
+```python
+df.query("ano == 2024 and producao_t > 5000")
+```
+
+**Reveja:** [aula 9](../aula-09/slides.qmd).
+:::
+
+## Questão 11 · Do código ao gráfico {.smaller}
+
+A tabela `ind` tem um município por linha, e `cod_micro` é o código numérico da microrregião, de 1 a 10.
+
+```python
+sns.scatterplot(data=ind, x="populacao", y="pib_per_capita", hue="cod_micro")
+```
+
+O seaborn pinta os pontos do claro ao escuro. Qual é o problema, e como resolver?
+
+A.  Nenhum: `cod_micro` é número, e número pede escala do claro ao escuro.
+B.  A cor sugere uma ordem que não existe; usar o nome da microrregião, em facetas.
+C.  A cor sugere uma ordem que não existe; passar o código para `size=`.
+D.  Os códigos são próximos demais; usar escala logarítmica na cor.
+
+::: {.resposta}
+
+**Alternativa B.** O seaborn olha o **tipo da coluna**, e não o significado. O código é **categórico**: a microrregião 8 não é "mais" que a 2. Isso fere a **expressividade**. Com o nome, a cor vira matiz, mas dez matizes são demais: as **facetas** resolvem, com `sns.relplot(..., col="microrregiao", col_wrap=5)`.
+
+- **A** confunde o tipo no Python com o tipo do atributo.
+- **C** troca um canal de magnitude por outro: o tamanho também sugere ordem.
+- **D** trata o código como quantidade. A escala logarítmica ajudaria no eixo x, porque há poucas cidades grandes e muitas pequenas.
+
+**Reveja:** [aula 10](../aula-10/slides.qmd).
+:::
+
+## Questão 12 · Histograma e boxplot {.smaller}
+
+![](figuras/formas.svg){fig-alt="Em cima, três histogramas: A com um pico no centro, B com cauda longa à direita e C com dois picos separados. Embaixo, três boxplots: o 1 com caixa muito larga e mediana no meio, o 2 com caixa estreita e mediana no meio, o 3 com caixa à esquerda e muitos pontos à direita" style="width: 78%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Dados simulados, na mesma escala de 0 a 100.
+:::
+
+Que boxplot corresponde a cada histograma? E, no histograma B, como a média se compara à mediana?
+
+A.  A–1, B–3, C–2; a média de B é maior que a mediana.
+B.  A–2, B–3, C–1; a média de B é menor que a mediana.
+C.  A–3, B–2, C–1; a média de B é igual à mediana.
+D.  A–2, B–3, C–1; a média de B é maior que a mediana.
+
+::: {.resposta}
+
+**Alternativa D.**
+
+| Histograma | Boxplot | Pista |
+|:-:|:-:|------------|
+| A | **2** | valores concentrados: caixa estreita, mediana no meio |
+| B | **3** | cauda à direita: muitos pontos desse lado |
+| C | **1** | a metade central vai de um pico ao outro: caixa muito larga |
+
+Em B, os valores altos da cauda puxam a **média** (cerca de 19). A mediana quase não se mexe (cerca de 15). Isso elimina a **B**.
+
+- **A** lê a caixa larga como "mais dados". A caixa sempre guarda **metade** dos dados. Larga quer dizer mais espalhados.
+- O boxplot 1 **esconde os dois picos** e põe a mediana onde quase não há dados. É a lição do quarteto de Anscombe (aula 2): o resumo não substitui o gráfico.
+
+**Reveja:** [aula 11](../aula-11/slides.qmd).
+:::
+
+## Questão 13 · Um valor estranho {.smaller}
+
+Tempo de espera de dez pacientes, em minutos (dados inventados):
+
+**10, 11, 12, 13, 15, 16, 18, 20, 20, 65**
+
+O primeiro quartil é 12, e o terceiro, 20. O que fazer com o 65, pela regra de **1,5 × IIQ**?
+
+A.  É candidato a outlier, porque passa de 32. Investigar antes de decidir.
+B.  É outlier, porque passa de 32. Apagar, para não distorcer a média.
+C.  Não é candidato: o maior valor de uma amostra nunca é outlier.
+D.  É candidato a outlier, porque passa de 32. Trocar pela média dos outros.
+
+::: {.resposta}
+
+**Alternativa A.** IIQ = 20 − 12 = **8**. O limite de cima é 20 + 1,5 × 8 = **32**. A regra **aponta**, quem decide é a investigação: quem é o paciente, em que dia foi, a unidade está certa, o que diz a fonte?
+
+- **B:** passar do limite não prova erro. Uma espera de 65 minutos pode ser o achado mais importante da tabela.
+- **C:** o maior valor pode, sim, passar do limite.
+- **D:** trocar pela média **inventa** um dado e faz os valores parecerem mais iguais do que são.
+
+**Repare:** com o 65, a média é 20. Sem ele, 15. A mediana só vai de 15,5 para 15: ela é **resistente**.
+
+**Reveja:** [aula 11](../aula-11/slides.qmd) (a regra) e [aula 13](../aula-13/slides.qmd) (investigação).
+:::
+
+## Questão 14 · Qual empresa é mais pontual? {.smaller}
+
+Viagens no horário, por tipo de linha (números inventados):
+
+| Empresa | Linhas urbanas | Linhas intermunicipais | Total |
+|---|:-:|:-:|:-:|
+| **X** | 180 de 200 (90%) | 480 de 800 (60%) | 660 de 1.000 (**66%**) |
+| **Y** | 680 de 800 (85%) | 100 de 200 (50%) | 780 de 1.000 (**78%**) |
+
+O que se pode concluir?
+
+A.  Y é mais pontual em qualquer situação, porque o total resume todas as viagens.
+B.  Há erro de conta: X não pode ganhar nos dois tipos e perder no total.
+C.  X é mais pontual em cada tipo de linha; perde no total porque faz mais viagens intermunicipais.
+D.  X é mais pontual em cada tipo de linha; portanto, o total nunca deve ser usado.
+
+::: {.resposta}
+
+**Alternativa C.** É o **paradoxo de Simpson**: a relação vista no total se inverte dentro dos grupos. O total mistura o desempenho com o **tipo de viagem**, e nas intermunicipais todos atrasam mais.
+
+- **A** ignora que as duas empresas fazem viagens diferentes.
+- **B:** as contas estão certas. Confira: 180 + 480 = 660, e 680 + 100 = 780.
+- **D** exagera: total ou por grupo **depende da pergunta** e de como os dados surgiram.
+
+**A mesma desconfiança** vale para um *r* alto. Se cidades com mais sorveterias têm mais dengue, pense no terceiro atributo: a **população**.
+
+**Reveja:** [aula 12](../aula-12/slides.qmd).
+:::
+
+## Questão 15 · Discursiva: quem está na tabela? {.smaller}
+
+Dois postos de saúde avaliaram o atendimento, com notas de 0 a 10 (números inventados):
+
+| Posto | Respostas | Nota média |
+|---|--:|:-:|
+| Centro | 10 | 9,0 |
+| Bairro | 90 | 5,0 |
+
+1. Um relatório diz que "a nota média da cidade é 7,0". Como chegaram a esse número? Que outra conta é possível, e quanto dá?
+2. Que pergunta cada conta responde?
+3. As respostas vieram de um formulário na sala de espera. Quem ficou de fora? Dez vezes mais respostas resolveriam o problema?
+4. A idade está vazia em 30% das respostas. O que fazer antes de usar `dropna`?
+
+::: {.resposta}
+
+**Item 1.** É a **média das médias**: (9 + 5) ÷ 2 = 7. A outra conta dá o mesmo peso a cada resposta: (10 × 9 + 90 × 5) ÷ 100 = **5,4**.
+
+**Item 2.** 7,0 responde "como vai o **posto** típico?". 5,4 responde "como foi avaliado o **atendimento** típico?". As duas estão certas, mas o relatório precisa dizer qual usou.
+
+**Item 3.** Ficou de fora quem não estava lá: quem desistiu, quem não conseguiu vaga, quem não quis ou não pôde responder. É **viés de seleção**. Mais respostas do mesmo formulário **não corrigem** o viés, só dão aparência de certeza.
+
+**Item 4.** Contar os vazios e comparar **quem respondeu** com **quem não respondeu** a idade, por posto e por nota. Se houver padrão, apagar as linhas muda o perfil da amostra. Registre quantos faltavam, o que você fez e por quê.
+
+**Reveja:** [aula 13](../aula-13/slides.qmd).
+:::
+
+## Questão 16 · Interativo, mas para quem? {.smaller}
+
+A tabela `cafe` tem um município por linha **e por ano**, de 2000 a 2024. Num **relatório em PDF**, o gráfico deve responder: "em que ano Varginha produziu mais café?". Qual é a melhor escolha?
+
+A.  `px.scatter` com `animation_frame="ano"` e os eixos fixos.
+B.  `px.scatter` com `facet_col="ano"`, com todos os municípios em 25 painéis.
+C.  `px.bar` com `x="municipio"` e o ano em `hover_name`.
+D.  `px.line` só com as linhas de Varginha e `x="ano"`.
+
+::: {.resposta}
+
+**Alternativa D.** Com o tempo no eixo x, o pico é o ponto mais alto da linha: **2018**, com 17.367 t.
+
+```python
+varginha = cafe[cafe["municipio"] == "Varginha"].sort_values("ano")
+fig = px.line(varginha, x="ano", y="quantidade_t", markers=True)
+```
+
+- **A:** no PDF, a animação vira um quadro parado. E, mesmo na tela, **os olhos vencem a memória**: ninguém guarda 25 quadros na cabeça.
+- **B** funciona no papel, mas obriga a achar o mesmo ponto em 25 painéis.
+- **C:** no PDF não há mouse, e o ano some. Além disso, o `px.bar` **soma** os 25 anos de cada município.
+
+**Reveja:** [aula 14](../aula-14/slides.qmd).
+:::
+
+# Visual encoding e design {background-color="#2c3e50"}
+
+Unidade 4 · aulas 15 a 21 · questões 17 a 24
+
+## Questão 17 · Barras que enganam {.smaller}
+
+:::: {.columns}
+::: {.column width="54%"}
+No gráfico, o rendimento de Alfenas (1.635 kg/ha) parece quase dez vezes o de Machado (1.335 kg/ha). Qual é o problema, e o que o resolve?
+
+A.  Falta avisar: basta uma nota dizendo que o eixo começa em 1.300.
+B.  O comprimento da barra não é proporcional ao valor: começar no zero ou usar pontos.
+C.  Os municípios estão fora de ordem: basta ordenar pelo valor.
+D.  A escala linear exagera a diferença: usar barras em escala logarítmica.
+:::
+::: {.column width="46%"}
+![](figuras/barra-truncada.svg){fig-alt="Barras horizontais do rendimento do café em cinco municípios, em ordem alfabética, com o eixo começando em 1.300" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Figura própria, com o problema de propósito. Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+:::
+::::
+
+::: {.resposta}
+
+**Alternativa B.** A diferença real é de **1,2 vez**. A barra mostra o valor pelo **comprimento**, e o ponto, só pela **posição**.
+
+![](figuras/barra-corrigida.svg){fig-alt="Duas correções, ambas em ordem de valor: barras a partir do zero e pontos com eixo a partir de 1.300" style="width: 70%; display: block; margin: 0 auto;"}
+
+- **A:** nos experimentos, avisar **diminui** o exagero, mas não o elimina.
+- **C:** ordenar pelo valor ajuda a ler, mas o comprimento continua errado.
+- **D:** o zero não existe na escala logarítmica, e a barra precisa dele.
+
+**Reveja:** [aula 15](../aula-15/slides.qmd), §7.5, e [aula 17](../aula-17/slides.qmd), eixos truncados.
+:::
+
+## Questão 18 · Pizza e eixos paralelos {.smaller}
+
+:::: {.columns}
+::: {.column width="52%"}
+- **I.** "Que transporte você usa?" Ônibus 60%, a pé 45%, carro 25%. Cada aluno podia marcar mais de um.
+- **II.** Na figura, cada linha é um aluno.
+
+Qual alternativa está correta?
+
+A.  I não cabe numa pizza. Em II, faltas e nota têm correlação negativa.
+B.  I não cabe numa pizza. Em II, faltas e nota não têm correlação, porque as linhas se cruzam.
+C.  I cabe numa pizza, dividindo tudo por 130%. Em II, faltas e nota têm correlação negativa.
+D.  I cabe numa pizza. Em II, faltas e nota têm correlação positiva.
+:::
+::: {.column width="48%"}
+![](figuras/paralelas.svg){fig-alt="Três eixos verticais: faltas, nota e altura. Entre faltas e nota, as linhas se cruzam perto de um mesmo ponto. Entre nota e altura, cruzam-se de todo jeito" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Dados inventados.
+:::
+:::
+::::
+
+::: {.resposta}
+
+**Alternativa A.** Em I, as partes **se sobrepõem** e somam 130%. Pizza pede partes que não se repetem e que completam o todo. Use barras. Em II, as linhas se cruzam **perto de um mesmo ponto**: quem falta mais tira nota menor.
+
+- **B:** sem correlação, os cruzamentos são de **todo tipo**, como entre nota e altura.
+- **C:** dividir por 130% faz a conta fechar, mas a fatia deixa de responder "que parte dos alunos anda de ônibus?".
+- **D:** correlação positiva aparece como linhas quase **paralelas**.
+
+**Repare:** a relação entre faltas e altura não se lê direto, porque os eixos não são **vizinhos**.
+
+**Reveja:** [aula 16](../aula-16/slides.qmd), §7.6.
+:::
+
+## Questão 19 · O 3D se justifica? {.smaller}
+
+| | Proposta |
+|:-:|------------------------------|
+| I | Modelo 3D de uma caverna escaneada, que a equipe de resgate pode girar para planejar a entrada |
+| II | Barras em 3D com as vendas de 6 filiais em 12 meses |
+| III | Dispersão em 3D com renda, escolaridade e idade de 500 pessoas |
+
+Em quais propostas o 3D se justifica?
+
+A.  Nas três, desde que o leitor possa girar a cena.
+B.  Em II e III, porque há três atributos para mostrar.
+C.  Em nenhuma, porque o 3D sempre atrapalha.
+D.  Só em I, porque os dados são espaciais e a tarefa é entender a forma.
+
+::: {.resposta}
+
+**Alternativa D.** O terceiro eixo de I é uma posição que **existe no mundo**. Em II e III, é só mais uma coluna da tabela.
+
+- **A:** girar ajuda, mas custa tempo e memória, e a **oclusão** e a **perspectiva** continuam atrapalhando a comparação.
+- **B:** para três atributos há saídas em 2D: um painel por filial ou um heatmap em II, uma matriz de dispersão em III.
+- **C:** a regra é "nada de 3D **sem justificativa**", e não "nunca".
+
+**E se o público preferir o 3D?** Gostar não é acertar: nos experimentos, a preferência não acompanha o desempenho.
+
+**Reveja:** [aula 17](../aula-17/slides.qmd), §6.3.
+:::
+
+## Questão 20 · Um cartaz exagerado {.smaller}
+
+:::: {.columns}
+::: {.column width="46%"}
+O número de passageiros foi de **200 mil** para **250 mil**. O cartaz tem duas versões:
+
+- **X:** o segundo ônibus tem 1,5 vez a altura **e** 1,5 vez a largura do primeiro;
+- **Y:** barras com o eixo a partir de 150 mil.
+
+Qual é o **lie factor** de cada uma? Em X, use a área.
+
+A.  X: 1,8; Y: 1,6
+B.  X: 2; Y: 4
+C.  X: 5; Y: 4
+D.  X: 5; Y: 1
+:::
+::: {.column width="54%"}
+![](figuras/cartaz.svg){fig-alt="Versão X: dois ônibus desenhados, o segundo 1,5 vez maior na altura e na largura. Versão Y: duas barras com eixo a partir de 150 mil, a segunda com o dobro da altura da primeira" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Dados inventados, com o problema de propósito.
+:::
+:::
+::::
+
+::: {.resposta}
+
+**Alternativa C.** Nos dados, a variação é (250 − 200) ÷ 200 = **25%**.
+
+| Versão | Variação no desenho | Lie factor |
+|:-:|--------------|-------|
+| X | a área fica 1,5 × 1,5 = 2,25 vezes a original: **+125%** | 125 ÷ 25 = **5** |
+| Y | as barras medem 50 e 100: **+100%** | 100 ÷ 25 = **4** |
+
+- **A** divide as **razões** (2,25 ÷ 1,25 e 2 ÷ 1,25). O lie factor divide as **variações**.
+- **B** usa só a altura do ônibus (+50%), e não a área.
+- **D** trata as barras como fiéis. Só seriam se começassem no zero.
+
+**Para corrigir:** em X, repita ônibus iguais, 4 e 5, cada um valendo 50 mil. Em Y, comece no zero. É o princípio da **tinta proporcional**.
+
+**Reveja:** [aula 17](../aula-17/slides.qmd), lie factor e tinta proporcional.
+:::
+
+## Questão 21 · Discursiva: critique este gráfico {.smaller}
+
+:::: {.columns}
+::: {.column width="44%"}
+1. O que o gráfico **afirma** em cinco segundos?
+2. Aponte três problemas. Para cada um, diga o que o leitor entende errado ou deixa de saber.
+3. O autor propõe manter o desenho e pôr uma nota: "o eixo não começa no zero". Resolve?
+4. Um colega quer apagar o título do eixo e a fonte para aumentar a **razão dados-tinta**. Ele tem razão?
+5. Como você refaria?
+:::
+::: {.column width="56%"}
+![](figuras/critica.svg){fig-alt="Gráfico de área com o título Matrículas disparam em ritmo constante. Os anos 2000, 2010, 2020, 2022 e 2024 estão à mesma distância. O eixo vertical começa em 380 e a área sob a linha está pintada" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Dados inventados, com os problemas de propósito.
+:::
+:::
+::::
+
+::: {.resposta}
+
+:::: {.columns}
+::: {.column width="54%"}
+**Item 1.** Que as matrículas se multiplicaram, sempre no mesmo ritmo.
+
+**Item 2.**
+
+- **Área com base em 380:** a altura pintada fica 7 vezes maior. Os dados, só 1,3 vez.
+- **Anos desiguais, espaço igual:** dez anos ocupam o mesmo que dois. O ritmo **não** é constante: eram 3 por ano até 2020 e passaram a 15.
+- **Faltam** fonte e unidade: matrículas de quê, e onde?
+:::
+::: {.column width="46%"}
+![](figuras/critica-refeita.svg){fig-alt="O mesmo dado refeito em linha sem pintura, com os anos espaçados conforme o tempo: subida lenta até 2020 e mais rápida depois" width="100%"}
+:::
+::::
+
+**Item 3.** Não. Nos experimentos, avisar **diminui** o exagero, mas não o elimina.
+
+**Item 4.** Não. Apague o que não informa, como fundo e sombra. Unidade e fonte **informam**.
+
+**Item 5.** Só a **linha**, com os anos na distância certa. Para pintar a área, comece no **zero**.
+
+**Reveja:** [aula 17](../aula-17/slides.qmd), da razão dados-tinta ao roteiro de crítica.
+:::
+
+## Questão 22 · Um mapa em arco-íris {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+O mapa mostra o crescimento da população. O leitor quer saber **quais municípios encolheram**, e parte do público é daltônica. Qual é a melhor paleta?
+
+A.  Divergente, do laranja ao roxo, com o meio claro no zero.
+B.  Divergente, do vermelho ao verde, com o meio claro no zero.
+C.  Sequencial, do azul-claro ao azul-escuro.
+D.  A mesma do mapa, com mais cores, para separar melhor os valores.
+:::
+::: {.column width="50%"}
+![](figuras/mapa-arco-iris.svg){fig-alt="Mapa dos municípios do Sul de Minas pintado com escala arco-íris, do azul, para queda, ao vermelho, para crescimento; o zero fica no verde" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Figura própria, com o problema de propósito. Fonte: IBGE, Censos 2010 e 2022.
+:::
+:::
+::::
+
+::: {.resposta}
+
+:::: {.columns}
+::: {.column width="54%"}
+**Alternativa A.** O zero separa quem cresceu de quem encolheu, e a paleta põe ali a mudança de cor. Em laranja, os **43** municípios que encolheram.
+
+- **B:** no daltonismo mais comum, vermelho e verde **se confundem**.
+- **C:** mostra a ordem, mas não onde está o **zero**.
+- **D:** no arco-íris, o matiz **não tem ordem**, os passos são desiguais e criam bordas falsas. Mais cores não mudam isso.
+:::
+::: {.column width="46%"}
+![](figuras/mapa-divergente.svg){fig-alt="O mesmo mapa em escala divergente: laranja para queda, branco no zero e roxo para crescimento" width="100%"}
+:::
+::::
+
+**Cuidado:** a divergente só serve quando o meio tem **significado**. Sem isso, use a sequencial.
+
+**Reveja:** [aula 18](../aula-18/slides.qmd) e [aula 19](../aula-19/slides.qmd).
+:::
+
+## Questão 23 · Dois mapas, duas manchetes {.smaller}
+
+Dois jornais usam os **mesmos dados** de PIB por habitante de 2022 e a mesma escala de cor:
+
+- **Jornal 1**, mapa por **microrregião**: "Toda a região de Pouso Alegre é rica: 95 mil reais por habitante."
+- **Jornal 2**, mapa por **município**: "Riqueza da região de Pouso Alegre está em poucas cidades."
+
+Na microrregião há 20 municípios. Extrema tem 327 mil reais por habitante, e 14 têm menos de 25 mil. O que explica a diferença?
+
+A.  O Jornal 1 errou a conta: a média não pode passar do valor da maioria.
+B.  O recorte das áreas muda o padrão (MAUP), e o Jornal 2 descreve melhor os municípios.
+C.  A projeção do mapa: áreas maiores parecem mais ricas.
+D.  O recorte das áreas muda o padrão (MAUP), e o Jornal 1 é mais fiel, porque agregar elimina o efeito de Extrema.
+
+::: {.resposta}
+
+**Alternativa B.** É o **problema da unidade de área modificável**: o padrão depende de como as áreas são recortadas. A primeira manchete atribui a todos o que vale para o conjunto, e 18 dos 20 municípios ficam **abaixo** daquele valor.
+
+- **A:** a conta está certa. Um valor muito alto puxa o conjunto para cima da maioria.
+- **C:** a projeção deforma áreas, mas não muda o valor pintado em cada uma. E, numa região pequena, quase não faz diferença.
+- **D:** agregar não elimina o efeito de Extrema, só o **espalha** pela microrregião inteira.
+
+**Reveja:** [aula 20](../aula-20/slides.qmd).
+:::
+
+## Questão 24 · Leia o relevo {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+As curvas de nível estão a cada 50 m. As duas trilhas saem da mesma altitude e chegam ao pico (triângulo). Qual alternativa está **toda** correta?
+
+A.  A trilha 1 é mais íngreme, porque é mais longa. O vento sobre o morro é um campo vetorial.
+B.  A trilha 2 é mais íngreme, porque linhas juntas indicam lugar alto. O vento é um campo vetorial.
+C.  A trilha 2 é mais íngreme, porque linhas juntas indicam mudança rápida. O vento é um campo vetorial.
+D.  A trilha 2 é mais íngreme, porque linhas juntas indicam mudança rápida. O vento é um campo escalar.
+:::
+::: {.column width="50%"}
+![](figuras/isolinhas.svg){fig-alt="Curvas de nível de um morro, afastadas no lado esquerdo e juntas no lado direito. A trilha 1 sobe pela esquerda e a trilha 2, mais curta, pela direita" width="100%"}
+
+::: {style="font-size: 0.7em; color: #666;"}
+Relevo inventado.
+:::
+:::
+::::
+
+::: {.resposta}
+
+**Alternativa C.** Na trilha 2, a altitude sobe a mesma quantidade em **menos distância**. O vento tem **direção e intensidade** em cada ponto: é vetorial.
+
+- **A:** a trilha mais longa sobe o mesmo desnível aos poucos, então é a mais suave.
+- **B:** a altitude está no **número** da curva. O espaço entre as linhas diz só a rapidez da mudança.
+- **D:** escalar é um número por ponto, como a **altitude**.
+
+**E a população de cada município?** Não é um campo. É um valor por **região**, e não há "população entre dois municípios" para interpolar.
+
+**Reveja:** [aula 21](../aula-21/slides.qmd), §8.4 e §8.5.
+:::
