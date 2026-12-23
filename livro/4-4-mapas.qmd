@@ -1,93 +1,95 @@
 ---
 title: "4.4 Mapas"
 subtitle: "Capítulo 4 · Encoding e design"
+resources:
+  - figuras/px-*.html
 ---
 
 [Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [20](../aulas/aula-20/index.qmd).
 
-Onde estão os empregos com carteira no Sul de Minas? Os mesmos dados, dois mapas, duas respostas:
+Onde está o café do Sul de Minas? Há dois mapas para a mesma pergunta, e eles apontam para lugares diferentes.
 
-![Empregos com carteira em dezembro de 2025: total e por mil habitantes.](figuras/total-e-taxa.svg){fig-alt="Dois mapas do Sul de Minas. No da esquerda, círculos proporcionais ao total de empregos, com os maiores em Pouso Alegre, Poços de Caldas, Varginha e Extrema. No da direita, municípios pintados de azul conforme os empregos por mil habitantes, com o azul mais escuro em alguns municípios, entre eles Extrema."}
+![Café em 2024. À esquerda, o total colhido. À direita, o rendimento por hectare. Fonte: IBGE, Produção Agrícola Municipal.](figuras/mapa-total-razao.svg){fig-alt="Dois mapas do Sul de Minas. À esquerda, em azul, os totais: os escuros estão no centro-norte, de Três Pontas a Carmo do Rio Claro, e em Ibiraci, na ponta noroeste. À direita, em laranja, o rendimento: há municípios escuros espalhados, inclusive alguns que são claros no primeiro mapa. O sudeste está em cinza, sem dado."}
 
-Fonte: Ministério do Trabalho e Emprego, Novo CAGED; IBGE, Censo 2022.
+O da esquerda diz onde se colhe **muito**. O da direita, onde se colhe **bem**. São Tomé das Letras teve o maior rendimento da região em 2024, com 2.100 quilos por hectare, e é clara no mapa da esquerda, porque a lavoura dela é pequena.
 
-À esquerda, o **total**: Pouso Alegre lidera, com 61 mil, seguida de Poços de Caldas, com 52 mil, e Varginha, com 46 mil. É quase a lista das cidades mais populosas. À direita, o total **dividido pela população**: Extrema dispara, com 752 empregos para cada mil moradores, e aparece Monte Belo, com 318, uma cidade que ninguém notaria no primeiro mapa.
-
-Os dois estão certos. O erro mais comum em mapas é usar um deles para responder à pergunta do outro.
+Mapas parecem óbvios. Todo mundo reconhece o seu município. É por isso que eles convencem tanto, e é por isso que pedem cuidado.
 
 ## Preciso mesmo de um mapa?
 
-O mapa gasta o melhor canal, a posição, com a **geografia**. Só sobram para o dado a cor e o tamanho, que são menos precisos. Vale a pena quando o **onde** faz parte da pergunta:
+O mapa entrega a **posição**, o melhor canal de todos, para a geografia. O dado que você quer mostrar fica com o que sobrou, em geral a cor. É um preço alto. Só vale a pena se a pergunta for sobre **lugar**:
 
-- o que há de comum entre vizinhos?
-- o fenômeno acompanha a divisa, o rio, a rodovia?
-- onde fica a cidade que me interessa?
-
-Para "quais são os dez maiores?", barras em ordem respondem melhor. Ter uma coluna com o nome do município não obriga ninguém a fazer um mapa.
-
-## Todo mapa plano deforma
-
-A Terra é quase uma esfera, e a tela é plana. Tente achatar uma casca de laranja: ela rasga ou estica. A **projeção** (*projection*) é a regra que decide como esticar.
-
-![O mundo em duas projeções, com o Brasil em azul e a Groenlândia em laranja.](figuras/projecoes.svg){fig-alt="Dois mapas do mundo. Na projeção de Mercator, a Groenlândia aparece maior que o Brasil. Na projeção Equal Earth, o Brasil aparece cerca de quatro vezes maior que a Groenlândia."}
-
-Fonte: Natural Earth, contornos dos países.
-
-À esquerda, a Groenlândia parece maior que o Brasil. Na realidade, o Brasil tem 8,5 milhões de km², e a Groenlândia, 2,2 milhões: cabem quase quatro dela aqui dentro.
-
-O mapa da esquerda não está "errado". A projeção de **Mercator**, de 1569, foi feita para a navegação e preserva os **ângulos**: um rumo constante da bússola vira uma linha reta. O preço é aumentar tudo o que está longe do equador. O da direita, **Equal Earth**, preserva as **áreas** e deforma as formas. Nenhuma preserva tudo.
-
-| Se o mapa... | Prefira |
+| Pergunta | Mapa? |
 |---|---|
-| Pinta países ou estados com cores | Uma projeção que preserva áreas, como Equal Earth |
-| Mostra ruas e serve para navegar | Mercator, a mesma dos aplicativos de mapa |
-| Cobre uma região pequena, como o Sul de Minas | Qualquer uma das comuns; a diferença quase não se vê |
+| Os municípios que encolheram são vizinhos? | Sim |
+| Qual é o maior produtor? | Não: barras em ordem |
+| Há uma faixa contínua de café? | Sim |
+| Municípios mais ricos crescem mais? | Não: dispersão |
 
-: {tbl-colwidths="[50,50]"}
+: {tbl-colwidths="[62,38]"}
 
-A razão da primeira linha você já conhece: a **tinta proporcional**, da seção [4.2](4-2-regras-de-design.qmd). Num mapa pintado, quem tem mais área tem mais tinta.
+Ter o código do município na tabela não obriga ninguém a desenhar um mapa.
 
 ## O mapa coroplético
 
-O mapa que pinta cada região conforme um valor se chama **coroplético** (*choropleth*). A geometria vem pronta, e o dado vai para a cor. Três cuidados o separam de um mapa enganoso.
+O **mapa coroplético** (*choropleth map*) pinta cada região conforme um valor. É o tipo mais comum, e tem quatro armadilhas.
 
-**Pinte taxas, e não totais.** Com totais, o mapa redesenha a população: as cidades grandes ficam escuras em empregos, em óbitos, em carros e em padarias. Divida pelo número de habitantes, pela área ou pelo que fizer sentido. Se o total é o que importa, use círculos sobre o mapa, como no exemplo do começo.
+### Armadilha 1: total no lugar da taxa
 
-**Escolha as faixas com consciência.** No meu mapa, as faixas são: até 100, de 100 a 150, de 150 a 200, de 200 a 300 e acima de 300. Não são iguais, e foi de propósito. Com faixas do mesmo tamanho, Extrema ocuparia sozinha a mais escura e quase todos os outros ficariam na mais clara. Faixas mudam o mapa, e por isso devem estar escritas na legenda.
+Um município grande tem mais de tudo: mais gente, mais escolas, mais carros, mais mortes. Mapas de totais acabam sendo, quase todos, o mesmo mapa, o da população.
 
-**Lembre que área não é gente.** Um município grande e pouco povoado domina o desenho. Um pequeno e cheio some.
+A regra prática é pintar **razões**: por habitante, por km², por hectare, em porcentagem. O total pode ser a pergunta certa, como em "onde instalar um armazém de café?". Nesse caso, há um desenho melhor para ele:
 
-## Quando o mapa atrapalha: cartogramas
+![População em 2022. À esquerda, pela cor. À direita, pelo tamanho do círculo. Fonte: IBGE, Censo 2022.](figuras/mapa-pontos.svg){fig-alt="Dois mapas. À esquerda, municípios em tons de azul, e os mais populosos escuros, com áreas variadas. À direita, um círculo em cada município. Os maiores são os de Poços de Caldas, Pouso Alegre, Varginha e Passos."}
 
-O Amazonas ocupa 18% do território do Brasil e tem 2% da população. O Distrito Federal, com o maior PIB por habitante do país, é um pontinho. O que fazer?
+No da direita, cada município tem um **círculo** com a área proporcional à população. Quatro cidades se destacam, e dá para comparar os tamanhos. O nome é **mapa de símbolos proporcionais** (*proportional symbol map*). Use-o para totais, e o coroplético para taxas.
 
-Um **cartograma** (*cartogram*) deforma o mapa de propósito, para que o tamanho deixe de ser o do território. A versão mais simples usa um quadrado para cada unidade da federação:
+### Armadilha 2: a terra não vota
 
-![PIB por habitante das unidades da federação em 2022.](figuras/ufs-quadrados.svg){fig-alt="À esquerda, mapa do Brasil com os estados pintados. À direita, vinte e sete quadrados iguais com as siglas, dispostos mais ou menos como no mapa. Distrito Federal, Rio de Janeiro, São Paulo e Mato Grosso estão na faixa mais escura."}
+No coroplético, quem tem mais **território** ocupa mais o olho, e o território não é o assunto. Delfinópolis é o maior município da região, com 1.378 km², e tem 8,4 mil habitantes. São Lourenço cabe mais de 23 vezes dentro dele e tem mais do que o quíntuplo da população.
 
-Fonte: IBGE, PIB dos estados e Censo 2022.
+Uma saída radical é o **cartograma** (*cartogram*), que muda o tamanho das regiões para que ele acompanhe o dado:
 
-À direita, o Distrito Federal pesa tanto quanto o Amazonas, e o contraste entre o Nordeste, claro, e o Centro-Sul, escuro, aparece mais limpo. O que se perde: os vizinhos nem sempre são os verdadeiros, e quem não conhece as siglas fica sem apoio.
+![O Brasil pelo território e pela população. Fonte: IBGE, Censo 2022.](figuras/mapa-cartograma.svg){fig-alt="À esquerda, o mapa do Brasil com o Amazonas em azul e Minas Gerais em laranja. À direita, cada estado é um círculo. O de São Paulo é o maior, seguido do de Minas Gerais e do Rio de Janeiro. O do Amazonas é pequeno."}
 
-Outros cartogramas mantêm o contorno e incham ou encolhem cada região conforme a população. São marcantes e difíceis de ler, porque a forma conhecida some.
+O Amazonas tem 18% do território brasileiro e 2% da população. Minas tem 7% do território e 10% da população. No cartograma, o tamanho vira informação. Em troca, o leitor perde as formas que conhecia, e precisa dos nomes para se achar.
 
-## O recorte muda a resposta
+### Armadilha 3: quem escolhe as faixas escolhe o mapa
 
-Os mesmos empregos por mil habitantes, por município e por microrregião:
+Este é o mesmo dado, o PIB por habitante, com a mesma paleta de cores:
 
-![Os mesmos dados em dois recortes.](figuras/recortes.svg){fig-alt="À esquerda, 146 municípios com tons variados. À direita, 10 microrregiões. A de Pouso Alegre aparece inteira na faixa mais escura, acima de 300 empregos por mil habitantes."}
+![PIB por habitante em 2022, em mil reais, com dois jeitos de dividir as faixas. Fonte: IBGE, PIB dos Municípios e Censo 2022.](figuras/mapa-faixas.svg){fig-alt="Dois mapas em tons do amarelo ao azul escuro. À esquerda, com faixas do mesmo tamanho, quase tudo é amarelo claro, e só Extrema é azul escuro. À direita, com o mesmo número de municípios em cada faixa, há manchas de todas as cores."}
 
-Fonte: Ministério do Trabalho e Emprego, Novo CAGED, dezembro de 2025; IBGE, Censo 2022.
+- **Faixas do mesmo tamanho.** Extrema tem R\$ 327 mil por habitante e estica a escala. Dos 146 municípios, 140 caem na primeira faixa. O mapa só diz "Extrema é diferente".
+- **Faixas com o mesmo número de municípios**, os **quantis**. O mapa fica variado e diz quem está no quinto mais rico. Só que a última faixa vai de 42 a 327 mil, e Extrema fica com a mesma cor de municípios bem menos ricos do que ela.
 
-No mapa da direita, a microrregião de Pouso Alegre é a mais escura, com 332 empregos por mil habitantes. Alguém poderia concluir que quem mora ali tem emprego perto de casa. Olhe à esquerda: dos 20 municípios dela, **só dois** passam dessa média, Extrema e Pouso Alegre. Em Senador José Bento são 20 por mil.
+Nenhum dos dois mente, e os dois escondem algo. Mostre sempre os **limites** na legenda. Se puder, use limites redondos e com sentido, como 20, 30, 40 e 80 mil. E olhe antes o histograma, da seção [3.4](3-4-distribuicoes.qmd): ele mostra se há alguém esticando a escala.
 
-Os números não mudaram. Mudou a fronteira. Isso tem nome, **problema da unidade de área modificável** (*modifiable areal unit problem*), e não tem conserto definitivo. O que se pode fazer é olhar mais de um recorte antes de concluir e escrever qual foi usado.
+### Armadilha 4: quem escolhe o recorte também
 
-É também a versão geográfica de um engano que vimos na seção [3.5](3-5-relacoes.qmd): o que vale para o grupo pode não valer para quem está dentro dele.
+Agora as faixas são iguais nos dois mapas, e o dado também. Só mudou a área em que ele foi somado:
+
+![PIB por habitante em 2022, por município e por microrregião. Fonte: IBGE, PIB dos Municípios e Censo 2022.](figuras/mapa-recorte.svg){fig-alt="Dois mapas com as mesmas cinco faixas. À esquerda, os municípios formam um mosaico, e só cinco estão na faixa mais escura. À direita, as dez microrregiões, e a de Pouso Alegre, no sul, aparece inteira na faixa mais escura."}
+
+No mapa da direita, toda a microrregião de Pouso Alegre parece rica, com R\$ 95 mil por habitante. Olhe à esquerda: 18 dos seus 20 municípios ficam **abaixo** disso. Extrema puxa o conjunto.
+
+Esse efeito tem nome, **problema da unidade de área modificável** (*modifiable areal unit problem*), e não tem conserto definitivo. Olhe mais de um recorte antes de concluir e escreva qual usou. É a versão geográfica do que vimos na seção [3.5](3-5-relacoes.qmd): o que vale para o grupo pode não valer para quem está dentro dele.
+
+## O mundo não cabe no papel
+
+A Terra é redonda, e a tela é plana. Para passar de uma à outra, é preciso esticar alguma coisa. Cada maneira de esticar é uma **projeção** (*projection*).
+
+![O mesmo mundo em duas projeções. Contornos: Natural Earth.](figuras/mapa-projecoes.svg){fig-alt="Dois mapas-múndi. Na projeção de Mercator, a Groenlândia, em laranja, parece maior do que o Brasil, em azul. Na projeção Equal Earth, a Groenlândia aparece achatada, junto ao polo, e é bem menor do que o Brasil."}
+
+Em qual a Groenlândia é maior do que o Brasil? Só em Mercator. Na vida real, o Brasil é quase **quatro vezes** maior: 8,5 milhões de km² contra 2,2 milhões.
+
+A projeção de **Mercator** é de 1569 e foi feita para navegar: uma reta no mapa é um rumo constante na bússola. Ela preserva os ângulos e exagera o que está longe do equador. É a dos mapas de rua da internet, e ali não atrapalha.
+
+Para colorir regiões, o que importa é a área. Use uma projeção **equivalente** (*equal-area*), que preserva o tamanho, como a Equal Earth, de 2018. O preço aparece perto dos polos, onde as formas ficam achatadas. No Sul de Minas, que é pequeno, a diferença quase não aparece. Num mapa do mundo, muda tudo.
 
 ## Faça você mesmo
 
-O Plotly precisa de duas coisas: a **tabela**, com um valor por município, e a **malha**, um arquivo GeoJSON com o contorno de cada um. A ligação é o código do IBGE, que está nas duas.
+Um coroplético precisa de duas coisas: a **tabela** com os valores e a **malha**, um arquivo com o contorno de cada região. O que une as duas é o código do IBGE.
 
 ```python
 import json
@@ -97,116 +99,104 @@ import pandas as pd
 import plotly.express as px
 
 endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
-cidades = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
-emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+
 with urllib.request.urlopen(endereco + "malha_sul_de_minas.geojson") as arquivo:
     malha = json.load(arquivo)
 
-dezembro = emprego[(emprego["ano"] == 2025) & (emprego["mes"] == 12)]
-mapa = cidades.merge(dezembro[["cod_ibge", "estoque"]], on="cod_ibge")
-mapa["por_mil"] = mapa["estoque"] / mapa["populacao_2022"] * 1000
-mapa["cod_ibge"] = mapa["cod_ibge"].astype(str)
-```
-
-A última linha importa. Na malha, o código é **texto**, e na tabela é **número**. O Plotly compara os dois, não encontra nenhum par e desenha um mapa vazio, sem avisar do erro. Se o seu mapa saiu em branco, comece por aqui.
-
-```python
-faixas = [0, 100, 150, 200, 300, 800]
-nomes = ["até 100", "100 a 150", "150 a 200", "200 a 300", "mais de 300"]
-mapa["faixa"] = pd.cut(mapa["por_mil"], faixas, labels=nomes)
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv", dtype={"cod_ibge": str})
+safra = cafe[(cafe["ano"] == 2024) & cafe["rendimento_kg_ha"].notna()]
 
 fig = px.choropleth(
-    mapa,
-    geojson=malha,
-    locations="cod_ibge",
-    featureidkey="properties.codarea",
-    color="faixa",
-    category_orders={"faixa": nomes},
-    color_discrete_sequence=["#eaf2fb", "#c3daee", "#6aaed6", "#2272b5", "#08306b"],
+    safra, geojson=malha,
+    locations="cod_ibge",                    # o código, na tabela
+    featureidkey="properties.codarea",       # o código, na malha
+    color="rendimento_kg_ha",
+    color_continuous_scale="Oranges",
     hover_name="municipio",
-    hover_data={"cod_ibge": False, "faixa": False, "por_mil": ":.0f", "estoque": ":,.0f"},
-    labels={"faixa": "Empregos por mil hab.", "por_mil": "Por mil habitantes", "estoque": "Total"},
+    hover_data={"cod_ibge": False, "quantidade_t": ":,.0f", "rendimento_kg_ha": ":,.0f"},
+    labels={"rendimento_kg_ha": "kg/ha", "quantidade_t": "Toneladas"},
 )
 fig.update_geos(fitbounds="locations", visible=False)
-fig.update_traces(marker_line_color="white", marker_line_width=0.6)
-fig.update_layout(separators=",.", margin=dict(l=0, r=0, t=0, b=0))
+fig.update_layout(separators=",.")
 fig.show()
 ```
 
+<!-- figura: px-mapa-rendimento -->
+
 ::: {.content-visible when-format="html"}
-<iframe src="figuras/int-mapa-emprego.html" title="Mapa interativo dos empregos com carteira por mil habitantes nos municípios do Sul de Minas" width="100%" height="460" style="border:0; display:block"></iframe>
+<iframe src="figuras/px-mapa-rendimento.html" title="Mapa interativo do rendimento do café em 2024, por município do Sul de Minas" width="100%" height="480" style="border:0; display:block"></iframe>
 :::
 
-::: {.content-visible when-format="typst"}
-![Empregos com carteira por mil habitantes, em dezembro de 2025. No site, o gráfico é interativo.](figuras/int-mapa-emprego.png){fig-alt="Mapa do Sul de Minas com cinco tons de azul, do mais claro, até 100 empregos por mil habitantes, ao mais escuro, acima de 300."}
+::: {.content-visible unless-format="html"}
+![Rendimento do café em 2024. No site, passe o mouse sobre os municípios.](figuras/px-mapa-rendimento.svg)
 :::
 
-Fonte: Ministério do Trabalho e Emprego, Novo CAGED; IBGE, Censo 2022.
+Fonte: IBGE, Produção Agrícola Municipal, 2024. Os municípios que faltam não têm dado de café naquele ano.
 
-Os argumentos que merecem explicação:
+Três detalhes que costumam dar errado:
 
-| Argumento | O que faz |
-|---|---|
-| `geojson` | A malha com os contornos |
-| `locations` | A coluna da tabela com o código |
-| `featureidkey` | Onde está o código dentro da malha |
-| `fitbounds="locations"` | Aproxima o mapa da região pintada |
-| `visible=False` | Apaga o mapa-múndi do fundo |
+- `dtype={"cod_ibge": str}` lê o código como **texto**, que é como ele está na malha. Com número de um lado e texto do outro, o mapa sai vazio e sem aviso.
+- Una sempre pelo **código**, e nunca pelo nome. Existem nomes repetidos em estados diferentes, acentos que faltam e grafias antigas.
+- `fitbounds="locations"` aproxima o mapa da região. Sem ele, você procura o Sul de Minas num mapa-múndi.
 
-: {tbl-colwidths="[35,65]"}
+### Sem dado não é zero
 
-O `pd.cut` você conhece da seção [3.6](3-6-qualidade-e-transformacao.qmd): ele transforma o número em faixa. Sem ele, passe `color="por_mil"`, e o Plotly usa uma escala contínua.
+No mapa do começo, 26 municípios estão em **cinza**, com a legenda "sem dado". Pintá-los com o tom mais claro diria "aqui se colhe pouco", e isso eu não sei. Cinza é a cor de "não sei", e ela precisa estar na legenda.
 
-::: {.callout-note}
-## Por que Extrema passa de 700?
+No Plotly, esses municípios somem do mapa. Numa versão para publicar, desenhe-os em cinza por baixo.
 
-São 752 empregos com carteira para cada mil moradores, crianças e aposentados incluídos. O emprego é contado onde fica a **empresa**, e a população, onde a pessoa **mora**. Uma parte de quem trabalha em Extrema vive em cidades vizinhas. A taxa mede a concentração de empregos no lugar, e não a parte da população que trabalha.
-:::
+## Antes de publicar
+
+1. A pergunta é sobre lugar?
+2. É taxa? Coroplético. É total? Símbolos.
+3. As faixas estão na legenda, e você sabe por que as escolheu?
+4. O mapa de cores combina com o dado? Sequencial para taxas, divergente se houver um centro.
+5. Os sem dado estão em cinza?
 
 ## Pratique
 
-1. Mapa, barras ou outro gráfico? (a) Os cinco municípios com maior receita por habitante. (b) Se os municípios que mais cresceram ficam perto da divisa com São Paulo. (c) Como mudou a safra de café de 2000 a 2024.
-2. Um mapa pinta os municípios pelo **número** de óbitos, e Poços de Caldas aparece na cor mais escura. Que conclusão não se pode tirar?
-3. Refaça o mapa interativo com cinco faixas iguais, de 0 a 800. O que aconteceu?
-4. Apague a linha do `astype(str)` e rode de novo. O que o Plotly mostra? Alguma mensagem de erro?
-5. Faça o mapa do crescimento da população, com a coluna `cresc_pop_2010_2022_pct_aa`, `color_continuous_scale="PuOr_r"` e `color_continuous_midpoint=0`. Onde estão os que mais cresceram?
+1. Mapa, barras ou dispersão? a) A dengue está se espalhando a partir de uma cidade? b) Que cidade teve mais casos? c) Cidades mais quentes têm mais casos por habitante?
+2. Um jornal pinta os municípios pelo **número** de farmácias e conclui que Poços de Caldas é a cidade com mais acesso a remédios. O que há de errado?
+3. Num mapa eleitoral, um candidato pinta 70% do território e perde a eleição. Como é possível?
+4. Refaça o mapa com `color="quantidade_t"`. Onde Ibiraci aparece?
+5. Acrescente `range_color=(1000, 2000)` ao mapa do rendimento. O que muda na cor de quem está fora desse intervalo?
 
 ::: {.callout-tip collapse="true"}
 ## Respostas
 
-**1.** (a) Barras em ordem. (b) Mapa, porque a pergunta é sobre o lugar. (c) Linha.
+**1.** a) Mapa, de preferência um para cada semana. b) Barras. c) Dispersão.
 
-**2.** Que se morre mais em Poços de Caldas. A cidade é uma das mais populosas da região, e por isso tem mais óbitos. Seria preciso dividir pela população e, melhor ainda, levar em conta a idade dos moradores.
+**2.** É um total, e acompanha a população. O certo seria farmácias por 10 mil habitantes. Mesmo assim, "acesso" depende também da distância.
 
-**3.** As faixas passam a ser de 160 em 160. Extrema fica sozinha na mais escura, e a maior parte dos municípios cai nas duas primeiras. O mapa mostra um caso e esconde o resto.
+**3.** Ele ganhou em municípios extensos e com pouca gente. Um cartograma ou círculos proporcionais aos votos mostrariam o resultado.
 
-**4.** Os municípios ficam sem cor, e nenhum erro aparece. É um dos enganos mais comuns com mapas no Plotly.
+**4.** Na ponta noroeste, com a cor mais forte: 31.254 toneladas, a maior produção de 2024.
 
-**5.** No extremo sul, junto da divisa com São Paulo: Extrema, com 5,4% ao ano, e Itapeva, com 3,2%.
+**5.** Quem está acima de 2.000 fica com a cor do 2.000, e quem está abaixo de 1.000, com a do 1.000. A escala se concentra na maioria, e as diferenças entre os municípios comuns aparecem melhor.
 :::
 
 ## Resumo
 
-- Use mapa quando o "onde" faz parte da pergunta.
-- Todo mapa plano deforma. Para pintar regiões do mundo, prefira projeções que preservam a área.
-- No coroplético, pinte taxas. Para totais, use círculos.
-- As faixas de cor mudam o mapa. Escolha-as e mostre-as.
-- O cartograma troca a geografia por igualdade ou por outro dado.
-- O recorte muda a resposta. Olhe mais de um.
-- No Plotly, o código tem de ser texto dos dois lados.
+- O mapa gasta a posição com a geografia. Use-o quando a pergunta for sobre lugar.
+- Coroplético para taxas, símbolos proporcionais para totais.
+- O território grande chama a atenção sem merecer. O cartograma corrige isso e deforma o mapa.
+- As faixas e o recorte mudam o mapa. Mostre os limites, e olhe mais de um recorte.
+- Toda projeção estica alguma coisa. Para colorir regiões, prefira uma que preserve a área.
+- Una a tabela e a malha pelo código, como texto.
+- Sem dado é cinza, e não zero.
 
 ## Fontes
 
-Para os dados (e os fatos):
+Para os dados e os fatos:
 
-- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged).
-- IBGE. *Censo Demográfico 2022*, tabelas 4709 e 4714, e *Contas Regionais*, tabela 5938. Disponíveis em: <https://sidra.ibge.gov.br>.
-- IBGE. *Malhas territoriais*, obtidas pela API de serviços de dados. Disponível em: <https://servicodados.ibge.gov.br/api/docs/malhas?versao=3>.
-- NATURAL EARTH. *Admin 0: countries*, escala 1:110 milhões. Domínio público. Disponível em: <https://www.naturalearthdata.com>.
-- ŠAVRIČ, Bojan; PATTERSON, Tom; JENNY, Bernhard. The Equal Earth map projection. *International Journal of Geographical Information Science*, v. 33, n. 3, p. 454–465, 2019. (As fórmulas da projeção usada na figura.)
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Café colhido e rendimento em 2024.)
+- IBGE. *Censo Demográfico 2022* e *Produto Interno Bruto dos Municípios 2022*. Disponível em: <https://sidra.ibge.gov.br>. (População, área e PIB.)
+- IBGE. *API de malhas geográficas*. [Documentação](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3). (Os contornos dos municípios e dos estados.)
+- NATURAL EARTH. *Free vector and raster map data*. Disponível em: <https://www.naturalearthdata.com>. (Os contornos dos países, em domínio público. Em inglês.)
+- ŠAVRIČ, Bojan; PATTERSON, Tom; JENNY, Bernhard. The Equal Earth map projection. *International Journal of Geographical Information Science*, v. 33, n. 3, p. 454–465, 2019. (A projeção do segundo mapa-múndi. Em inglês.)
 
 Para ir além:
 
-- WILKE, Claus O. *Fundamentals of Data Visualization*. Sebastopol: O'Reilly, 2019. Capítulo 15. Disponível em: <https://clauswilke.com/dataviz/>. (Projeções, camadas, coropléticos e cartogramas. Em inglês.)
-- MONMONIER, Mark. *How to Lie with Maps*. 3. ed. Chicago: University of Chicago Press, 2018. (O clássico sobre mapas que enganam, de propósito ou não. Em inglês.)
-- PLOTLY. *Choropleth Maps in Python*. Disponível em: <https://plotly.com/python/choropleth-maps/>. (Mais opções do `px.choropleth`. Em inglês.)
+- MONMONIER, Mark. *How to lie with maps*. 3. ed. Chicago: University of Chicago Press, 2018. (Um clássico curto e divertido. Em inglês.)
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. [Cap. 15](https://clauswilke.com/dataviz/geospatial-data.html). (Projeções, camadas e cartogramas. Leitura gratuita, em inglês.)
+- PLOTLY. *Choropleth maps in Python*. Disponível em: <https://plotly.com/python/choropleth-maps/>. (Mais opções, com código. Em inglês.)

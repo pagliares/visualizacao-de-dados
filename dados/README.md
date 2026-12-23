@@ -26,9 +26,8 @@ Quase todos os arquivos abaixo cobrem os **146 municípios da mesorregião Sul/S
 | `tabuas_mortalidade_mg_brasil_2000_2070.csv` | Tábuas de mortalidade de Minas Gerais e do Brasil, por ano, sexo e faixa etária | 8.520 × 10 | 608 KB | Projeto, tema 3 | IBGE, [Projeções da População, Revisão 2024](https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/), tabela 5 | 23/12/2026 |
 | `tabua_completa_mortalidade_brasil_2025.csv` | Tábua completa do Brasil em 2025, idade a idade, por sexo | 273 × 6 | 10 KB | Projeto, tema 3 | IBGE, [Tábuas Completas de Mortalidade](https://ftp.ibge.gov.br/Tabuas_Completas_de_Mortalidade/) | 23/12/2026 |
 | `emprego_formal_sul_de_minas_2020_2026.csv` | Emprego com carteira, por município e mês, de janeiro de 2020 a outubro de 2026 | 11.972 × 9 | 668 KB | Projeto, tema 5 | Ministério do Trabalho e Emprego, [Novo CAGED](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged), tabela 8.1 | 23/12/2026 |
-| `relevo_maungawhau.csv` | Altitude, em metros, do vulcão Maungawhau (Auckland), numa grade com pontos a cada 10 m, sem cabeçalho | 87 × 61 | 21 KB | Livro, seção 4.5 | Conjunto `volcano` da linguagem R, pela [cópia do Plotly](https://github.com/plotly/datasets/blob/master/volcano.csv) | 23/12/2026 |
 
-Os quatro arquivos usados no projeto (exportação, tábuas e emprego) são gerados por `scripts/preparar_dados_projeto.py`, que explica no início como atualizá-los.
+Os quatro últimos são gerados por `scripts/preparar_dados_projeto.py`, que explica no início como atualizá-los.
 
 As tábuas de mortalidade cobrem Minas Gerais e o Brasil, porque o IBGE não as publica por município. Os arquivos das unidades da federação e dos países fogem do recorte regional: servem para as projeções e para o cartograma da aula 20.
 
@@ -39,8 +38,6 @@ Todos são dados públicos de órgãos federais, publicados como dados abertos n
 Os dados de segurança pública da SEJUSP-MG (tema 4 do projeto) aparecem no portal de Minas Gerais como "Nenhuma licença fornecida". Por isso não são copiados para cá: o notebook do grupo deve ler os arquivos direto de [dados.mg.gov.br](https://dados.mg.gov.br/dataset/crimes-violentos).
 
 Os contornos do Natural Earth estão em domínio público.
-
-O relevo do Maungawhau não é dado público brasileiro: foi digitalizado por Ross Ihaka de um mapa topográfico e é distribuído com o R, sob licença GPL. A documentação do R avisa que os valores não devem ser tomados como exatos.
 
 ## Observações por arquivo
 

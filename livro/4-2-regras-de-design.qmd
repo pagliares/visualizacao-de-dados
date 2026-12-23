@@ -5,146 +5,115 @@ subtitle: "Capítulo 4 · Encoding e design"
 
 [Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [17](../aulas/aula-17/index.qmd).
 
-A safra de café do Sul de Minas cresceu de 2023 para 2024. Cresceu muito ou pouco?
+Quanto dinheiro a prefeitura arrecada para cada morador? O gráfico da esquerda diz que Pouso Alegre deixa Varginha para trás.
 
-![Produção de café do Sul de Minas, em mil toneladas, com dois eixos.](figuras/eixo-truncado.svg){fig-alt="Dois gráficos com as mesmas duas barras, 2023 e 2024. No da esquerda, o eixo começa em 650 e a barra de 2024 é quase três vezes mais alta. No da direita, o eixo começa em zero e as barras são quase iguais."}
+![Receita corrente da prefeitura por habitante em 2024, em reais. Fonte: Tesouro Nacional, SICONFI.](figuras/eixo-truncado.svg){fig-alt="Dois gráficos de barras com Pouso Alegre e Varginha. À esquerda, o eixo começa em 8.150 e a barra de Pouso Alegre parece quase três vezes maior. À direita, o eixo começa no zero e as duas barras parecem iguais."}
 
-Fonte: IBGE, Produção Agrícola Municipal.
+São R\$ 8.241 em Pouso Alegre e R\$ 8.183 em Varginha. A diferença é de R\$ 58, menos de 1%. Os números da esquerda estão certos. O desenho, não: o eixo começa em 8.150, e o olho compara o que sobrou das barras.
 
-Os dois gráficos têm os mesmos números: 669 e 707 mil toneladas. Nenhum valor está errado, e os dois eixos estão escritos. Mesmo assim, o da esquerda diz "a safra quase triplicou" e o da direita diz "subiu um pouco". O aumento foi de 5,6%.
+Um gráfico pode mentir sem que nenhum número esteja errado. Esta seção trata de como evitar isso nos seus gráficos e de como perceber nos dos outros.
 
-Um gráfico pode enganar sem conter uma mentira. Às vezes é má-fé. Na maioria das vezes, é só o programa escolhendo o eixo sozinho. Esta seção reúne regras para não cair nisso, nem como autor, nem como leitor.
+## Uma medida para o exagero
 
-## A tinta proporcional
+Edward Tufte propôs em 1983 uma conta simples, o **fator de mentira** (*lie factor*):
 
-A regra mais importante cabe numa frase: **se o valor é mostrado por um comprimento ou por uma área, o tamanho desenhado tem de ser proporcional ao valor**.
+> fator de mentira = tamanho da diferença **no desenho** ÷ tamanho da diferença **nos dados**
 
-É o princípio da **tinta proporcional** (*proportional ink*). Numa barra, quem fala é o comprimento. Se ela começa em 650, o comprimento desenhado é o que passa de 650, e não a safra.
-
-Daí a regra prática: **barra começa no zero, sempre**. O mesmo vale para a área pintada debaixo de uma curva.
-
-E a linha? E os pontos? Eles mostram o valor pela **posição**, e não pelo comprimento. Podem começar em outro número, desde que o eixo esteja escrito. Um gráfico da temperatura de um paciente que começasse no zero esconderia a febre.
-
-| Marca | Canal | Precisa do zero? |
-|---|---|---|
-| Barra | Comprimento | Sim |
-| Área pintada | Área | Sim |
-| Linha | Posição | Não, mas avise |
-| Ponto | Posição | Não, mas avise |
-
-: {tbl-colwidths="[28,28,44]"}
-
-## Quando a figura cresce para os dois lados
-
-Em 2020, o quilo do café exportado por Varginha saía, em média, por US$ 2,20. Em 2025, por US$ 6,58, três vezes mais. Vamos mostrar isso com círculos:
-
-![O mesmo aumento, de três vezes, desenhado de dois modos.](figuras/xicaras.svg){fig-alt="À esquerda, um círculo pequeno e outro com raio três vezes maior, que parece enorme. À direita, um círculo pequeno e outro com área três vezes maior, de tamanho mais moderado."}
-
-Fonte: MDIC, Comex Stat. Valor exportado dividido pelo peso, em dólares de cada ano.
-
-À esquerda, o **raio** triplicou. Só que a área cresce com o quadrado do raio, e o segundo círculo ficou com **nove** vezes mais tinta. À direita, a **área** triplicou, e o desenho corresponde ao aumento.
-
-A armadilha aparece em toda ilustração que cresce: sacos de dinheiro, bonequinhos, xícaras. Quem dobra a altura de um desenho dobra também a largura, e a tinta quadruplica. A saída é repetir o desenho, em vez de aumentá-lo: três xícaras iguais dizem "três vezes".
-
-## Medindo a mentira
-
-Edward Tufte, um dos autores mais influentes da área, propôs medir o exagero com uma conta, o **fator de mentira** (*lie factor*):
-
-$$
-\text{fator de mentira} = \frac{\text{variação mostrada no gráfico}}{\text{variação nos dados}}
-$$
-
-O ideal é 1. No gráfico que abre a seção, a barra de 2023 tem altura 19 (de 650 a 669) e a de 2024 tem altura 57. A variação mostrada é de 197%. A dos dados é de 5,6%. O fator de mentira é 197 ÷ 5,6, ou seja, **35**.
-
-Podemos fazer a conta em Python, com uma função que serve para qualquer par de barras:
+Vamos calcular. Nos dados, Pouso Alegre tem 0,7% a mais. No desenho, a barra dele mede 8.241 − 8.150 = 91, e a de Varginha, 8.183 − 8.150 = 33:
 
 ```python
-def fator_de_mentira(antes, depois, inicio_do_eixo):
-    altura_antes = antes - inicio_do_eixo
-    altura_depois = depois - inicio_do_eixo
-    variacao_no_grafico = (altura_depois - altura_antes) / altura_antes
-    variacao_nos_dados = (depois - antes) / antes
-    return variacao_no_grafico / variacao_nos_dados
+pouso_alegre, varginha, inicio = 8241.08, 8183.46, 8150
 
+nos_dados = (pouso_alegre - varginha) / varginha
+no_desenho = ((pouso_alegre - inicio) - (varginha - inicio)) / (varginha - inicio)
 
-print(round(fator_de_mentira(669.1, 706.6, 650), 1))
-print(round(fator_de_mentira(669.1, 706.6, 0), 1))
+print(round(nos_dados * 100, 1))           # 0.7 (%)
+print(round(no_desenho * 100))             # 172 (%)
+print(round(no_desenho / nos_dados))       # 245
 ```
 
-```
-35.0
-1.0
-```
+O desenho exagera a diferença **245 vezes**. Um gráfico honesto tem fator perto de 1. Tufte aceita alguma folga, entre 0,95 e 1,05.
 
-Quando o eixo parte do zero, o fator é 1, quaisquer que sejam os valores.
+## A regra da tinta proporcional
 
-## 3D, só quando o dado tem três dimensões
+Decorar o fator de mentira não é necessário. Carl Bergstrom e Jevin West resumiram a mesma ideia numa frase, a **tinta proporcional** (*proportional ink*): quando uma área pintada representa um número, o tamanho dela deve ser proporcional a esse número.
 
-Quatro cidades, cinco safras. O gráfico da esquerda parece mais caprichado:
+A regra responde sozinha a várias dúvidas:
 
-![Produção de café de quatro municípios, de 2020 a 2024, em mil toneladas.](figuras/barras-3d.svg){fig-alt="À esquerda, barras em três dimensões, com as da frente escondendo as de trás. À direita, quatro pequenos gráficos de barras, um por município, com a mesma escala."}
+| Marca | O zero é obrigatório? | Por quê |
+|---|:-:|---|
+| Barra | **Sim** | O comprimento pintado é o valor |
+| Área | **Sim** | A área pintada é o valor |
+| Linha | Não | O que se lê é a posição e a inclinação |
+| Ponto | Não | O que se lê é a posição |
 
-Fonte: IBGE, Produção Agrícola Municipal.
+: {tbl-colwidths="[18,28,54]"}
 
-Quanto Três Pontas produziu em 2022? À esquerda, a barra está quase toda escondida. É a **oclusão**: o que está na frente tapa o que está atrás. Há ainda a **perspectiva**, que encolhe o que está longe, e por isso o comprimento deixa de ser comparável. À direita, a resposta aparece em um segundo: pouco mais de 15 mil toneladas.
+Uma linha com a temperatura do corpo não precisa começar em zero graus. Se começasse, a febre desapareceria. Truncar uma linha é uma **escolha**, e a obrigação é avisar, com o eixo bem visível.
 
-A terceira dimensão falsa, aquele relevo que as planilhas oferecem em barras e pizzas, é pior ainda. Ela não representa dado nenhum. Numa pizza inclinada, a fatia da frente fica maior só por estar na frente.
+E se a diferença entre as barras for pequena e **importante**? Há saídas melhores do que cortar o eixo:
 
-O 3D se justifica quando o **próprio objeto** tem três dimensões e a forma importa: um terreno, um osso, uma molécula. Voltaremos a isso na seção [4.5](4-5-campos-espaciais.qmd).
+- faça um gráfico **da diferença**: R\$ 58 a mais;
+- troque as barras por pontos;
+- escreva os números.
 
-## Olhos acima da memória
+O matplotlib e o seaborn começam as barras no zero sozinhos. Para errar, é preciso pedir com `plt.ylim(8150, 8250)`. Planilhas e jornais nem sempre têm esse cuidado.
 
-Comparar duas coisas que estão na tela é fácil. Comparar uma coisa na tela com outra que você viu há dez segundos é difícil, porque a memória de trabalho guarda pouco. A frase que resume a regra é **olhos acima da memória** (*eyes beat memory*).
+### Quando o desenho cresce para os dois lados
 
-Na prática:
+De 2020 a 2025, o preço médio do quilo de café exportado por Varginha triplicou. Vamos mostrar isso com círculos:
 
-- prefira painéis lado a lado a uma animação;
-- prefira o nome ao lado da linha a uma legenda distante;
-- ponha na mesma página os dois gráficos que o leitor deve comparar.
+![O mesmo aumento, de três vezes, desenhado de dois modos. Preço médio, em dólares de cada ano. Fonte: Comex Stat.](figuras/raio-area.svg){fig-alt="À esquerda, um círculo pequeno e outro com o raio três vezes maior, que parece enorme. À direita, um círculo pequeno e outro com a área três vezes maior, de tamanho mais moderado."}
 
-Se o leitor precisa decorar uma cor, virar a página e voltar, o gráfico transferiu para ele um trabalho que era seu.
+À esquerda, triplicou o **raio**. Só que a área cresce com o quadrado do raio, e o segundo círculo ficou com **nove** vezes mais tinta. À direita, triplicou a **área**, e o desenho corresponde ao aumento.
 
-## Apagar o que não informa
+A armadilha está em toda ilustração que cresce: sacos de dinheiro, bonequinhos, xícaras. Quem dobra a altura de um desenho dobra também a largura, e a tinta quadruplica. A saída é **repetir** o desenho, em vez de aumentá-lo. Três xícaras iguais dizem "três vezes".
 
-Compare:
+## Dois eixos, duas histórias
 
-![As cinco maiores safras municipais de 2024.](figuras/tinta.svg){fig-alt="À esquerda, barras coloridas com listras, contorno preto, fundo cinza, grade densa e nomes inclinados. À direita, barras azuis deitadas, em ordem, com o valor escrito na ponta e sem grade."}
+O preço do café subiu. E a quantidade exportada, acompanhou? Depende de qual gráfico eu mostrar:
 
-Fonte: IBGE, Produção Agrícola Municipal.
+![Preço médio, em dólares por quilo (laranja, eixo da esquerda), e volume exportado, em milhões de toneladas (azul, eixo da direita), do café do Sul de Minas. Os dados são os mesmos. Fonte: Comex Stat.](figuras/dois-eixos.svg){fig-alt="Dois gráficos de linha de 2015 a 2025, cada um com dois eixos verticais. No da esquerda, a linha azul do volume fica bem acima da laranja do preço por vários anos. No da direita, com outras escalas, as duas linhas andam quase juntas."}
 
-Tufte chama de **dados-tinta** (*data-ink*) a tinta que, se apagada, leva informação embora. O resto é cenário. À esquerda, o fundo cinza, as listras, os contornos e a grade densa não dizem nada sobre café. As cinco cores também não: a cor repete o que o nome já disse.
+Com **dois eixos verticais** (*dual axis*), quem desenha escolhe onde cada linha fica e o quanto ela sobe. O cruzamento das duas linhas não quer dizer nada, porque dólares e toneladas não se cruzam. Ainda assim, o leitor procura um sentido ali.
 
-À direita, tirei tudo isso e escrevi o valor na ponta da barra. Sem o eixo e sem a grade, o gráfico ficou com **menos** elementos e **mais** informação.
+Prefira **dois gráficos**, um embaixo do outro, com o mesmo eixo do tempo. Outra saída é transformar as duas séries em índice, com 2015 valendo 100, e usar um eixo só.
 
-Não leve a regra ao extremo. Uma grade clara ajuda a ler uma linha longa. Um texto que explica o pico de 2020 é tinta que não é dado, e pode ser a parte mais útil do gráfico. A pergunta é sempre a mesma: *se eu apagar isto, o leitor perde alguma coisa?*
+## 3D só quando se justifica
 
-## Roteiro para criticar um gráfico
+![Café colhido em 2024, em mil toneladas, em quatro microrregiões. Fonte: IBGE, Produção Agrícola Municipal.](figuras/barras-3d.svg){fig-alt="À esquerda, barras em três dimensões, com a de trás menor pela perspectiva e o eixo de valores longe das barras. À direita, barras planas com os valores escritos: Varginha 187, Alfenas 125, Passos 92 e Itajubá 3."}
 
-Quando vejo um gráfico no jornal ou numa rede social, passo por estas perguntas, nesta ordem:
+No desenho em 3D, tente ler o valor de Alfenas. Três coisas atrapalham:
 
-| Pergunta | O que procurar |
-|---|---|
-| De onde vêm os dados? | Fonte, ano, o que foi contado e o que ficou de fora |
-| O eixo começa onde? | Barra sem zero, eixo sem números |
-| O intervalo é regular? | Anos pulados, datas espremidas |
-| A área exagera? | Desenhos que crescem nos dois sentidos, 3D |
-| É total ou taxa? | Cidade grande que "lidera" só por ser grande |
-| O período foi escolhido a dedo? | Série que começa no pior ou no melhor ano |
-| Há dois eixos verticais? | Escalas ajustadas até as linhas se encontrarem |
+- a **perspectiva** faz o que está longe parecer menor;
+- a **oclusão**: o que está na frente tapa o que está atrás;
+- o **eixo** fica solto no espaço, e não dá para saber onde o topo da barra encosta.
 
-: {tbl-colwidths="[38,62]"}
+A terceira dimensão não trouxe nenhum dado. Era enfeite, e o preço foi a leitura.
 
-O período é o truque mais discreto. A safra de 2024 foi 5,6% **maior** que a de 2023. Também foi menor que a de 2020. As duas frases são verdadeiras, e quem escolhe o ponto de partida escolhe a manchete. A defesa é mostrar a série inteira.
+O 3D se justifica quando o **assunto** tem três dimensões e a forma importa: um órgão, uma molécula, uma peça, o relevo de uma serra. E, de preferência, quando o leitor pode girar o objeto. Para uma tabela, o plano é melhor.
 
-::: {.callout-warning}
-## Criticar o gráfico não é acusar o autor
+## Os olhos vencem a memória
 
-Quase todo gráfico ruim foi feito às pressas, com as opções de fábrica do programa. Aponte o problema, diga que leitura errada ele provoca e proponha a correção. Essa é também a melhor forma de comentar o gráfico de um colega.
-:::
+Você já viu esta regra em ação na seção [3.7](3-7-graficos-interativos-com-plotly.qmd). Comparar duas coisas **à vista** é fácil. Comparar uma coisa que está na tela com outra que saiu dela exige lembrar, e a memória de curto prazo guarda muito pouco.
 
-## Faça você mesmo
+Consequências práticas:
 
-Reproduza a manchete exagerada e depois a corrija:
+- dois painéis lado a lado valem mais do que uma animação;
+- o nome escrito **ao lado da linha** vale mais do que a legenda no canto;
+- o que será comparado deve estar na mesma página.
+
+Faça a contagem no seu gráfico: quantas vezes o leitor precisa ir e voltar? Cada viagem é uma chance de se perder.
+
+## Tinta que trabalha
+
+A outra ideia famosa de Tufte é a **razão dados-tinta** (*data-ink ratio*): de toda a tinta do gráfico, que parte mostra dados? O conselho é apagar o que não faz falta.
+
+![Os mesmos cinco valores antes e depois da limpeza. Café exportado em 2024. Fonte: Comex Stat.](figuras/dados-tinta.svg){fig-alt="À esquerda, barras verticais com cinco cores, listras diagonais, bordas pretas, fundo cinza, grade grossa e nomes inclinados. À direita, barras horizontais azuis, sem moldura nem grade, com nomes e valores ao lado: Alemanha 238, Estados Unidos 238, Bélgica 137, Itália 97 e Japão 77."}
+
+O que saiu: fundo, moldura, grade, listras, bordas e quatro cores que não significavam nada. O que entrou: os números, escritos ao lado das barras. Com eles, o eixo também pôde sair.
+
+Boa parte dessa limpeza é uma linha de código:
 
 ```python
 import pandas as pd
@@ -152,71 +121,93 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
-cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
-cafe["mil_t"] = cafe["quantidade_t"] / 1000
-safras = cafe.groupby("ano")["mil_t"].sum().reset_index()
+exportacao = pd.read_csv(endereco + "exportacao_cafe_sul_de_minas_2000_2025.csv")
 
-ultimas = safras[safras["ano"] >= 2023]
-grafico = sns.barplot(data=ultimas, x="ano", y="mil_t", color="#257de0")
-grafico.set_ylim(650, 720)
-plt.show()
+destinos = exportacao[exportacao["ano"] == 2024].groupby("pais_destino")["peso_kg"].sum() / 1_000_000
+maiores = destinos.sort_values(ascending=False).head(5)
+
+grafico = sns.barplot(x=maiores.values, y=maiores.index, color="#247ee0")
+grafico.bar_label(grafico.containers[0], fmt="%.0f", padding=4)    # escreve os valores
+grafico.set(xlabel="", ylabel="", xticks=[])                       # tira o eixo
+sns.despine(left=True, bottom=True)                                # tira a moldura
+plt.title("Café exportado em 2024, mil toneladas", loc="left")
 ```
 
-O seaborn começa as barras no zero. Foi o `set_ylim` que cortou o eixo. Apague essa linha e veja a diferença sumir.
+### Não exagere na limpeza
 
-Agora a série inteira, com linha e com a base livre:
+A regra tem limite. Em 2010, Scott Bateman e colegas compararam gráficos simples com versões cheias de ilustração. As pessoas leram os dois com a mesma precisão e, duas ou três semanas depois, **lembravam mais** dos ilustrados. O estudo é pequeno, com vinte pessoas, mas serve de aviso: enfeite que ajuda a entender o assunto pode valer a tinta.
 
-```python
-grafico = sns.lineplot(data=safras, x="ano", y="mil_t", marker="o")
-grafico.set(xlabel="", ylabel="Mil toneladas")
-sns.despine()
-plt.show()
-```
+Apagar demais também atrapalha. Uma grade cinza-clara ajuda a ler um valor no meio do gráfico. Antes de apagar, pergunte: **alguém vai sentir falta?**
 
-O `sns.despine` retira as bordas de cima e da direita, que não informam nada.
+## Outras maneiras de enganar
+
+O eixo cortado é a mais famosa. Há outras, e nenhuma exige um número falso:
+
+- **Escolher o período.** O volume exportado em 2025 caiu 5% em relação a 2024 e está 16% acima do de 2023. Quem quer uma queda mostra dois anos. Quem quer uma alta, também.
+- **Mostrar o total no lugar da taxa**, ou o contrário. Você viu isso com as mortes e os empregos, na seção [3.5](3-5-relacoes.qmd).
+- **Mudar o passo do eixo.** Se 2000, 2010, 2020, 2021 e 2022 ficam à mesma distância, a inclinação da linha não quer dizer nada.
+- **Virar o eixo.** Com o zero no alto, uma alta parece queda.
+- **Esconder a fonte.** Sem ela, ninguém confere.
+
+Na maioria das vezes não é má-fé. É pressa, ou o padrão do programa. O efeito no leitor é o mesmo.
+
+## Criticar um gráfico
+
+Leve este roteiro para a próxima notícia com um gráfico:
+
+1. **O que ele quer me dizer?** Leia o título.
+2. **De onde vêm os dados?** Quem mediu, quando e quantos.
+3. **Onde começa o eixo, e qual é o passo?**
+4. **O tamanho do desenho acompanha o tamanho do número?**
+5. **O que ficou de fora?** Outros anos, a população, outra comparação.
+6. **Como eu faria?**
+
+O sexto item é o que faz a diferença. Apontar defeito é fácil. Uma crítica boa termina com um gráfico melhor, e vale para os seus antes de valer para os dos outros.
 
 ## Pratique
 
-1. Um gráfico de barras mostra as notas médias de duas turmas, 7,2 e 7,6, com o eixo começando em 7. Calcule o fator de mentira.
-2. Um cartaz mostra que a exportação dobrou desenhando um saco de café com o dobro da altura e o dobro da largura. Quantas vezes a tinta aumentou? Como corrigir?
-3. Um gráfico de linha da expectativa de vida em Minas tem o eixo de 70 a 82 anos. Isso é enganar?
-4. Procure, num site de notícias, um gráfico de barras. Aplique o roteiro de sete perguntas e escreva uma frase para cada problema que encontrar.
-5. Pegue um gráfico seu, de um exercício anterior, e apague um elemento de cada vez. Pare quando fizer falta. O que sobrou?
+1. Uma loja vendeu 200 peças em maio e 220 em junho. No gráfico, a barra de junho tem o dobro da altura da de maio. Calcule o fator de mentira.
+2. O eixo vertical de cada gráfico precisa começar no zero? a) Barras com o número de alunos por curso. b) Linha com a cotação do dólar no mês. c) Área com o consumo de água no ano.
+3. Um panfleto mostra "desemprego" e "número de igrejas" em dois eixos, com as linhas se cruzando em 2020. O que você pergunta?
+4. Ache três coisas para apagar e uma para acrescentar: um gráfico de barras com sombra, fundo em degradê, legenda "Série 1" e nenhuma unidade no eixo.
+5. Faça as barras de Pouso Alegre e Varginha com `plt.ylim(8150, 8250)` e depois sem. Mostre só a primeira a alguém e peça para descrevê-la em uma frase.
 
 ::: {.callout-tip collapse="true"}
 ## Respostas
 
-**1.** No gráfico, as alturas são 0,2 e 0,6: aumento de 200%. Nos dados, 0,4 ÷ 7,2 dá 5,6%. O fator é 200 ÷ 5,6, cerca de 36. Com a função: `fator_de_mentira(7.2, 7.6, 7)`.
+**1.** Nos dados, a diferença é de 20 em 200, ou 10%. No desenho, é de 100%. O fator é 100 ÷ 10 = 10.
 
-**2.** Quatro vezes. Corrija desenhando dois sacos do mesmo tamanho, ou uma barra com o dobro do comprimento.
+**2.** a) Sim, é barra. b) Não: a posição e a inclinação bastam, com o eixo à vista. c) Sim, a área pintada é o valor.
 
-**3.** Não. A linha mostra o valor pela posição, e partir do zero achataria a queda da pandemia, que é real. O eixo precisa estar escrito, e o título não deve exagerar.
+**3.** Quem escolheu as duas escalas. O cruzamento depende só delas. E por que as duas séries deveriam ter relação?
 
-**4.** Resposta livre. Os problemas mais comuns são a falta da fonte e o total usado no lugar da taxa.
+**4.** Saem a sombra, o degradê e a legenda "Série 1", que não informa nada. Entra a unidade. A fonte dos dados também faz falta.
 
-**5.** Resposta livre. Em geral somem a borda, a legenda de uma cor só e parte da grade. Título, unidade e fonte ficam.
+**5.** Em geral, a pessoa diz que uma cidade arrecada "muito mais" ou "o triplo". É o efeito do eixo, e acontece com quem tem prática também.
 :::
 
 ## Resumo
 
-- Comprimento e área têm de ser proporcionais ao valor. Barra começa no zero.
-- Linha e ponto podem começar em outro número, com o eixo escrito.
-- Dobrar a altura e a largura de um desenho quadruplica a tinta.
-- O fator de mentira compara a variação desenhada com a variação real. O ideal é 1.
-- 3D só quando o objeto tem três dimensões e a forma importa.
-- Olhos acima da memória: ponha lado a lado o que deve ser comparado.
-- Apague o que não informa e pare quando fizer falta.
+- Um gráfico pode mentir com todos os números certos.
+- Barras e áreas começam no zero. Linhas e pontos podem não começar, desde que o eixo avise.
+- Em círculos e desenhos, quem acompanha o número é a área, e não o raio nem a altura.
+- Evite dois eixos verticais: quem escolhe as escalas escolhe a história.
+- Use 3D quando o assunto é tridimensional, e não para enfeitar uma tabela.
+- Ponha à vista o que será comparado. Os olhos vencem a memória.
+- Apague o que ninguém vai sentir falta, e só isso.
 
 ## Fontes
 
-Para os dados:
+Para os dados e os fatos:
 
-- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>.
-- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>.
+- BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, 2024. Disponível em: <https://siconfi.tesouro.gov.br>. (Receita das prefeituras.)
+- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>. (Exportação de café. O município é o da empresa que exporta.)
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Café colhido em 2024.)
+- TUFTE, Edward R. *The visual display of quantitative information*. 2. ed. Cheshire: Graphics Press, 2001. (O fator de mentira e a razão dados-tinta. A primeira edição é de 1983. Em inglês.)
+- BATEMAN, Scott *et al*. Useful junk? The effects of visual embellishment on comprehension and memorability of charts. In: *Proceedings of CHI 2010*. New York: ACM, 2010. p. 2573–2582. (O estudo a favor dos enfeites. Em inglês.)
 
 Para ir além:
 
-- TUFTE, Edward R. *The Visual Display of Quantitative Information*. 2. ed. Cheshire: Graphics Press, 2001. (A origem do fator de mentira e da razão dados-tinta. Em inglês.)
-- MUNZNER, Tamara. *Visualization Analysis and Design*. Boca Raton: CRC Press, 2014. Capítulo 6. (As regras práticas, entre elas "olhos acima da memória", com os estudos por trás de cada uma. Em inglês.)
-- WILKE, Claus O. *Fundamentals of Data Visualization*. Sebastopol: O'Reilly, 2019. Capítulos 17 e 26. Disponível em: <https://clauswilke.com/dataviz/>. (Tinta proporcional e os problemas do 3D. Em inglês.)
-- CAIRO, Alberto. *How Charts Lie: getting smarter about visual information*. New York: W. W. Norton, 2019. (Um livro inteiro sobre ler gráficos com desconfiança, escrito para o público geral. Em inglês.)
+- BERGSTROM, Carl T.; WEST, Jevin D. *Calling bullshit*. [O princípio da tinta proporcional](https://callingbullshit.org/tools/tools_proportional_ink.html). (Muitos exemplos da imprensa. Em inglês.)
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 6. (As regras práticas, com as evidências. Em inglês.)
+- CAIRO, Alberto. *How charts lie*. New York: W. W. Norton, 2019. (Um livro inteiro sobre ler gráficos com desconfiança. Em inglês.)

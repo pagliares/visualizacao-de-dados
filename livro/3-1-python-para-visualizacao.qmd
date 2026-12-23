@@ -5,314 +5,330 @@ subtitle: "Capítulo 3 · Ferramental e EDA"
 
 [Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [7](../aulas/aula-07/index.qmd) e [8](../aulas/aula-08/index.qmd).
 
-Em 2018, os cafezais de Varginha renderam 17.367 toneladas, que valeram R$ 125 milhões. Em 2024, renderam 10.971 toneladas, que valeram R$ 230 milhões. A cidade colheu **37% menos** café e recebeu **84% mais** por ele.
+Varginha colheu 7.788 toneladas de café em 2022 e 13.828 em 2023. Quanto a safra cresceu, em porcentagem?
 
-A explicação só pode ser o preço. Quanto valia uma saca em cada ano? É uma conta de dividir, e uma calculadora resolve. Mas e para os dez anos de 2015 a 2024? E para os 146 municípios da região? São 1.460 contas, e um erro de digitação no meio passaria despercebido.
+Dá para fazer na calculadora: 13.828 menos 7.788, dividido por 7.788, vezes 100. O resultado é 77,6%. Agora faça a mesma conta para os outros 145 municípios do Sul de Minas. Depois, para cada ano desde 2000. E, na semana que vem, refaça tudo, porque o IBGE corrigiu um número.
 
-É para isso que vamos programar. Nesta seção, você aprende o Python necessário para responder a essa pergunta, e pouco mais do que isso. Não precisa saber nada antes de começar.
+Uma conta se faz à mão. Milhares de contas, repetidas sem erro, pedem um programa. Um **programa** é uma lista de instruções que o computador segue ao pé da letra. Nesta seção, vamos escrever as primeiras, em Python, sempre com as safras de Varginha. No final, elas viram um gráfico.
 
-## Por que escrever código
+Se você nunca programou, esta seção foi escrita para você. Se já programou, leia depressa e pare nos avisos de erro.
 
-Uma planilha é ótima para olhar uma tabela pequena. Os problemas aparecem quando o trabalho cresce:
+## Onde escrever
 
-- **Repetir.** Quando sair a safra de 2025, com código você troca o arquivo e executa de novo. Na planilha, refaz os cliques.
-- **Conferir.** O código guarda por escrito cada passo da conta. Um colega lê e aponta o erro. Um clique não deixa rastro.
-- **Combinar.** Uma mesma linguagem lê os dados, limpa, calcula e desenha.
+Vamos usar **notebooks**, páginas que misturam texto, código e resultados. O jeito mais fácil de abrir um é o [Google Colab](https://colab.research.google.com), que roda no navegador e não pede instalação. No computador, o programa equivalente se chama Jupyter. A página [Ambiente](../ambiente.qmd) explica os dois.
 
-O preço é o começo mais lento. A primeira conta em Python demora mais do que na planilha, e a centésima sai de graça.
-
-## O caderno
-
-Vamos escrever código num **notebook**, um documento que mistura texto, código e resultados. O nome do programa mais usado é Jupyter. O Google oferece uma versão que funciona no navegador, sem instalar nada, chamada [Colab](https://colab.research.google.com). É a que uso nas aulas.
-
-O notebook é dividido em **células**. Você escreve numa célula, aperta **Shift + Enter**, e o resultado aparece logo abaixo.
-
-Duas coisas confundem todo mundo no início:
-
-- **A ordem que vale é a da execução, e não a da página.** Se você executar a célula de baixo antes da de cima, ela ainda não conhece o que a de cima define. O número entre colchetes ao lado da célula, como `[3]`, conta em que ordem ela foi executada.
-- **O notebook lembra do que você apagou.** Uma variável criada numa célula continua existindo depois que a célula some. Tudo parece funcionar até o dia em que você reabre o arquivo.
-
-A cura para as duas é a mesma. Antes de entregar qualquer trabalho, use a opção de **reiniciar e executar tudo**. Se rodar do começo ao fim, está em ordem.
-
-## A primeira conta
-
-Comece usando o Python como calculadora. Uma saca de café tem 60 kg, então uma tonelada tem mil dividido por 60 sacas:
+Um notebook é feito de **células**. Você escreve numa célula, aperta **Shift + Enter**, e o resultado aparece logo abaixo. Experimente:
 
 ```python
-1000 / 60
+(13828 - 7788) / 7788 * 100
 ```
 
-O resultado é `16.666666666666668`. Repare em duas coisas. O separador decimal é o **ponto**, porque a linguagem segue o costume americano. E o último dígito é estranho: o computador guarda um número limitado de casas e arredonda a última. Não é defeito, e quase nunca atrapalha.
+```
+77.5552131484335
+```
 
-As operações são `+`, `-`, `*` (vezes), `/` (dividido) e `**` (elevado a). Os parênteses funcionam como na matemática.
+Duas coisas já aparecem aqui. O número foi escrito `13828`, sem o ponto de milhar. E o resultado traz um **ponto** no lugar da vírgula. Em Python, o ponto separa os decimais, como em quase toda linguagem de programação. Se você digitar `13.828`, ele entende treze inteiros e oitocentos e vinte e oito milésimos.
 
-## Dar nome aos valores
+Os sinais são `+`, `-`, `*` para multiplicar, `/` para dividir e `**` para elevar a uma potência. Os parênteses funcionam como na matemática.
 
-Uma conta cheia de números soltos é difícil de ler no dia seguinte. Por isso, damos nomes aos valores:
+## Dar nome às coisas
+
+A conta acima funciona, mas quem a lê amanhã não sabe o que é 7788. Vamos dar nomes:
 
 ```python
-producao = 17367            # toneladas, em 2018
-valor = 125042000           # reais, em 2018
-
-sacas = producao * 1000 / 60
-preco = valor / sacas
-print(preco)
+safra_2022 = 7788
+safra_2023 = 13828
+crescimento = (safra_2023 - safra_2022) / safra_2022 * 100
+print(crescimento)
 ```
 
-O resultado é um pouco mais de 432 reais por saca.
+Cada nome é uma **variável** (*variable*). O sinal `=` quer dizer "guarde o valor da direita neste nome". Não é uma igualdade da matemática: `safra = safra + 100` faz sentido em Python e quer dizer "some 100 ao que estava guardado".
 
-Cada nome é uma **variável** (*variable*). O sinal `=` não quer dizer "é igual a", como na matemática. Quer dizer "**guarde**, neste nome, o que está à direita". O que vem depois do `#` é um **comentário**: o Python ignora, e quem lê agradece. A função `print` mostra o valor na tela.
+O comando `print` mostra um valor. Sem ele, o notebook só exibe o resultado da última linha da célula.
 
-Escolha nomes que digam o que é. `preco` é melhor do que `p`, e `producao` é melhor do que `x1`. Não use espaço nem comece com número. Acentos são aceitos, mas dão trabalho, e o costume é evitá-los.
+Dê nomes que contem o que está guardado. `safra_2022` é bom. `x` e `s2` vão confundir você mesmo daqui a uma semana. Os nomes não podem ter espaço nem começar com número, e o Python diferencia maiúsculas de minúsculas: `Safra` e `safra` são duas variáveis.
 
-### Quatro tipos de valor
+## Tipos de valor
 
-| Tipo | O que é | Exemplo |
+Todo valor tem um **tipo** (*type*), que decide o que dá para fazer com ele:
+
+| Tipo | O que guarda | Exemplo |
 |---|---|---|
-| `int` | número inteiro | `17367` |
-| `float` | número com casas decimais | `432.0` |
-| `str` | texto, sempre entre aspas | `"Varginha"` |
-| `bool` | verdadeiro ou falso | `True` |
+| `int` | Número inteiro | `13828` |
+| `float` | Número com decimais | `77.6` |
+| `str` | Texto, sempre entre aspas | `"Varginha"` |
+| `bool` | Verdadeiro ou falso | `True`, `False` |
 
 : {tbl-colwidths="[18,48,34]"}
 
-O tipo decide o que dá para fazer. `2018 + 1` é 2019. Já `"2018" + 1` dá erro, porque `"2018"`, com aspas, é um texto. O sinal `+` entre dois textos apenas os emenda: `"2018" + "1"` é `"20181"`.
+A função `type` revela o tipo: `type("Varginha")` responde `str`.
 
-Na seção [2.1](2-1-abstracao-de-dados.qmd), falamos de outros tipos: categórico, ordinal e quantitativo. Não confunda. O tipo do Python diz como o valor está guardado. O tipo do atributo diz o que ele significa. O código do IBGE é `int` para o Python e categórico para você.
-
-### Uma frase com o resultado
-
-Para misturar texto e valores, ponha um `f` antes das aspas e as variáveis entre chaves:
+O tipo explica muito erro de principiante. Veja:
 
 ```python
-print(f"Em 2018, a saca valia R$ {preco:.2f}")
+"10" + "5"    # dá "105"
+10 + 5        # dá 15
 ```
 
-O `:.2f` pede duas casas decimais. Sai `Em 2018, a saca valia R$ 432.00`.
+Entre textos, `+` cola um no outro. Se um arquivo trouxer os números entre aspas, a soma vai colar, e não somar. A cura é converter com `int("10")` ou `float("10.5")`.
 
-## Quando dá erro
+O que vem depois de `#` é um **comentário**. O Python ignora, e quem lê agradece.
 
-Vai dar erro. Dá erro para mim toda semana. O Python para e mostra uma mensagem em inglês, comprida e um pouco assustadora. **Comece pela última linha**, que diz o que houve:
+Lembre-se da seção [2.1](2-1-abstracao-de-dados.qmd): o código do IBGE é escrito com algarismos e funciona como um nome. O computador vai chamá-lo de `int`. O tipo do Python diz como o valor está guardado, e só você sabe o que ele significa.
 
-| A última linha diz | O que costuma ser |
-|---|---|
-| `NameError: name 'preço' is not defined` | O nome não existe: erro de digitação, ou a célula que o cria não foi executada |
-| `SyntaxError: '(' was never closed` | Faltou fechar parênteses ou aspas |
-| `TypeError: can only concatenate str...` | Mistura de texto com número |
-| `KeyError: 'municpio'` | A chave ou a coluna tem outro nome |
-| `IndentationError: ...` | Os espaços no começo da linha estão errados |
+### Frases com valores dentro
 
-: {tbl-colwidths="[50,50]"}
-
-Se não entender, copie a última linha num buscador. Alguém já passou por isso.
-
-O erro que mostra uma mensagem é o melhor tipo. O pior é o que **não** avisa: a conta sai, com o número errado. Por isso, confira sempre um resultado que você já conhece. Sei que a saca custava perto de 430 reais em 2018. Se o código desse 43 ou 4.300, eu procuraria um zero a mais.
-
-## Vários valores numa lista
-
-Temos dez anos para calcular. Uma **lista** (*list*) guarda vários valores em ordem, entre colchetes:
+Para montar uma frase com um resultado, ponha um `f` antes das aspas e o nome da variável entre chaves:
 
 ```python
-anos = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
-toneladas = [8472, 13920, 15740, 17367, 11276, 17248, 8970, 7788, 13828, 10971]
+print(f"A safra cresceu {crescimento:.1f}% em 2023.")
 ```
 
-Para pegar um item, use a posição. **A contagem começa em zero**:
+```
+A safra cresceu 77.6% em 2023.
+```
+
+O `:.1f` pede uma casa decimal. Vamos usar isso em títulos de gráficos.
+
+## Listas: vários valores em ordem
+
+Uma safra por variável não vai longe. Uma **lista** (*list*) guarda vários valores em sequência, entre colchetes:
 
 ```python
-print(anos[0])          # 2015, o primeiro
-print(anos[3])          # 2018, o quarto
-print(anos[-1])         # 2024, o último
-print(toneladas[0:3])   # os três primeiros: 8472, 13920 e 15740
+anos = [2019, 2020, 2021, 2022, 2023, 2024]
+safras = [11276, 17248, 8970, 7788, 13828, 10971]
+
+print(len(safras))   # quantos valores: 6
+print(max(safras))   # o maior: 17248
+print(sum(safras) / len(safras))   # a média
 ```
 
-No último exemplo, o começo entra e o fim fica de fora: `[0:3]` traz as posições 0, 1 e 2. Parece esquisito, mas tem uma vantagem: 3 menos 0 é justamente a quantidade de itens.
-
-Algumas funções já vêm prontas para listas:
+Para pegar um valor, diga a posição dele. A contagem **começa em zero**:
 
 ```python
-print(len(toneladas))                    # quantos itens: 10
-print(max(toneladas))                    # o maior: 17367
-print(sum(toneladas) / len(toneladas))   # a média: 12558.0
+safras[0]     # 11276, o primeiro
+safras[1]     # 17248, o segundo
+safras[-1]    # 10971, o último
+safras[2:5]   # [8970, 7788, 13828], da posição 2 até a 4
 ```
 
-## Fichas com nome: o dicionário
+O último exemplo é uma **fatia** (*slice*). O número da direita fica de fora. Parece estranho, mas tem uma vantagem: `2:5` traz 5 − 2 = 3 valores.
 
-Numa lista, você precisa lembrar que a posição 3 é 2018. Quando cada valor tem um nome, use um **dicionário** (*dictionary*):
+Começar do zero é a causa de muitos enganos. Pense na posição como a distância até o começo da lista: o primeiro valor está a zero passos.
+
+Uma lista pode mudar. `safras.append(12000)` acrescenta um valor no fim, e `safras[0] = 11300` troca o primeiro.
+
+## Dicionários: valores com nome
+
+Na lista, eu encontro um valor pela posição. Num **dicionário** (*dictionary*), encontro pelo nome:
 
 ```python
-safra = {"municipio": "Varginha", "ano": 2018, "toneladas": 17367}
+varginha = {
+    "municipio": "Varginha",
+    "populacao": 136467,
+    "safra_2024": 10971,
+}
 
-print(safra["municipio"])      # Varginha
-safra["valor"] = 125042000     # acrescenta um item à ficha
+print(varginha["populacao"])
+varginha["microrregiao"] = "Varginha"    # acrescenta uma informação
 ```
 
-Você já conhece essa ideia da seção 2.1: entra com a **chave** e sai com o **valor**. Um dicionário é uma ficha, e uma pilha de fichas com os mesmos campos é uma tabela. A próxima seção começa daí.
+São os mesmos **chave** e **valor** da seção 2.1. O dicionário parece uma ficha, e uma tabela pode ser vista como uma pilha de fichas iguais. É assim que o pandas, na próxima seção, vai tratar os dados.
 
-## Ensinar uma conta: a função
+## Funções: ensinar uma conta
 
-A conta do preço serve para qualquer ano e qualquer município. Em vez de copiá-la, dê um nome a ela:
+Eu calculei o crescimento de 2022 para 2023. E de 2023 para 2024? Copiar a fórmula e trocar os números funciona até o dia em que se troca um só. É melhor ensinar a conta uma vez:
 
 ```python
-def preco_da_saca(toneladas, reais):
-    sacas = toneladas * 1000 / 60
-    return reais / sacas
+def variacao(antes, depois):
+    return (depois - antes) / antes * 100
+
+print(variacao(7788, 13828))    # 77.55...
+print(variacao(13828, 10971))   # -20.66...
 ```
 
-A palavra `def` cria uma **função** (*function*). Entre parênteses vão os ingredientes, chamados de **argumentos**. O `return` diz o que ela entrega. As linhas de dentro ficam recuadas quatro espaços, e esse recuo é obrigatório: é assim que o Python sabe onde a função termina.
+A palavra `def` cria uma **função** (*function*). O que está entre parênteses são os **argumentos** (*arguments*), os valores que ela recebe. O `return` diz o que ela devolve.
 
-Executar essa célula não mostra nada. Você só ensinou a receita. Para cozinhar, chame a função:
+As linhas de dentro ficam **recuadas** com quatro espaços. O recuo não é enfeite: é ele que diz ao Python onde a função começa e termina.
+
+Um argumento pode ter um valor padrão, usado quando você não diz nada:
 
 ```python
-print(preco_da_saca(17367, 125042000))   # 2018: cerca de 432
-print(preco_da_saca(10971, 230323000))   # 2024: cerca de 1260
+def variacao(antes, depois, casas=1):
+    return round((depois - antes) / antes * 100, casas)
+
+variacao(7788, 13828)             # 77.6
+variacao(7788, 13828, casas=3)    # 77.555
 ```
 
-Está aí a resposta da pergunta inicial. O preço médio da saca quase **triplicou**, e foi ele que fez a receita crescer com uma safra menor. São preços de cada época, sem descontar a inflação. Parte do aumento é só o real valendo menos.
+As bibliotecas de gráficos funcionam assim. Uma função pode ter trinta argumentos, e você escreve só os três de que precisa.
 
-Uma boa função faz uma coisa, tem um verbo ou um resultado no nome e pode ser conferida com um caso conhecido.
+## Decidir e repetir
 
-### Argumentos com valor padrão
-
-Um argumento pode ter um valor que vale quando você não diz nada:
+O `if` executa um trecho só quando uma condição é verdadeira:
 
 ```python
-def preco_da_saca(toneladas, reais, kg_por_saca=60):
-    sacas = toneladas * 1000 / kg_por_saca
-    return reais / sacas
+v = variacao(13828, 10971)
 
-print(preco_da_saca(17367, 125042000))                   # saca de 60 kg
-print(preco_da_saca(17367, 125042000, kg_por_saca=1))    # preço por quilo: 7.2
+if v > 0:
+    print("A safra cresceu.")
+elif v < 0:
+    print("A safra caiu.")
+else:
+    print("A safra ficou igual.")
 ```
 
-As bibliotecas de gráficos usam isso o tempo todo. Uma função pode ter 30 argumentos, e você só escreve os três que quer mudar.
+Para perguntar se dois valores são iguais, use **dois** sinais: `ano == 2024`. Um só guarda, dois comparam.
 
-## Repetir e decidir
-
-Falta aplicar a função aos dez anos. O `for` percorre uma lista e executa o bloco recuado uma vez para cada item. O `zip` anda por três listas ao mesmo tempo:
+O `for` repete um trecho para cada item de uma lista:
 
 ```python
-milhoes = [59.304, 107.184, 117.106, 125.042, 74.873, 140.157, 130.962, 160.023, 191.23, 230.323]
-
-precos = []                                  # começa vazia
-for ano, t, m in zip(anos, toneladas, milhoes):
-    preco = preco_da_saca(t, m * 1_000_000)
-    precos.append(preco)                     # acrescenta no fim da lista
-    print(ano, round(preco))
+for i in range(1, len(safras)):
+    v = variacao(safras[i - 1], safras[i])
+    print(f"{anos[i]}: {v}%")
 ```
 
-O `_` em `1_000_000` é só para facilitar a leitura.
-
-Para **decidir**, use `if`, com `elif` (senão, se) e `else` (senão):
-
-```python
-for ano, preco in zip(anos, precos):
-    if preco > 1000:
-        print(ano, "acima de mil reais")
-    elif preco > 600:
-        print(ano, "entre 600 e mil reais")
-    else:
-        print(ano, "até 600 reais")
+```
+2020: 53.0%
+2021: -48.0%
+2022: -13.2%
+2023: 77.6%
+2024: -20.7%
 ```
 
-O Python testa de cima para baixo e para na primeira condição verdadeira. Para perguntar se dois valores são iguais, use **dois** sinais, `==`, porque um só já tem outro trabalho: guardar.
+Aqui, `range(1, 6)` gera os números de 1 a 5. Em cada volta, `i` recebe um deles, e a conta compara a safra `i` com a anterior. Começo em 1 porque 2019, na posição zero, não tem anterior na lista.
 
-Com as tabelas do pandas, você quase nunca vai escrever um `for`. Vale conhecê-lo mesmo assim, porque ele aparece em todo código que você ler.
+Pronto: a pergunta do começo da seção, para cinco anos, em três linhas. Para 25 anos, seriam as mesmas três.
 
-## O trabalho dos outros
+Você vai escrever poucos `for` nesta disciplina. O pandas faz a repetição por nós. Mas vai lê-los em muitos exemplos da internet, e vale reconhecê-los.
 
-Quem quer desenhar um gráfico não precisa programar cada risco. Outras pessoas já fizeram isso e publicaram em **bibliotecas** (*libraries*). Para usar uma, importe:
+## Usar o que outros fizeram
+
+Uma **biblioteca** (*library*) é um conjunto de funções prontas. Para usar uma, é preciso importá-la:
 
 ```python
 import matplotlib.pyplot as plt
 
-plt.plot(anos, precos, marker="o")
-plt.ylim(0, 1400)
-plt.title("Preço médio da saca de café em Varginha")
-plt.ylabel("Reais")
+plt.plot(anos, safras, marker="o")
+plt.title("Safra de café em Varginha")
+plt.ylabel("Toneladas")
+plt.ylim(bottom=0)
 plt.show()
 ```
 
-O `as plt` cria um apelido, para não escrever `matplotlib.pyplot` em cada linha. O ponto em `plt.plot` se lê "a função `plot` **da** biblioteca `plt`".
+![O primeiro gráfico: seis safras de Varginha. Fonte: IBGE, Produção Agrícola Municipal. No seu notebook, as cores e as letras vão sair um pouco diferentes.](figuras/primeiro-grafico.svg){fig-alt="Gráfico de linha com as safras de 2019 a 2024. Sobe para 17 mil toneladas em 2020, cai para menos de 8 mil em 2022, sobe para quase 14 mil em 2023 e termina perto de 11 mil."}
 
-![O resultado, com o acabamento que veremos ao longo do livro: preço médio da saca em Varginha, em reais de cada ano. Fonte: calculado com dados do IBGE, Produção Agrícola Municipal.](figuras/preco-saca.svg){fig-alt="Linha com o preço médio da saca de café de 2015 a 2024. Fica entre 400 e 500 reais até 2020, passa de 1.200 em 2022, cai em 2023 e chega a 1.260 em 2024."}
+O `as plt` dá um apelido à biblioteca, para não digitar o nome inteiro a cada linha. Os apelidos são combinados entre os programadores, e vale respeitá-los para que os outros entendam o seu código. Estes são os que vamos usar:
 
-O gráfico mostra o que as contas isoladas não mostravam. O preço ficou parado por seis anos, entre 400 e 500 reais. O salto está todo depois de 2020.
+| Biblioteca | Apelido | Para quê |
+|---|:-:|---|
+| pandas | `pd` | Ler e transformar tabelas |
+| matplotlib | `plt` | A base dos gráficos parados |
+| seaborn | `sns` | Gráficos estatísticos, feitos sobre o matplotlib |
+| Plotly Express | `px` | Gráficos interativos |
 
-Estas são as bibliotecas do livro:
+: {tbl-colwidths="[28,18,54]"}
 
-| Biblioteca | Apelido | Para quê | Onde |
-|---|---|---|---|
-| pandas | `pd` | Tabelas | Seção [3.2](3-2-tabelas-com-pandas.qmd) em diante |
-| matplotlib | `plt` | A base dos gráficos e os ajustes finos | Todo o livro |
-| seaborn | `sns` | Gráficos estatísticos | Seção [3.3](3-3-graficos-com-seaborn.qmd) em diante |
-| Plotly Express | `px` | Gráficos interativos | Seção [3.7](3-7-graficos-interativos-com-plotly.qmd) em diante |
-| Dash | | Painéis | Capítulo 5 |
+Repare no ponto em `plt.plot`. Ele quer dizer "a função `plot` que pertence a `plt`". Alguns valores também têm funções próprias, chamadas de **métodos** (*methods*): `"varginha".upper()` devolve `"VARGINHA"`. Foi o que fizemos com `safras.append(12000)`.
 
-: {tbl-colwidths="[20,14,40,26]"}
+## Quando dá errado
+
+Vai dar errado, muitas vezes, com todo mundo. A mensagem de erro assusta, mas quase sempre diz o que houve. Leia a **última linha** primeiro:
+
+| Última linha | O que costuma ser |
+|---|---|
+| `NameError: name 'safra' is not defined` | Nome digitado errado, ou a célula que cria a variável não foi executada |
+| `SyntaxError: '(' was never closed` | Falta fechar um parêntese |
+| `IndentationError` | O recuo está errado |
+| `TypeError: can only concatenate str...` | Texto misturado com número |
+| `IndexError: list index out of range` | A posição pedida não existe na lista |
+| `KeyError: 'População'` | O nome não existe no dicionário ou na tabela. Confira acentos e maiúsculas |
+
+: {tbl-colwidths="[46,54]"}
+
+E há uma armadilha própria dos notebooks. As células guardam o que já foi executado, **na ordem em que você executou**, e não na ordem da página. Se você apagar a célula que criava `safras`, a variável continua na memória, e o notebook só quebra amanhã, quando outra pessoa o abrir. Antes de entregar um trabalho, use o comando **Reiniciar e executar tudo**. Se rodar do começo ao fim, está certo.
+
+Pode pedir ajuda a uma inteligência artificial? Para entender um erro, ela é ótima. Mas teste cada linha e só entregue código que você saiba explicar. O programa que roda e responde à pergunta errada não mostra mensagem nenhuma.
 
 ## Pratique
 
-1. Sem executar, diga o que cada linha mostra:
-    a. `print(10 / 4)`
-    b. `print("10" + "4")`
-    c. `print([5, 8, 13][1])`
-2. O código abaixo dá erro. Por quê?
+1. Qual é o resultado de cada linha? Responda antes de executar.
+    a. `"20" + "24"`
+    b. `anos[-2]`
+    c. `safras[:2]`
+    d. `len(["Varginha", "Alfenas"])`
+2. Escreva uma função `sacas(toneladas)` que converta toneladas em sacas de 60 kg. Quantas sacas Varginha colheu em 2024?
+3. Este código deveria dizer se a safra passou de 10 mil toneladas. Ache os dois erros.
 
-    ```python
-    nota = "8.5"
-    print(nota + 1)
+    ```
+    if safras[-1] = 10000:
+    print("Passou de 10 mil")
     ```
 
-3. Escreva uma função `rendimento(toneladas, hectares)` que devolva quilos por hectare. Teste com Varginha em 2024: 10.971 toneladas em 7.950 hectares.
-4. Com as listas `anos` e `precos`, mostre só os anos em que a saca passou de 800 reais.
-5. Um colega entrega um notebook que funciona no computador dele e dá `NameError` no seu. Qual é a causa mais provável? O que ele deveria ter feito?
+4. Com um `for`, mostre só os anos em que a safra de Varginha passou de 11 mil toneladas.
+5. Um colega diz que o notebook dele funciona, mas no seu computador aparece `NameError`. Qual é a explicação mais provável?
+6. Em 2018, Varginha colheu 17.367 toneladas, que valeram R\$ 125.042.000. Em 2024, colheu 10.971 toneladas, que valeram R\$ 230.323.000. Use a função `variacao` para comparar as duas safras em peso e em valor. Depois, com a função `sacas`, descubra o preço médio da saca em cada ano. O que explica a diferença?
 
 ::: {.callout-tip collapse="true"}
 ## Respostas
 
-**1.** a) `2.5`. b) `104`, porque são textos e o `+` os emenda. c) `8`, porque a contagem começa em zero.
+**1.** a) `"2024"`, em texto. b) `2023`, o penúltimo. c) `[11276, 17248]`. d) `2`.
 
-**2.** As aspas fazem de `"8.5"` um texto, e não dá para somar texto com número. Use `nota = 8.5` ou converta com `float(nota)`.
-
-**3.** O resultado é 1.380 kg por hectare:
+**2.** Uma tonelada tem 1.000 kg:
 
 ```python
-def rendimento(toneladas, hectares):
-    return toneladas * 1000 / hectares
+def sacas(toneladas):
+    return toneladas * 1000 / 60
 
-print(rendimento(10971, 7950))
+print(sacas(10971))   # 182850.0
 ```
 
-**4.** São 2021, 2022, 2023 e 2024:
+**3.** O sinal `=` guarda, e não compara. Para "passou de", o certo é `>`. E falta o recuo na segunda linha:
 
 ```python
-for ano, preco in zip(anos, precos):
-    if preco > 800:
-        print(ano)
+if safras[-1] > 10000:
+    print("Passou de 10 mil")
 ```
 
-**5.** O notebook depende de uma variável criada numa célula que ele apagou ou executou fora de ordem. Bastava reiniciar e executar tudo antes de enviar.
+**4.** São 2019, 2020 e 2023:
+
+```python
+for i in range(len(safras)):
+    if safras[i] > 11000:
+        print(anos[i])
+```
+
+**5.** Ele executou uma célula e depois a apagou ou mudou. A variável ficou na memória dele, mas não está mais escrita em lugar nenhum. "Reiniciar e executar tudo" mostraria o problema.
+
+**6.** Foram **37% menos** café e **84% mais** dinheiro. O preço da saca quase triplicou:
+
+```python
+print(variacao(17367, 10971))               # -36.8
+print(variacao(125042000, 230323000))       # 84.2
+print(125042000 / sacas(17367))             # 431.99...
+print(230323000 / sacas(10971))             # 1259.62...
+```
+
+São reais de cada ano, sem descontar a inflação, que explica uma parte da alta.
 :::
 
 ## Resumo
 
-- Código serve para repetir, conferir e combinar as etapas de uma análise.
-- No notebook, vale a ordem de execução. Reinicie e execute tudo antes de entregar.
-- O `=` guarda um valor num nome. O tipo do valor decide o que dá para fazer com ele.
-- Diante de um erro, leia a última linha da mensagem. Confira sempre um resultado conhecido.
-- Listas guardam valores em ordem, a partir da posição zero. Dicionários guardam pares de chave e valor.
-- Uma função dá nome a uma conta, que passa a servir para qualquer caso.
-- Bibliotecas trazem funções prontas, e a maior parte do trabalho é chamá-las bem.
+- Um notebook guarda texto, código e resultado. Antes de entregar, reinicie e execute tudo.
+- Uma variável é um nome para um valor. Bons nomes dispensam explicação.
+- O tipo decide o que se pode fazer. Texto com texto cola, número com número soma.
+- Lista se consulta pela posição, a partir do zero. Dicionário se consulta pelo nome.
+- Uma função ensina uma conta uma vez, para usar muitas.
+- Bibliotecas trazem funções prontas e têm apelidos combinados.
+- Num erro, leia a última linha primeiro.
 
 ## Fontes
 
 Para os dados:
 
-- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Quantidade e valor da produção de café em Varginha. O preço da saca é o valor dividido pela quantidade.)
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Produção de café em Varginha.)
 
 Para ir além:
 
-- PYTHON SOFTWARE FOUNDATION. *O tutorial do Python*. Disponível em: <https://docs.python.org/pt-br/3/tutorial/>. (A documentação oficial, em português. As seções 3.1, 4.1, 4.2, 4.8 e 5.5 cobrem o que vimos aqui.)
-- PERKOVIC, Ljubomir. *Introdução à computação usando Python*. Rio de Janeiro: LTC, 2016. (Um curso completo de programação, com muitos exercícios. Em português.)
-- VANDERPLAS, Jake. *Python data science handbook*. 2. ed. Sebastopol: O'Reilly, 2022. [Versão gratuita da primeira edição](https://jakevdp.github.io/PythonDataScienceHandbook/). (Do notebook às bibliotecas de dados. Em inglês, com tradução pela Alta Books.)
+- PYTHON SOFTWARE FOUNDATION. *O tutorial de Python*. Disponível em: <https://docs.python.org/pt-br/3/tutorial/>. (O material oficial, em português. Para esta seção, os capítulos 3, 4 e 5.)
+- MCKINNEY, Wes. *Python for data analysis*. 3. ed. Sebastopol: O'Reilly, 2022. [Leitura gratuita](https://wesmckinney.com/book/). Caps. 2 e 3. (O essencial de Python para quem trabalha com dados, pelo criador do pandas. Em inglês.)

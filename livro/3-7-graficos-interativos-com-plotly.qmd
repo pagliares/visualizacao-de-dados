@@ -1,273 +1,261 @@
 ---
 title: "3.7 Gráficos interativos com Plotly Express"
 subtitle: "Capítulo 3 · Ferramental e EDA"
+resources:
+  - figuras/px-*.html
 ---
 
 [Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [14](../aulas/aula-14/index.qmd).
 
-Na seção [3.3](3-3-graficos-com-seaborn.qmd), eu disse que o ponto isolado no alto do gráfico era Extrema. E os outros? Que cidade é aquela, de 13 mil habitantes, com PIB por habitante de R$ 100 mil? E a de 6 mil, logo ao lado?
+Na seção [3.3](3-3-graficos-com-seaborn.qmd), vimos que os municípios pequenos gastam mais com educação por habitante. No gráfico, eu escrevi o nome de quatro pontos. E os outros 142? Se você quisesse saber qual é o ponto do seu município, teria de voltar ao código.
 
-Escrever os 146 nomes no gráfico o tornaria ilegível. A solução é escrever **nenhum** e mostrar cada nome só quando alguém perguntar. Passe o mouse sobre os pontos:
+Agora passe o mouse sobre os pontos deste:
 
 ::: {.content-visible when-format="html"}
-<iframe src="figuras/int-mapa-de-pontos.html" data-codigo="depois" title="Dispersão interativa do PIB por habitante contra a população dos 146 municípios do Sul de Minas" width="100%" height="480" style="border:0; display:block"></iframe>
+<iframe src="figuras/px-educacao.html" title="Dispersão interativa: gasto com educação por habitante e população, com o nome do município ao passar o mouse" width="100%" height="460" style="border:0; display:block"></iframe>
 :::
 
-::: {.content-visible when-format="typst"}
-![PIB por habitante e população dos 146 municípios, com o mouse sobre um dos pontos. No site, o gráfico é interativo.](figuras/int-mapa-de-pontos.png){fig-alt="Dispersão com escalas logarítmicas. Uma caixa ao lado de um ponto mostra o nome Itapeva, a população de 12.692 e o PIB por habitante de R$ 100.501."}
+::: {.content-visible unless-format="html"}
+![Versão parada do gráfico interativo. No site, passe o mouse sobre os pontos.](figuras/px-educacao.svg)
 :::
 
-Fonte: IBGE, Censo 2022 e PIB dos Municípios 2022.
+Fonte: Tesouro Nacional, SICONFI, 2024.
 
-É Itapeva, vizinha de Extrema e também na divisa com São Paulo. A cidade ao lado dela, com 6 mil moradores, é São Sebastião da Bela Vista. Esta seção mostra como fazer gráficos assim e quando eles atrapalham mais do que ajudam.
+Cada ponto se apresenta. É a mesma nuvem, com uma camada a mais de informação que só aparece quando você pede. A biblioteca é a **Plotly**, e vamos usar a parte mais fácil dela, o **Plotly Express**.
 
-## A mesma ideia, outros nomes
+## Do seaborn ao Plotly
 
-O **Plotly** é uma biblioteca de gráficos para o navegador. O **Plotly Express** é a parte dela que se usa em uma linha, com o apelido `px`. Você já sabe usá-lo, porque a lógica é a do seaborn: uma tabela e o nome de uma coluna para cada canal.
-
-| Canal | seaborn | Plotly Express |
-|---|---|---|
-| Posição | `x`, `y` | `x`, `y` |
-| Cor | `hue` | `color` |
-| Tamanho | `size` | `size` |
-| Forma | `style` | `symbol` |
-| Facetas | `col`, `row` | `facet_col`, `facet_row` |
-| Marca | `scatterplot`, `lineplot`, `barplot` | `scatter`, `line`, `bar` |
-
-: {tbl-colwidths="[24,38,38]"}
-
-O gráfico do começo é este:
+Quem sabe usar o seaborn já sabe quase tudo. A ideia é a mesma, uma tabela e um nome de coluna para cada canal:
 
 ```python
 import pandas as pd
 import plotly.express as px
 
 endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
-cidades = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+despesas = pd.read_csv(endereco + "despesas_funcao_sul_de_minas_2015_2024.csv")
 
+educacao = despesas.query("ano == 2024 and funcao == 'Educação'").copy()
+educacao["por_habitante"] = educacao["despesa_empenhada_reais"] / educacao["populacao"]
+
+fig = px.scatter(educacao, x="populacao", y="por_habitante", log_x=True)
+fig.show()
+```
+
+Mudam alguns nomes:
+
+| Canal | seaborn | Plotly Express |
+|---|:-:|:-:|
+| Cor | `hue` | `color` |
+| Tamanho | `size` | `size` |
+| Forma | `style` | `symbol` |
+| Painéis | `col`, `col_wrap` | `facet_col`, `facet_col_wrap` |
+| Escala logarítmica | `plt.xscale("log")` | `log_x=True` |
+
+: {tbl-colwidths="[30,33,37]"}
+
+As funções também são parecidas: `px.scatter`, `px.line`, `px.bar`, `px.histogram`, `px.box`. Todas devolvem uma **figura**, que guardo em `fig` para ajustar depois. O `fig.show()` a exibe.
+
+Uma diferença importante está nas barras. Se uma categoria tiver várias linhas na tabela, o `barplot` do seaborn desenha a **média**, e o `px.bar` **empilha** as linhas, o que dá a **soma**. O mesmo código, traduzido, conta outra história.
+
+## O que já vem pronto
+
+Sem escrever nada a mais, o leitor ganha:
+
+| Gesto | O que acontece |
+|---|---|
+| Parar o mouse sobre um ponto | Abre uma caixa com os valores |
+| Arrastar sobre o gráfico | Aproxima a região marcada |
+| Dois cliques no gráfico | Volta ao começo |
+| Um clique na legenda | Esconde ou mostra o grupo |
+| Dois cliques na legenda | Deixa só aquele grupo |
+
+: {tbl-colwidths="[42,58]"}
+
+Volte ao gráfico do começo da seção e aproxime a parte de baixo, perto dos 20 mil habitantes. Quem são os três municípios que menos gastam?
+
+Essa sequência, do todo para a parte e da parte para o detalhe, foi resumida por Ben Shneiderman em 1996: **visão geral primeiro, zoom e filtro, e depois os detalhes sob demanda**. É um bom roteiro para quase todo gráfico interativo. O seu trabalho é decidir o que aparece em cada etapa.
+
+## A caixa do mouse
+
+A caixa que vem pronta mostra o nome das colunas e números à americana. Vale arrumar. Este é o código do primeiro gráfico:
+
+```python
 fig = px.scatter(
-    cidades,
-    x="populacao_2022",
-    y="pib_per_capita_2022_reais",
-    log_x=True,
-    log_y=True,
+    educacao, x="populacao", y="por_habitante", log_x=True,
     hover_name="municipio",
-    hover_data={"populacao_2022": ":,.0f", "pib_per_capita_2022_reais": ":,.0f"},
-    labels={
-        "populacao_2022": "População em 2022",
-        "pib_per_capita_2022_reais": "PIB por habitante (reais)",
-    },
+    hover_data={"microrregiao": True, "populacao": ":,.0f", "por_habitante": ":,.0f"},
+    labels={"populacao": "População", "por_habitante": "Educação, reais por habitante",
+            "microrregiao": "Microrregião"},
     template="plotly_white",
 )
-fig.update_xaxes(tickvals=[2000, 10000, 50000, 200000], tickformat=",.0f")
-fig.update_yaxes(tickvals=[10000, 30000, 100000, 300000], tickformat=",.0f")
+fig.update_xaxes(tickvals=[2000, 5000, 10000, 20000, 50000, 100000], tickformat=",.0f")
+fig.update_yaxes(tickformat=",.0f")
 fig.update_layout(separators=",.")
 fig.show()
 ```
 
-A função devolve uma **figura**, que guardamos em `fig`. As linhas com `update` ajustam a figura pronta: escolhem os números escritos nos eixos e o jeito de escrevê-los. O `show` desenha.
+<!-- figura: px-educacao -->
 
-## O que já vem de graça
+- `hover_name` põe o nome do município em destaque no alto da caixa.
+- `hover_data` diz o que mais entra e como. `":,.0f"` formata sem decimais e com separador de milhar, `False` tira uma coluna, e `True` acrescenta.
+- `labels` troca o nome das colunas em todo lugar: eixos, legenda e caixa.
+- `separators=",."` usa vírgula nos decimais e ponto nos milhares.
+- `tickformat=",.0f"` faz o mesmo nos eixos. Sem ele, o Plotly escreve 10 mil como "10k".
+- `template="plotly_white"` troca o fundo azulado pelo branco.
 
-Sem escrever nada além disso, o leitor pode:
+Ponha na caixa o que ajuda a **identificar** e a **entender** o ponto. Uma caixa com quinze linhas ninguém lê.
 
-| Gesto | O que acontece |
-|---|---|
-| Parar o mouse num ponto | Aparece uma caixa com os valores |
-| Arrastar sobre uma região | O gráfico se aproxima dela |
-| Dar dois cliques no fundo | Volta ao começo |
-| Clicar num item da legenda | O grupo some ou reaparece |
-| Dar dois cliques na legenda | Fica só aquele grupo |
-
-: {tbl-colwidths="[42,58]"}
-
-Esses gestos formam uma sequência que Ben Shneiderman resumiu em 1996 e que virou lema da área: primeiro a **visão geral**, depois **aproximar e filtrar**, e por fim os **detalhes sob demanda**. O gráfico abre mostrando o todo, e cada um segue a sua curiosidade.
-
-## A caixa do mouse
-
-A caixa (*tooltip* ou *hover*) é a parte que mais vale a pena configurar. Sem ajuste, ela mostra o nome cru das colunas e números como `100.5008k`.
-
-- `hover_name` põe uma coluna no alto da caixa, em negrito. É o lugar do nome do item.
-- `hover_data` recebe um dicionário. `False` tira uma coluna, `True` acrescenta, e um formato arruma o número.
-- `labels` troca o nome da coluna em todos os lugares: eixo, legenda e caixa.
-- `separators=",."` usa a vírgula nos decimais e o ponto nos milhares, à brasileira.
-
-O formato `":,.0f"` se lê assim: separe os milhares e use zero casas decimais. Para uma casa, `":.1f"`. Para porcentagem, `":.0%"`.
-
-### Uma caixa para várias linhas
-
-Em séries, a pergunta costuma ser "e as outras, naquele mês?". Uma caixa única responde:
+## Linhas e comparação no tempo
 
 ```python
 emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
 emprego["data"] = pd.to_datetime(dict(year=emprego["ano"], month=emprego["mes"], day=1))
-tres = emprego[emprego["municipio"].isin(["Extrema", "Pouso Alegre", "Varginha"])]
+
+cidades = emprego[emprego["municipio"].isin(["Varginha", "Pouso Alegre", "Poços de Caldas", "Extrema"])]
 
 fig = px.line(
-    tres.sort_values("data"),
-    x="data",
-    y="estoque",
-    color="municipio",
-    labels={"estoque": "Empregos com carteira", "data": "", "municipio": ""},
+    cidades, x="data", y="estoque", color="municipio",
+    labels={"data": "", "estoque": "Empregos com carteira", "municipio": ""},
     template="plotly_white",
 )
+fig.update_layout(hovermode="x unified", separators=",.", yaxis_rangemode="tozero", yaxis_tickformat=",.0f")
 fig.update_traces(hovertemplate="%{y:,.0f}")
-fig.update_yaxes(rangemode="tozero", tickformat=",.0f")
-fig.update_layout(hovermode="x unified", separators=",.")
 fig.show()
 ```
+
+<!-- figura: px-empregos -->
 
 ::: {.content-visible when-format="html"}
-<iframe src="figuras/int-emprego.html" title="Linhas interativas do emprego com carteira em Extrema, Pouso Alegre e Varginha" width="100%" height="440" style="border:0; display:block"></iframe>
+<iframe src="figuras/px-empregos.html" title="Linhas interativas do emprego com carteira em Varginha, Pouso Alegre, Poços de Caldas e Extrema, de 2020 a 2026" width="100%" height="460" style="border:0; display:block"></iframe>
 :::
 
-::: {.content-visible when-format="typst"}
-![Empregos com carteira em três municípios, com a caixa única em novembro de 2024. No site, o gráfico é interativo.](figuras/int-emprego.png){fig-alt="Três linhas de 2020 a 2026. A caixa de novembro de 2024 mostra Extrema com 39.349 empregos, Pouso Alegre com 59.183 e Varginha com 46.143."}
+::: {.content-visible unless-format="html"}
+![Empregos com carteira em quatro municípios. No site, a caixa mostra os quatro valores do mês.](figuras/px-empregos.svg)
 :::
 
-Fonte: Ministério do Trabalho e Emprego, Novo CAGED, até outubro de 2026.
+Fonte: Ministério do Trabalho e Emprego, Novo CAGED, janeiro de 2020 a outubro de 2026.
 
-Dois cuidados com o `px.line`. Ele liga os pontos **na ordem da tabela**, e por isso o `sort_values`: sem ordem, a linha vai e volta como um rabisco. E se você esquecer o `color`, ele liga os três municípios numa linha só.
+O `hovermode="x unified"` junta numa caixa só os valores de **todas** as linhas naquele mês. Quando a tarefa é comparar séries, ele poupa quatro paradas do mouse. Quando é identificar um ponto, prefira o modo comum.
 
-## Barras que somam sozinhas
+Dois cuidados com `px.line`. Ela liga os pontos **na ordem da tabela**, então ordene por data antes. E, se você esquecer o `color`, uma linha só vai costurar os quatro municípios num ziguezague sem sentido.
 
-```python
-cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
-maiores = cafe[cafe["ano"] == 2024].nlargest(8, "quantidade_t")
+## Painéis ou animação?
 
-fig = px.bar(maiores, x="quantidade_t", y="municipio", template="plotly_white")
-fig.update_yaxes(autorange="reversed")
-fig.show()
-```
+O Plotly faz animações com um argumento, `animation_frame="ano"`. É irresistível. Um gráfico que se mexe chama a atenção e dá vontade de apertar o botão.
 
-O `autorange="reversed"` põe o maior no alto. Sem ele, o Plotly começa de baixo.
-
-Lembra que o `barplot` do seaborn calcula a **média** quando há várias linhas por barra? O `px.bar` **empilha**, e o comprimento vira a **soma**. Se você esquecer o filtro do ano, um dá a safra média e o outro dá 25 safras somadas. O mesmo descuido, dois números diferentes, e nenhum aviso. Continua valendo: uma linha por barra.
-
-## Movimento
-
-O argumento `animation_frame` cria um quadro para cada valor de uma coluna, com um botão de tocar:
+Pergunte antes o que o leitor precisa fazer. Para comparar 2015 com 2024 numa animação, ele tem de **lembrar** do quadro que passou. Com dois painéis lado a lado, basta mover os olhos:
 
 ```python
-quatro = ["Varginha", "Passos", "Alfenas", "São Sebastião do Paraíso"]
-decada = cafe[(cafe["ano"] >= 2015) & cafe["microrregiao"].isin(quatro)].dropna(subset=["quantidade_t"])
+dois_anos = despesas.query("funcao == 'Educação' and ano in [2015, 2024]").copy()
+dois_anos["por_habitante"] = dois_anos["despesa_empenhada_reais"] / dois_anos["populacao"]
 
 fig = px.scatter(
-    decada, x="area_colhida_ha", y="rendimento_kg_ha", color="microrregiao",
-    hover_name="municipio",
-    animation_frame="ano",            # um quadro por ano
-    animation_group="municipio",      # quem é o mesmo ponto entre os quadros
-    range_x=[-1000, 24000], range_y=[0, 3600],
+    dois_anos, x="populacao", y="por_habitante", facet_col="ano", log_x=True,
+    hover_name="municipio", template="plotly_white",
+    labels={"populacao": "População", "por_habitante": "Reais por habitante"},
 )
+fig.update_xaxes(tickvals=[2000, 10000, 50000], tickformat=",.0f")
+fig.update_layout(separators=",.")
 fig.show()
 ```
 
-Fixe sempre os limites dos eixos. Sem o `range_x` e o `range_y`, os pontos saem da tela ou o eixo pula de um quadro para o outro.
+<!-- figura: px-dois-anos -->
 
-A animação é bonita, e ensina pouco. Para comparar 2020 com 2021, você precisa **lembrar** de como era 2020 depois que ele sumiu, e a memória guarda pouca coisa. Quatro painéis lado a lado mostram o mesmo e deixam os olhos ir e voltar:
+::: {.content-visible when-format="html"}
+<iframe src="figuras/px-dois-anos.html" title="Dois painéis interativos, 2015 e 2024, com o gasto em educação por habitante" width="100%" height="420" style="border:0; display:block"></iframe>
+:::
 
-```python
-fig = px.scatter(
-    decada[decada["ano"] >= 2021], x="area_colhida_ha", y="rendimento_kg_ha",
-    color="microrregiao", facet_col="ano", hover_name="municipio",
-)
-fig.show()
-```
+::: {.content-visible unless-format="html"}
+![Educação por habitante em 2015 e em 2024, em reais de cada ano.](figuras/px-dois-anos.svg)
+:::
 
-Uso animação para contar uma história ao vivo, narrando o que se vê. Para o leitor sozinho, prefiro facetas. A seção [4.2](4-2-regras-de-design.qmd) volta a essa escolha.
+Fonte: Tesouro Nacional, SICONFI, em reais de cada ano, sem descontar a inflação.
+
+A nuvem inteira subiu, e a descida da esquerda para a direita continua. Parte da subida é só inflação, porque os valores são os de cada ano. Um gráfico honesto diz isso, como fiz na linha da fonte.
+
+A animação tem lugar: para contar uma história ao vivo, com alguém apontando o que olhar, ou para mostrar como um estado virou outro. Se usar, fixe os eixos com `range_x` e `range_y`, para os pontos não saírem da tela.
 
 ## O que está no mouse está escondido
 
-Agora o lado ruim. A caixa só existe para quem para o mouse no lugar certo, e mostra um ponto por vez. No papel não há mouse. No celular, acertar um ponto de três milímetros com o dedo é um teste de paciência. E muita gente nem descobre que o gráfico responde.
+A maior armadilha do gráfico interativo é achar que o leitor vai interagir. Muita gente olha, não encosta e vai embora. No papel, no PDF e na foto do slide, não existe mouse. No celular, o toque funciona, mas acertar um ponto pequeno com o dedo é difícil.
 
-Por isso, divida o que você tem a dizer:
+Por isso, separe:
 
-| Sempre visível | Pode ficar no mouse |
+| Sempre à vista | Pode ficar no mouse |
 |---|---|
-| O título, com a mensagem | O nome de cada um dos 146 municípios |
+| O título com a mensagem | O nome de cada ponto |
 | Os nomes dos eixos e as unidades | O valor exato |
-| O nome dos dois ou três pontos que contam a história | Atributos secundários |
-| A fonte | |
+| Os nomes dos pontos que contam a história | Informações secundárias |
+| A fonte dos dados | |
 
 : {tbl-colwidths="[50,50]"}
 
-**O teste é simples: imprima o gráfico.** Se ele ainda diz o principal, a interação é um bônus. Se virou um enigma, falta algo na parte visível.
-
-Para escrever um nome fixo, use uma anotação. Em eixo logarítmico, a posição é o **logaritmo** do valor, uma pegadinha do Plotly que já me custou uma tarde:
-
-```python
-import math
-
-fig = px.scatter(cidades, x="populacao_2022", y="pib_per_capita_2022_reais", log_x=True, log_y=True)
-fig.add_annotation(x=math.log10(53482), y=math.log10(327326), text="Extrema", showarrow=True)
-fig.show()
-```
+Faça um teste: o gráfico ainda diz alguma coisa a quem não encostar nele? Se não diz, falta algo à vista.
 
 ## Guardar e enviar
 
 ```python
-fig.write_html("pib.html", include_plotlyjs="cdn")
+fig.write_html("educacao.html", include_plotlyjs="cdn")
 ```
 
-O arquivo abre em qualquer navegador, com a interação funcionando, e quem recebe não precisa de Python. Com `include_plotlyjs="cdn"`, ele fica pequeno e precisa de internet. Sem esse argumento, leva a biblioteca inteira, alguns megabytes, e funciona até no avião.
+O resultado é uma página que abre em qualquer navegador, com a interação funcionando. Quem recebe não precisa de Python. O `include_plotlyjs="cdn"` deixa o arquivo pequeno, mas exige internet para abrir. Sem ele, o arquivo tem alguns megabytes e abre em qualquer lugar.
 
-No Colab, baixe o arquivo antes de fechar. A pasta é apagada quando a sessão termina.
+Para uma imagem parada, use o botão da câmera, no canto do gráfico.
 
 ## Qual biblioteca usar
 
-| Situação | Eu usaria |
+| Situação | Sugestão |
 |---|---|
-| Explorar depressa uma distribuição ou vários pares de atributos | seaborn |
-| Descobrir **quem** é um ponto estranho | Plotly |
-| Relatório impresso ou PDF | seaborn |
+| Explorar uma distribuição ou muitos pares de colunas | seaborn |
+| Descobrir **quem** é o ponto estranho | Plotly |
+| Relatório em papel ou PDF | seaborn |
 | Página na internet | Plotly |
-| Painel com filtros e botões | Plotly com Dash (capítulo 5) |
+| Painel com filtros e gráficos ligados | Plotly com Dash, no capítulo 5 |
 
-: {tbl-colwidths="[62,38]"}
+: {tbl-colwidths="[58,42]"}
 
-As duas partem da mesma tabela. Passar de uma para a outra custa trocar uns nomes.
+As duas partem da mesma tabela. Na prática, exploro com as duas e troco sem cerimônia. O que não muda é o que veio antes: conhecer os dados, escolher a tarefa e dar a melhor posição ao que mais importa.
 
 ## Pratique
 
-1. Refaça o gráfico do começo da seção com a cor pela microrregião. Use a legenda para mostrar só a de Pouso Alegre. Quais são os três municípios com maior PIB por habitante?
-2. O que dá errado em `px.bar(cafe, x="municipio", y="quantidade_t")`, se a intenção era mostrar a safra de 2024?
-3. Um cartaz impresso traz um gráfico do Plotly com os nomes em `hover_name`. O que você mudaria?
-4. Uma animação de 25 quadros mostra a produção de café por município, um ano por vez. O leitor quer saber em que ano a safra foi maior. Que gráfico responderia melhor?
-5. Configure a caixa do gráfico de emprego para mostrar também as admissões do mês. Dica: use `hover_data` e retire a linha do `hovertemplate`.
+1. Traduza para o Plotly Express: `sns.scatterplot(data=safra, x="area_colhida_ha", y="quantidade_t", hue="microrregiao", size="rendimento_kg_ha")`.
+2. Um colega fez `px.bar(cafe, x="municipio", y="quantidade_t")` com a tabela de 2000 a 2024 e disse que Três Pontas colhe mais de 700 mil toneladas por ano. O que houve?
+3. O que você tiraria da caixa do mouse? Nome do município, código do IBGE, população, latitude, longitude, gasto por habitante, nome do arquivo.
+4. Um gráfico interativo vai para um cartaz na parede da biblioteca, com os nomes dos municípios no `hover_name`. O que precisa mudar?
+5. No gráfico de empregos desta seção, descubra em que mês de 2020 Pouso Alegre passou Poços de Caldas. Foi mais fácil com o mouse ou com o zoom?
 
 ::: {.callout-tip collapse="true"}
 ## Respostas
 
-**1.** Acrescente `color="microrregiao"`. Com dois cliques em "Pouso Alegre", na legenda, sobram os 20 municípios dela. Os três maiores são Extrema, Itapeva e Pouso Alegre.
+**1.** `px.scatter(safra, x="area_colhida_ha", y="quantidade_t", color="microrregiao", size="rendimento_kg_ha")`. Antes, tire as linhas vazias com `dropna`, porque o Plotly dá erro se a coluna de `size` tiver um valor faltando.
 
-**2.** A tabela tem 25 anos, e cada barra soma as 25 safras. Além disso, são 146 barras. Filtre o ano e fique com os maiores.
+**2.** O `px.bar` empilhou os 25 anos. A barra é a soma de todas as safras. Falta filtrar um ano.
 
-**3.** Escreveria no próprio gráfico os nomes dos poucos pontos que importam, porque no papel não há mouse.
+**3.** Código, latitude, longitude e nome do arquivo não ajudam o leitor. Fique com nome, população e gasto.
 
-**4.** Uma linha com o total por ano. O pico de 2020 aparece de imediato, sem depender da memória.
+**4.** Os nomes precisam estar escritos, pelo menos os dos pontos que contam a história. No papel, a caixa não existe.
 
-**5.** No `px.line`, use `hover_data={"admissoes": ":,.0f"}`. Com a caixa unificada, o nome da cidade e os dois valores aparecem juntos para cada linha.
+**5.** Em março de 2020, com 48.297 empregos contra 47.827. Eu uso os dois: o zoom para chegar perto do cruzamento, e a caixa para ler o mês.
 :::
 
 ## Resumo
 
-- O Plotly Express segue a lógica do seaborn, com outros nomes, e devolve uma figura interativa.
-- A sequência é visão geral, aproximar e filtrar, detalhes sob demanda.
-- Configure a caixa do mouse: nome do item, rótulos claros e números à brasileira.
-- O `px.bar` soma as linhas repetidas, e o `px.line` segue a ordem da tabela.
-- Animação exige memória. Para comparar, prefira painéis lado a lado.
-- O essencial fica visível sem o mouse. Imprima para testar.
+- O Plotly Express usa a mesma lógica do seaborn: colunas viram canais.
+- Mouse, zoom e legenda já vêm prontos. A caixa merece ser arrumada.
+- Bom roteiro: visão geral, zoom e filtro, detalhes sob demanda.
+- Para comparar momentos, painéis lado a lado vencem a animação.
+- O que está no mouse está escondido. A mensagem fica à vista.
+- `write_html` gera uma página que qualquer pessoa abre.
 
 ## Fontes
 
 Para os dados:
 
-- IBGE. *Censo Demográfico 2022*, tabela 4709, e *Produto Interno Bruto dos Municípios*, tabela 5938. Disponíveis em: <https://sidra.ibge.gov.br>.
-- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged).
-- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>.
+- BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E. Disponível em: <https://siconfi.tesouro.gov.br>. (Despesas por área de governo.)
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Estoque de empregos com carteira.)
 
-Para ir além:
+Para os conceitos e para ir além:
 
-- SHNEIDERMAN, Ben. The eyes have it: a task by data type taxonomy for information visualizations. In: *Proceedings of the IEEE Symposium on Visual Languages*. 1996. p. 336–343. (A origem do lema "visão geral primeiro". Em inglês.)
-- PLOTLY. *Plotly Express in Python*. Disponível em: <https://plotly.com/python/plotly-express/>. (Todas as funções, com exemplos. Em inglês.)
-- TVERSKY, Barbara; MORRISON, Julie B.; BETRANCOURT, Mireille. Animation: can it facilitate? *International Journal of Human-Computer Studies*, v. 57, n. 4, p. 247–262, 2002. (Uma revisão de estudos que mostra como é difícil a animação superar bons gráficos parados. Em inglês.)
+- SHNEIDERMAN, Ben. The eyes have it: a task by data type taxonomy for information visualizations. In: *Proceedings of the IEEE Symposium on Visual Languages*. Boulder: IEEE, 1996. p. 336–343. (A origem de "visão geral primeiro". Em inglês.)
+- PLOTLY. *Plotly Express in Python*. Disponível em: <https://plotly.com/python/plotly-express/>. (Uma galeria de exemplos com código. Em inglês.)
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 6. (Por que os olhos vencem a memória. Em inglês.)

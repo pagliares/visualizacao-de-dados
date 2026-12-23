@@ -771,51 +771,25 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 
 Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. O professor ainda não sabe o horário. O PDF oficial do programa de ensino ainda diz que o projeto é apresentado nas aulas 34 e 35: corrigir no sistema acadêmico e trocar o arquivo.
 
-## 2026-12-23 · Selos do livro e PDF com gráficos interativos
+## 2026-12-23 · Capítulos 3 a 6 do livro
 
-**Em avaliação.** O professor fará só revisões rápidas até o livro terminar e depois relerá tudo desde o início. Até essa releitura, as seções do capítulo 2 em diante ficam com o selo "Em construção".
+**Em avaliação.** Nesta primeira passagem, o professor faz só revisões por cima, até o livro ficar completo. A releitura com calma, desde o início, vem depois. Por isso, as seções dos capítulos 3 a 6 saem com o selo "Em construção", no tom e no formato do capítulo 1.
 
-- Gráficos interativos do livro: `scripts/gerar_interativos_livro.py` executa o código da própria seção e grava `livro/figuras/int-*.html`. O PDF usa uma imagem de mesmo nome, feita por `scripts/capturar_interativos_livro.js`.
-- As figuras paradas de cada capítulo ficam num script próprio (`gerar_figuras_livro_cap3.py` em diante). O `gerar_figuras_livro.py` continua com os capítulos 1 e 2.
+- Todo o código das seções foi executado com os arquivos da pasta `dados/`, e os números do texto foram conferidos com o resultado.
+- **Capítulo 3:** os exemplos usam café, educação, óbitos e emprego do Sul de Minas. O erro de declaração de Varginha (2022 e 2023) abre a seção 3.6. O paradoxo de Simpson usa os pinguins de Palmer e uma tabela inventada de dois hospitais. A seção 3.7 tem gráficos interativos no site e uma versão parada deles no PDF.
+- **Capítulo 4:** os exemplos são do Sul de Minas, menos três: o mapa-múndi das projeções, o cartograma dos estados e os campos da seção 4.5, em que relevo e vento são inventados, com aviso na legenda. A seção 4.2 calcula o fator de mentira com a receita por habitante de Pouso Alegre e de Varginha.
+- **Capítulo 5:** as quatro seções constroem apps em Dash com os gastos das prefeituras e o emprego. O código sai do próprio texto e vai para `livro/apps/`, com `scripts/gerar_apps_livro.py`, que também faz as telas. As demonstrações em D3 são as das aulas 26, 27 e 29.
+- **Capítulo 6:** a história da seção 6.1 é o café vendido aos Estados Unidos em 2025. A tarifa extra entra como anotação, sem ser tratada como causa. O público, a diretoria de uma cooperativa, é inventado, e o texto avisa.
+- As figuras são geradas por `scripts/gerar_figuras_livro_cap3.py` e pelos scripts dos outros capítulos, com o estilo comum de `scripts/livro_comum.py`. As interativas saem de `scripts/gerar_figuras_plotly.py`, que passou a aceitar uma seção do livro.
 
-## 2026-12-23 · Capítulo 3 do livro
+## 2026-12-23 · Trechos do PR 98 no livro
 
-**Em avaliação.** Rascunho das seções 3.1 a 3.7. Texto, exemplos e figuras são próprios. Todos os blocos de código foram executados.
+**Em avaliação.** Os capítulos 3 a 6 foram escritos duas vezes, em conversas separadas. A versão do PR 97 fica como base, e doze seções recebem trechos da versão do PR 98, reescritos com os exemplos do livro.
 
-- Seção 3.1: o Python é apresentado para responder por que Varginha colheu 37% menos café e recebeu 84% mais entre 2018 e 2024. O preço da saca é calculado com a PAM, em reais de cada ano.
-- Seção 3.2: café por morador exige juntar duas tabelas. O `merge` entra aqui, embora não esteja nos slides da aula 9.
-- Seção 3.3: o PIB por habitante contra a população, um canal de cada vez.
-- Seção 3.4: óbitos de 2020, com medianas por sexo e o que o boxplot esconde.
-- Seção 3.5: empregos e óbitos andam juntos no total e não por habitante. O paradoxo de Simpson usa os pinguins de Palmer e o caso de Berkeley.
-- Seção 3.6: o erro de declaração de Varginha em 2022 e 2023 leva a microrregião do primeiro ao último lugar na despesa média com educação.
-- Seção 3.7: mesma lógica do seaborn, com o cuidado de não esconder no mouse o que é essencial.
-
-## 2026-12-23 · Capítulo 4 do livro
-
-**Em avaliação.** Rascunho das seções 4.1 a 4.6. Texto, exemplos e figuras são próprios. Todos os blocos de código foram executados.
-
-- O fio dos exemplos é o café exportado por Varginha (4.1 a 4.3) e o emprego com carteira por habitante (4.4).
-- Seção 4.2: o fator de mentira é calculado com a safra regional de 2023 e 2024, com o eixo cortado em 650.
-- Seção 4.3: simulação de deuteranopia pelo modelo de Machado, Oliveira e Fernandes (2009), implementada no script das figuras.
-- Seção 4.4: o mesmo indicador por município e por microrregião, para mostrar que o recorte muda a resposta.
-- Seção 4.5: relevo real (`dados/relevo_maungawhau.csv`) e um campo de vento calculado, identificado no texto como inventado.
-- Seção 4.6: a rede de divisas da aula 25, agora com um caminho de Varginha a Extrema. O texto avisa que não é rota de estrada.
-
-## 2026-12-23 · Capítulo 5 do livro
-
-**Em avaliação.** Rascunho das seções 5.1 a 5.4. Texto, exemplos e figuras são próprios. Os aplicativos em Dash foram abertos e testados com o código das próprias seções.
-
-- Os exemplos usam o emprego formal (Novo CAGED) e os óbitos de 2020, para não repetir o app de café das aulas 26 a 28.
-- Telas dos aplicativos: `scripts/capturar_apps_livro.js`, com `scripts/servir_app_livro.py`. Interativos em Plotly puro: troca de ordem (5.1), matriz de dispersão ligada (5.2) e faixa de período (5.4).
-- Seção 5.3: o exemplo de mortalidade evita detalhar circunstâncias e trata da privacidade quando sobram poucos casos.
-- Seção 5.4: a transição entre microrregião e município é um *drill-down* por clique, no lugar do zoom semântico, que o Plotly não oferece.
-
-## 2026-12-23 · Capítulo 6 do livro
-
-**Em avaliação.** Rascunho das seções 6.1 e 6.2, que completa a primeira versão do livro.
-
-- Seção 6.1: expectativa de vida em Minas Gerais e a pandemia (IBGE), com nota sobre o que a medida significa.
-- Seção 6.2: preço do café exportado por Varginha, em dólares correntes. O texto diz que o pico de 2011 é motivo para cautela, e não previsão, e avisa que a inflação não foi descontada.
+- **Entraram:** o preço da saca, como exercício (3.1); juntar tabelas com `merge` (3.2); duas turmas com o mesmo boxplot (3.4); o caso de Berkeley (3.5); o formato longo com `melt` (3.6); raio contra área (4.2); o recorte que muda o mapa (4.4); botões sem app (5.1); matriz de dispersão ligada (5.2); privacidade quando sobram poucos casos (5.3); três modos de foco num mapa (5.4); e o gráfico de inclinação (6.1).
+- **Ficaram de fora por repetir o que a seção já tem:** o gráfico em quatro passos (3.3), a abertura com o nome dos pontos (3.7), o treemap dos destinos (4.1), as três paletas (4.3), os estados em quadrados (4.4), o caminho até Extrema (4.6) e o preço em três painéis (6.2).
+- **Ficou de fora pela licença:** o relevo de um vulcão real (4.5), porque os dados vêm com a licença GPL. O relevo da seção continua inventado, com aviso.
+- Os números foram refeitos com os arquivos de `dados/`. Nenhum app do PR 98 foi trazido.
 
 ## 2026-12-23 · Notebooks modelo dos exercícios 1 e 2
 
@@ -824,3 +798,10 @@ Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. 
 - **Exercício 1:** carrega um dos três datasets, à escolha do aluno, e traz uma seção para cada tarefa. Nenhum gráfico vem pronto.
 - **Exercício 2:** carrega a tabela e a malha, confere se os 146 municípios foram ligados e desenha um mapa de uma cor só. O indicador, a normalização e o mapa de cor ficam para o aluno.
 - Os modelos rodam do início ao fim antes de o aluno preencher qualquer coisa.
+
+## 2026-12-23 · Página "Professor" passa para o site pessoal
+
+**Decidido.** A apresentação do professor fica só no site pessoal, <https://pagliares.github.io/>, em vez de repetida no site de cada disciplina. O item "Professor" do menu e o nome no rodapé levam para lá.
+
+- Sai o arquivo `professor.qmd`. No lugar dele, `professor.html` redireciona o endereço antigo para o site pessoal.
+- A foto e os dados do professor continuam na capa, no rodapé e nos slides.

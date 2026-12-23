@@ -1,205 +1,264 @@
-"""Gera as figuras do capítulo 6 do livro, em livro/figuras/.
+"""Gera as figuras do capítulo 6 do livro, em SVG, na pasta livro/figuras/.
 
-Seção 6.1  vida-entulho.svg, vida-dois-focos.svg, vida-inclinacao.svg, vida-anotada.svg
-Seção 6.2  exportacao-passos.svg, exportacao-arco.svg
+Os dados vêm da pasta dados/. As duas histórias do capítulo usam o Comex Stat
+(café exportado) e o Novo CAGED (empregos com carteira). O gráfico de
+inclinação da seção 6.1 usa a expectativa de vida do IBGE.
 
-Uso: python3 scripts/gerar_figuras_livro_cap6.py
+Uso: python3 scripts/gerar_figuras_livro_cap6.py [nome_da_funcao ...]
 """
-import matplotlib.pyplot as plt
-import pandas as pd
+import textwrap
 
-from gerar_figuras_livro import APOIO, AZUL, CINZA, GRADE, LARANJA, TEXTO, salvar
-from gerar_figuras_livro_cap4 import DADOS, varginha, virgula
+import numpy as np
+from matplotlib.patches import Rectangle
 
-tabuas = pd.read_csv(DADOS / "tabuas_mortalidade_mg_brasil_2000_2070.csv")
-vida = tabuas[(tabuas["idade_inicial"] == 0) & (tabuas["ano"] <= 2022)]
-minas = vida[vida["local"] == "Minas Gerais"].pivot(index="ano", columns="sexo", values="expectativa_de_vida")
+from livro_comum import (APOIO, AZUL, CINZA, GRADE, LARANJA, PALETA, TEXTO, gerar, ler, limpar, milhar, numero, plt,
+                         salvar)
 
-ano = varginha.groupby("ano")[["peso_kg", "valor_fob_dolares"]].sum()
-ano["mil_t"] = ano["peso_kg"] / 1e6
-ano["bi"] = ano["valor_fob_dolares"] / 1e9
-ano["preco"] = ano["valor_fob_dolares"] / ano["peso_kg"]
-
-
-def limpo(ax):
-    ax.tick_params(length=0)
-    ax.grid(axis="y", color=GRADE)
+exporta = ler("exportacao_cafe_sul_de_minas_2000_2025")
+emprego = ler("emprego_formal_sul_de_minas_2020_2026")
+DESTINO = exporta[exporta["ano"] >= 2015].pivot_table(index="ano", columns="pais_destino", values="peso_kg", aggfunc="sum") / 1e6
+ANO = exporta[exporta["ano"] >= 2015].groupby("ano")[["peso_kg", "valor_fob_dolares"]].sum()
+SEIS = ["Alemanha", "Estados Unidos", "Bélgica", "Itália", "Japão", "China"]
+FONTE = "Fonte: Comex Stat."
 
 
-def vida_entulho():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.9))
-    a.set_facecolor("#e9ecf0")
-    for coluna, cor, marca in (("Homens", "#2ca02c", "s"), ("Mulheres", "#d62728", "D")):
-        a.plot(minas.index, minas[coluna], color=cor, marker=marca, markersize=5, linewidth=1.5, label=f"Expectativa de vida ao nascer - {coluna}")
-        for x, y in minas[coluna].items():
-            if x % 2 == 0:
-                a.text(x, y + 0.45, f"{y:.2f}", fontsize=6, rotation=45, ha="center")
-    a.grid(True, color="#8d939c", linewidth=0.8)
-    a.set_xticks(range(2000, 2023, 2), [f"01/01/{x}" for x in range(2000, 2023, 2)], rotation=45, ha="right", fontsize=7.5)
-    a.set_yticks(range(66, 85, 2), [f"{x},000" for x in range(66, 85, 2)], fontsize=8)
-    a.legend(fontsize=7, loc="upper left", frameon=True)
-    for lado in a.spines.values():
-        lado.set(visible=True, color="black", linewidth=1.5)
-    a.set_ylim(66, 85)
-    a.set_title("TÁBUA DE MORTALIDADE - MG", fontsize=11, loc="center")
-    b.plot(minas.index, minas["Mulheres"], color=AZUL, linewidth=2.6)
-    b.plot(minas.index, minas["Homens"], color=LARANJA, linewidth=2.6)
-    b.text(2010, 79.4, "Mulheres", color=AZUL, fontweight="bold", ha="center")
-    b.text(2010, 69.1, "Homens", color=LARANJA, fontweight="bold", ha="center")
-    b.set(ylim=(66, 85), yticks=[70, 75, 80], xticks=[2000, 2010, 2020])
-    b.set_yticklabels(["70 anos", "75", "80"])
-    limpo(b)
-    b.set_title("Expectativa de vida em Minas Gerais", fontsize=12)
-    fig.tight_layout(w_pad=3)
-    salvar(fig, "vida-entulho")
+# ---------- 6.1 ----------
 
-
-def vida_dois_focos():
-    m = minas.loc[2010:]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.9), sharey=True)
-    for ax in (a, b):
-        ax.set(ylim=(69, 82.5), yticks=[70, 75, 80], xticks=[2010, 2015, 2020], xlim=(2009.6, 2024.4))
-        limpo(ax)
-    for coluna in ("Mulheres", "Homens"):
-        a.plot(m.index, m[coluna], color="#b9bfc8", linewidth=2)
-        a.plot(m.loc[2019:2021].index, m.loc[2019:2021, coluna], color=LARANJA, linewidth=3.4, solid_capstyle="round")
-        a.text(2022.3, m.loc[2022, coluna], coluna, color=APOIO, va="center", fontsize=10.5)
-        queda = m.loc[2021, coluna] - m.loc[2019, coluna]
-        a.text(2020.15, m.loc[2021, coluna] - 0.9, f"{virgula(queda, 1)} anos", color=LARANJA, fontweight="bold", ha="center", fontsize=11)
-        b.plot(m.index, m[coluna], color=AZUL, linewidth=2.6)
-        b.text(2022.3, m.loc[2022, coluna], coluna, color=AZUL, va="center", fontsize=10.5, fontweight="bold")
-        print("   ", coluna, queda)
-    for x in (2010, 2022):
-        h, w = m.loc[x, "Homens"], m.loc[x, "Mulheres"]
-        b.plot([x, x], [h, w], color=APOIO, linewidth=1.4, linestyle=(0, (3, 2)))
-        b.text(x + 0.25 if x == 2010 else x - 0.25, 75.3, f"{virgula(w - h, 1)} anos", ha="left" if x == 2010 else "right", fontsize=11, fontweight="bold")
-    a.set_title("A pandemia tirou três anos da\nexpectativa de vida dos mineiros", fontsize=12.5)
-    b.set_title("As mineiras vivem seis anos a mais,\ne a distância vem caindo", fontsize=12.5)
-    a.set_ylabel("Anos, ao nascer")
+def basta_numero():
+    eua = DESTINO["Estados Unidos"].loc[[2024, 2025]]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.2, 3.4), width_ratios=[1, 1.35])
+    a.bar(["2024", "2025"], eua, color=AZUL, width=0.6)
+    a.set_title("Café para os EUA, mil toneladas", fontsize=11.5)
+    a.grid(axis="y")
+    limpar(b)
+    b.set(xlim=(0, 1), ylim=(0, 1))
+    b.text(0.12, 0.52, "−25%", fontsize=52, fontweight="bold", color=LARANJA, va="center")
+    b.text(0.12, 0.2, "foi a queda do café vendido aos Estados Unidos:\nde 238 mil toneladas, em 2024, para 178 mil, em 2025.", fontsize=11.5, va="center")
+    print((eua[2025] / eua[2024] - 1).round(3))
     fig.tight_layout(w_pad=2)
-    salvar(fig, "vida-dois-focos")
+    salvar(fig, "basta-numero")
 
 
 def vida_inclinacao():
-    fig, ax = plt.subplots(figsize=(6.4, 4.3))
-    for local, sexo in (("Minas Gerais", "Mulheres"), ("Brasil", "Mulheres"), ("Minas Gerais", "Homens"), ("Brasil", "Homens")):
-        s = vida[(vida["local"] == local) & (vida["sexo"] == sexo)].set_index("ano")["expectativa_de_vida"]
-        cor = LARANJA if local == "Minas Gerais" else "#aab1bb"
-        ax.plot([0, 1], [s[2019], s[2021]], color=cor, linewidth=2.8, marker="o", markersize=7)
-        texto = LARANJA if local == "Minas Gerais" else APOIO
-        ax.text(-0.05, s[2019], f"{sexo}, {local}   {virgula(s[2019], 1)}", ha="right", va="center", color=texto, fontsize=11)
-        ax.text(1.05, s[2021], virgula(s[2021], 1), ha="left", va="center", color=texto, fontsize=11)
-        print("   ", local, sexo, round(s[2021] - s[2019], 2))
+    t = ler("tabuas_mortalidade_mg_brasil_2000_2070")
+    t = t[(t["idade_inicial"] == 0) & t["ano"].isin([2019, 2021])]
+    t = t.pivot_table(index=["local", "sexo"], columns="ano", values="expectativa_de_vida")
+    print((t[2021] - t[2019]).round(2).to_dict())
+    t = t + 0.001    # o arquivo traz 69,25, já arredondado de 69,2527: o certo, com uma casa, é 69,3
+    fig, ax = plt.subplots(figsize=(7, 4.3))
+    for sexo in ("Mulheres", "Homens"):
+        for local, cor, texto in (("Brasil", "#aab1bb", APOIO), ("Minas Gerais", LARANJA, LARANJA)):
+            antes, depois = t.loc[(local, sexo)]
+            ax.plot([0, 1], [antes, depois], color=cor, linewidth=2.8, marker="o", markersize=7)
+            ax.text(-0.05, antes, f"{sexo}, {local}   {numero(antes, 1)}", ha="right", va="center", color=texto, fontsize=11.5)
+            ax.text(1.05, depois, numero(depois, 1), ha="left", va="center", color=texto, fontsize=11.5)
     for x in (0, 1):
         ax.axvline(x, color=GRADE, zorder=0)
-    ax.set(xlim=(-1.05, 1.25), ylim=(68.4, 81.4), yticks=[], xticks=[0, 1])
-    ax.set_xticklabels(["2019", "2021"], fontsize=12, color=TEXTO)
+    ax.set(xlim=(-1.1, 1.25), ylim=(68.4, 81.4), yticks=[])
+    ax.set_xticks([0, 1], ["2019", "2021"], fontsize=12, color=TEXTO)
     ax.spines[["left", "bottom"]].set_visible(False)
-    ax.tick_params(length=0)
     salvar(fig, "vida-inclinacao")
 
 
-def vida_anotada():
-    m = minas["Ambos"].loc[2010:]
-    fig, ax = plt.subplots(figsize=(8.4, 4.4))
-    ax.axvspan(2019.5, 2021.5, color="#fdeee6", zorder=0)
-    ax.plot(m.index, m, color="#9aa3af", linewidth=2.4)
-    ax.plot(m.loc[2019:2021].index, m.loc[2019:2021], color=LARANJA, linewidth=3.6, solid_capstyle="round")
-    for x, dx, dy, alinha in ((2019, -8, 9, "right"), (2021, 0, -20, "center"), (2022, 8, -3, "left")):
-        ax.plot(x, m[x], "o", color=LARANJA, markersize=7)
-        ax.annotate(virgula(m[x], 1), (x, m[x]), xytext=(dx, dy), textcoords="offset points", ha=alinha, fontweight="bold", color=LARANJA)
-    ax.text(2020.5, 78.65, "Pandemia\nde COVID-19", ha="center", va="top", fontsize=10.5, color=APOIO)
-    ax.text(2010, 73.6, "Entre 2010 e 2019, o ganho foi de\n2,4 anos, quase sem interrupção.", fontsize=10.5, color=APOIO, va="top")
-    ax.text(2022.25, 75.6, "Em 2022, ainda\nfaltavam 8 meses\npara o nível de 2019.", fontsize=10.5, color=APOIO, va="top")
-    ax.set(ylim=(72, 79), yticks=[72, 74, 76, 78], xticks=[2010, 2013, 2016, 2019, 2022], xlim=(2009.6, 2025))
-    limpo(ax)
-    ax.set_title("A pandemia tirou três anos da expectativa de vida dos mineiros\n", fontsize=13.5)
-    ax.text(0, 1.03, "Expectativa de vida ao nascer, em anos, Minas Gerais", transform=ax.transAxes, fontsize=11, color=APOIO)
-    print("   ", m.loc[[2010, 2019, 2021, 2022]].to_dict())
-    salvar(fig, "vida-anotada")
+def linhas_base(ax, cores, larguras):
+    for p in SEIS:
+        ax.plot(DESTINO.index, DESTINO[p], color=cores[p], linewidth=larguras[p], zorder=3 if larguras[p] > 2.3 else 2,
+                solid_capstyle="round")
 
 
-def exportacao_passos():
-    d = ano.loc[2005:]
-    fig, eixos = plt.subplots(2, 2, figsize=(10, 7))
-    a, b, c, e = eixos.ravel()
-    a.bar(d.index, d["mil_t"], color="#7fb0ea", label="Peso")
-    a2 = a.twinx()
-    a2.plot(d.index, d["bi"], color="#d62728", marker="s", linewidth=2, label="Valor")
-    a2.spines["right"].set_visible(True)
-    a2.set_ylabel("US$ bilhões", fontsize=10)
-    a.set_ylabel("Mil toneladas", fontsize=10)
-    a.grid(True, color="#c4c9d0")
-    a.legend(loc="upper left", fontsize=9)
-    a2.legend(loc="upper center", fontsize=9)
-    a.set_title("1. Dois eixos, duas legendas", fontsize=12)
-    b.remove()
-    caixa = eixos[0, 1].get_subplotspec().subgridspec(2, 1, hspace=0.35)
-    b1, b2 = fig.add_subplot(caixa[0]), fig.add_subplot(caixa[1])
-    b1.plot(d.index, d["mil_t"], color=AZUL, linewidth=2.2)
-    b2.plot(d.index, d["bi"], color=AZUL, linewidth=2.2)
-    b1.set(ylim=(0, 620), yticks=[0, 300, 600])
-    b2.set(ylim=(0, 3.5), yticks=[0, 1.5, 3])
-    b2.set_yticklabels(["0", "1,5", "3"])
-    b1.set_title("2. Um painel para cada medida", fontsize=12)
-    b1.text(2005, 500, "Mil toneladas", fontsize=10, color=APOIO)
-    b2.text(2005, 2.7, "US$ bilhões", fontsize=10, color=APOIO)
-    b1.tick_params(labelbottom=False)
-    c.plot(d.index, d["preco"], color=AZUL, linewidth=2.4)
-    c.set_title("3. A medida que responde: dólares por quilo", fontsize=12)
-    e.plot(d.index, d["preco"], color="#9aa3af", linewidth=2.2)
-    for x0, x1 in ((2009, 2011), (2020, 2025)):
-        e.plot(d.loc[x0:x1].index, d.loc[x0:x1, "preco"], color=LARANJA, linewidth=3.2, solid_capstyle="round")
-    for x, dy in ((2011, 8), (2013, -17), (2025, 6)):
-        e.plot(x, d.loc[x, "preco"], "o", color=LARANJA if x != 2013 else APOIO, markersize=6)
-        e.annotate(virgula(d.loc[x, "preco"], 2), (x, d.loc[x, "preco"]), xytext=(0, dy), textcoords="offset points", ha="center", fontweight="bold",
-                   color=LARANJA if x != 2013 else APOIO)
-    e.set_title("4. O preço já subiu assim, e caiu em dois anos", fontsize=12)
-    for ax in (c, e):
-        ax.set(ylim=(0, 7.6), yticks=[0, 2, 4, 6])
-    for ax in (a, b1, b2, c, e):
-        ax.set_xticks([2005, 2010, 2015, 2020, 2025])
-        ax.tick_params(length=0, labelsize=10)
-        if ax is not a:
-            ax.grid(axis="y", color=GRADE)
-    fig.tight_layout(h_pad=2, w_pad=2)
-    salvar(fig, "exportacao-passos")
+ROTULOS = {"Alemanha": 214, "Estados Unidos": 178, "Bélgica": 80, "Itália": 111, "Japão": 95.5, "China": 52}
 
 
-def exportacao_arco():
-    d = ano.loc[2005:]
-    fig, eixos = plt.subplots(1, 3, figsize=(10.4, 3.5), sharey=True)
-    titulos = ("Começo: em 2025, o quilo\nvaleu o triplo de 2020", "Meio: em 2011 também\nhouve um pico", "Fim: planeje com o preço\nde um ano comum")
-    media = d.loc[2012:2020, "preco"].mean()
-    for ax, t in zip(eixos, titulos):
-        ax.plot(d.index, d["preco"], color="#d3d7dd", linewidth=2)
-        ax.set(ylim=(0, 7.6), yticks=[0, 2, 4, 6], xticks=[2005, 2015, 2025], xlim=(2004.5, 2026.5))
-        limpo(ax)
-        ax.set_title(t, fontsize=12)
-    a, b, c = eixos
+def rotular(ax, cores, tamanho=10.5, x=2025.2):
+    for p in SEIS:
+        ax.text(x, ROTULOS[p], p, color=cores[p], va="center", fontsize=tamanho,
+                fontweight="bold" if cores[p] == LARANJA else "normal")
 
-    def trecho(ax, x0, x1, cor=LARANJA):
-        ax.plot(d.loc[x0:x1].index, d.loc[x0:x1, "preco"], color=cor, linewidth=3.2, solid_capstyle="round")
 
-    def valor(ax, x, dy=7, dx=0, cor=LARANJA):
-        ax.plot(x, d.loc[x, "preco"], "o", color=cor, markersize=6)
-        ax.annotate(virgula(d.loc[x, "preco"], 2), (x, d.loc[x, "preco"]), xytext=(dx, dy), textcoords="offset points", ha="center", fontweight="bold", color=cor)
+def entulho(ax):
+    cores = dict(zip(SEIS, PALETA + ["#e0ac2b", "#d1495b"]))
+    for p, m in zip(SEIS, "osD^vX"):
+        ax.plot(DESTINO.index, DESTINO[p], color=cores[p], marker=m, markersize=5.5, linewidth=1.6, label=p)
+    ax.grid(color="#8f959d", linewidth=0.9)
+    for lado in ax.spines.values():
+        lado.set(visible=True, color="black", linewidth=1.4)
+    ax.set_xticks(DESTINO.index, [f"01/01/{a}" for a in DESTINO.index], rotation=45, ha="right", fontsize=8)
+    ax.yaxis.set_major_formatter(lambda v, _: f"{v:.2f}")
+    ax.set_facecolor("#eceef1")
+    ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(1.01, 1), edgecolor="black", title="pais_destino", title_fontsize=8)
+    ax.set_title("Exportação de café por país de destino", loc="center", fontsize=11.5)
 
-    trecho(a, 2020, 2025)
-    valor(a, 2020, -18)
-    valor(a, 2025)
-    trecho(b, 2009, 2013)
-    valor(b, 2009, -18)
-    valor(b, 2011)
-    valor(b, 2013, -18, 6)
-    c.axhline(media, color=AZUL, linewidth=2.4, linestyle=(0, (5, 2)))
-    c.text(2005, 1.05, f"Média de 2012 a 2020: {virgula(media, 2)}", color=AZUL, fontweight="bold", fontsize=10.5)
-    a.set_ylabel("Dólares por quilo")
-    print("    média 2012-2020:", media, d["preco"].round(2).to_dict())
+
+def limpo(ax, destaque):
+    cinza = {p: "#9aa3b0" for p in SEIS}
+    cores = {**cinza, **({"Estados Unidos": LARANJA} if destaque else {})}
+    linhas_base(ax, cores, {p: 3.2 if destaque and p == "Estados Unidos" else 1.8 for p in SEIS})
+    rotular(ax, cores)
+    ax.set(xticks=[2015, 2020, 2025], ylim=(0, 300), xlim=(2014.8, 2027.6), yticks=[0, 100, 200])
+    ax.spines["left"].set_visible(False)
+    ax.spines["bottom"].set_bounds(2015, 2025)
+
+
+def entulho_limpeza():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 4), width_ratios=[1, 1.1])
+    entulho(a)
+    limpo(b, False)
+    b.set_title("Café exportado, mil toneladas", fontsize=11.5)
+    fig.tight_layout(w_pad=1.5)
+    salvar(fig, "entulho-limpeza")
+
+
+def com_mensagem():
+    fig, ax = plt.subplots(figsize=(8.4, 4.7))
+    limpo(ax, True)
+    eua = DESTINO["Estados Unidos"]
+    for ano, dy in ((2024, 13), (2025, -17)):
+        ax.plot(ano, eua[ano], "o", color=LARANJA, markersize=7, zorder=5)
+        ax.text(ano + (0 if ano == 2024 else -0.15), eua[ano] + dy, numero(eua[ano]), color=LARANJA, fontweight="bold", ha="center", va="center")
+    ax.annotate("De agosto a novembro de 2025,\no café brasileiro pagou tarifa\nextra nos Estados Unidos.", (2024.75, 188), xytext=(2020.1, 158),
+                fontsize=10, color=TEXTO, va="center", arrowprops={"arrowstyle": "-", "color": APOIO, "linewidth": 0.8, "shrinkB": 4})
+    fig.text(0.055, 1.045, "Os Estados Unidos compraram 25% menos café em 2025", fontsize=15, fontweight="bold")
+    fig.text(0.055, 0.985, "Café exportado pelo Sul de Minas, em mil toneladas, para seis destinos", fontsize=11, color=APOIO)
+    fig.text(0.055, -0.005, FONTE, fontsize=9.5, color=APOIO)
     fig.tight_layout()
-    salvar(fig, "exportacao-arco")
+    salvar(fig, "com-mensagem")
 
 
-if __name__ == "__main__":
-    for figura in (vida_entulho, vida_dois_focos, vida_inclinacao, vida_anotada, exportacao_passos, exportacao_arco):
-        figura()
+def dois_destaques():
+    fig, eixos = plt.subplots(1, 2, figsize=(10, 3.9), sharey=True)
+    for ax, pais, titulo in [(eixos[0], "Estados Unidos", "Os Estados Unidos compraram 25% menos"),
+                             (eixos[1], "China", "A China quadruplicou as compras desde 2022")]:
+        cores = {p: LARANJA if p == pais else "#b5bac1" for p in SEIS}
+        linhas_base(ax, cores, {p: 3.2 if p == pais else 1.5 for p in SEIS})
+        rotular(ax, cores, 9.5)
+        ax.set(xticks=[2015, 2020, 2025], ylim=(0, 300), xlim=(2014.8, 2028.2), yticks=[0, 100, 200])
+        ax.spines["left"].set_visible(False)
+        ax.spines["bottom"].set_bounds(2015, 2025)
+        ax.set_title(titulo, fontsize=11.5)
+    fig.tight_layout()
+    salvar(fig, "dois-destaques")
+
+
+# ---------- 6.2 ----------
+
+def cartoes():
+    textos = [("Situação", "Os Estados Unidos e a Alemanha são os dois maiores compradores do café da região"),
+              ("Mudança", "Em 2025, o preço subiu 61%, e a região recebeu 53% mais"),
+              ("Tensão", "O volume caiu, e os Estados Unidos compraram 25% menos"),
+              ("Saída", "Japão, Países Baixos e China compraram mais"),
+              ("Pedido", "Usar parte do ganho para ampliar as vendas nesses mercados")]
+    fig, ax = plt.subplots(figsize=(10, 2.5))
+    for i, (t, corpo) in enumerate(textos):
+        ax.add_patch(Rectangle((i * 1.06, 0), 1, 1.1, color="#fde3d3" if t == "Pedido" else "#fff3c9"))
+        ax.text(i * 1.06 + 0.07, 0.98, f"{i + 1}. {t}", fontweight="bold", fontsize=11.5, va="top")
+        ax.text(i * 1.06 + 0.07, 0.78, textwrap.fill(corpo, 18), fontsize=9.2, va="top", linespacing=1.35)
+    ax.set(xlim=(-0.02, 5.26), ylim=(-0.02, 1.12))
+    limpar(ax)
+    salvar(fig, "cartoes-historia")
+
+
+def sequencia():
+    preco = ANO["valor_fob_dolares"] / ANO["peso_kg"]
+    valor, volume = ANO["valor_fob_dolares"] / 1e9, ANO["peso_kg"] / 1e9
+    print(valor.tail(2).round(2).to_dict(), preco.tail(2).round(2).to_dict(), volume.tail(2).round(2).to_dict(), (valor.pct_change().iloc[-1], preco.pct_change().iloc[-1], volume.pct_change().iloc[-1]))
+    var = (DESTINO.loc[2025] - DESTINO.loc[2024]).dropna().sort_values()
+    var = var[["Estados Unidos", "Bélgica", "Alemanha", "China", "Países Baixos (Holanda)", "Japão"]].rename({"Países Baixos (Holanda)": "Países Baixos"})
+    fig, eixos = plt.subplots(1, 3, figsize=(10.4, 3.7))
+    for ax, s, titulo, casas in [(eixos[0], valor, "1. A região nunca recebeu tanto", 1), (eixos[1], volume, "2. E vendeu menos café", 2)]:
+        ax.plot(s.index, s, color=CINZA, linewidth=2.2)
+        ax.plot(s.index[-2:], s.iloc[-2:], color=LARANJA, linewidth=3.2)
+        for ano in (2024, 2025):
+            ax.plot(ano, s[ano], "o", color=LARANJA)
+        ax.text(2025.3, s[2025], numero(s[2025], casas), color=LARANJA, fontweight="bold", va="center")
+        ax.text(2023.7, s[2024] * 1.03, numero(s[2024], casas), color=LARANJA, fontweight="bold", va="bottom", ha="right")
+        ax.set(ylim=(0, s.max() * 1.18), xticks=[2015, 2020, 2025], yticks=[], xlim=(2014.7, 2027.2))
+        ax.spines["left"].set_visible(False)
+        ax.spines["bottom"].set_bounds(2015, 2025)
+        ax.set_title(titulo, fontsize=11.5, pad=20)
+    eixos[0].text(0, 1.03, "Bilhões de dólares", transform=eixos[0].transAxes, fontsize=10, color=APOIO)
+    eixos[1].text(0, 1.03, "Milhões de toneladas", transform=eixos[1].transAxes, fontsize=10, color=APOIO)
+    c = eixos[2]
+    c.barh(range(6), var[::-1], color=[AZUL if v > 0 else LARANJA for v in var[::-1]], height=0.66)
+    for i, (n, v) in enumerate(var[::-1].items()):
+        c.text(v + (2 if v > 0 else -2), i, numero(v) if v < 0 else "+" + numero(v), va="center", ha="left" if v > 0 else "right", fontsize=10)
+        c.text(-3 if v > 0 else 3, i, n, va="center", ha="right" if v > 0 else "left", fontsize=10)
+    c.axvline(0, color=APOIO, linewidth=1)
+    c.set(xlim=(-78, 62))
+    limpar(c)
+    c.set_title("3. Os maiores clientes recuaram", fontsize=11.5, pad=20)
+    c.text(0, 1.03, "Mil toneladas, 2025 menos 2024", transform=c.transAxes, fontsize=10, color=APOIO)
+    fig.tight_layout(w_pad=1.6)
+    salvar(fig, "sequencia-historia")
+
+
+def micro():
+    m = emprego[(emprego["mes"] == 12)].pivot_table(index="ano", columns="microrregiao", values="estoque", aggfunc="sum")
+    return m[m.iloc[-1].nlargest(5).index] / 1000
+
+
+def reforma_passos():
+    m = micro()
+    print(m.round(1).to_string(), (m.loc[2025] / m.loc[2020] - 1).round(3).to_dict(), (m.loc[2025] - m.loc[2020]).round(1).to_dict())
+    fig, eixos = plt.subplots(2, 2, figsize=(10.2, 7.4))
+    a, b, c, d = eixos.flat
+    largura = 0.13
+    for i, ano in enumerate(m.index):
+        a.bar(np.arange(5) + (i - 2.5) * largura, m.loc[ano], largura, label=str(ano), color=(PALETA + ["#e0ac2b", "#d1495b"])[i], edgecolor="black", linewidth=0.6)
+    a.set_xticks(range(5), ["Pouso\nAlegre", "Varginha", "Poços de\nCaldas", "S. S. do\nParaíso", "Passos"], fontsize=9)
+    a.grid(axis="y", color="#8f959d")
+    for lado in a.spines.values():
+        lado.set(visible=True, color="black")
+    a.legend(ncols=3, fontsize=8, loc="upper right")
+    a.set_ylim(0, 165)
+    a.set_title("0. O original")
+    cores = dict(zip(m.columns, PALETA + ["#e0ac2b"]))
+    nomes = {"São Sebastião do Paraíso": "S. S. do Paraíso"}
+
+    def linhas(ax, cor, largura, rotulo=True):
+        for n in m.columns:
+            ax.plot(m.index, m[n], color=cor[n], linewidth=largura[n], zorder=3 if largura[n] > 2.5 else 2)
+            if rotulo:
+                ax.text(2025.12, m.loc[2025, n], nomes.get(n, n), color=cor[n], va="center", fontsize=9.5,
+                        fontweight="bold" if largura[n] > 2.5 else "normal")
+        ax.set(ylim=(0, 150), xticks=m.index)
+
+    linhas(b, cores, dict.fromkeys(m.columns, 2), rotulo=False)
+    for n in m.columns:
+        b.plot([], [], color=cores[n], label=nomes.get(n, n))
+    b.legend(fontsize=8, frameon=False, ncols=3, loc="lower center", bbox_to_anchor=(0.5, -0.32))
+    b.grid(color="#b5bac1")
+    b.set_title("1. Outro visual: linhas")
+    apagado = {n: "#8b939e" for n in m.columns}
+    linhas(c, apagado, dict.fromkeys(m.columns, 1.8))
+    c.set(xlim=(2019.9, 2027.1), yticks=[0, 50, 100])
+    c.spines["left"].set_visible(False)
+    c.spines["bottom"].set_bounds(2020, 2025)
+    c.set_title("2. Sem entulho")
+    linhas(d, {**apagado, "Pouso Alegre": LARANJA}, {n: 3.2 if n == "Pouso Alegre" else 1.8 for n in m.columns})
+    d.set(xlim=(2019.9, 2027.1), yticks=[])
+    d.spines["left"].set_visible(False)
+    d.spines["bottom"].set_bounds(2020, 2025)
+    d.set_title("3. Um destaque")
+    for ano, ha in ((2020, "left"), (2025, "right")):
+        d.text(ano, m.loc[ano, "Pouso Alegre"] + 8, numero(m.loc[ano, "Pouso Alegre"]), color=LARANJA, fontweight="bold", ha=ha)
+    fig.tight_layout(h_pad=2.2, w_pad=2)
+    salvar(fig, "reforma-passos")
+
+
+def inicio_muda():
+    s = DESTINO["Estados Unidos"]
+    fig, eixos = plt.subplots(1, 2, figsize=(9.4, 3.3))
+    for ax, ini, titulo in [(eixos[0], 2023, "Desde 2023: tudo como antes"), (eixos[1], 2022, "Desde 2022: queda de um terço")]:
+        t = s.loc[ini:]
+        ax.plot(t.index, t, color=LARANJA, linewidth=3, marker="o")
+        ax.set(ylim=(0, 300), xticks=t.index, yticks=[], xlim=(ini - 0.3, 2025.3))
+        for ano, v in t.items():
+            ax.text(ano, v + 16, numero(v), ha="center", color=LARANJA, fontweight="bold")
+        ax.spines["left"].set_visible(False)
+        ax.set_title(titulo)
+    print((s[2025] / s[2022] - 1).round(3), (s[2025] / s[2023] - 1).round(3))
+    fig.tight_layout()
+    salvar(fig, "inicio-muda")
+
+
+gerar([basta_numero, vida_inclinacao, entulho_limpeza, com_mensagem, dois_destaques, cartoes, sequencia, reforma_passos, inicio_muda])

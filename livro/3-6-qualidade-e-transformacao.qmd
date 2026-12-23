@@ -5,21 +5,15 @@ subtitle: "Capítulo 3 · Ferramental e EDA"
 
 [Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [13](../aulas/aula-13/index.qmd).
 
-Que parte do Sul de Minas mais investe em educação? Peguei as despesas declaradas pelas prefeituras em 2023, dividi pela população e calculei a média de cada microrregião. **Varginha** ficou em primeiro lugar, com R$ 2.107 por habitante.
+Em 2021, a Prefeitura de Varginha declarou ao Tesouro Nacional uma despesa de R\$ 589 milhões. Em 2022, declarou **R\$ 8,3 bilhões**.
 
-Depois tirei **uma** cidade da conta, e Varginha foi para o **último** lugar, com R$ 1.182.
+![Despesa total de cada ano. Fonte: Tesouro Nacional, SICONFI.](figuras/varginha-despesa.svg){fig-alt="Gráfico de barras de 2015 a 2024. As barras ficam entre 0,3 e 0,9 bilhão, menos as de 2022 e 2023, que chegam a 8,3 bilhões."}
 
-A cidade é a própria Varginha. Segundo os dados oficiais, ela gastou R$ 2,2 bilhões com educação em 2023, ou R$ 16 mil por morador. Veja a série:
+A cidade não ficou catorze vezes mais rica e depois empobreceu. É um erro de declaração. Os valores de 2022 e 2023 são idênticos até o último centavo, o que por si só já é estranho. O dado está publicado assim, num site oficial.
 
-![Despesa com educação declarada por Varginha. Fonte: Tesouro Nacional, SICONFI.](figuras/educacao-varginha.svg){fig-alt="Barras de 2015 a 2024, em milhões de reais: 62, 60, 64, 65, 80, 85, 114, 2.200, 2.200 e 179. As de 2022 e 2023 são muitas vezes maiores que as demais."}
+Quem calculasse a despesa média por habitante da região em 2023, sem olhar, chegaria a R\$ 6.615. Sem Varginha, seriam R\$ 6.244. Um único erro, entre 146 municípios, acrescentou R\$ 371 à média de todos.
 
-O dinheiro não apareceu e sumiu. O valor de 2022 é cerca de 19 vezes o de 2021 e se repete, até nos centavos, em 2023. É quase certo que houve erro na declaração. O arquivo do Tesouro é oficial, público e bem documentado, e mesmo assim uma linha errada trocou o primeiro pelo último.
-
-Esta seção trata do que fazer **antes** de acreditar num gráfico: lidar com o que falta, investigar o que sobra, transformar o que veio num formato ruim e perguntar quem ficou de fora.
-
-## O que falta
-
-No pandas, a célula vazia aparece como `NaN` (*not a number*). O primeiro passo é contar:
+Todo arquivo real tem problemas. Esta seção mostra como achá-los, o que fazer com eles e como dar aos dados a forma de que o gráfico precisa.
 
 ```python
 import pandas as pd
@@ -28,131 +22,122 @@ import matplotlib.pyplot as plt
 
 endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
 obitos = pd.read_csv(endereco + "obitos_sul_de_minas_2020.csv")
-
-print((obitos.isna().mean() * 100).round(1))    # % de vazios em cada coluna
-```
-
-A idade está completa. A escolaridade falta em 24% das linhas. A `circunstancia_morte_nao_natural` falta em 94%.
-
-Médias e gráficos **ignoram os vazios sem avisar**. Um gráfico de escolaridade feito agora mostraria três em cada quatro pessoas, e nada na tela diria isso.
-
-### Três vazios diferentes
-
-| O vazio significa... | Exemplo | O que fazer |
-|---|---|---|
-| **Não se aplica** | A circunstância da morte não natural, para quem morreu de doença | Nada: o vazio está certo |
-| **Não foi informado** | A escolaridade de um adulto | Contar, mostrar e procurar um padrão |
-| **Não existe** | O rendimento do café onde não se planta café | Ler a documentação antes de pôr zero |
-
-: {tbl-colwidths="[24,40,36]"}
-
-A tabela não diz qual dos três é. A documentação diz, ou quem coletou.
-
-Há também o vazio **disfarçado**: um 0, um 99, um "ignorado", um "-". O `isna` não o encontra. O histograma encontra, porque ele vira um pico num lugar estranho.
-
-### Falta por acaso ou por algum motivo?
-
-Compare quem tem com quem não tem:
-
-```python
-obitos["sem_escolaridade"] = obitos["escolaridade"].isna()
-print(obitos.groupby("local_ocorrencia")["sem_escolaridade"].mean().round(2))
-```
-
-Em hospitais, falta em 24% dos casos. Em outros estabelecimentos de saúde, em 14%. Na categoria "Outros", em 38%. Se o vazio fosse obra do acaso, os números seriam parecidos. Alguém, em algum lugar, preenche a ficha com mais cuidado.
-
-Quando o vazio tem padrão, apagar as linhas muda o **perfil** de quem sobra. É por isso que a decisão não é automática:
-
-| Decisão | No pandas | Cuidado |
-|---|---|---|
-| Deixar e avisar | `df["x"].isna().sum()` | É o ponto de partida |
-| Tratar como categoria | `df["x"].fillna("Não informado")` | Mostre a barra no gráfico |
-| Apagar as linhas | `df.dropna(subset=["x"])` | Diga quantas eram |
-| Preencher com um valor | `df["x"].fillna(valor)` | Você está inventando dados |
-
-: {tbl-colwidths="[28,38,34]"}
-
-Nunca use `dropna()` sem o `subset`. Ele apaga toda linha que tenha **qualquer** vazio. No arquivo de óbitos, sobrariam 598 das 19.926 pessoas, e quase todas de morte não natural.
-
-Preencher com a média parece uma solução neutra, e não é. A média não muda, mas todos os preenchidos ficam iguais, e o conjunto parece mais uniforme do que é.
-
-## O que sobra
-
-O valor de Varginha é um **outlier**, um ponto muito distante dos outros. Na seção [3.4](3-4-distribuicoes.qmd), vimos que distante não quer dizer errado. Extrema tem o maior PIB por habitante da região, e o número é verdadeiro.
-
-Diante de um valor estranho, investigue nesta ordem:
-
-1. **Quem é?** Ache a linha. O nome às vezes já explica.
-2. **E antes?** Compare com o mesmo item em outros anos. Foi o que denunciou Varginha.
-3. **E os iguais?** Municípios do mesmo tamanho têm valores assim?
-4. **E a unidade?** Reais ou mil reais? Uma vírgula fora do lugar multiplica por cem.
-5. **E a fonte?** Volte ao site, leia as notas, pergunte.
-
-```python
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
 despesas = pd.read_csv(endereco + "despesas_funcao_sul_de_minas_2015_2024.csv")
-educacao = despesas[despesas["funcao"] == "Educação"].copy()
-educacao["por_habitante"] = educacao["despesa_empenhada_reais"] / educacao["populacao"]
-
-em_2023 = educacao[educacao["ano"] == 2023]
-print(em_2023.nlargest(3, "por_habitante")[["municipio", "populacao", "por_habitante"]])
-print(educacao[educacao["municipio"] == "Varginha"][["ano", "despesa_empenhada_reais"]])
+municipios = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
 ```
 
-O que fazer depende do que você descobriu:
+## O que falta
 
-| Conclusão | Decisão |
+Uma célula vazia aparece no pandas como `NaN` (*not a number*). A primeira providência é **contar**:
+
+```python
+(obitos.isna().mean() * 100).round(1)
+```
+
+No arquivo de óbitos, a idade e o sexo estão quase completos. A escolaridade está vazia em **24%** das linhas. A circunstância da morte, em 94%.
+
+O pandas não avisa. `mean`, `sum` e os gráficos simplesmente **pulam** os vazios. Um gráfico de escolaridade feito com esse arquivo mostraria três em cada quatro pessoas, e o leitor não saberia.
+
+### O vazio tem significado
+
+Antes de decidir o que fazer, descubra o que o vazio quer dizer:
+
+| Significado | Exemplo no arquivo | O que fazer |
+|---|---|---|
+| **Não se aplica** | Circunstância da morte: só se preenche em acidentes e violências | Nada. O vazio está certo |
+| **Não foi informado** | Escolaridade de um adulto | Contar, mostrar e procurar um padrão |
+| **É zero, ou não existe** | Município sem café em 2024 | Ler a documentação antes de trocar por zero |
+
+: {tbl-colwidths="[24,42,34]"}
+
+Uma mesma coluna pode ter mais de um. Vejo a escolaridade por idade:
+
+```python
+crianca = obitos["idade_anos"] < 10
+print(obitos.groupby(crianca)["escolaridade"].apply(lambda c: c.isna().mean()).round(2))
+```
+
+```
+idade_anos
+False    0.23
+True     0.97
+```
+
+Nas crianças de menos de 10 anos, 97% estão vazios, e é natural: um bebê não tem escolaridade. Entre os demais, 23% vazios são informação que alguém deixou de preencher.
+
+Procure também os vazios **disfarçados**: 0, 99, −1, "ignorado", "não informado". O pandas os trata como valores comuns, e uma idade 999 estraga qualquer média.
+
+### Decidir
+
+- **Manter e avisar.** É o ponto de partida. "Escolaridade não informada em 24% dos óbitos" cabe na legenda.
+- **Virar categoria**: `obitos["escolaridade"].fillna("Não informada")`. A barra aparece no gráfico, e o leitor vê o tamanho do buraco.
+- **Apagar as linhas**: `obitos.dropna(subset=["escolaridade"])`. Serve quando são poucas e sem padrão. Se faltar mais num grupo do que em outro, você muda quem está na análise.
+- **Preencher** com um valor, como a média. Raramente vale a pena no nosso caso: inventa dados e faz tudo parecer mais uniforme do que é.
+
+Nunca use `dropna()` sem dizer a coluna. Ele apaga toda linha com **qualquer** vazio, e no arquivo de óbitos sobrariam 3% das pessoas.
+
+Seja qual for a escolha, escreva no notebook quantos faltavam, o que você fez e por quê.
+
+## O que sobra: erro ou achado?
+
+Um *outlier* é um valor muito diferente dos outros. Pode ser o erro que estraga a análise ou a descoberta que a justifica. Para saber, investigue, como fizemos com Varginha:
+
+1. **Quem é?** Ache a linha: `tabela.nlargest(5, "por_habitante")`.
+2. **Como era antes?** Um salto de 14 vezes de um ano para o outro é suspeito.
+3. **E os parecidos?** Municípios do mesmo tamanho gastam quanto?
+4. **A unidade está certa?** Reais ou mil reais, quilos ou toneladas, vírgula no lugar do ponto.
+5. **O que diz a fonte?** Leia a documentação ou pergunte.
+
+Daí saem quatro decisões:
+
+| Conclusão | O que fazer |
 |---|---|
-| Erro, e sei o valor certo | Corrigir e registrar |
-| Erro, e não sei o valor certo | Tratar como faltante e registrar |
-| Valor verdadeiro | **Manter**, e usar mediana ou escala logarítmica se ele esconder os outros |
-| Não consegui saber | Mostrar o resultado com e sem o ponto |
+| É erro, e conheço o valor certo | Corrigir e registrar |
+| É erro, e não conheço o valor certo | Tratar como dado faltante e registrar |
+| É verdadeiro | **Manter** |
+| Não sei | Mostrar o resultado com e sem ele |
 
-: {tbl-colwidths="[38,62]"}
+: {tbl-colwidths="[46,54]"}
 
-Varginha fica na segunda linha: não sei quanto ela gastou, então não invento.
+Extrema, com PIB de R\$ 327 mil por habitante, é um *outlier* verdadeiro: tem um polo industrial e pouca gente. Varginha em 2022 é um erro. Os dois passam do bigode do boxplot do mesmo jeito. O gráfico aponta, e você julga.
 
-A palavra que se repete na tabela é **registrar**. Uma frase no notebook basta: "Retirei Varginha em 2022 e 2023, porque o valor declarado é 19 vezes o de 2021 e se repete nos dois anos". Quem ler pode discordar. Sem a frase, ninguém nem sabe que houve uma escolha.
+Se um valor verdadeiro esconder o resto, há opções melhores do que apagá-lo: usar a mediana, ampliar uma parte do gráfico ou trocar a escala.
 
-## Transformar
+## Trocar a escala
 
-Mesmo dados corretos podem estar no formato errado para a pergunta. Já fizemos isso várias vezes: dividir pela população, calcular o preço da saca, juntar tabelas. Aqui estão as transformações que faltam.
+![A população dos 146 municípios em duas escalas. Fonte: IBGE, Censo 2022.](figuras/populacao-log.svg){fig-alt="Dois histogramas. Na escala linear, quase todos os municípios se amontoam à esquerda, abaixo de 25 mil habitantes, e uns poucos se espalham até 160 mil. Na escala logarítmica, as barras formam um monte com o centro perto de 10 mil habitantes."}
 
-### Uma escala que cabe todo mundo
-
-![População dos 146 municípios, com a mesma quantidade de cidades nos dois gráficos. Fonte: IBGE, Censo 2022.](figuras/populacao-log.svg){fig-alt="Dois histogramas. Na escala linear, quase todas as barras se amontoam à esquerda, com poucos valores até 160 mil. Na escala logarítmica, as barras formam um morro com centro perto de 10 mil e uma pequena elevação depois de 50 mil."}
-
-À esquerda, a escala linear diz "quase todas são pequenas" e para por aí. À direita, a escala **logarítmica** separa as pequenas entre si. A cidade típica tem perto de 10 mil moradores, e há um segundo grupo, menor, com mais de 50 mil: são os polos da região.
+À esquerda, a história é "há muitos municípios pequenos e uns poucos grandes". À direita, na escala logarítmica, vemos a **forma** da distribuição: a maioria perto de 10 mil habitantes, com caudas dos dois lados.
 
 ```python
-cidades = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
-sns.histplot(data=cidades, x="populacao_2022", log_scale=True)
-plt.show()
+sns.histplot(data=municipios, x="populacao_2022", log_scale=True)
 ```
 
-As faixas da direita não têm a mesma largura em habitantes. Cada uma vai de um valor até cerca de 1,4 **vez** esse valor. População, renda, preço de imóvel e número de seguidores costumam pedir essa escala.
+Use a escala logarítmica quando os valores vão de unidades a milhares, ou quando a pergunta é "quantas **vezes** maior?". Não use com zero, com negativos ou em gráfico de barras: a barra mede a partir do zero, e o zero não existe nessa escala.
 
-### De números a faixas
+## Criar a coluna que falta
 
-Às vezes ajuda trocar um número por uma categoria com ordem:
+A tabela raramente chega com o número de que você precisa. Boa parte do trabalho é **derivar**:
 
-```python
-cortes = [0, 5000, 10000, 20000, 50000, 200000]
-nomes = ["até 5 mil", "5 a 10 mil", "10 a 20 mil", "20 a 50 mil", "mais de 50 mil"]
-cidades["porte"] = pd.cut(cidades["populacao_2022"], bins=cortes, labels=nomes)
-print(cidades["porte"].value_counts(sort=False))
-```
+- **uma razão**: despesa dividida pela população, café dividido pela área;
+- **uma diferença**: admissões menos desligamentos, o saldo de empregos;
+- **uma faixa**: `pd.cut(obitos["idade_anos"], [0, 20, 40, 60, 80, 120], right=False)` transforma idade em faixa etária;
+- **um ranking**: `tabela["valor"].rank(ascending=False)`.
 
-Perde-se detalhe e ganha-se uma forma de comparar grupos. Os cortes são decisão sua, e mudá-los pode mudar a conclusão. Use faixas que o leitor reconheça, e teste mais de uma divisão.
+Se a mensagem é a diferença, desenhe a diferença. Se o leitor precisar fazer a conta de cabeça, faça-a por ele.
 
 ### De larga a longa
 
-O seaborn e o Plotly preferem a tabela **longa**, com uma linha por observação. Muita planilha vem **larga**, com uma coluna para cada ano ou categoria. O `melt` converte:
+Às vezes os números estão todos ali, e o que atrapalha é o formato. Muita planilha vem **larga**, com uma coluna para cada ano. O seaborn e o Plotly preferem a tabela **longa**, com uma linha para cada observação. O `melt` converte:
 
 ```python
-larga = pd.DataFrame({"municipio": ["Varginha", "Alfenas"], "2023": [13828, 22190], "2024": [10971, 20906]})
-
-longa = larga.melt(id_vars="municipio", var_name="ano", value_name="toneladas")
-print(longa)
+larga = pd.DataFrame({
+    "municipio": ["Varginha", "Alfenas"],
+    "2023": [13828, 22190],
+    "2024": [10971, 20906],
+})
+larga.melt(id_vars="municipio", var_name="ano", value_name="toneladas")
 ```
 
 ```
@@ -163,114 +148,146 @@ print(longa)
 3   Alfenas  2024      20906
 ```
 
-Agora existe uma coluna chamada `ano`, que pode ir para o eixo x. Para o caminho contrário, use `pivot`.
+Agora existe uma coluna `ano`, que pode ir para o eixo horizontal. O `id_vars` é o que se repete em cada linha, e os outros dois argumentos dão nome às colunas novas. O caminho de volta é o `pivot`.
 
-## Agrupar e resumir
+## Agrupar
 
-A conta do começo da seção usa o `groupby`, que trabalha em três tempos: **divide** a tabela em grupos, **aplica** a mesma conta a cada um e **junta** os resultados numa tabela nova.
+Quanto café cada microrregião colheu em 2024? A tabela tem uma linha por município. É preciso juntar as linhas de cada microrregião e somar. O `groupby` faz isso em três passos:
 
-```python
-resumo = em_2023.groupby("microrregiao").agg(
-    municipios=("por_habitante", "count"),
-    media=("por_habitante", "mean"),
-    mediana=("por_habitante", "median"),
-)
-print(resumo.sort_values("media", ascending=False).round(0))
-```
-
-Cada linha do `agg` segue o modelo `nome_novo=("coluna", "conta")`. Na tabela que sai, o item mudou: antes era o município, agora é a microrregião.
-
-Olhe a coluna da mediana. Varginha, a primeira pela média, está entre as últimas pela mediana, **com o erro dentro**. O valor absurdo arrasta a média e quase não mexe na mediana. Mostrar as duas lado a lado é um detector de problemas que não custa nada.
-
-Mostre também a **contagem**. Uma média de quatro municípios e uma média de vinte não merecem a mesma confiança.
-
-### Média das médias
-
-Há duas maneiras de calcular o gasto por habitante de uma microrregião:
+1. **divide** a tabela em grupos;
+2. **aplica** uma conta a cada grupo;
+3. **combina** os resultados numa tabela nova.
 
 ```python
-sem = em_2023[em_2023["municipio"] != "Varginha"]
-g = sem.groupby("microrregiao").agg(
-    media_dos_municipios=("por_habitante", "mean"),
-    gasto=("despesa_empenhada_reais", "sum"),
-    pessoas=("populacao", "sum"),
-)
-g["por_pessoa"] = g["gasto"] / g["pessoas"]
-print(g[["media_dos_municipios", "por_pessoa"]].round(0))
+safra = cafe.query("ano == 2024")
+safra.groupby("microrregiao")["quantidade_t"].sum()
 ```
 
-Na microrregião de São Lourenço, a primeira dá R$ 1.265, e a segunda, R$ 1.070. Nenhuma está errada. A primeira responde "quanto gasta o município típico?", e uma cidade de 2 mil moradores vale tanto quanto uma de 45 mil. A segunda responde "quanto se gasta com um morador típico?", e quem tem mais gente pesa mais.
+Leia da esquerda para a direita: "da safra, para cada microrregião, pegue a quantidade e some". Para várias contas de uma vez, use `agg` e dê nome a cada uma:
 
-Isso vale para toda taxa, percentual ou valor por pessoa. Antes de tirar a média de uma coluna assim, pergunte **média de quê**.
+```python
+resumo = safra.groupby("microrregiao").agg(
+    municipios=("rendimento_kg_ha", "count"),
+    rendimento_medio=("rendimento_kg_ha", "mean"),
+    producao_t=("quantidade_t", "sum"),
+    area_ha=("area_colhida_ha", "sum"),
+).round(0)
+
+resumo.sort_values("rendimento_medio", ascending=False).head(3)
+```
+
+| microrregiao | municipios | rendimento_medio | producao_t | area_ha |
+|---|:-:|:-:|:-:|:-:|
+| Passos | 14 | 1622 | 92441 | 51014 |
+| Andrelândia | 4 | 1576 | 755 | 501 |
+| Santa Rita do Sapucaí | 15 | 1572 | 50886 | 33000 |
+
+: {tbl-colwidths="[30,17,21,16,16]"}
+
+**Peça sempre a contagem.** Andrelândia aparece em segundo lugar, com quatro municípios e 501 hectares ao todo. Sem a primeira coluna, eu a compararia com Passos como se fossem do mesmo porte.
+
+O que era município virou microrregião. A tabela nova responde a perguntas novas e já não responde às antigas. Agregar é jogar detalhe fora de propósito, e por isso vale voltar ao boxplot de cada grupo antes de concluir.
+
+### A média das médias
+
+Em Passos, a média dos rendimentos é 1.622 kg por hectare. Agora divido a produção total pela área total:
+
+```python
+print(92441 / 51014 * 1000)   # 1812.07...
+```
+
+São 1.812. Qual está certo? **Os dois**, para perguntas diferentes.
+
+A média de 1.622 trata todos os municípios como iguais: um com 10 hectares pesa tanto quanto Ibiraci, com 15.800. Ela responde "como vai o **município** típico?". A divisão dos totais responde "quanto rende um **hectare** da microrregião?".
+
+Isso vale para toda taxa, porcentagem ou valor por habitante. Ao tirar a média de uma coluna que já é uma divisão, pare e pergunte do que você quer a média.
 
 ## Quem não está na tabela
 
-Última armadilha, e a mais difícil, porque não deixa vestígio nos dados.
+Um último exemplo. Este gráfico é verdadeiro:
 
-Entre as pessoas de 25 anos ou mais que morreram na região em 2020, quem não tinha nenhum estudo morreu, em média, aos **78** anos. Quem tinha 12 anos ou mais de estudo, aos **67**. Estudar encurta a vida?
+![Óbitos de pessoas de 25 anos ou mais com escolaridade informada, Sul de Minas, 2020. Fonte: Ministério da Saúde, SIM.](figuras/idade-escolaridade.svg){fig-alt="Barras horizontais. Quem não tinha nenhum estudo morreu em média aos 78 anos. Com 1 a 3 anos de estudo, aos 73. Com 4 a 7, aos 71. Com 8 a 11, aos 63. Com 12 anos ou mais, aos 67."}
 
-![Óbitos de pessoas de 25 anos ou mais, com escolaridade informada. Fonte: Ministério da Saúde, SIM, 2020.](figuras/escolaridade.svg){fig-alt="À esquerda, barras com a idade média ao morrer: 78 para nenhuma escolaridade, 73, 71, 63 e 67 para 12 anos ou mais. À direita, barras com a proporção de pessoas sem estudo por idade ao morrer: 6% entre 25 e 44 anos, 8%, 16% e 28% entre os de 80 anos ou mais."}
+Quem não estudou morreu, em média, aos 78 anos. Quem tem 12 anos ou mais de estudo, aos 67. Estudar encurta a vida em onze anos?
 
-O gráfico da direita explica. Quem morreu com 80 anos ou mais nasceu antes de 1940, quando a escola era para poucos. Quem morreu aos 40 cresceu com escola perto de casa. O gráfico da esquerda não compara estudo com falta de estudo. Compara **gerações**.
+Não. O arquivo só tem **quem morreu em 2020**. Quem hoje tem 80 anos foi criança quando havia pouca escola. Quem estudou muito é, em geral, mais jovem, e a maioria está viva e **fora do arquivo**. O gráfico compara gerações.
 
-E falta gente. A tabela só tem quem **morreu**. Os formados de 50 anos que continuam vivos, a maioria, não aparecem nela. Para saber se estudar protege, eu precisaria contar também os vivos.
+Isso é **viés de seleção** (*selection bias*): quem entrou na tabela não representa o grupo sobre o qual queremos falar. Nenhuma conta com essa tabela conserta o problema, e juntar mais linhas do mesmo tipo só dá mais confiança à conclusão errada.
 
-Isso se chama **viés de seleção** (*selection bias*): o que entrou na tabela não representa o grupo sobre o qual você quer falar. Aparece por toda parte:
+O viés aparece em muitos lugares:
 
-- a pesquisa de satisfação só ouve quem continuou cliente;
-- a enquete numa rede social só ouve quem segue a página;
-- o emprego com carteira não conta quem trabalha por conta própria.
+- a pesquisa de satisfação que só os muito contentes e os muito irritados respondem;
+- o formulário na internet sobre acesso à internet;
+- a lista de hábitos dos empresários de sucesso, sem os que tinham os mesmos hábitos e quebraram;
+- o seu próprio `dropna`, se ele tirar um grupo inteiro.
 
-Nenhum cálculo resolve. O que você pode fazer é perguntar, antes de tudo: **como alguém entra nesta tabela, e quem nunca entraria?**
+Diante de qualquer dataset, faça três perguntas. **Quem está aqui? Quem ficou de fora? Isso muda a conclusão?**
+
+## Um roteiro para dados novos
+
+1. Leia a documentação. Que linha é essa? Quem coletou, quando e por quê?
+2. Confira `shape`, `head` e `dtypes`.
+3. Conte os vazios e descubra o que significam.
+4. Veja a distribuição de cada coluna importante e investigue os extremos.
+5. Derive as colunas de que precisa.
+6. Pergunte quem não está ali.
+7. Só então faça o gráfico para responder à pergunta.
+
+É a parte menos glamorosa do trabalho e costuma ser a mais demorada. É também a que separa um gráfico bonito de um gráfico certo.
 
 ## Pratique
 
-1. O que cada vazio provavelmente significa?
-    a. A data de formatura de um aluno do segundo período.
-    b. A renda, num questionário em que a pergunta era opcional.
-    c. A escolaridade de uma criança de 3 anos, na tabela de óbitos.
-2. Num arquivo de temperaturas de Varginha há um 248. O que pode ser? O que você faria?
-3. A nota média da turma A, com 40 alunos, é 6. A da turma B, com 10 alunos, é 8. Qual é a nota média dos 50 alunos?
-4. Com a tabela `cidades`, calcule a mediana do PIB por habitante e a contagem de municípios em cada `porte`. O que muda se você juntar as duas primeiras faixas?
-5. Uma universidade mede a satisfação com um curso perguntando aos alunos do último período. A média é 9. Quem ficou de fora?
+1. O que o vazio provavelmente quer dizer em cada caso?
+    a. A coluna "data de saída" no cadastro de funcionários.
+    b. A coluna "renda" num questionário.
+    c. A coluna "chuva em mm" num dia em que o sensor quebrou.
+2. Numa turma, a média é 7,2. Dois alunos têm nota 0 porque desistiram da disciplina. Você os incluiria?
+3. Calcule a despesa por habitante de cada município em 2023 e liste os cinco maiores valores. Todos são erros?
+4. A turma A tem 10 alunos e 90% de aprovação. A turma B tem 90 alunos e 50%. Qual é a aprovação geral? Por que não é 70%?
+5. Uma escola mostra que 95% dos seus formados estão empregados, com base nos 40 ex-alunos que responderam a um e-mail. O que perguntar?
 
 ::: {.callout-tip collapse="true"}
 ## Respostas
 
-**1.** a) Não se aplica, ainda. b) Não informado, e provavelmente com padrão: quem ganha muito ou muito pouco costuma pular essa pergunta. c) Não se aplica.
+**1.** a) Não se aplica: a pessoa ainda trabalha lá. b) Não informado, e provavelmente com padrão, porque quem ganha muito ou muito pouco responde menos. c) Não medido. Trocar por zero diria que não choveu.
 
-**2.** Pode ser 24,8 com a vírgula perdida. Eu compararia com o dia anterior e o seguinte. Se os vizinhos estiverem perto de 25, corrigiria e anotaria a correção. Na dúvida, trataria como faltante.
+**2.** Depende da pergunta. Para saber como foram os que fizeram a disciplina, não. Para avaliar a disciplina, a desistência é um dado importante e merece aparecer à parte. Nos dois casos, avise.
 
-**3.** 6,4, e não 7. Some os pontos e divida pelas pessoas: (40 × 6 + 10 × 8) ÷ 50.
-
-**4.** A mediana sobe com o porte, de R$ 22 mil nos menores a R$ 49 mil nos maiores. Juntas, as duas primeiras faixas ficam em R$ 24 mil, e a diferença entre elas some.
+**3.** Varginha é erro. Extrema arrecada muito. Os outros três têm cerca de 2 mil habitantes ou menos, e o valor é plausível, porque os gastos fixos se dividem por pouca gente:
 
 ```python
-print(cidades.groupby("porte", observed=True)["pib_per_capita_2022_reais"].agg(["count", "median"]))
+d = despesas.query("ano == 2023").groupby("municipio").agg(
+    total=("despesa_empenhada_reais", "sum"), populacao=("populacao", "first"))
+d["por_habitante"] = d["total"] / d["populacao"]
+print(d.nlargest(5, "por_habitante").round(0))
 ```
 
-**5.** Quem desistiu no caminho, e talvez por não gostar do curso. A média 9 fala dos que ficaram.
+**4.** São 9 + 45 = 54 aprovados em 100 alunos, ou 54%. A média simples de 90% e 50% dá o mesmo peso a uma turma de 10 e a uma de 90.
+
+**5.** Quantos se formaram? Quem está desempregado respondeu na mesma proporção? É um caso de viés de seleção.
 :::
 
 ## Resumo
 
-- Conte os vazios antes de qualquer gráfico, e descubra o que cada um significa.
-- Um valor estranho se investiga. Só depois se corrige, se mantém ou se retira, com registro.
-- A média sente um único erro, e a mediana quase não. Mostre as duas e a contagem.
-- A escala logarítmica separa valores de tamanhos muito diferentes.
-- O `groupby` divide, aplica e junta. Em taxas, a média das médias não é a média do total.
-- Pergunte sempre quem não está na tabela.
+- Dados oficiais também têm erros. Olhe antes de calcular.
+- Conte os vazios e descubra o que significam antes de decidir o que fazer com eles.
+- Um valor extremo pode ser erro ou achado. A regra aponta, e a investigação decide.
+- O `melt` transforma a tabela larga em longa, o formato que as bibliotecas de gráficos preferem.
+- Derivar e agrupar dão aos dados a forma que a pergunta pede.
+- Peça a contagem junto com a média. E cuidado com a média das médias.
+- Pergunte sempre quem ficou fora da tabela.
 
 ## Fontes
 
 Para os dados:
 
-- BRASIL. Tesouro Nacional. *SICONFI: Declaração de Contas Anuais, Anexo I-E*. Disponível em: <https://siconfi.tesouro.gov.br>. (Despesas por função, como cada prefeitura declarou.)
-- BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*. Óbitos de 2020. Disponível em: <https://opendatasus.saude.gov.br>.
-- IBGE. *Censo Demográfico 2022*. Tabela 4709. Disponível em: <https://sidra.ibge.gov.br/tabela/4709>.
+- BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E. Disponível em: <https://siconfi.tesouro.gov.br>. (Despesas declaradas pelas prefeituras, com o erro de Varginha.)
+- BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*, 2020. Disponível em: <https://opendatasus.saude.gov.br>. (Óbitos, com os vazios como foram publicados.)
+- IBGE. *Produção Agrícola Municipal*, 2024, e *Censo Demográfico 2022*. Disponíveis em: <https://sidra.ibge.gov.br>. (Café e população.)
 
 Para ir além:
 
-- WICKHAM, Hadley. The split-apply-combine strategy for data analysis. *Journal of Statistical Software*, v. 40, n. 1, 2011. [Texto gratuito](https://www.jstatsoft.org/article/view/v040i01). (A ideia por trás do `groupby`. Em inglês.)
-- WICKHAM, Hadley. Tidy data. *Journal of Statistical Software*, v. 59, n. 10, 2014. [Texto gratuito](https://www.jstatsoft.org/article/view/v059i10). (Por que preferir a tabela longa. Em inglês.)
-- MCKINNEY, Wes. *Python para análise de dados*. 3. ed. São Paulo: Novatec, 2023. Caps. 7 e 10. [Versão gratuita em inglês](https://wesmckinney.com/book/). (Limpeza e agregação no pandas.)
+- WICKHAM, Hadley. The split-apply-combine strategy for data analysis. *Journal of Statistical Software*, v. 40, n. 1, p. 1–29, 2011. [Texto gratuito](https://www.jstatsoft.org/article/view/v040i01). (Dividir, aplicar e combinar. Em inglês.)
+- WICKHAM, Hadley. Tidy data. *Journal of Statistical Software*, v. 59, n. 10, p. 1–23, 2014. [Texto gratuito](https://www.jstatsoft.org/article/view/v059i10). (Por que preferir a tabela longa. Em inglês.)
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Caps. 3 e 13. (Derivar, filtrar e agregar como decisões de projeto. Em inglês.)
+- MCKINNEY, Wes. *Python for data analysis*. 3. ed. Sebastopol: O'Reilly, 2022. [Leitura gratuita](https://wesmckinney.com/book/). Caps. 7 e 10. (Limpeza e `groupby`. Em inglês.)

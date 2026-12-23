@@ -1,254 +1,278 @@
-"""Gera as figuras do capítulo 4 do livro, em livro/figuras/.
+"""Gera as figuras do capítulo 4 do livro, em SVG, na pasta livro/figuras/.
 
-Seção 4.1  destinos-ordem.svg, destinos-calor.svg, destinos-empilhado.svg,
-           proporcoes.svg, paralelas.svg
-Seção 4.2  eixo-truncado.svg, xicaras.svg, barras-3d.svg, tinta.svg
-Seção 4.3  tres-canais-da-cor.svg, crescimento-paletas.svg, daltonismo.svg,
-           cor-destaque.svg
-Seção 4.4  total-e-taxa.svg, projecoes.svg, ufs-quadrados.svg, recortes.svg
-Seção 4.5  relevo-tres.svg, relevo-perfil.svg, vento.svg
-Seção 4.6  caminho.svg, sorteios.svg, matriz.svg
+Os dados vêm da pasta dados/. São inventados o relevo e o vento da seção
+4.5. A simulação de daltonismo usa as matrizes de Machado, Oliveira e
+Fernandes (2009), com severidade total.
 
-Os dados vêm da pasta dados/. É inventado o vento da figura vento.svg, calculado
-no próprio script. A simulação de daltonismo usa a matriz de Machado, Oliveira e
-Fernandes (2009) para deuteranopia.
-
-Uso: python3 scripts/gerar_figuras_livro_cap4.py
+Uso: python3 scripts/gerar_figuras_livro_cap4.py [nome_da_funcao ...]
 """
 import json
-import re
 
-import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
-import pandas as pd
-from matplotlib.collections import PolyCollection
-from matplotlib.colors import BoundaryNorm, TwoSlopeNorm, hsv_to_rgb, to_rgb
-from matplotlib.patches import Rectangle
+from matplotlib import colormaps
+from matplotlib.collections import PatchCollection
+from matplotlib.colors import BoundaryNorm, ListedColormap, LogNorm, TwoSlopeNorm, to_rgb
+from matplotlib.patches import Circle, Polygon, Rectangle
 
-from gerar_figuras_livro import APOIO, AZUL, CINZA, GRADE, LARANJA, RAIZ, TEXTO, cafe, indicadores, salvar
+from livro_comum import (APOIO, AZUL, CINZA, GRADE, LARANJA, PALETA, RAIZ, ROXO, TEXTO, VERDE, gerar, ler,
+                         limpar, milhar, numero, plt, salvar)
 
-DADOS = RAIZ / "dados"
-ROXO, VERDE = "#b14fc5", "#1f9e77"
-exportacao = pd.read_csv(DADOS / "exportacao_cafe_sul_de_minas_2000_2025.csv")
-exportacao["mil_t"] = exportacao["peso_kg"] / 1e6
-exportacao["pais"] = exportacao["pais_destino"].replace({"Países Baixos (Holanda)": "Países Baixos"})
-varginha = exportacao[exportacao["municipio"] == "Varginha"]
-emprego = pd.read_csv(DADOS / "emprego_formal_sul_de_minas_2020_2026.csv")
-divisas = pd.read_csv(DADOS / "vizinhanca_sul_de_minas.csv")
-
-
-def virgula(v, casas=0):
-    return f"{v:,.{casas}f}".replace(",", "_").replace(".", ",").replace("_", ".").replace("-", "−")
+cafe = ler("cafe_sul_de_minas_2000_2024")
+cafe24 = cafe[(cafe["ano"] == 2024) & cafe["quantidade_t"].notna()]
+exporta = ler("exportacao_cafe_sul_de_minas_2000_2025")
+indicadores = ler("indicadores_sul_de_minas")
+indicadores["densidade"] = indicadores["populacao_2022"] / indicadores["area_km2"]
+despesas = ler("despesas_funcao_sul_de_minas_2015_2024")
+emprego = ler("emprego_formal_sul_de_minas_2020_2026")
+vizinhanca = ler("vizinhanca_sul_de_minas")
+AZUIS = "Blues"
 
 
-def enxugar(nome):
-    """Arredonda para duas casas as coordenadas dos mapas, que respondem por quase todo o tamanho do arquivo."""
-    arquivo = RAIZ / "livro" / "figuras" / f"{nome}.svg"
-    texto = arquivo.read_text(encoding="utf-8")
-    curto = re.sub(r' d="[^"]*"', lambda m: re.sub(r"(\.\d\d)\d+", r"\1", m.group()), texto)
-    arquivo.write_text(curto, encoding="utf-8")
+def barras(ax, serie, cor=AZUL, casas=0, folga=0.02, tamanho=10.5):
+    ax.barh(range(len(serie))[::-1], serie, color=cor, height=0.66)
+    ax.set_yticks(range(len(serie))[::-1], serie.index, fontsize=tamanho, color=TEXTO)
+    for i, v in zip(range(len(serie))[::-1], serie):
+        ax.text(v + max(serie) * folga, i, numero(v, casas), va="center", fontsize=tamanho)
+    ax.set_xticks([])
+    ax.spines[["left", "bottom"]].set_visible(False)
 
 
-def nua(ax):
-    ax.set(xticks=[], yticks=[])
-    for lado in ax.spines.values():
-        lado.set_visible(False)
-
-
-# ---------- Seção 4.1 ----------
-def destinos_ordem():
-    d = varginha[varginha["ano"] == 2024].groupby("pais")["mil_t"].sum().nlargest(12)
-    fig, eixos = plt.subplots(1, 2, figsize=(9.4, 4.1))
-    for ax, serie, titulo in [(eixos[0], d.sort_index(ascending=False), "Em ordem alfabética"), (eixos[1], d.sort_values(), "Em ordem de valor")]:
-        ax.barh(serie.index, serie, color=AZUL, height=0.65)
-        for i, v in enumerate(serie):
-            ax.text(v + 1, i, virgula(v), va="center", fontsize=10)
-        ax.set_title(titulo, fontsize=12.5)
-        ax.set(xticks=[], xlim=(0, 96))
-        ax.spines[["left", "bottom"]].set_visible(False)
-        ax.tick_params(length=0, labelsize=10.5, labelcolor=TEXTO)
-    fig.tight_layout(w_pad=2)
-    salvar(fig, "destinos-ordem")
-
-
-OITO = ["Alemanha", "Estados Unidos", "Bélgica", "Japão", "Itália", "China", "Países Baixos", "Coreia do Sul"]
-
-
-def destinos_calor():
-    t = varginha.pivot_table(index="pais", columns="ano", values="mil_t", aggfunc="sum").fillna(0).loc[OITO]
-    fig, ax = plt.subplots(figsize=(9.2, 3.5))
-    m = ax.pcolormesh(np.arange(1999.5, 2026), np.arange(-0.5, 8), t, cmap="Blues", vmin=0, vmax=160, edgecolor="white", linewidth=1)
-    ax.invert_yaxis()
-    ax.set(yticks=range(8), yticklabels=OITO, xticks=range(2000, 2026, 5))
-    ax.tick_params(length=0, labelcolor=TEXTO)
-    for lado in ax.spines.values():
-        lado.set_visible(False)
-    barra = fig.colorbar(m, ax=ax, pad=0.02, ticks=[0, 80, 160])
-    barra.outline.set_visible(False)
-    barra.set_label("Mil toneladas", fontsize=10.5, color=APOIO)
-    salvar(fig, "destinos-calor")
-
-
-def destinos_empilhado():
-    grupos = ["Alemanha", "Estados Unidos", "Bélgica", "Outros"]
-    d = varginha[varginha["ano"] >= 2016].assign(g=lambda q: q["pais"].where(q["pais"].isin(grupos), "Outros"))
-    t = d.pivot_table(index="ano", columns="g", values="mil_t", aggfunc="sum")[grupos]
-    cores = [AZUL, LARANJA, VERDE, "#d3d7dd"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 3.8), gridspec_kw={"width_ratios": [1.15, 1]})
-    base = np.zeros(len(t))
-    for g, cor in zip(grupos, cores):
-        a.bar(t.index, t[g], bottom=base, color=cor, width=0.72, edgecolor="white", linewidth=0.8, label=g)
-        base += t[g].to_numpy()
-        if g != "Outros":
-            b.plot(t.index, t[g], color=cor, linewidth=2.4)
-            b.text(2025.2, t[g].iloc[-1], g, color=cor, fontweight="bold", va="center", fontsize=10.5)
-    a.legend(frameon=False, ncol=4, fontsize=9.5, loc="upper left", bbox_to_anchor=(-0.05, 1.12), handlelength=1, columnspacing=1)
-    a.set(ylim=(0, 600), xticks=range(2016, 2026, 3))
-    b.set(ylim=(0, 130), xticks=range(2016, 2026, 3))
-    a.set_title("Empilhadas: o total e a parte de baixo\n", fontsize=12)
-    b.set_title("Linhas: cada parte\n", fontsize=12)
-    for ax in (a, b):
-        ax.grid(axis="y", color=GRADE)
-        ax.tick_params(length=0, labelsize=10.5)
-    a.set_ylabel("Mil toneladas")
-    fig.tight_layout(w_pad=2)
-    salvar(fig, "destinos-empilhado")
-
-
-def proporcoes():
-    d = exportacao[exportacao["ano"] == 2024].groupby("municipio")["mil_t"].sum().sort_values(ascending=False)
-    partes = pd.concat([d.head(3), pd.Series({"Outros 47": d.iloc[3:].sum()})])
-    print("    exportadores em 2024:", (d > 0).sum(), (partes / partes.sum() * 100).round(1).to_dict())
-    partes.index = list(partes.index[:3]) + [f"Outros {(d > 0).sum() - 3}"]
-    pct = partes / partes.sum() * 100
-    cores = [AZUL, LARANJA, VERDE, "#d3d7dd"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.5), gridspec_kw={"width_ratios": [1, 1.25]})
-    a.pie(pct, colors=cores, startangle=90, counterclock=False, wedgeprops={"edgecolor": "white", "linewidth": 2},
-          labels=[f"{n}\n{virgula(v)}%" for n, v in pct.items()], textprops={"fontsize": 11})
-    b.barh(pct.index[::-1], pct[::-1], color=cores[::-1], height=0.62)
-    for i, v in enumerate(pct[::-1]):
-        b.text(v + 0.7, i, f"{virgula(v)}%", va="center", fontsize=11)
-    b.set(xticks=[], xlim=(0, 42))
-    b.spines[["left", "bottom"]].set_visible(False)
-    b.tick_params(length=0, labelsize=11, labelcolor=TEXTO)
+# ---------- 4.1 ----------
+def destinos():
+    s = exporta[exporta["ano"] == 2024].groupby("pais_destino")["peso_kg"].sum() / 1e6
+    s.index = s.index.str.replace(" (Holanda)", "", regex=False)
+    dez = s.nlargest(10)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 3.9))
+    barras(a, dez.sort_index())
+    barras(b, dez)
+    a.set_title("Ordem alfabética")
+    b.set_title("Ordem de valor")
     fig.tight_layout(w_pad=3)
-    salvar(fig, "proporcoes")
+    salvar(fig, "destinos-cafe")
+
+
+def empilhadas():
+    ordem = ["Varginha", "São Sebastião do Paraíso", "Alfenas", "Passos"]
+    t = cafe[cafe["ano"] >= 2014].pivot_table(index="ano", columns="microrregiao", values="quantidade_t", aggfunc="sum")[ordem] / 1000
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 3.7), sharex=True)
+    base = np.zeros(len(t))
+    for nome, cor in zip(ordem, PALETA):
+        a.bar(t.index, t[nome], bottom=base, color=cor, width=0.75)
+        base += t[nome].to_numpy()
+        b.plot(t.index, t[nome], color=cor, linewidth=2.2)
+    a.set_title("Empilhadas: o total aparece")
+    b.set_title("Linhas: cada parte aparece")
+    nomes = {"São Sebastião do Paraíso": "S. S. do Paraíso"}
+    ys = {"Varginha": t["Varginha"].iloc[-1], "São Sebastião do Paraíso": 148, "Alfenas": 122, "Passos": 92}
+    for nome, cor in zip(ordem, PALETA):
+        b.text(2024.3, ys[nome], nomes.get(nome, nome), color=cor, fontsize=10.5, fontweight="bold", va="center")
+    for ax in (a, b):
+        ax.set_ylim(bottom=0)
+        ax.set_xticks(range(2014, 2025, 2))
+        ax.grid(axis="y")
+    a.set_ylabel("Café, mil toneladas")
+    fig.tight_layout(w_pad=2)
+    salvar(fig, "empilhadas-linhas")
+
+
+def calor():
+    t = cafe[cafe["ano"] >= 2005].pivot_table(index="microrregiao", columns="ano", values=["quantidade_t", "area_colhida_ha"], aggfunc="sum")
+    r = t["quantidade_t"] / t["area_colhida_ha"] * 1000
+    r = r.loc[r.mean(axis=1).sort_values(ascending=False).index]
+    fig, ax = plt.subplots(figsize=(9.2, 3.9))
+    im = ax.imshow(r, cmap="YlGnBu", aspect="auto")
+    ax.set_xticks(range(0, r.shape[1], 2), r.columns[::2])
+    ax.set_yticks(range(len(r)), r.index, color=TEXTO)
+    ax.set_xticks(np.arange(-0.5, r.shape[1]), minor=True)
+    ax.set_yticks(np.arange(-0.5, len(r)), minor=True)
+    ax.grid(which="minor", color="white", linewidth=1.5)
+    ax.spines[["left", "bottom"]].set_visible(False)
+    barra = fig.colorbar(im, ax=ax, pad=0.02)
+    barra.outline.set_visible(False)
+    milhar(barra.ax.yaxis)
+    barra.set_label("kg por hectare")
+    print(r.round(0).iloc[:, -8:].to_string())
+    salvar(fig, "calor-rendimento")
+
+
+def partes():
+    s = cafe24.groupby("microrregiao")["quantidade_t"].sum().sort_values(ascending=False)
+    grupo = s.iloc[:5].copy()
+    grupo["Outras cinco"] = s.iloc[5:].sum()
+    pct = grupo / grupo.sum() * 100
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 3.6), width_ratios=[1, 1.25])
+    cores = [AZUL, LARANJA, VERDE, ROXO, "#e0b12f", CINZA]
+    a.pie(pct, startangle=90, counterclock=False, colors=cores, wedgeprops={"edgecolor": "white", "linewidth": 1.5},
+          labels=["Varginha", "S. S. do Paraíso", "Alfenas", "Passos", "Poços de Caldas", "Outras cinco"],
+          textprops={"fontsize": 10})
+    barras(b, pct, casas=1)
+    b.set_title("% do café de 2024")
+    fig.tight_layout()
+    salvar(fig, "pizza-barras")
 
 
 def paralelas():
-    d = pd.read_csv(DADOS / "despesas_funcao_sul_de_minas_2015_2024.csv")
-    d = d[d["ano"] == 2024]
-    t = d.pivot_table(index="municipio", columns="funcao", values="despesa_empenhada_reais", aggfunc="sum")
-    p = t.div(t.sum(axis=1), axis=0) * 100
-    funcoes = ["Saúde", "Educação", "Administração", "Urbanismo"]
-    p = p[funcoes].dropna()
-    fig, ax = plt.subplots(figsize=(8.8, 4.2))
-    for _, linha in p.iterrows():
-        ax.plot(range(4), linha, color=CINZA, linewidth=0.7, alpha=0.45)
-    for nome, cor, desloca in [("Varginha", LARANJA, -1.2), ("Extrema", AZUL, 1.2)]:
-        ax.plot(range(4), p.loc[nome], color=cor, linewidth=3, marker="o", markersize=6)
-        ax.text(3.06, p.loc[nome].iloc[-1] + desloca, nome, color=cor, fontweight="bold", va="center")
-    for i, f in enumerate(funcoes):
-        ax.axvline(i, color=APOIO, linewidth=1.2)
-        ax.text(i, 57, f, ha="center", fontweight="bold", fontsize=11.5)
-    ax.set(xlim=(-0.1, 3.55), ylim=(0, 55), xticks=[], yticks=range(0, 51, 10), ylabel="% da despesa de 2024")
-    ax.spines[["left", "bottom"]].set_visible(False)
-    ax.tick_params(length=0)
-    print("   ", p.loc[["Varginha", "Extrema"]].round(1).to_dict("index"), p.median().round(1).to_dict(), len(p))
+    nomes = ["Varginha", "Extrema", "Ibiraci", "Senador José Bento"]
+    t = indicadores.merge(cafe24[["cod_ibge", "area_colhida_ha"]], on="cod_ibge", how="left")
+    t["cafe_pct"] = (t["area_colhida_ha"].fillna(0) / 100 / t["area_km2"] * 100)
+    colunas = [("populacao_2022", "População", True), ("pib_per_capita_2022_reais", "PIB por\nhabitante", True),
+               ("cresc_pop_2010_2022_pct_aa", "Crescimento\nda população", False), ("cafe_pct", "Território\ncom café", False)]
+    y, limites = {}, []
+    for col, _, log in colunas:
+        v = np.log10(t[col]) if log else t[col]
+        y[col] = (v - v.min()) / (v.max() - v.min())
+        limites.append((t[col].min(), t[col].max()))
+    fig, ax = plt.subplots(figsize=(8.8, 4.3))
+    matriz = np.column_stack([y[c] for c, _, _ in colunas])
+    for linha in matriz:
+        ax.plot(range(4), linha, color=CINZA, linewidth=0.8, alpha=0.55)
+    ultimos = {}
+    for nome, cor in zip(nomes, PALETA):
+        l = matriz[t.index[t["municipio"] == nome][0]]
+        ax.plot(range(4), l, color=cor, linewidth=2.8)
+        ultimos[nome] = l[-1]
+    ys = {"Varginha": ultimos["Varginha"], "Extrema": ultimos["Extrema"] - 0.0, "Ibiraci": ultimos["Ibiraci"],
+          "Senador José Bento": ultimos["Senador José Bento"] + 0.075}
+    for nome, cor in zip(nomes, PALETA):
+        ax.text(3.06, ys[nome], nome, color=cor, fontweight="bold", fontsize=10.5, va="center")
+    formatos = [lambda v: numero(v), lambda v: "R$ " + numero(v), lambda v: numero(v, 1) + "% ao ano", lambda v: numero(v) + "%"]
+    for i, ((_, nome, _), (menor, maior), f) in enumerate(zip(colunas, limites, formatos)):
+        ax.plot([i, i], [0, 1], color=APOIO, linewidth=1)
+        ax.text(i, 1.13, nome, ha="center", va="bottom", fontsize=11, fontweight="bold")
+        ax.text(i, 1.03, f(maior), ha="center", va="bottom", fontsize=9.5, color=APOIO)
+        ax.text(i, -0.04, f(menor), ha="center", va="top", fontsize=9.5, color=APOIO)
+    limpar(ax)
+    ax.set_ylim(-0.1, 1.3)
+    ax.set_xlim(-0.3, 3.75)
     salvar(fig, "paralelas")
 
 
-# ---------- Seção 4.2 ----------
-def eixo_truncado():
-    total = cafe.groupby("ano")["mil_t"].sum()
-    v = total.loc[[2023, 2024]]
-    fig, eixos = plt.subplots(1, 2, figsize=(8.2, 3.7))
-    for ax, piso, titulo in zip(eixos, (650, 0), ("Eixo a partir de 650", "Eixo a partir de zero")):
-        ax.bar(["2023", "2024"], v, color=[CINZA, AZUL], width=0.6)
-        ax.set_ylim(piso, 720)
-        ax.set_yticks([650, 670, 690, 710] if piso else [0, 200, 400, 600])
-        ax.set_title(titulo, fontsize=12.5)
-        ax.grid(axis="y", color=GRADE)
-        ax.tick_params(length=0)
-        ax.tick_params(axis="x", labelcolor=TEXTO, labelsize=12)
-    eixos[0].set_ylabel("Café, mil toneladas")
-    print("   ", v.to_dict(), v[2024] / v[2023] - 1, (v[2024] - 650) / (v[2023] - 650) - 1)
+# ---------- 4.2 ----------
+def truncado():
+    s = indicadores.set_index("municipio").loc[["Pouso Alegre", "Varginha"], "receita_corrente_per_capita_2024_reais"]
+    fig, eixos = plt.subplots(1, 2, figsize=(8.4, 3.6))
+    for ax, base in zip(eixos, [8150, 0]):
+        ax.bar(s.index, s, color=[AZUL, LARANJA], width=0.55)
+        ax.set_ylim(base, 8255 if base else 9500)
+        milhar(ax.yaxis)
+        ax.tick_params(axis="x", labelcolor=TEXTO)
+        ax.set_title("Eixo a partir de 8.150" if base else "Eixo a partir de zero")
+        ax.grid(axis="y")
+    eixos[0].set_ylabel("Receita por habitante, reais")
     fig.tight_layout(w_pad=3)
     salvar(fig, "eixo-truncado")
 
 
-def xicaras():
-    """O preço do café exportado por Varginha triplicou: círculos pelo raio e pela área."""
-    fig, eixos = plt.subplots(1, 2, figsize=(8.8, 3.4))
-    for ax, raios, titulo in zip(eixos, ((1, 3), (1, np.sqrt(3))), ("Raio três vezes maior", "Área três vezes maior")):
+def raio_area():
+    v = exporta[exporta["municipio"] == "Varginha"].groupby("ano")[["valor_fob_dolares", "peso_kg"]].sum()
+    preco = (v["valor_fob_dolares"] / v["peso_kg"]).loc[[2020, 2025]]
+    vezes = preco[2025] / preco[2020]
+    print("preço", preco.round(2).to_dict(), "vezes", round(vezes, 2))
+    fig, eixos = plt.subplots(1, 2, figsize=(9, 3.5))
+    for ax, raio, titulo in zip(eixos, (vezes, np.sqrt(vezes)), ("O raio triplicou", "A área triplicou")):
         x = 0
-        for raio, texto in zip(raios, ("US$ 2,2\n2020", "US$ 6,6\n2025")):
-            x += raio
-            ax.add_patch(plt.Circle((x, raio), raio, color="#7a4a2b"))
-            ax.text(x, -0.45, texto, ha="center", va="top", fontsize=11)
-            x += raio + 0.9
-        ax.set(xlim=(-0.6, 9), ylim=(-2, 6.2), aspect="equal")
-        ax.set_title(titulo, fontsize=12.5)
-        nua(ax)
+        for r, ano in zip((1, raio), preco.index):
+            ax.add_patch(Circle((x + r, r), r, color=AZUL))
+            ax.text(x + r, -0.4, f"US$ {numero(preco[ano], 2)}\n{ano}", ha="center", va="top", fontsize=11)
+            x += 2 * r + 0.9
+        ax.set(xlim=(-0.6, 9.2), ylim=(-1.9, 6.1), aspect="equal", title=titulo)
+        limpar(ax)
     fig.tight_layout()
-    salvar(fig, "xicaras")
+    salvar(fig, "raio-area")
 
 
-def barras_3d():
-    nomes = ["Varginha", "Machado", "Alfenas", "Três Pontas"]
-    anos = list(range(2020, 2025))
-    t = cafe[cafe["municipio"].isin(nomes) & cafe["ano"].isin(anos)].pivot(index="municipio", columns="ano", values="mil_t").loc[nomes]
+def tres_d():
+    nomes = ["Varginha", "Alfenas", "Passos", "Itajubá"]
+    s = cafe24.groupby("microrregiao")["quantidade_t"].sum()[nomes] / 1000
+    fig = plt.figure(figsize=(9.2, 3.8))
+    a = fig.add_subplot(1, 2, 1, projection="3d")
     cores = [AZUL, LARANJA, VERDE, ROXO]
-    fig = plt.figure(figsize=(9.6, 4.2))
-    ax = fig.add_axes([-0.02, 0, 0.5, 1], projection="3d")
-    for i, nome in enumerate(nomes):
-        ax.bar3d(np.arange(5) - 0.35, np.full(5, i) - 0.3, 0, 0.7, 0.6, t.loc[nome], color=cores[i], shade=True)
-    ax.set_xticks(range(5), anos, fontsize=9)
-    ax.set_yticks(range(4), nomes, fontsize=9)
-    ax.tick_params(axis="z", labelsize=9)
-    ax.view_init(elev=22, azim=-60)
-    partes = [fig.add_axes([0.58 + 0.22 * (k % 2), 0.56 - 0.47 * (k // 2), 0.18, 0.33]) for k in range(4)]
-    for i, (ax2, nome) in enumerate(zip(partes, nomes)):
-        ax2.bar(anos, t.loc[nome], color=cores[i], width=0.7)
-        ax2.set_title(nome, fontsize=11.5)
-        ax2.set(ylim=(0, 45), yticks=[0, 20, 40], xticks=[2020, 2022, 2024])
-        ax2.grid(axis="y", color=GRADE)
-        ax2.tick_params(length=0, labelsize=9.5)
-    print(t.round(1).to_string())
+    a.bar3d([0, 1, 2, 3], [0, 0.9, 1.8, 2.7], 0, 0.6, 0.6, s, color=cores, shade=True)
+    a.view_init(elev=18, azim=-52)
+    a.set_xticks([])
+    a.set_yticks([])
+    a.set_title("Em 3D", y=0.98)
+    b = fig.add_subplot(1, 2, 2)
+    b.bar(nomes, s, color=cores, width=0.6)
+    for i, v in enumerate(s):
+        b.text(i, v + 3, numero(v), ha="center")
+    b.set(yticks=[], ylim=(0, 205))
+    b.spines["left"].set_visible(False)
+    b.tick_params(axis="x", labelcolor=TEXTO)
+    b.set_title("Em 2D")
+    fig.tight_layout()
     salvar(fig, "barras-3d")
 
 
-def tinta():
-    v = cafe[(cafe["ano"] == 2024)].nlargest(5, "mil_t").set_index("municipio")["mil_t"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+def dados_tinta():
+    s = (exporta[exporta["ano"] == 2024].groupby("pais_destino")["peso_kg"].sum() / 1e6).nlargest(5)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 3.6))
     a.set_facecolor("#d9dde3")
-    a.bar(v.index, v, color=["#c0392b", "#e67e22", "#f1c40f", "#27ae60", "#2980b9"], edgecolor="black", hatch="//", linewidth=1.5, zorder=2)
-    a.grid(True, which="both", color="#777777", linewidth=1)
-    a.minorticks_on()
+    a.bar(range(5), s, color=[AZUL, LARANJA, VERDE, ROXO, "#e0b12f"], edgecolor="black", linewidth=1.5, hatch="//")
+    a.grid(color="white", linewidth=2)
+    a.grid(axis="x", color="white", linewidth=2)
+    a.set_axisbelow(True)
     for lado in a.spines.values():
         lado.set(visible=True, color="black", linewidth=2)
-    a.set_title("PRODUÇÃO DE CAFÉ (T)", fontsize=12)
-    a.tick_params(axis="x", rotation=45, labelsize=9.5)
-    a.set_ylabel("Produção em mil toneladas")
-    b.barh(v.index[::-1], v[::-1], color=AZUL, height=0.62)
-    for i, x in enumerate(v[::-1]):
-        b.text(x + 0.5, i, virgula(x), va="center", fontsize=11)
-    b.set(xticks=[], xlim=(0, 36))
-    b.spines[["left", "bottom"]].set_visible(False)
-    b.tick_params(length=0, labelcolor=TEXTO, labelsize=11)
-    b.set_title("Café em 2024, mil toneladas", fontsize=12)
+    a.set_xticks(range(5), s.index, rotation=45, ha="right", fontsize=10)
+    a.set_title("Antes")
+    a.set_ylabel("Mil toneladas")
+    barras(b, s)
+    b.set_title("Depois: mil toneladas")
     fig.tight_layout(w_pad=3)
-    salvar(fig, "tinta")
+    salvar(fig, "dados-tinta")
 
 
-# ---------- Seção 4.3 ----------
-def malha():
-    g = json.loads((DADOS / "malha_sul_de_minas.geojson").read_text(encoding="utf-8"))
+def dois_eixos():
+    t = exporta.groupby("ano").agg(kg=("peso_kg", "sum"), usd=("valor_fob_dolares", "sum")).loc[2015:2025]
+    preco, volume = t["usd"] / t["kg"], t["kg"] / 1e9
+    fig, eixos = plt.subplots(1, 2, figsize=(9.4, 3.4))
+    for ax, (l1, l2) in zip(eixos, [((0, 8), (0.8, 1.35)), ((-8, 7.5), (0, 1.35))]):
+        ax.plot(preco.index, preco, color=LARANJA, linewidth=2.4)
+        ax.set_ylim(l1)
+        ax.tick_params(axis="y", labelcolor=LARANJA)
+        d = ax.twinx()
+        d.plot(volume.index, volume, color=AZUL, linewidth=2.4)
+        d.set_ylim(l2)
+        d.tick_params(axis="y", labelcolor=AZUL)
+        d.spines["right"].set_visible(True)
+        ax.set_xticks(range(2015, 2026, 2))
+        milhar(d.yaxis, 1)
+    eixos[0].set_title("Escalas que separam")
+    eixos[1].set_title("Escalas que juntam")
+    eixos[0].text(2020.1, 7.3, "volume", color=AZUL, fontweight="bold")
+    eixos[0].text(2016, 1.3, "preço", color=LARANJA, fontweight="bold")
+    fig.tight_layout(w_pad=3)
+    salvar(fig, "dois-eixos")
+
+
+# ---------- 4.3 ----------
+def tres_canais_cor():
+    import colorsys
+    fig, ax = plt.subplots(figsize=(8, 2.7))
+    for i in range(7):
+        linhas = [(np.array([0.93, 0.96, 1]) * (1 - i / 6) + np.array([0.02, 0.17, 0.4]) * (i / 6)),
+                  colorsys.hsv_to_rgb(0.59, 0.08 + 0.92 * i / 6, 0.85), PALETA_SETE[i]]
+        for j, cor in enumerate(linhas):
+            ax.add_patch(Rectangle((i, 2 - j), 0.92, 0.78, color=cor))
+    for j, nome in enumerate(["Luminância", "Saturação", "Matiz"]):
+        ax.text(-0.2, 2.39 - j, nome, ha="right", va="center", fontweight="bold")
+        ax.text(7.15, 2.39 - j, ["quanto?", "quanto?", "qual?"][j], va="center", color=APOIO)
+    ax.set(xlim=(-2.1, 8.2), ylim=(-0.05, 2.9))
+    limpar(ax)
+    salvar(fig, "cor-tres-canais")
+
+
+PALETA_SETE = ["#257de0", "#f47230", "#1f9e77", "#b14fc5", "#e0b12f", "#d1495b", "#6b7785"]
+
+
+def malha(arquivo="malha_sul_de_minas"):
+    m = json.loads((RAIZ / "dados" / f"{arquivo}.geojson").read_text(encoding="utf-8"))
     formas = {}
-    for f in g["features"]:
-        partes = f["geometry"]["coordinates"]
-        partes = [partes] if f["geometry"]["type"] == "Polygon" else partes
+    for f in m["features"]:
+        g = f["geometry"]
+        partes = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
         formas[int(f["properties"]["codarea"])] = [np.array(p[0]) for p in partes]
     return formas
 
@@ -256,373 +280,486 @@ def malha():
 MALHA = malha()
 
 
-def pintar(ax, valores, cmap, norm, contorno="white", espessura=0.4, vazio="#e3e6ea"):
-    mapa = plt.get_cmap(cmap) if isinstance(cmap, str) else cmap
-    for codigo, partes in MALHA.items():
-        v = valores.get(codigo, np.nan)
-        cor = vazio if pd.isna(v) else mapa(norm(v))
-        ax.add_collection(PolyCollection(partes, facecolor=[cor], edgecolor=[cor] if contorno is None else contorno, linewidth=espessura))
-    ax.autoscale_view()
-    ax.set_aspect(1 / np.cos(np.radians(21.7)))
-    nua(ax)
+def mapa(ax, valores, cmap, norma, vazio="#e4e6ea", borda="white"):
+    """valores: Series com índice cod_ibge."""
+    cmap = colormaps[cmap] if isinstance(cmap, str) else cmap
+    pedacos, cores = [], []
+    for cod, partes in MALHA.items():
+        v = valores.get(cod, np.nan)
+        for p in partes:
+            pedacos.append(Polygon(p))
+            cores.append(vazio if v != v else cmap(norma(v)))
+    ax.add_collection(PatchCollection(pedacos, facecolors=cores, edgecolors=borda, linewidths=0.4))
+    todos = np.vstack([p for partes in MALHA.values() for p in partes])
+    (x0, y0), (x1, y1) = todos.min(axis=0), todos.max(axis=0)
+    limpar(ax)
+    ax.set(xlim=(x0 - 0.03, x1 + 0.03), ylim=(y0 - 0.03, y1 + 0.03), aspect=1 / np.cos(np.radians(21.6)))
 
 
-def tres_canais_da_cor():
-    fig, eixos = plt.subplots(3, 1, figsize=(8.2, 3.6))
-    n = 7
-    fileiras = [("Luminância", [hsv_to_rgb((0.59, 0.25 + 0.65 * k / (n - 1), 1 - 0.68 * k / (n - 1))) for k in range(n)]),
-                ("Saturação", [np.array([0.60, 0.60, 0.60]) * (1 - k / (n - 1)) + np.array([0.93, 0.42, 0.15]) * k / (n - 1) for k in range(n)]),
-                ("Matiz", ["#e05252", "#d98a1f", "#a3a01c", "#3aa655", "#1f9fb0", "#5a7be0", "#b45fc9"])]
-    for ax, (nome, cores) in zip(eixos, fileiras):
-        for k, cor in enumerate(cores):
-            ax.add_patch(Rectangle((k * 1.05, 0), 1, 1, color=cor))
-        ax.text(-0.25, 0.5, nome, ha="right", va="center", fontweight="bold", fontsize=12.5)
-        ax.set(xlim=(-2, 7.4), ylim=(0, 1))
-        nua(ax)
-    fig.subplots_adjust(hspace=0.25)
-    salvar(fig, "tres-canais-da-cor")
+def centro(cod):
+    p = max(MALHA[cod], key=len)
+    return (p.min(axis=0) + p.max(axis=0)) / 2
 
 
-def crescimento_paletas():
-    v = indicadores.set_index("cod_ibge")["cresc_pop_2010_2022_pct_aa"]
-    fig, eixos = plt.subplots(1, 3, figsize=(10, 4.1))
-    casos = [("Arco-íris", "jet", plt.Normalize(-2, 3)), ("Sequencial", "Blues", plt.Normalize(-2, 3)),
-             ("Divergente, zero no meio", "PuOr_r", TwoSlopeNorm(0, -3, 3))]
-    for ax, (titulo, cmap, norm) in zip(eixos, casos):
-        pintar(ax, v, cmap, norm, contorno="#8a8f98", espessura=0.3)
-        ax.set_title(titulo, fontsize=12.5, loc="center")
-        barra = fig.colorbar(plt.cm.ScalarMappable(norm, cmap), ax=ax, orientation="horizontal", fraction=0.05, pad=0.03,
-                             ticks=[-2, 0, 2], shrink=0.8)
-        barra.set_ticklabels(["−2%", "0", "+2%"])
-        barra.outline.set_visible(False)
-        barra.ax.tick_params(length=0, labelsize=10)
-    salvar(fig, "crescimento-paletas")
+def legenda_faixas(ax, cores, textos, titulo, x=0.0, y=-0.02):
+    ax.text(x, y, titulo, transform=ax.transAxes, fontsize=10, color=APOIO, va="top")
+    passo = 0.155
+    for i, (cor, t) in enumerate(zip(cores, textos)):
+        ax.add_patch(Rectangle((x + i * passo, y - 0.115), passo - 0.012, 0.045, transform=ax.transAxes, color=cor, clip_on=False))
+        ax.text(x + i * passo + (passo - 0.012) / 2, y - 0.13, t, transform=ax.transAxes, fontsize=9, ha="center", va="top")
+
+
+def crescimento_mapas():
+    s = indicadores.set_index("cod_ibge")["cresc_pop_2010_2022_pct_aa"]
+    lim = [-2, -1, -0.5, 0, 0.5, 1, 6]
+    div = [colormaps["PuOr"](v) for v in (0.08, 0.22, 0.38, 0.62, 0.78, 0.95)]
+    seq = [colormaps["Blues"](v) for v in (0.08, 0.24, 0.4, 0.57, 0.75, 0.97)]
+    textos = ["< −1", "−1 a −0,5", "−0,5 a 0", "0 a 0,5", "0,5 a 1", "> 1"]
+    fig, eixos = plt.subplots(1, 2, figsize=(9.6, 4.9))
+    for ax, cores, titulo in zip(eixos, (seq, div), ("Sequencial: onde está o zero?", "Divergente: o zero é a fronteira")):
+        mapa(ax, s, ListedColormap(cores), BoundaryNorm(lim, 6))
+        ax.set_title(titulo)
+        legenda_faixas(ax, cores, textos, "Crescimento da população, % ao ano")
+    fig.tight_layout(w_pad=1)
+    salvar(fig, "crescimento-mapas")
+
+
+def arco_iris():
+    x, y = np.meshgrid(np.linspace(0, 6, 180), np.linspace(0, 4, 120))
+    z = np.exp(-((x - 1.8) ** 2 + (y - 2.2) ** 2) / 1.6) + 0.8 * np.exp(-((x - 4.4) ** 2 / 2 + (y - 1.6) ** 2))
+    fig, eixos = plt.subplots(2, 2, figsize=(8.4, 4.6), height_ratios=[8, 1])
+    for j, (nome, titulo) in enumerate([("jet", "Arco-íris (jet)"), ("viridis", "Viridis")]):
+        eixos[0, j].imshow(z, cmap=nome, origin="lower", aspect="auto")
+        eixos[0, j].set_title(titulo)
+        rampa = colormaps[nome](np.linspace(0, 1, 256))[:, :3]
+        luz = rampa @ [0.2126, 0.7152, 0.0722]
+        eixos[1, j].imshow(np.stack([rampa, np.repeat(luz[:, None], 3, axis=1)]), aspect="auto", interpolation="nearest")
+        limpar(eixos[0, j], eixos[1, j])
+    eixos[1, 0].set_ylabel("cor\ncinza", rotation=0, ha="right", va="center", fontsize=10)
+    fig.tight_layout()
+    salvar(fig, "arco-iris")
+
+
+DEUTERANOPIA = np.array([[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]])
 
 
 def simular(cor):
-    """Deuteranopia: Machado, Oliveira e Fernandes (2009), severidade 1, em RGB linear."""
     c = np.array(to_rgb(cor))
     linear = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
-    m = np.array([[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]])
-    r = np.clip(m @ linear, 0, 1)
-    return np.where(r <= 0.0031308, 12.92 * r, 1.055 * r ** (1 / 2.4) - 0.055)
+    s = np.clip(DEUTERANOPIA @ linear, 0, 1)
+    return np.clip(np.where(s <= 0.0031308, 12.92 * s, 1.055 * s ** (1 / 2.4) - 0.055), 0, 1)
 
 
 def daltonismo():
-    v = indicadores.set_index("municipio")["cresc_pop_2010_2022_pct_aa"]
-    v = v.loc[["Extrema", "Pouso Alegre", "Varginha", "Três Pontas", "Machado", "Cabo Verde"]][::-1]
-    fig, eixos = plt.subplots(2, 2, figsize=(8.8, 5.2), sharex=True, sharey=True)
-    for linha, (mais, menos, par) in enumerate([("#3c9a3c", "#cf4a3a", "Verde e vermelho"), ("#257de0", "#f47230", "Azul e laranja")]):
-        for coluna, (nome, f) in enumerate([("visão comum", lambda c: c), ("deuteranopia simulada", simular)]):
-            ax = eixos[linha, coluna]
-            ax.barh(v.index, np.abs(v), color=[f(mais if x > 0 else menos) for x in v], height=0.65)
-            ax.set_title(f"{par}: {nome}", fontsize=11.5)
-            ax.set(xticks=[], xlim=(0, 5.8))
+    m = emprego[(emprego["ano"] == 2025)].groupby("mes")["saldo"].sum() / 1000
+    fig, eixos = plt.subplots(2, 2, figsize=(9.2, 4.6), sharex=True, sharey=True)
+    pares = [("#2f8f3a", "#c8402f"), (AZUL, LARANJA)]
+    for i, (sobe, desce) in enumerate(pares):
+        for j, f in enumerate([lambda c: c, simular]):
+            ax = eixos[i, j]
+            ax.bar(m.index, m, color=[f(sobe) if v > 0 else f(desce) for v in m], width=0.75)
+            ax.axhline(0, color=APOIO, linewidth=1)
             ax.spines[["left", "bottom"]].set_visible(False)
-            ax.tick_params(length=0, labelcolor=TEXTO, labelsize=10.5)
-    print("   ", v.to_dict())
-    fig.tight_layout(h_pad=1.5)
+            ax.set(xticks=range(1, 13), yticks=[])
+            ax.set_xticklabels(list("JFMAMJJASOND"), fontsize=10)
+            ax.set_title(f"{['Verde e vermelho', 'Azul e laranja'][i]}: {['visão comum', 'com deuteranopia'][j]}", fontsize=11.5)
+    fig.tight_layout()
     salvar(fig, "daltonismo")
 
 
 def cor_destaque():
-    d = varginha.pivot_table(index="ano", columns="pais", values="mil_t", aggfunc="sum").fillna(0)
-    d = d[d.index >= 2015]
-    nomes = ["Japão", "Itália", "China", "Países Baixos", "Coreia do Sul", "Espanha", "Suécia", "França"]
-    vivas = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#17becf"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.8, 4), sharey=True)
-    for nome, cor in zip(nomes, vivas):
-        a.plot(d.index, d[nome], color=cor, linewidth=2.2, label=nome)
-        b.plot(d.index, d[nome], color=LARANJA if nome == "China" else "#c4c9d0", linewidth=3 if nome == "China" else 1.6,
-               zorder=3 if nome == "China" else 1)
-    a.legend(frameon=False, fontsize=9, ncol=2, loc="upper left", bbox_to_anchor=(0, 1.0), handlelength=1.2)
-    a.set_title("Oito cores", fontsize=12.5)
-    b.set_title("China: de 2 mil t em 2020 a 17 mil em 2025", fontsize=12.5)
-    b.text(2025.15, d.loc[2025, "China"] - 0.5, "China", color=LARANJA, fontweight="bold", va="center")
-    for ax in (a, b):
-        ax.set(ylim=(0, 85), yticks=[0, 20, 40, 60], xticks=[2015, 2020, 2025], xlim=(2014.7, 2026.8))
-        ax.grid(axis="y", color=GRADE)
-        ax.tick_params(length=0)
-    a.set_ylabel("Mil toneladas")
-    fig.tight_layout()
+    s = indicadores[indicadores["populacao_2022"] > 40000].set_index("municipio")["cresc_pop_2010_2022_pct_aa"].sort_values(ascending=False)
+    s = s.drop("Extrema")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 4.2))
+    muitas = (PALETA_SETE * 3)[:len(s)]
+    barras(a, s, cor=muitas, casas=2)
+    barras(b, s, cor=[LARANJA if n == "Varginha" else CINZA for n in s.index], casas=2)
+    a.set_title("Uma cor para cada barra")
+    b.set_title("Uma cor para uma pergunta")
+    fig.tight_layout(w_pad=3)
     salvar(fig, "cor-destaque")
 
 
-# ---------- Seção 4.4 ----------
-def vagas_2025():
-    v = emprego[(emprego["ano"] == 2025) & (emprego["mes"] == 12)].set_index("cod_ibge")["estoque"]
-    pop = indicadores.set_index("cod_ibge")["populacao_2022"]
-    return v, v / pop * 1000
+# ---------- 4.4 ----------
+def total_ou_razao():
+    q = cafe24.set_index("cod_ibge")["quantidade_t"] / 1000
+    r = cafe24.set_index("cod_ibge")["rendimento_kg_ha"]
+    fig, eixos = plt.subplots(1, 2, figsize=(9.6, 4.9))
+    for ax, s, lim, nome, titulo, textos in [
+            (eixos[0], q, [0, 1, 5, 10, 20, 32], "Blues", "Quanto se colhe", ["até 1", "1 a 5", "5 a 10", "10 a 20", "> 20"]),
+            (eixos[1], r, [800, 1200, 1400, 1600, 1800, 2110], "Oranges", "Quanto rende",
+             ["< 1.200", "1.200 a\n1.399", "1.400 a\n1.599", "1.600 a\n1.799", "1.800\nou mais"])]:
+        cores = [colormaps[nome](v) for v in (0.12, 0.32, 0.52, 0.74, 0.97)]
+        mapa(ax, s, ListedColormap(cores), BoundaryNorm(lim, 5))
+        ax.set_title(titulo)
+        legenda_faixas(ax, cores + ["#e4e6ea"], textos + ["sem dado"],
+                       "Café em 2024, mil toneladas" if ax is eixos[0] else "Café em 2024, kg por hectare")
+    fig.tight_layout(w_pad=1)
+    salvar(fig, "mapa-total-razao")
 
 
-def centro(codigo):
-    p = max(MALHA[codigo], key=len)
-    return (p.min(axis=0) + p.max(axis=0)) / 2
-
-
-def total_e_taxa():
-    total, taxa = vagas_2025()
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 4.7))
-    pintar(a, {}, "Blues", plt.Normalize(0, 1), contorno="white", espessura=0.6)
-    pontos = np.array([centro(c) for c in total.index])
-    a.scatter(pontos[:, 0], pontos[:, 1], s=total / 95, color=AZUL, alpha=0.6, edgecolor="white", linewidth=0.7, zorder=3)
-    a.set_title("Total: círculos", fontsize=12.5, loc="center")
-    limites = [0, 100, 150, 200, 300, 800]
-    norma = BoundaryNorm(limites, 256)
-    pintar(b, taxa, "Blues", norma, contorno="white", espessura=0.5)
-    b.set_title("Por mil habitantes: cor", fontsize=12.5, loc="center")
-    barra = fig.colorbar(plt.cm.ScalarMappable(norma, "Blues"), ax=b, orientation="horizontal", fraction=0.045, pad=0.02, shrink=0.8,
-                         spacing="uniform", ticks=limites[1:-1])
-    barra.outline.set_visible(False)
-    barra.ax.tick_params(length=0, labelsize=10)
-    for valor, x in ((60000, 0.22), (20000, 0.50), (5000, 0.74)):
-        a.scatter([x], [-0.06], s=valor / 95, color=AZUL, alpha=0.6, edgecolor="white", transform=a.transAxes, clip_on=False)
-        a.text(x + 0.05 if valor > 30000 else x + 0.035, -0.06, f"{valor // 1000} mil", transform=a.transAxes, va="center", fontsize=10)
-    salvar(fig, "total-e-taxa")
+def pontos_ou_cor():
+    p = indicadores.set_index("cod_ibge")
+    fig, eixos = plt.subplots(1, 2, figsize=(9.6, 4.9))
+    lim = [0, 5, 10, 20, 50, 170]
+    cores = [colormaps["Blues"](v) for v in (0.12, 0.32, 0.52, 0.74, 0.97)]
+    mapa(eixos[0], p["populacao_2022"] / 1000, ListedColormap(cores), BoundaryNorm(lim, 5))
+    legenda_faixas(eixos[0], cores, ["até 5", "5 a 10", "10 a 20", "20 a 50", "> 50"], "População em 2022, mil habitantes")
+    eixos[0].set_title("Cor na área")
+    mapa(eixos[1], p["populacao_2022"] * np.nan, "Blues", LogNorm(1, 2), vazio="#eceef1")
+    for cod, linha in p.sort_values("populacao_2022", ascending=False).iterrows():
+        x, y = centro(cod)
+        eixos[1].plot(x, y, "o", color=AZUL, alpha=0.6, markersize=0.056 * np.sqrt(linha["populacao_2022"]), markeredgecolor="white", markeredgewidth=0.5)
+    for nome, dx, dy in [("Passos", 0, 0.17), ("Varginha", 0, 0.2), ("Poços de Caldas", 0, 0.21), ("Pouso Alegre", 0, 0.2)]:
+        x, y = centro(p.index[p["municipio"] == nome][0])
+        eixos[1].text(x + dx, y + dy, nome, ha="center", fontsize=9.5, fontweight="bold")
+    eixos[1].set_title("Ponto com tamanho")
+    eixos[1].text(0, -0.02, "A área do círculo mostra a população em 2022", transform=eixos[1].transAxes, fontsize=10, color=APOIO, va="top")
+    fig.tight_layout(w_pad=1)
+    salvar(fig, "mapa-pontos")
 
 
 def projecoes():
-    g = json.loads((DADOS / "paises_110m.geojson").read_text(encoding="utf-8"))
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.8, 3.9), gridspec_kw={"width_ratios": [1, 1.35]})
+    m = json.loads((RAIZ / "dados" / "paises_110m.geojson").read_text(encoding="utf-8"))
 
     def mercator(lon, lat):
-        lat = np.clip(lat, -58, 83.7)
-        return np.radians(lon), np.log(np.tan(np.pi / 4 + np.radians(lat) / 2))
+        return lon, np.degrees(np.log(np.tan(np.pi / 4 + np.radians(np.clip(lat, -60, 83)) / 2)))
 
     def equal_earth(lon, lat):
-        lam, phi = np.radians(lon), np.radians(lat)
-        t = np.arcsin(np.sqrt(3) / 2 * np.sin(phi))
-        c1, c2, c3, c4 = 1.340264, -0.081106, 0.000893, 0.003796
-        x = 2 * np.sqrt(3) * lam * np.cos(t) / (3 * (9 * c4 * t ** 8 + 7 * c3 * t ** 6 + 3 * c2 * t ** 2 + c1))
-        return x, c4 * t ** 9 + c3 * t ** 7 + c2 * t ** 3 + c1 * t
+        a1, a2, a3, a4 = 1.340264, -0.081106, 0.000893, 0.003796
+        t = np.arcsin(np.sqrt(3) / 2 * np.sin(np.radians(lat)))
+        x = 2 * np.sqrt(3) * np.radians(lon) * np.cos(t) / (3 * (9 * a4 * t**8 + 7 * a3 * t**6 + 3 * a2 * t**2 + a1))
+        return np.degrees(x), np.degrees(a4 * t**9 + a3 * t**7 + a2 * t**3 + a1 * t)
 
-    for ax, projecao, titulo in ((a, mercator, "Mercator"), (b, equal_earth, "Equal Earth")):
-        for f in g["features"]:
-            nome = str(f["properties"])
-            cor = LARANJA if "Greenland" in nome else AZUL if "Brazil" in nome else "#d6dae0"
-            partes = f["geometry"]["coordinates"]
-            partes = [partes] if f["geometry"]["type"] == "Polygon" else partes
-            formas = []
-            for p in partes:
-                p = np.array(p[0])
-                if p[:, 1].max() < -60:
-                    continue
-                # Rússia e Fiji atravessam o meridiano 180: uma cópia para cada borda do mapa
-                cruza = np.ptp(p[:, 0]) > 300
-                lados = [np.where(p[:, 0] < 0, 180, p[:, 0]), np.where(p[:, 0] > 0, -180, p[:, 0])] if cruza else [p[:, 0]]
-                formas += [np.column_stack(projecao(lon, p[:, 1])) for lon in lados]
-            ax.add_collection(PolyCollection(formas, facecolor=cor, edgecolor="white", linewidth=0.3))
+    fig, eixos = plt.subplots(1, 2, figsize=(9.6, 4.3))
+    for ax, f, titulo in [(eixos[0], mercator, "Mercator"), (eixos[1], equal_earth, "Equal Earth")]:
+        # o contorno do mundo mostra que nada foi cortado: é a projeção que achata os polos
+        lat = np.linspace(-60, 83 if f is mercator else 90, 90)
+        x, y = f(np.r_[np.full(90, -180.0), np.full(90, 180.0)], np.r_[lat, lat[::-1]])
+        mundo = ax.add_patch(Polygon(np.column_stack([x, y]), facecolor="#f4f6f8", edgecolor=CINZA, linewidth=0.8, zorder=0))
+        for pais in m["features"]:
+            nome = pais["properties"]["nome"]
+            if nome == "Antarctica":
+                continue
+            g = pais["geometry"]
+            cor = {"Greenland": LARANJA, "Brazil": AZUL}.get(nome, "#d5d9de")
+            for parte in [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]:
+                p = np.array(parte[0])
+                p[:, 0] = np.unwrap(p[:, 0], period=360)    # a Rússia passa do meridiano 180 e continua do outro lado
+                for volta in (0, -360):
+                    if p[:, 0].max() + volta > -180:
+                        forma = Polygon(np.column_stack(f(p[:, 0] + volta, p[:, 1])), facecolor=cor, edgecolor="white", linewidth=0.3)
+                        ax.add_patch(forma)
+                        forma.set_clip_path(mundo)
+        for nome, cor, lon, lat in [("Groenlândia", LARANJA, -40, 57), ("Brasil", AZUL, -30, -22)]:
+            x, y = f(np.array([lon]), np.array([lat]))
+            ax.text(x[0] + (0 if nome == "Brasil" else 4), y[0], nome, color=cor, fontweight="bold", fontsize=11, va="center")
         ax.autoscale_view()
         ax.set_aspect("equal")
-        ax.set_title(titulo, fontsize=12.5, loc="center")
-        nua(ax)
+        ax.set_title(titulo)
+        limpar(ax)
     fig.tight_layout()
-    salvar(fig, "projecoes")
+    salvar(fig, "mapa-projecoes")
 
 
-# Posição de cada unidade da federação na grade: coluna e linha
-GRADE_UFS = {"RR": (2, 0), "AP": (4, 0), "AM": (1, 1), "PA": (3, 1), "MA": (4, 1), "CE": (5, 1), "RN": (6, 1), "AC": (0, 2), "RO": (1, 2),
-             "TO": (3, 2), "PI": (4, 2), "PE": (5, 2), "PB": (6, 2), "MT": (2, 3), "GO": (3, 3), "BA": (4, 3), "SE": (5, 3), "AL": (6, 3),
-             "MS": (2, 4), "DF": (3, 4), "MG": (4, 4), "ES": (5, 4), "PR": (2, 5), "SP": (3, 5), "RJ": (4, 5), "SC": (2, 6), "RS": (2, 7)}
-
-
-def ufs_quadrados():
-    u = pd.read_csv(DADOS / "indicadores_ufs_2022.csv")
-    g = json.loads((DADOS / "malha_ufs_brasil.geojson").read_text(encoding="utf-8"))
-    valor = u.set_index("cod_ibge")["pib_per_capita_2022_reais"] / 1000
-    limites = [20, 30, 40, 50, 65, 120]
-    norma, mapa = BoundaryNorm(limites, 256), plt.get_cmap("YlGnBu")
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 4.8))
-    for f in g["features"]:
-        partes = f["geometry"]["coordinates"]
-        partes = [partes] if f["geometry"]["type"] == "Polygon" else partes
-        a.add_collection(PolyCollection([np.array(p[0]) for p in partes], facecolor=[mapa(norma(valor[int(f["properties"]["codarea"])]))],
-                                        edgecolor="white", linewidth=0.5))
-    a.autoscale_view()
-    a.set_xlim(-74.5, -34)
-    a.set_aspect("equal")
-    for _, l in u.iterrows():
-        x, y = GRADE_UFS[l["uf"]]
-        v = l["pib_per_capita_2022_reais"] / 1000
-        b.add_patch(Rectangle((x, -y), 0.93, 0.93, facecolor=mapa(norma(v)), edgecolor="none"))
-        b.text(x + 0.465, -y + 0.465, l["uf"], ha="center", va="center", fontsize=11, color="white" if v > 50 else TEXTO, fontweight="bold")
-    b.set(xlim=(-0.2, 7.1), ylim=(-7.2, 1.1), aspect="equal")
-    for ax, t in ((a, "Mapa: a área é a do território"), (b, "Quadrados: cada unidade pesa igual")):
-        nua(ax)
-        ax.set_title(t, fontsize=12.5, loc="center")
-    barra = fig.colorbar(plt.cm.ScalarMappable(norma, mapa), ax=(a, b), orientation="horizontal", fraction=0.04, pad=0.03, shrink=0.45,
-                         spacing="uniform", ticks=limites[1:-1])
-    barra.outline.set_visible(False)
-    barra.ax.tick_params(length=0, labelsize=10)
-    barra.set_label("PIB por habitante em 2022, mil reais", fontsize=10.5, color=APOIO)
-    salvar(fig, "ufs-quadrados")
-
-
-def recortes():
-    total, taxa = vagas_2025()
-    base = indicadores.set_index("cod_ibge")
-    soma = pd.DataFrame({"m": base["microrregiao"], "v": total, "p": base["populacao_2022"]}).groupby("m").sum()
-    micro = base["microrregiao"].map(soma["v"] / soma["p"] * 1000)
-    print("   ", (soma["v"] / soma["p"] * 1000).round(0).sort_values().to_dict())
-    pa = base.index[base["microrregiao"] == "Pouso Alegre"]
-    print("    Pouso Alegre, acima da média da micro:", (taxa[pa] > micro[pa]).sum(), "de", len(pa))
-    limites = [0, 100, 150, 200, 300, 800]
-    norma = BoundaryNorm(limites, 256)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 4.6))
-    pintar(a, taxa, "Blues", norma, espessura=0.5)
-    pintar(b, micro, "Blues", norma, contorno=None, espessura=0.5)
-    a.set_title("146 municípios", fontsize=12.5, loc="center")
-    b.set_title("10 microrregiões", fontsize=12.5, loc="center")
-    barra = fig.colorbar(plt.cm.ScalarMappable(norma, "Blues"), ax=(a, b), orientation="horizontal", fraction=0.04, pad=0.02, shrink=0.45,
-                         spacing="uniform", ticks=limites[1:-1])
-    barra.outline.set_visible(False)
-    barra.ax.tick_params(length=0, labelsize=10)
-    barra.set_label("Empregos com carteira por mil habitantes", fontsize=10.5, color=APOIO)
-    salvar(fig, "recortes")
-
-
-# ---------- Seção 4.5 ----------
-RELEVO = np.loadtxt(DADOS / "relevo_maungawhau.csv", delimiter=",").T   # deitado: 87 colunas por 61 linhas
-
-
-def relevo_tres():
-    ny, nx_ = RELEVO.shape
-    x, y = np.arange(nx_) * 10, np.arange(ny) * 10
-    fig, eixos = plt.subplots(1, 3, figsize=(10, 3.2))
-    a, b, c = eixos
-    a.pcolormesh(x, y, RELEVO, cmap="YlOrBr", vmin=90, vmax=200, rasterized=True)
-    linhas = b.contour(x, y, RELEVO, levels=range(100, 200, 10), colors=APOIO, linewidths=1)
-    b.clabel(linhas, levels=[100, 120, 140, 160, 180], fontsize=8)
-    c.contourf(x, y, RELEVO, levels=range(90, 201, 10), cmap="YlOrBr", vmin=90, vmax=200)
-    c.contour(x, y, RELEVO, levels=range(100, 200, 10), colors="white", linewidths=0.6)
-    for ax, t in zip(eixos, ("Mapa de calor", "Isolinhas", "Isolinhas com faixas")):
-        ax.set_title(t, fontsize=12.5)
+def cartograma():
+    estados = ler("indicadores_ufs_2022").set_index("cod_ibge")
+    formas = malha("malha_ufs_brasil")
+    centros = {c: (p.min(axis=0) + p.max(axis=0)) / 2 for c, p in ((c, max(v, key=len)) for c, v in formas.items())}
+    codigos = list(estados.index)
+    pos = np.array([centros[c] for c in codigos])
+    raio = 0.00062 * np.sqrt(estados["populacao_2022"].to_numpy())
+    origem = pos.copy()
+    for _ in range(600):    # afasta os círculos que se cobrem e puxa cada um de volta ao seu lugar
+        pos += 0.01 * (origem - pos)
+        for i in range(len(pos)):
+            for j in range(i):
+                d = pos[i] - pos[j]
+                dist = np.hypot(*d)
+                falta = raio[i] + raio[j] + 0.12 - dist
+                if falta > 0:
+                    pos[i] += d / dist * falta / 2
+                    pos[j] -= d / dist * falta / 2
+    fig, eixos = plt.subplots(1, 2, figsize=(9.6, 4.8))
+    cor = {c: LARANJA if estados.loc[c, "uf"] == "MG" else ("#8fbdf0" if estados.loc[c, "uf"] != "AM" else AZUL) for c in codigos}
+    for c in codigos:
+        for p in formas[c]:
+            eixos[0].add_patch(Polygon(p, facecolor=cor[c], edgecolor="white", linewidth=0.6))
+    for c, (x, y), r in zip(codigos, pos, raio):
+        eixos[1].add_patch(plt.Circle((x, y), r, facecolor=cor[c], edgecolor="white", linewidth=0.6))
+        eixos[1].text(x, y, estados.loc[c, "uf"], ha="center", va="center", fontsize=6.5 + r, color=TEXTO)
+    for uf in ("AM", "MG"):
+        x, y = centros[estados.index[estados["uf"] == uf][0]]
+        eixos[0].text(x, y, uf, ha="center", va="center", fontsize=11, fontweight="bold", color=TEXTO)
+    for ax, titulo in zip(eixos, ["Tamanho: território", "Tamanho: população"]):
+        ax.autoscale_view()
         ax.set_aspect("equal")
-        nua(ax)
+        ax.set_title(titulo)
+        limpar(ax)
     fig.tight_layout()
-    salvar(fig, "relevo-tres")
-    print("   ", RELEVO.shape, RELEVO.min(), RELEVO.max())
+    salvar(fig, "mapa-cartograma")
 
 
-def relevo_perfil():
-    ny, nx_ = RELEVO.shape
-    x, y = np.arange(nx_) * 10, np.arange(ny) * 10
-    corte = 30
-    fig, (a, b) = plt.subplots(2, 1, figsize=(7.6, 6.4), sharex=True, gridspec_kw={"height_ratios": [1.75, 1]})
-    a.contour(x, y, RELEVO, levels=range(100, 200, 10), colors=CINZA, linewidths=1.1)
-    a.axhline(corte * 10, color=LARANJA, linewidth=2.2)
-    a.set_aspect("equal")
-    a.set_title("O mapa visto de cima e o caminho", fontsize=12.5)
-    nua(a)
-    b.fill_between(x, 90, RELEVO[corte], color="#fde3d5")
-    b.plot(x, RELEVO[corte], color=LARANJA, linewidth=2.4)
-    b.set(ylim=(90, 200), yticks=[100, 150, 200], xlabel="Metros ao longo do caminho", ylabel="Altitude (m)")
-    b.set_title("O mesmo caminho visto de lado", fontsize=12.5)
-    b.grid(axis="y", color=GRADE)
-    b.tick_params(length=0)
+def faixas_mudam():
+    s = indicadores.set_index("cod_ibge")["pib_per_capita_2022_reais"] / 1000
+    q = np.quantile(s, [0, 0.2, 0.4, 0.6, 0.8, 1])
+    iguais = np.linspace(s.min(), s.max(), 6)
+    fig, eixos = plt.subplots(1, 2, figsize=(9.6, 4.9))
+    cores = [colormaps["YlGnBu"](v) for v in (0.08, 0.3, 0.5, 0.72, 0.97)]
+    for ax, lim, titulo in [(eixos[0], iguais, "Faixas do mesmo tamanho"), (eixos[1], q, "Faixas com o mesmo número de municípios")]:
+        mapa(ax, s, ListedColormap(cores), BoundaryNorm(lim, 5, clip=True), borda="#c9ccd2")
+        ax.set_title(titulo)
+        legenda_faixas(ax, cores, [f"{numero(a)} a {numero(b)}" for a, b in zip(lim[:-1], lim[1:])], "PIB por habitante em 2022, mil reais")
+    print("maior faixa igual:", (s <= iguais[1]).sum(), "de", len(s), iguais.round(1), q.round(1))
+    fig.tight_layout(w_pad=1)
+    salvar(fig, "mapa-faixas")
+
+
+def recorte_muda():
+    t = indicadores.set_index("cod_ibge")
+    s = t["pib_per_capita_2022_reais"] / 1000
+    soma = t.groupby("microrregiao")[["pib_2022_mil_reais", "populacao_2022"]].sum()
+    por_micro = soma["pib_2022_mil_reais"] / soma["populacao_2022"]
+    print(por_micro.round(1).sort_values().to_dict())
+    pa = t["microrregiao"] == "Pouso Alegre"
+    print("abaixo da média de Pouso Alegre:", (s[pa] < por_micro["Pouso Alegre"]).sum(), "de", pa.sum(), s[pa].sort_values().round(1).tolist())
+    lim, textos = [0, 20, 30, 40, 80, 330], ["até 20", "20 a 30", "30 a 40", "40 a 80", "mais de 80"]
+    cores = [colormaps["YlGnBu"](v) for v in (0.08, 0.3, 0.5, 0.72, 0.97)]
+    fig, eixos = plt.subplots(1, 2, figsize=(9.6, 4.9))
+    for ax, v, titulo in [(eixos[0], s, "146 municípios"), (eixos[1], t["microrregiao"].map(por_micro), "10 microrregiões")]:
+        mapa(ax, v, ListedColormap(cores), BoundaryNorm(lim, 5), borda="#c9ccd2" if v is s else "face")
+        ax.set_title(titulo)
+        legenda_faixas(ax, cores, textos, "PIB por habitante em 2022, mil reais")
+    fig.tight_layout(w_pad=1)
+    salvar(fig, "mapa-recorte")
+
+
+# ---------- 4.5 ----------
+def relevo(x, y):
+    return (820 + 300 * np.exp(-((x - 1.6) ** 2 + (y - 2.3) ** 2) / 0.55) + 200 * np.exp(-((x - 4.3) ** 2 / 2 + (y - 1.7) ** 2 / 1.0))
+            - 40 * np.exp(-((x - 3) ** 2 + (y - 3.4) ** 2) / 0.8))
+
+
+GX, GY = np.meshgrid(np.linspace(0, 6, 241), np.linspace(0, 4, 161))
+CURVAS = np.arange(800, 1151, 25)
+
+
+def quadro(ax, titulo):
+    ax.set(xlim=(0, 6), ylim=(0, 4), xticks=[], yticks=[], aspect="equal")
+    for lado in ax.spines.values():
+        lado.set(visible=True, color=GRADE)
+    ax.set_title(titulo, fontsize=11.5)
+
+
+def amostras():
+    from matplotlib.tri import LinearTriInterpolator, Triangulation
+    fig, eixos = plt.subplots(1, 3, figsize=(9.6, 2.7))
+    rng = np.random.default_rng(5)
+    for ax, n in zip(eixos, (12, 60, 400)):
+        x, y = rng.uniform(0, 6, n), rng.uniform(0, 4, n)
+        x, y = np.r_[x, 0, 6, 0, 6], np.r_[y, 0, 0, 4, 4]
+        z = LinearTriInterpolator(Triangulation(x, y), relevo(x, y))(GX, GY)
+        ax.contourf(GX, GY, z, CURVAS, cmap="YlOrBr", extend="both")
+        ax.plot(x[:n], y[:n], ".", color=TEXTO, markersize=3.5 if n < 100 else 1.6)
+        quadro(ax, f"{n} medidas")
     fig.tight_layout()
-    salvar(fig, "relevo-perfil")
+    salvar(fig, "campo-amostras")
+
+
+def tres_desenhos():
+    z = relevo(GX, GY)
+    fig, eixos = plt.subplots(1, 3, figsize=(9.6, 2.7))
+    a, b, c = eixos
+    a.pcolormesh(GX, GY, z, cmap="YlOrBr", rasterized=True)
+    linhas = b.contour(GX, GY, z, np.arange(850, 1151, 50), colors=AZUL, linewidths=1.2)
+    b.clabel(linhas, [850, 950, 1050], fontsize=8.5)
+    c.contourf(GX, GY, z, np.arange(750, 1201, 50), cmap="YlOrBr")
+    c.contour(GX, GY, z, np.arange(850, 1151, 50), colors="white", linewidths=0.8)
+    for ax, t in zip(eixos, ["Mapa de calor", "Isolinhas", "As duas coisas"]):
+        quadro(ax, t)
+    fig.tight_layout()
+    salvar(fig, "campo-desenhos")
+
+
+def corte():
+    z = relevo(GX, GY)
+    fig, (a, b) = plt.subplots(2, 1, figsize=(6.6, 5.6), sharex=True, height_ratios=[1.5, 1])
+    linhas = a.contour(GX, GY, z, np.arange(850, 1151, 50), colors=AZUL, linewidths=1.3)
+    a.clabel(linhas, [850, 950, 1050], fontsize=9)
+    a.axhline(2.1, color=LARANJA, linewidth=2)
+    a.text(0.05, 2.18, "corte", color=LARANJA, fontweight="bold")
+    a.set(xticks=[], yticks=[], ylim=(0, 4))
+    x = GX[0]
+    b.fill_between(x, 800, relevo(x, 2.1), color="#f5d9c6")
+    b.plot(x, relevo(x, 2.1), color=LARANJA, linewidth=2.4)
+    b.set(ylim=(800, 1150), xlabel="Distância, km", ylabel="Altitude, m", xlim=(0, 6))
+    milhar(b.yaxis)
+    b.grid(axis="y")
+    a.set_title("Visto de cima")
+    b.set_title("Visto de lado")
+    fig.tight_layout()
+    salvar(fig, "campo-corte")
 
 
 def vento():
-    """Vento inventado: corrente de oeste para leste com um redemoinho."""
-    y, x = np.mgrid[0:4:81j, 0:6:121j]
-
     def campo(x, y):
-        r2 = (x - 3.4) ** 2 + (y - 2) ** 2
-        f = 3.2 * np.exp(-r2 / 0.8)
-        return 1 - f * (y - 2), f * (x - 3.4)
-
-    u, v = campo(x, y)
-    fig, eixos = plt.subplots(1, 3, figsize=(10, 2.9))
-    a, b, c = eixos
-    a.quiver(x[::8, ::8], y[::8, ::8], u[::8, ::8], v[::8, ::8], color=AZUL, width=0.006, scale=32)
-    b.streamplot(x[0], y[:, 0], u, v, color=AZUL, linewidth=1.3, density=1.0, arrowsize=1)
-    c.pcolormesh(x, y, np.hypot(u, v), cmap="Blues", vmin=0, rasterized=True)
-    for ax, t in zip(eixos, ("Setas", "Linhas de corrente", "Só a velocidade")):
-        ax.set(xlim=(0, 6), ylim=(0, 4), aspect="equal")
-        ax.set_title(t, fontsize=12.5)
-        nua(ax)
+        u, v = 1.0 + 0 * x, 0.15 * np.sin(x)
+        for cx, cy, forca in [(2, 1.3, 4.2), (4.2, 2.8, -4.2)]:
+            r2 = (x - cx) ** 2 + (y - cy) ** 2
+            u = u - forca * (y - cy) * np.exp(-r2 / 0.9)
+            v = v + forca * (x - cx) * np.exp(-r2 / 0.9)
+        return u, v
+    u, v = campo(GX, GY)
+    vel = np.hypot(u, v)
+    fig, eixos = plt.subplots(1, 3, figsize=(9.6, 2.7))
+    p = (slice(8, None, 20), slice(8, None, 20))
+    eixos[0].quiver(GX[p], GY[p], u[p], v[p], color=AZUL, scale=38, width=0.007)
+    eixos[1].streamplot(GX, GY, u, v, color=AZUL, density=0.9, linewidth=1.1, arrowsize=0.9)
+    eixos[2].pcolormesh(GX, GY, vel, cmap="Blues", rasterized=True)
+    for ax, t in zip(eixos, ["Setas", "Linhas de corrente", "Só a velocidade"]):
+        quadro(ax, t)
     fig.tight_layout()
-    salvar(fig, "vento")
+    salvar(fig, "campo-vento")
 
 
-# ---------- Seção 4.6 ----------
-def rede():
-    return nx.from_pandas_edgelist(divisas, "municipio_a", "municipio_b")
+# ---------- 4.6 ----------
+G = nx.from_pandas_edgelist(vizinhanca, "municipio_a", "municipio_b")
+CODIGO = dict(zip(indicadores["municipio"], indicadores["cod_ibge"]))
+POS = {n: centro(CODIGO[n]) for n in G}
 
 
-def caminho():
-    g = rede()
-    codigo = indicadores.set_index("municipio")["cod_ibge"]
-    pos = {n: centro(codigo[n]) for n in g}
-    rota = nx.shortest_path(g, "Varginha", "Extrema")
-    fig, ax = plt.subplots(figsize=(7.4, 7))
+def desenha_rede(ax, g, pos, cor=AZUL, tamanho=20, linha=CINZA, largura=0.8, zorder=1):
     for a, b in g.edges:
-        ax.plot(*zip(pos[a], pos[b]), color="#cfd4da", linewidth=1, zorder=1)
-    ax.plot(*zip(*pos.values()), "o", color="#9aa1ab", markersize=4.5, zorder=2)
-    ax.plot(*zip(*[pos[n] for n in rota]), "-o", color=LARANJA, linewidth=3, markersize=8, markeredgecolor="white", zorder=3)
-    for n in rota:
-        ax.annotate(n, pos[n], xytext=(-8, 0) if n == "Extrema" else (8, 0), textcoords="offset points",
-                    ha="right" if n == "Extrema" else "left", va="center", fontsize=10.5, zorder=4,
-                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.75, "pad": 0.6})
-    ax.set_aspect(1 / np.cos(np.radians(21.7)))
-    nua(ax)
-    salvar(fig, "caminho")
+        ax.plot(*zip(pos[a], pos[b]), color=linha, linewidth=largura, zorder=zorder)
+    xy = np.array([pos[n] for n in g])
+    ax.scatter(xy[:, 0], xy[:, 1], s=tamanho, c=cor, zorder=zorder + 2, edgecolors="white", linewidths=0.6)
 
 
-def sorteios():
-    base = indicadores[indicadores["microrregiao"] == "Varginha"]["municipio"]
-    dentro = divisas["municipio_a"].isin(base) & divisas["municipio_b"].isin(base)
-    g = nx.from_pandas_edgelist(divisas[dentro], "municipio_a", "municipio_b")
-    fig, eixos = plt.subplots(1, 3, figsize=(10, 3.5))
-    codigo = indicadores.set_index("municipio")["cod_ibge"]
-    desenhos = [("Um sorteio", nx.spring_layout(g, seed=2)), ("Outro sorteio", nx.spring_layout(g, seed=15)),
-                ("Posição no mapa", {n: centro(codigo[n]) for n in g})]
-    for ax, (t, pos) in zip(eixos, desenhos):
-        nx.draw_networkx_edges(g, pos, ax=ax, edge_color=CINZA, width=1.4)
-        cores = [LARANJA if n == "Varginha" else VERDE if n == "Boa Esperança" else AZUL for n in g]
-        nx.draw_networkx_nodes(g, pos, ax=ax, node_size=55, node_color=cores)
-        for nome in ("Varginha", "Boa Esperança"):
-            ax.annotate(nome, pos[nome], xytext=(0, 8), textcoords="offset points", ha="center", fontsize=10.5, fontweight="bold")
-        ax.set_title(t, fontsize=12.5, loc="center")
-        ax.margins(0.16)
-        nua(ax)
-    print("   ", g.number_of_nodes(), g.number_of_edges(), g.has_edge("Varginha", "Boa Esperança"), dict(g.degree))
+def rede_caminho():
+    fig, ax = plt.subplots(figsize=(8.4, 5.6))
+    cam = nx.shortest_path(G, "Varginha", "Passos")
+    desenha_rede(ax, G, POS, cor="#aab1ba", tamanho=26)
+    ax.plot(*zip(*[POS[n] for n in cam]), color=LARANJA, linewidth=3, zorder=5)
+    for n in cam:
+        ax.plot(*POS[n], "o", color=LARANJA, markersize=9, markeredgecolor="white", zorder=6)
+        dx, dy, ha = {"Passos": (-9, -4, "right"), "Alpinópolis": (9, 1, "left"), "Carmo do Rio Claro": (10, -3, "left"),
+                      "Alfenas": (-10, -4, "right"), "Paraguaçu": (-9, -5, "right"), "Elói Mendes": (0, -17, "center"),
+                      "Varginha": (9, 0, "left")}[n]
+        ax.annotate(n, POS[n], xytext=(dx, dy), textcoords="offset points", ha=ha, fontsize=10.5, fontweight="bold", zorder=7,
+                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.8, "pad": 0.6})
+    limpar(ax)
+    ax.set_aspect(1 / np.cos(np.radians(21.6)))
+    print(cam)
+    salvar(fig, "rede-caminho")
+
+
+def micro(nome):
+    nomes = indicadores[indicadores["microrregiao"] == nome]["municipio"]
+    return G.subgraph(sorted(nomes))
+
+
+SEMENTES = (4, 9, 14)
+
+
+def tres_layouts():
+    g = micro("Varginha")
+    fig, eixos = plt.subplots(1, 3, figsize=(9.6, 3.5))
+    for ax, semente in zip(eixos, SEMENTES):
+        g2 = nx.Graph()
+        g2.add_nodes_from(sorted(g.nodes))
+        g2.add_edges_from(sorted(tuple(sorted(e)) for e in g.edges))
+        pos = nx.spring_layout(g2, seed=semente)
+        desenha_rede(ax, g2, pos, tamanho=60, largura=1.2)
+        carmo, eloi = pos["Carmo da Cachoeira"][1], pos["Elói Mendes"][1]
+        lados = {"Guapé": -1, "Carmo da Cachoeira": 1 if carmo > eloi else -1, "Elói Mendes": -1 if carmo > eloi else 1}
+        for n, lado in lados.items():
+            ax.plot(*pos[n], "o", color=LARANJA, markersize=9, markeredgecolor="white", zorder=6)
+            ax.annotate(n, pos[n], xytext=(0, 9 * lado), textcoords="offset points", ha="center",
+                        va="bottom" if lado > 0 else "top", fontsize=10, fontweight="bold", zorder=7,
+                        bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.8, "pad": 0.4})
+        limpar(ax)
+        ax.margins(0.13)
+        ax.set_title(f"seed={semente}", fontsize=11.5)
+
     fig.tight_layout()
-    salvar(fig, "sorteios")
+    salvar(fig, "rede-layouts")
 
 
-def matriz():
-    """Rede inventada, com três grupos de amigos numa turma de 18."""
-    sorteio = np.random.default_rng(5)
-    grupo = np.repeat([0, 1, 2], 6)
-    chance = np.where(grupo[:, None] == grupo[None, :], 0.85, 0.07)
-    m = np.triu(sorteio.random((18, 18)) < chance, 1)
-    m = m | m.T
-    baralho = sorteio.permutation(18)
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(10, 3.5))
-    g = nx.from_numpy_array(m.astype(int))
-    pos = nx.spring_layout(g, seed=3)
-    nx.draw_networkx_edges(g, pos, ax=a, edge_color=CINZA)
-    nx.draw_networkx_nodes(g, pos, ax=a, node_size=60, node_color=AZUL)
-    nua(a)
-    a.set_title("Pontos e linhas", fontsize=12.5, loc="center")
-    for ax, ordem, t in ((b, baralho, "Matriz, ordem da chamada"), (c, np.arange(18), "Matriz, reordenada")):
-        ax.pcolormesh(m[np.ix_(ordem, ordem)], cmap=plt.matplotlib.colors.ListedColormap(["#eef0f3", AZUL]), edgecolor="white", linewidth=1)
-        ax.set_aspect("equal")
-        ax.invert_yaxis()
-        nua(ax)
-        ax.set_title(t, fontsize=12.5, loc="center")
-    print("    ligações:", g.number_of_edges())
+def rede_matriz():
+    g = micro("Varginha")
+    ordem = list(nx.utils.reverse_cuthill_mckee_ordering(g))
+    m = nx.to_numpy_array(g, nodelist=ordem)
+    fig, ax = plt.subplots(figsize=(6.2, 5.6))
+    n = len(ordem)
+    for i in range(n):
+        for j in range(n):
+            cor = AZUL if m[i, j] else ("#d5d9de" if i == j else "#f3f5f7")
+            ax.add_patch(Rectangle((j, n - 1 - i), 0.92, 0.92, color=cor))
+    ax.set(xlim=(0, n), ylim=(0, n), aspect="equal")
+    ax.set_yticks([n - 1 - i + 0.46 for i in range(n)], ordem, fontsize=10, color=TEXTO)
+    ax.xaxis.tick_top()
+    ax.set_xticks([i + 0.46 for i in range(n)], ordem, rotation=60, ha="left", rotation_mode="anchor", fontsize=10, color=TEXTO)
+    for lado in ax.spines.values():
+        lado.set_visible(False)
+    graus = sorted(g.degree, key=lambda k: -k[1])
+    print(graus)
+    salvar(fig, "rede-matriz")
+
+
+def arvore():
+    s = despesas[(despesas["ano"] == 2024) & (despesas["municipio"].isin(["Alfenas", "Pouso Alegre", "Varginha"]))]
+    principais = ["Saúde", "Educação", "Urbanismo", "Administração"]
+    s = s.assign(grupo=s["funcao"].where(s["funcao"].isin(principais), "Outras"))
+    t = s.pivot_table(index="municipio", columns="grupo", values="despesa_empenhada_reais", aggfunc="sum")[principais + ["Outras"]] / 1e6
+    t = t.loc[t.sum(axis=1).sort_values(ascending=False).index]
+    print(t.round(0), t.sum(axis=1))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.8, 4.3), width_ratios=[1.05, 1])
+    total = t.to_numpy().sum()
+    # nó-aresta
+    folhas = [(m, f) for m in t.index for f in t.columns]
+    ys = {}
+    y = 0
+    for m in t.index:
+        for f in t.columns:
+            ys[(m, f)] = -y
+            y += 1
+        y += 0.6
+    meio = {m: np.mean([ys[(m, f)] for f in t.columns]) for m in t.index}
+    raiz = np.mean(list(meio.values()))
+    for (m, cor) in zip(t.index, PALETA):
+        a.plot([0, 1], [raiz, meio[m]], color=CINZA, linewidth=1.3, zorder=1)
+        for f in t.columns:
+            a.plot([1, 2], [meio[m], ys[(m, f)]], color=CINZA, linewidth=1, zorder=1)
+            a.plot(2, ys[(m, f)], "o", color=cor, markersize=6, zorder=2)
+            a.text(2.08, ys[(m, f)], f"{f}, {numero(t.loc[m, f])}", va="center", fontsize=9)
+        a.plot(1, meio[m], "o", color=cor, markersize=10, zorder=2)
+        a.annotate(m, (1, meio[m]), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=10, fontweight="bold",
+                   bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.8, "pad": 0.4})
+    a.plot(0, raiz, "o", color=TEXTO, markersize=11)
+    a.set(xlim=(-0.2, 3.1))
+    a.set_title("Nó-aresta")
+    # treemap: colunas por município, faixas por função
+    x = 0
+    for m, cor in zip(t.index, PALETA):
+        largura = t.loc[m].sum() / total
+        y = 1
+        for k, f in enumerate(t.columns):
+            altura = t.loc[m, f] / t.loc[m].sum()
+            y -= altura
+            clara = np.array(to_rgb(cor)) * (1 - 0.13 * k) + 0.13 * k
+            b.add_patch(Rectangle((x, y), largura, altura, facecolor=clara, edgecolor="white", linewidth=1.2))
+            b.text(x + 0.012, y + altura - 0.012, "Admin." if f == "Administração" and largura < 0.25 else f, va="top", fontsize=9 if altura > 0.07 else 7.5, color="white" if k < 3 else TEXTO)
+        b.add_patch(Rectangle((x, 0), largura, 1, fill=False, edgecolor="white", linewidth=5))
+        b.text(x + largura / 2, 1.02, m, ha="center", fontsize=10, fontweight="bold")
+        x += largura
+    b.set(xlim=(0, 1), ylim=(0, 1.1))
+    b.set_title("Treemap")
+    limpar(a, b)
     fig.tight_layout()
-    salvar(fig, "matriz")
+    salvar(fig, "arvore-treemap")
 
 
-if __name__ == "__main__":
-    for figura in (destinos_ordem, destinos_calor, destinos_empilhado, proporcoes, paralelas, eixo_truncado, xicaras, barras_3d, tinta,
-                   tres_canais_da_cor, crescimento_paletas, daltonismo, cor_destaque, total_e_taxa, projecoes, ufs_quadrados, recortes,
-                   relevo_tres, relevo_perfil, vento, caminho, sorteios, matriz):
-        figura()
-    for nome in ("crescimento-paletas", "total-e-taxa", "projecoes", "ufs-quadrados", "recortes"):
-        enxugar(nome)
+gerar([destinos, empilhadas, calor, partes, paralelas, truncado, raio_area, tres_d, dados_tinta, dois_eixos, tres_canais_cor,
+       crescimento_mapas, arco_iris, daltonismo, cor_destaque, total_ou_razao, pontos_ou_cor, projecoes, cartograma,
+       faixas_mudam, recorte_muda,
+       amostras, tres_desenhos, corte, vento, rede_caminho, tres_layouts, rede_matriz, arvore])

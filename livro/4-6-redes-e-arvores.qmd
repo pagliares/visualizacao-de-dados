@@ -1,237 +1,225 @@
 ---
 title: "4.6 Redes e árvores"
 subtitle: "Capítulo 4 · Encoding e design"
+resources:
+  - figuras/px-*.html
 ---
 
 [Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [25](../aulas/aula-25/index.qmd).
 
-Você está em Varginha e quer chegar a Extrema passando pelo menor número de municípios. Por onde vai?
+Saindo de Varginha e pulando sempre para um município vizinho, quantos passos são até Passos? A resposta está nas divisas, e numa tabela de divisas ninguém a encontra. Num desenho, sim:
 
-![Os 146 municípios do Sul de Minas, ligados quando têm divisa, e um caminho de Varginha a Extrema.](figuras/caminho.svg){fig-alt="Rede de pontos ligados por linhas, com a forma do Sul de Minas. Um caminho laranja sai de Varginha e passa por Monsenhor Paulo, São Gonçalo do Sapucaí, Silvianópolis, Pouso Alegre, Estiva, Cambuí e Camanducaia até Extrema."}
+![Os 146 municípios do Sul de Minas e as 381 divisas entre eles. Em laranja, um dos caminhos mais curtos de Varginha a Passos. Fonte: IBGE, malha municipal.](figuras/rede-caminho.svg){fig-alt="Rede com um ponto para cada município, no lugar dele no mapa, e uma linha entre os que fazem divisa. Um caminho laranja liga Varginha, Elói Mendes, Paraguaçu, Alfenas, Carmo do Rio Claro, Alpinópolis e Passos."}
 
-Fonte: divisas calculadas a partir da malha municipal do IBGE. É a menor sequência de vizinhos, e não uma rota de estradas.
-
-São oito passos. Para responder, não usei população, área nem distância. Usei só uma informação: **quem faz divisa com quem**. Quando o que importa são as ligações, o dado é uma **rede**.
+São seis passos. O dado aqui não é o tamanho nem a renda dos municípios. É a **ligação** entre eles.
 
 ## Redes e árvores
 
-Uma **rede** (*network* ou *graph*) tem duas peças:
+Uma **rede** (*network*), ou **grafo**, tem duas partes:
 
-- **nó** (*node*): a coisa. Um município, uma pessoa, uma página da internet;
-- **aresta** (*edge* ou *link*): a ligação entre duas coisas. Uma divisa, uma amizade, um link.
+- **nós** (*nodes*): os itens. Aqui, os municípios;
+- **arestas** (*edges* ou *links*): as ligações entre pares de nós. Aqui, as divisas.
 
-Numa tabela, a rede fica assim, uma ligação por linha:
+Os dois podem ter atributos. Uma estrada tem distância, e uma pessoa tem idade. A ligação pode ter **direção**, como em "segue no Instagram", ou não ter, como em "faz divisa com".
 
-| `municipio_a` | `municipio_b` |
-|---|---|
-| Elói Mendes | Varginha |
-| Monsenhor Paulo | Varginha |
-| Três Corações | Varginha |
+Uma **árvore** (*tree*) é uma rede especial: há um nó no topo, e cada outro tem **um só pai**. Pastas do computador, a divisão do Brasil em estados e municípios, o organograma da prefeitura. Entre dois nós de uma árvore há sempre um único caminho.
 
-: {tbl-colwidths="[50,50]"}
+As perguntas mudam. Em vez de "quem é o maior?", perguntamos:
 
-Uma **árvore** (*tree*) é uma rede especial, sem voltas, em que cada nó tem um só "pai": região, microrregião, município. Pastas do computador e o organograma de uma empresa são árvores. Como a árvore é mais simples, ela tem desenhos próprios, que veremos adiante.
+- quem está **ligado** a quem?
+- quem tem **mais** ligações?
+- que **caminho** leva de um a outro?
+- há **grupos** bem ligados entre si?
 
-O número de ligações de um nó é o seu **grau** (*degree*). No Sul de Minas, os de maior grau são Alfenas e Carmo do Rio Claro, com 10 vizinhos cada. Varginha tem 5.
+## Nó-aresta: o desenho que todos conhecem
 
-## Pontos e linhas
+O **diagrama nó-aresta** (*node-link diagram*) põe um ponto para cada nó e uma linha para cada ligação. É intuitivo, e ninguém precisa explicar.
 
-O desenho mais natural é o **nó-aresta** (*node-link*): um ponto para cada nó, uma linha para cada ligação. Ele responde bem a perguntas sobre caminhos, como a do começo.
+O problema é: **onde pôr os pontos?** Na primeira figura, usei a posição dos municípios no mapa. Uma rede de amizades não tem mapa. Então o programa inventa.
 
-Só que falta decidir uma coisa: *onde* pôr os pontos? No meu mapa, usei a posição geográfica. Numa rede de amigos, não há posição nenhuma nos dados. Alguém precisa inventar.
+O método mais comum é o **layout de forças** (*force-directed layout*). Imagine que cada ligação é uma mola, que puxa, e que todos os nós se repelem. O programa solta o sistema e espera que ele se acalme. Quem é bem ligado acaba perto.
 
-O método mais comum é o **layout de forças** (*force-directed*). O programa imagina que as arestas são molas, que puxam, e que os nós são ímãs iguais, que se repelem. Solta tudo e espera parar.
+![A mesma rede, os 16 municípios da microrregião de Varginha, em três sorteios. Fonte: IBGE.](figuras/rede-layouts.svg){fig-alt="Três desenhos da mesma rede com sementes 4, 9 e 14. Guapé está embaixo no primeiro, no alto à esquerda no segundo e no alto à direita no terceiro. Carmo da Cachoeira e Elói Mendes estão quase encostados no primeiro e separados nos outros."}
 
-![A mesma rede em três desenhos: os 16 municípios da microrregião de Varginha.](figuras/sorteios.svg){fig-alt="Três desenhos da mesma rede. Nos dois primeiros, Varginha e Boa Esperança estão em lados trocados. O terceiro segue a posição no mapa, com Boa Esperança no alto, à esquerda, e Varginha mais abaixo, à direita."}
+O ponto de partida é um sorteio, e cada sorteio dá um desenho. Guapé, em laranja, está embaixo, à esquerda e à direita. **A posição não é um dado.** Estar em cima não quer dizer ser mais importante.
 
-Fonte: divisas calculadas a partir da malha municipal do IBGE.
+Nem a proximidade é de confiança. No primeiro desenho, Carmo da Cachoeira e Elói Mendes estão quase encostados. Eles **não fazem divisa**. Só o que está ligado por uma linha está ligado.
 
-Os dois primeiros desenhos vêm do mesmo programa e dos mesmos dados. Só mudou o sorteio inicial. No primeiro, Varginha está à direita; no segundo, à esquerda. As duas figuras dizem a mesma coisa, porque as ligações são as mesmas.
+No NetworkX, o `seed` fixa o sorteio, para o desenho sair igual da próxima vez.
 
-::: {.callout-warning}
-## No layout de forças, a posição não é dado
+### Novelos
 
-Estar em cima, à direita ou no centro não significa nada. Só as ligações e, com cuidado, os grupos têm sentido. É o contrário de tudo o que vimos até aqui, em que a posição era o canal mais importante. Avise o leitor.
-:::
+Com algumas dezenas de nós, o desenho funciona bem. Com centenas e muitas ligações, vira um **novelo** (*hairball*): bonito, impressionante e inútil. Antes de desistir, tente:
 
-## Quando a rede cresce: a bola de pelos
+1. mostrar só uma parte: um nó e os seus vizinhos;
+2. juntar grupos num nó só;
+3. destacar um caminho e deixar o resto em cinza, como na primeira figura;
+4. trocar de desenho.
 
-Com 30 nós, o desenho de pontos e linhas é uma beleza. Com 3 mil, vira o que os pesquisadores chamam de **bola de pelos** (*hairball*): um novelo em que nada se distingue.
+## Matriz de adjacência
 
-A alternativa é a **matriz de adjacência** (*adjacency matrix*). Cada nó aparece duas vezes, numa linha e numa coluna. Se os dois têm ligação, a célula é pintada. É um heatmap, e nele nenhuma linha cruza outra.
+A outra maneira de mostrar uma rede é uma grade. Cada nó tem uma linha **e** uma coluna, e o quadrado é pintado quando existe a ligação. É a **matriz de adjacência** (*adjacency matrix*):
 
-![Uma turma inventada de 18 alunos, com quem é amigo de quem.](figuras/matriz.svg){fig-alt="Três painéis. No primeiro, pontos e linhas com três grupos visíveis. No segundo, uma matriz com quadrados azuis espalhados. No terceiro, a mesma matriz reordenada, com três blocos azuis ao longo da diagonal."}
+![A rede da figura anterior como matriz de adjacência. Fonte: IBGE.](figuras/rede-matriz.svg){fig-alt="Grade de 16 por 16 municípios. Os quadrados azuis se concentram perto da diagonal. As linhas de Boa Esperança e Três Corações são as mais cheias, com seis quadrados cada uma."}
 
-Os dados desta figura foram inventados.
+Nada se cruza e nada se cobre. Para saber se Varginha faz divisa com Três Pontas, siga a linha até a coluna. Para saber quem tem mais vizinhos, procure a linha mais cheia.
 
-A do meio usa a ordem da chamada, e parece uma parede de azulejos sorteados. A da direita tem os mesmos quadrados, com os alunos em outra ordem, e surgem três blocos: três grupos de amigos. É a mesma lição da seção [4.1](4-1-arranjo-de-tabelas.qmd). **A ordem é metade do desenho.**
+Agora tente achar o caminho de Guapé a Campanha. É um sofrimento: cada passo é uma nova linha. A matriz é péssima para caminhos.
 
-| | Pontos e linhas | Matriz |
+A ordem importa muito. Aqui, escolhi uma que aproxima os vizinhos, e os azuis se juntam na diagonal. Em ordem alfabética, os mesmos quadrados ficariam espalhados e sem padrão. São os três verbos da seção [4.1](4-1-arranjo-de-tabelas.qmd) outra vez.
+
+| | Nó-aresta | Matriz |
 |---|---|---|
-| Achar um caminho | Bom | Ruim |
-| Ver grupos | Bom, em redes pequenas | Bom, se a ordem ajudar |
-| Saber se A se liga a B | Ruim, se há muitas linhas | Bom |
-| Muitas ligações | Vira novelo | Aguenta |
-| Leitor sem treino | Entende | Precisa de explicação |
+| Entender sem explicação | Sim | Precisa aprender |
+| Seguir um caminho | Bom | Ruim |
+| Ver se dois nós estão ligados | Bom, se for pequena | Sempre bom |
+| Rede grande ou com muitas ligações | Vira novelo | Funciona |
+| Espaço | Pequeno | Cresce depressa |
 
-: {tbl-colwidths="[34,33,33]"}
+: {tbl-colwidths="[40,30,30]"}
 
-## Árvores: ligar ou encaixar
+Mohammad Ghoniem e colegas compararam os dois em 2005. O nó-aresta foi melhor em redes pequenas e em seguir caminhos. Com mais de vinte nós, a matriz ganhou na maioria das outras tarefas.
 
-Uma árvore pode ser desenhada com pontos e linhas, como a árvore da família. Mas ela permite outra ideia: **pôr os filhos dentro do pai**. É o que faz o **treemap**, que você viu na seção [4.1](4-1-arranjo-de-tabelas.qmd), e o **sunburst**, a sua versão em anéis.
+## Desenhar árvores
 
-::: {.content-visible when-format="html"}
-<iframe src="figuras/int-populacao-aneis.html" data-codigo="depois" title="Sunburst interativo da população do Sul de Minas por microrregião e município" width="100%" height="540" style="border:0; display:block"></iframe>
-:::
+Em árvores, há mais uma opção. Além de **ligar** o filho ao pai, dá para pôr o filho **dentro** dele:
 
-::: {.content-visible when-format="typst"}
-![População de 2022 por microrregião e município. No site, o gráfico é interativo.](figuras/int-populacao-aneis.png){fig-alt="Gráfico em anéis. No centro, Sul de Minas. No primeiro anel, as dez microrregiões, da maior, Varginha, à menor, Andrelândia. No anel de fora, os municípios de cada uma."}
-:::
+![A mesma árvore de duas maneiras: o gasto de três prefeituras em 2024, por área, em milhões de reais. Fonte: Tesouro Nacional, SICONFI.](figuras/arvore-treemap.svg){fig-alt="À esquerda, uma árvore com três ramos, Pouso Alegre, Varginha e Alfenas, cada um com cinco folhas e o valor escrito. À direita, um treemap com três colunas, uma por cidade, divididas em saúde, educação, urbanismo, administração e outras. Saúde é a maior parte nas três."}
 
-Fonte: IBGE, Censo 2022.
+- **Ligação** (*connection*): o nó-aresta, à esquerda. Mostra a **estrutura**: quem é filho de quem e quantos níveis existem.
+- **Contenção** (*containment*): o treemap, à direita. Mostra o **tamanho** das partes, e a estrutura fica em segundo plano.
 
-Clique numa microrregião para entrar nela. O código:
+No treemap, vê-se sem ler nada que a saúde é a maior fatia das três cidades. No nó-aresta, isso exige comparar números.
+
+O **sunburst** é um meio-termo: anéis em volta de um centro, com o pai no anel de dentro e os filhos no de fora. Mostra bem os níveis. O valor fica no ângulo, um canal menos preciso. No Plotly, basta trocar `px.treemap` por `px.sunburst` no código da seção [4.1](4-1-arranjo-de-tabelas.qmd). Os argumentos são os mesmos.
+
+## Faça você mesmo
+
+O **NetworkX** é a biblioteca de redes do Python. Ela responde às perguntas, e o Plotly desenha. A tabela tem uma linha para cada divisa:
 
 ```python
+import networkx as nx
 import pandas as pd
 import plotly.express as px
 
 endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
-cidades = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
-
-fig = px.sunburst(
-    cidades,
-    path=[px.Constant("Sul de Minas"), "microrregiao", "municipio"],
-    values="populacao_2022",
-)
-fig.update_traces(hovertemplate="%{label}<br>%{value:,.0f} habitantes<extra></extra>")
-fig.update_layout(separators=",.", margin=dict(l=0, r=0, t=10, b=10))
-fig.show()
-```
-
-O `px.Constant` cria o nível do centro, igual para todas as linhas. Para ver a mesma árvore em retângulos, troque `px.sunburst` por `px.treemap`.
-
-Qual dos dois? O sunburst mostra melhor os **níveis**, porque cada anel é um. O treemap aproveita melhor o **espaço** e compara melhor os tamanhos. Nos dois, só funcionam valores que se somam: população, dinheiro, toneladas. Uma taxa, como o PIB por habitante, não se soma, e não pode ir para `values`.
-
-## Faça você mesmo
-
-A biblioteca **NetworkX** cuida da rede, e o Plotly desenha. No Colab, as duas já vêm instaladas. Comece carregando as divisas:
-
-```python
-import networkx as nx
-
 divisas = pd.read_csv(endereco + "vizinhanca_sul_de_minas.csv")
+
 rede = nx.from_pandas_edgelist(divisas, "municipio_a", "municipio_b")
 
-print(rede.number_of_nodes(), "nós e", rede.number_of_edges(), "arestas")
-print(sorted(rede.neighbors("Varginha")))
-print(nx.shortest_path(rede, "Varginha", "Extrema"))
+print(rede.number_of_nodes(), rede.number_of_edges())    # 146 381
+print(list(rede["Varginha"]))                            # os vizinhos
+print(rede.degree["Alfenas"])                            # 10
+print(nx.shortest_path(rede, "Varginha", "Passos"))
 ```
 
-```
-146 nós e 381 arestas
-['Carmo da Cachoeira', 'Elói Mendes', 'Monsenhor Paulo', 'Três Corações', 'Três Pontas']
-['Varginha', 'Monsenhor Paulo', 'São Gonçalo do Sapucaí', 'Silvianópolis', 'Pouso Alegre', 'Estiva', 'Cambuí', 'Camanducaia', 'Extrema']
-```
+O número de ligações de um nó é o **grau** (*degree*). Os maiores são os de Alfenas e Carmo do Rio Claro, com dez vizinhos cada um.
 
-Existe outro caminho com os mesmos oito passos, por Itapeva no lugar de Camanducaia. O `shortest_path` devolve só um deles.
-
-Agora o desenho, só com a microrregião de Varginha. O Plotly não tem uma função pronta para redes. Montamos a figura com duas camadas: as linhas e os pontos.
+Para desenhar, há um truque. O Plotly não sabe o que é uma rede, mas sabe fazer linhas e pontos:
 
 ```python
-import plotly.graph_objects as go
+lugar = nx.spring_layout(rede, seed=25, iterations=300)    # layout de forças
 
-nomes = cidades[cidades["microrregiao"] == "Varginha"]["municipio"]
-internas = divisas[
-    divisas["municipio_a"].isin(nomes) & divisas["municipio_b"].isin(nomes)
-]
-pequena = nx.from_pandas_edgelist(internas, "municipio_a", "municipio_b")
-posicao = nx.spring_layout(pequena, seed=2)
-
+# as ligações: início, fim e uma pausa
 linhas_x, linhas_y = [], []
-for a, b in pequena.edges():
-    linhas_x += [posicao[a][0], posicao[b][0], None]
-    linhas_y += [posicao[a][1], posicao[b][1], None]
+for a, b in rede.edges:
+    linhas_x += [lugar[a][0], lugar[b][0], None]
+    linhas_y += [lugar[a][1], lugar[b][1], None]
 
-nos = list(pequena.nodes())
-fig = go.Figure()
-fig.add_scatter(
-    x=linhas_x, y=linhas_y, mode="lines", line_color="lightgray", hoverinfo="skip"
-)
-fig.add_scatter(
-    x=[posicao[n][0] for n in nos],
-    y=[posicao[n][1] for n in nos],
-    mode="markers+text",
-    text=nos,
-    textposition="top center",
-    customdata=[pequena.degree(n) for n in nos],
-    hovertemplate="%{text}: %{customdata} vizinhos<extra></extra>",
-    marker=dict(size=[8 + 4 * pequena.degree(n) for n in nos], color="#257de0"),
-)
-fig.update_layout(showlegend=False, template="plotly_white", margin=dict(l=0, r=0, t=10, b=0))
-fig.update_xaxes(visible=False, range=[-1.25, 1.25])
+nos = pd.DataFrame({
+    "municipio": list(rede.nodes),
+    "x": [lugar[n][0] for n in rede.nodes],
+    "y": [lugar[n][1] for n in rede.nodes],
+    "vizinhos": [rede.degree[n] for n in rede.nodes],
+})
+
+fig = px.scatter(nos, x="x", y="y", color="vizinhos", hover_name="municipio",
+                 hover_data={"x": False, "y": False}, color_continuous_scale="Blues",
+                 range_color=(0, 10), template="plotly_white")
+fig.update_traces(marker_size=12, marker_line_width=1, marker_line_color="#247ee0")
+fig.add_scatter(x=linhas_x, y=linhas_y, mode="lines", line_color="#c3c8d0", line_width=1,
+                hoverinfo="skip", showlegend=False)
+fig.data = fig.data[::-1]                                   # linhas por baixo dos pontos
+fig.update_xaxes(visible=False)
 fig.update_yaxes(visible=False)
 fig.show()
 ```
 
+<!-- figura: px-rede-divisas -->
+
 ::: {.content-visible when-format="html"}
-<iframe src="figuras/int-rede-varginha.html" title="Rede interativa das divisas entre os 16 municípios da microrregião de Varginha" width="100%" height="460" style="border:0; display:block"></iframe>
+<iframe src="figuras/px-rede-divisas.html" title="Rede interativa das divisas entre os 146 municípios do Sul de Minas" width="100%" height="500" style="border:0; display:block"></iframe>
 :::
 
-::: {.content-visible when-format="typst"}
-![Divisas entre os 16 municípios da microrregião de Varginha. No site, o gráfico é interativo.](figuras/int-rede-varginha.png){fig-alt="Dezesseis pontos com nomes, ligados por linhas. Os maiores são Boa Esperança e Três Corações, com seis vizinhos cada."}
+::: {.content-visible unless-format="html"}
+![A rede de divisas em layout de forças. No site, o mouse mostra o nome e o número de vizinhos.](figuras/px-rede-divisas.svg)
 :::
 
-Fonte: divisas calculadas a partir da malha municipal do IBGE. O tamanho do ponto é o número de vizinhos dentro da microrregião.
+Fonte: IBGE, malha municipal. Só contam as divisas entre municípios da região.
 
-Quatro detalhes do código:
+O `None` **levanta a caneta** entre uma ligação e a próxima. Sem ele, o Plotly emendaria todas numa linha só. E desliguei os dois eixos, porque a posição não é um dado, e mostrar números ali enganaria o leitor.
 
-- O `spring_layout` calcula as posições pelas molas. O `seed` fixa o sorteio, para a figura sair igual toda vez.
-- O `None` entre as ligações levanta a caneta. Sem ele, o Plotly ligaria o fim de uma aresta ao começo da seguinte.
-- As posições vão de −1 a 1. O `range` um pouco maior deixa espaço para os nomes nas bordas.
-- As linhas entram **antes** dos pontos, para ficarem atrás deles.
+Passe o mouse e procure o seu município. O programa não recebeu mapa nenhum, só a lista de divisas. Compare a forma da rede com a da primeira figura: vizinhos continuam perto, e o conjunto pode sair virado ou espelhado.
+
+### Quem é importante numa rede?
+
+Ter muitos vizinhos é uma resposta. Outra é estar **no caminho** de muita gente. A **centralidade de intermediação** (*betweenness*) mede a parte dos caminhos mais curtos que passa por um nó:
+
+```python
+passagem = nx.betweenness_centrality(rede)
+print(pd.Series(passagem).sort_values(ascending=False).head(4).round(2))
+```
+
+Alfenas está em primeiro, com 27%, e Três Corações, com oito vizinhos, em terceiro. Um nó com poucas ligações pode ser a única ponte entre dois grupos. Isso não aparece no grau, e faz diferença se a rede for de estradas ou de energia.
 
 ## Pratique
 
-1. Rede, árvore ou tabela comum? (a) Os pré-requisitos das disciplinas do seu curso. (b) As pastas do seu computador. (c) As notas de uma turma. (d) Quem segue quem numa rede social.
-2. Num desenho feito com `spring_layout`, um município aparece bem no centro. Um colega conclui que ele fica no meio da região. O que você diz?
-3. Você tem 400 autores e quer saber se dois deles já escreveram juntos. Pontos e linhas ou matriz?
-4. Descubra o menor caminho entre Poços de Caldas e a sua cidade (ou Itajubá). Por quantos municípios ele passa?
-5. Por que `px.sunburst` com `values="pib_per_capita_2022_reais"` daria um gráfico sem sentido?
+1. Rede ou árvore? Diga os nós e as ligações: a) as linhas de ônibus entre cidades; b) as pastas do seu computador; c) quem trocou mensagem com quem na turma; d) uma chave de campeonato.
+2. Um colega olha um layout de forças e diz: "Este aluno está no centro, então é o mais popular". O que você responde?
+3. Nó-aresta ou matriz? a) 12 amigos e quem conhece quem. b) 80 deputados e quem votou igual a quem. c) O caminho de um boato.
+4. Descubra o caminho mais curto de Varginha a Extrema. Quantos passos são?
+5. Monte a rede só com os vizinhos de Varginha: `nx.ego_graph(rede, "Varginha")`. Quantos nós e quantas ligações ela tem?
 
 ::: {.callout-tip collapse="true"}
 ## Respostas
 
-**1.** (a) Rede: uma disciplina pode ter vários pré-requisitos. (b) Árvore. (c) Tabela. (d) Rede, e com direção, porque eu posso seguir quem não me segue.
+**1.** a) Rede: cidades e linhas. b) Árvore: pastas, e a ligação é "está dentro de". c) Rede: alunos e mensagens. d) Árvore: cada jogo recebe os vencedores de dois jogos e leva a um só.
 
-**2.** Que a posição vem das molas e do sorteio, e não do mapa. O centro sugere, no máximo, que ele tem muitas ligações. Para conferir, conte o grau.
+**2.** Que a posição veio de um sorteio e de molas. Popularidade se mede pelo grau, contando as ligações.
 
-**3.** Matriz: basta achar a célula. Com os nomes em ordem alfabética, neste caso, porque a tarefa é procurar.
+**3.** a) Nó-aresta. b) Matriz: quase todos votam igual a alguém, e o desenho viraria um novelo. c) Nó-aresta, com o caminho em destaque.
 
-**4.** Use `nx.shortest_path(rede, "Poços de Caldas", "Itajubá")` e conte os nomes com `len`. O resultado inclui a cidade de partida e a de chegada.
+**4.** `nx.shortest_path_length(rede, "Varginha", "Extrema")` dá 8.
 
-**5.** O anel de dentro seria a **soma** dos PIBs por habitante dos municípios, um número que não significa nada. Só use valores que se somam.
+**5.** O resultado inclui a própria Varginha:
+
+```python
+perto = nx.ego_graph(rede, "Varginha")
+print(perto.number_of_nodes(), perto.number_of_edges())
+```
+
+São 6 nós e 10 ligações: 5 de Varginha e 5 entre os vizinhos.
 :::
 
 ## Resumo
 
-- Rede são nós e arestas. Árvore é uma rede sem voltas, com um pai para cada nó.
-- Pontos e linhas servem para caminhos e para redes pequenas.
-- No layout de forças, a posição não é dado.
-- A matriz de adjacência aguenta muitas ligações, e a ordem das linhas revela os grupos.
-- Treemap e sunburst põem os filhos dentro do pai, e só servem para valores que se somam.
-- NetworkX calcula, Plotly desenha.
+- Rede é um conjunto de nós e ligações. Árvore é uma rede em que cada nó tem um só pai.
+- No nó-aresta, a posição quase nunca é um dado. Só a linha indica ligação.
+- Nó-aresta para redes pequenas e caminhos. Matriz para redes densas.
+- Em árvores, a ligação mostra a estrutura, e a contenção mostra o tamanho.
+- O NetworkX calcula, e o Plotly desenha.
+- Importância pode ser ter muitos vizinhos ou estar no caminho dos outros.
 
 ## Fontes
 
-Para os dados:
+Para os dados e os fatos:
 
-- IBGE. *Malhas territoriais*, obtidas pela API de serviços de dados. Disponível em: <https://servicodados.ibge.gov.br/api/docs/malhas?versao=3>. (As divisas foram calculadas a partir desta malha.)
-- IBGE. *Censo Demográfico 2022*. Tabela 4709. Disponível em: <https://sidra.ibge.gov.br>.
+- IBGE. *API de malhas geográficas*. [Documentação](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3). (As divisas foram calculadas a partir dos contornos dos municípios.)
+- BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E, 2024. Disponível em: <https://siconfi.tesouro.gov.br>. (Gasto das prefeituras por área.)
+- FRUCHTERMAN, Thomas M. J.; REINGOLD, Edward M. Graph drawing by force-directed placement. *Software: Practice and Experience*, v. 21, n. 11, p. 1129–1164, 1991. (O método usado pelo `spring_layout`. Em inglês.)
+- GHONIEM, Mohammad; FEKETE, Jean-Daniel; CASTAGLIOLA, Philippe. On the readability of graphs using node-link and matrix-based representations: a controlled experiment and statistical analysis. *Information Visualization*, v. 4, n. 2, p. 114–135, 2005. (A comparação entre os dois desenhos. Em inglês.)
 
 Para ir além:
 
-- MUNZNER, Tamara. *Visualization Analysis and Design*. Boca Raton: CRC Press, 2014. Capítulo 9. (Redes, árvores e a escolha entre ligar e encaixar. Em inglês.)
-- GHONIEM, Mohammad; FEKETE, Jean-Daniel; CASTAGLIOLA, Philippe. A comparison of the readability of graphs using node-link and matrix-based representations. In: *IEEE Symposium on Information Visualization*. 2004. p. 17–24. (O experimento que comparou os dois desenhos, tarefa por tarefa. Em inglês.)
-- NETWORKX. *Tutorial*. Disponível em: <https://networkx.org/documentation/stable/tutorial.html>. (Os primeiros passos com a biblioteca. Em inglês.)
-- BARABÁSI, Albert-László. *Network Science*. Cambridge: Cambridge University Press, 2016. Disponível em: <https://networksciencebook.com>. (Um livro inteiro sobre redes, gratuito e ilustrado. Em inglês.)
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 9. (Ligação, matriz e contenção. Em inglês.)
+- NETWORKX. *Tutorial*. Disponível em: <https://networkx.org/documentation/stable/tutorial.html>. (Os primeiros passos da biblioteca. Em inglês.)
