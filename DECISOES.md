@@ -729,3 +729,13 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - No cronograma, nas páginas das aulas e no programa de ensino, a divisão da disciplina continua a se chamar "unidade".
 - O selo de situação (em breve, em construção, publicada) fica em cada seção.
 - O PDF é gerado a cada publicação do site por `scripts/livro-pdf.js`, com capa, data da versão, sumário com números de página e links para as páginas das aulas. As seções ainda não escritas aparecem com o selo "Em breve" e os temas previstos.
+
+## 2026-12-23 · App modelo do exercício 3 e dados do projeto
+
+**Decidido.** Ficam prontos o `app.py` modelo do exercício 3 e os arquivos que faltavam para os temas 1, 3 e 5 do projeto.
+
+- **App modelo** (`exercicios/exercicio-03/app.py`): mostra uma dispersão da população pelo gasto com educação por habitante em 2024. A segunda visão, o filtro e a seleção ficam para o aluno, em lugares marcados com o número da tarefa.
+- **Café:** exportação por município, ano e país, 2000 a 2025, da API do Comex Stat. O site de arquivos do MDIC continua com o certificado vencido.
+- **Mortalidade:** tábuas de Minas Gerais e do Brasil da Revisão 2024 das Projeções da População, em vez das tábuas anuais antigas, que mudam de metodologia no meio da série e só cobrem o país. Entra também a tábua completa do Brasil de 2025.
+- **Emprego:** estoque, admissões e desligamentos por município e mês, de janeiro de 2020 a outubro de 2026. As tabelas do Ministério não trazem o setor por município. Por isso, a pergunta sugerida no slide da aula 24 passou de "Que setores mais contratam?" para "Que municípios mais criaram vagas desde 2020?".
+- Os arquivos são gerados por `scripts/preparar_dados_projeto.py`. Em 2027, antes de 2/6, vale rodá-lo de novo para incluir os meses e o ano novos.

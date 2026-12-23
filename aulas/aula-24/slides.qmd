@@ -132,7 +132,7 @@ Munzner §4.3.1, §4.6.1
 | **2. Finanças municipais** · Tesouro | vereadores, conselhos | Quanto cada município gasta com educação por morador? | Varginha declarou valores errados em 2022 e 2023 |
 | **3. Mortalidade** · SIM e IBGE | secretarias de saúde | De que se morre em cada faixa de idade? | 2020 foi o primeiro ano da pandemia |
 | **4. Segurança** · SEJUSP-MG | conselhos, jornal local | Que crimes aumentaram, e onde? | o dado conta **registros**: quem não registra não aparece |
-| **5. Emprego formal** · Novo CAGED | associação comercial | Que setores mais contratam? | só emprego **com carteira**: o informal fica fora |
+| **5. Emprego formal** · Novo CAGED | associação comercial | Que municípios mais criaram vagas desde 2020? | só emprego **com carteira**: o informal fica fora |
 
 - Fornecerei os arquivos já filtrados para o Sul de Minas. Os de segurança são lidos direto do portal do estado.
 - **Outro tema?** Pode, se os dados forem **abertos**. A fonte e a licença vão no README.

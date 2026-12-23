@@ -9,6 +9,8 @@ project:
     - recursos/d3/*
     # apps em Dash das aulas 26 a 28, para baixar
     - aulas/*/app*.py
+    # app modelo do exercício 3
+    - exercicios/exercicio-03/app.py
   render:
     - "*.qmd"
     - "*.ipynb"
