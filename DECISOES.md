@@ -751,11 +751,11 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 
 ## 2026-12-23 · Regras do projeto final
 
-**Decidido** com a aprovação do PR que traz esta entrada. Resolve as pendências de grupos, critérios e apresentações da entrada "Slides das aulas 24 e 36".
+**Decidido.** O professor aprovou as regras em 23/12/2026, para uma turma de 20 alunos. Resolve as pendências de grupos, critérios e apresentações da entrada "Slides das aulas 24 e 36".
 
-- **Grupos:** quatro pessoas, ou três quando a divisão não for exata. Mantém a estimativa de 30 a 40 horas por grupo.
+- **Grupos:** cinco grupos de quatro pessoas. Se o número de alunos mudar, alguns ficam com três. Mantém a estimativa de 30 a 40 horas por grupo.
 - **Critérios:** etapas intermediárias, 20%; versão final, 65%; apresentação, 15%, com nota individual. Três níveis por critério (100%, 50% e 0%).
-- **Apresentações:** 15 minutos por grupo. Com 10 minutos para abrir e fechar, cabem seis grupos por aula, ou 12 no total (até 48 alunos). O sorteio dos dias é na aula 30.
+- **Apresentações:** 15 minutos por grupo, dois grupos na aula 34 e três na 35. O sorteio dos dias é na aula 30. Com 10 minutos para abrir e fechar, cabem até seis grupos numa aula.
 - **Entrega única** da versão final, em 6/7 às 19h, para que os grupos da aula 35 não tenham um dia a mais.
 
-Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. A conta de seis grupos supõe os 100 minutos da aula livres para as apresentações.
+Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. O professor ainda não sabe o horário. Se ela ocupar a aula, os cinco grupos cabem todos na aula 35 (cerca de 85 minutos).

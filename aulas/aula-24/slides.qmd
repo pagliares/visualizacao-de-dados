@@ -86,7 +86,7 @@ Os níveis de cada critério estão no [enunciado](../../projeto/index.qmd#crit�
 
 ## Formação de grupos {.smaller}
 
-Grupos de **quatro** pessoas, ou de três quando a divisão da turma não for exata. Procurem quem tem **interesse no mesmo tema**, e não só quem senta perto.
+Vamos formar **cinco grupos de quatro** pessoas. Procurem quem tem **interesse no mesmo tema**, e não só quem senta perto.
 
 **Em 10 minutos:**
 
