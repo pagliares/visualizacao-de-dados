@@ -14,29 +14,182 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+resources:
+  - figuras/*.html
 ---
 
 ## Roteiro da aula
 
-- Fisheye
-- Distorção
-- Zoom semântico e um caso de uso real
-- Range slider e zoom no Plotly
-- Demonstração de D3
+1. Foco e contexto numa visão só
+2. Fisheye e outras distorções
+3. Zoom semântico e um caso de uso real
+4. Range slider e zoom no Plotly e no Dash
+5. Demonstração de D3
+6. Resumo da unidade 5
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+As lentes e o mapa de hoje são **interativos**: abra os slides no navegador.
 
-## Fisheye
+::: {.notes}
+Base: Munzner, cap. 14 (p. 322 a 338) e §11.5.2. Do capítulo 14, só a Fig. 14.1 tem licença aberta; as de outros autores são citadas com a página. As demonstrações são próprias, em D3 (scripts/gerar_demos_d3.py). O range slider vem de scripts/gerar_figuras_plotly.py 29. Tempo sugerido: foco e contexto 35 min, zoom semântico 20 min, Plotly e Dash 15 min, D3 15 min, atividade em duplas e resumo 15 min.
+:::
 
-*Em construção.*
+## Foco e contexto {.smaller}
 
-## Distorção
+::: {.secao-livro}
+Munzner §14.1, §14.2
+:::
 
-*Em construção.*
+:::: {.columns}
+::: {.column width="60%"}
+Ao aproximar um mapa, você ganha o detalhe e perde a noção de onde está. Como ter os dois?
 
-## Zoom semântico
+- Na aula 27, com **duas visões**: uma geral e uma de detalhe.
+- Hoje, numa **visão só**: o **foco**, em detalhe, fica dentro do **contexto**, resumido.
 
-*Em construção.*
+| Jeito de embutir | O que acontece com o contexto |
+|---|------|
+| **Omitir** (*elide*) | parte some, parte vira resumo |
+| **Sobrepor** uma camada | fica inteiro, atrás de uma lente |
+| **Distorcer** a geometria | é espremido para dar lugar ao foco |
+
+O foco **muda** com a interação, e o desenho muda junto. O contexto serve de ponto de referência: poupa a memória de quem navega.
+:::
+::: {.column width="40%"}
+![](figuras/munzner-fig14-1.svg){fig-alt="Três opções para embutir foco no contexto: omitir dados, sobrepor uma camada e distorcer a geometria" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 14.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), recorte.
+:::
+:::
+::::
+
+## Omitir e sobrepor {.smaller}
+
+::: {.secao-livro}
+Munzner §14.3, §14.4
+:::
+
+**Omitir.** O programa dá a cada item um **grau de interesse**: quanto ele importa, menos a distância até o foco.
+
+| Grau de interesse | O que acontece | Num documento longo |
+|---|---|---|
+| alto | aparece inteiro | a seção que você lê |
+| médio | vira resumo | os títulos das outras seções |
+| baixo | some | os parágrafos das outras seções |
+
+- A distância não precisa ser em centímetros. Numa árvore, pode ser o número de passos até o nó escolhido.
+- O *DOITrees Revisited* (Heer e Card, 2004) mostra assim uma árvore de 600 mil nós, com vários focos ao mesmo tempo. Triângulos marcam o que foi omitido (Fig. 14.2, p. 325).
+
+**Sobrepor.** Uma lente passeia sobre a imagem e mostra **outra informação** só naquele pedaço, como um raio X. O resto fica igual, mas o que está embaixo da lente é coberto (*Toolglass and Magic Lenses*, Bier e colegas, 1993; Fig. 14.3, p. 326).
+
+## Fisheye {.smaller}
+
+::: {.secao-livro}
+Munzner §14.5, §14.6
+:::
+
+:::: {.columns}
+::: {.column width="62%"}
+<iframe src="figuras/d3-lentes.html" title="Rede de divisas dos municípios do Sul de Minas com três lentes: fisheye, lupa comum e destaque dos vizinhos" width="100%" height="455" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Demonstração própria, em D3, inspirada na Fig. 14.10 do livro (p. 336). Rede de divisas da aula 25. Fonte: IBGE.
+:::
+:::
+::: {.column width="38%"}
+A lente ***fisheye*** (olho de peixe) aumenta o centro e **espreme** o que está em volta, como o olho mágico da porta.
+
+**Compare as três:**
+
+1. **Fisheye:** nada é coberto, mas a forma muda, como mostra a grade.
+2. **Lupa:** aumento igual em toda a lente, mas ela **cobre** os vizinhos.
+3. **Destacar vizinhos:** nada se move, mas nada aumenta.
+
+Qual serve para ler nomes? E para achar quem faz divisa com Varginha?
+:::
+::::
+
+::: {.notes}
+Para ler nomes, fisheye ou lupa, que dão espaço. Para as divisas, o destaque dos vizinhos: Varginha tem cinco vizinhos na rede. No livro, a autora comenta que, naquele exemplo, a lupa pode ser mais fácil de usar que o fisheye.
+:::
+
+## Distorção: quatro decisões {.smaller}
+
+::: {.secao-livro}
+Munzner §14.5
+:::
+
+O fisheye é só um dos jeitos de distorcer. Todos respondem a quatro perguntas:
+
+| Pergunta | Opções |
+|---|------|
+| Quantos focos? | um, ou vários |
+| Que forma tem o foco? | circular, retangular, qualquer uma |
+| Até onde vai a distorção? | só em volta do foco, ou na imagem inteira |
+| Como a pessoa mexe? | passeando com uma lente, esticando uma folha, navegando |
+
+Algumas respostas conhecidas:
+
+| Técnica | Focos | Forma | Alcance | Metáfora |
+|---|:-:|---|---|---|
+| **Fisheye** | um | circular | local | lente que se move |
+| **Esticar e espremer** (*stretch and squish*) | vários | retangular | imagem toda | folha de borracha com a borda presa |
+| **Geometria hiperbólica** | um | circular | imagem toda | levar um item para o centro |
+| **Perspectiva 3D** | um | — | imagem toda | andar pela cena |
+
+- Ao **esticar e espremer**, nada sai da tela, e o que for importante continua visível mesmo minúsculo. É o que faz o *LiveRAC*, daqui a pouco.
+- A perspectiva 3D agradava à primeira vista, mas perdeu espaço quando os custos do 3D ficaram claros (aula 17).
+
+## O preço da distorção {.smaller}
+
+::: {.secao-livro}
+Munzner §14.6
+:::
+
+| Custo | Por quê | O que fazer |
+|---|------|------|
+| **Comprimentos e distâncias** enganam | cada região tem uma escala | não distorcer quando a tarefa é medir ou comparar tamanhos |
+| A pessoa **não percebe** a distorção | toma a forma torta pela verdadeira | mostrar uma grade ou a borda da lente |
+| É difícil **reconhecer** o mesmo item | ele muda de lugar e de forma ao mexer | distorcer pouco e de modo previsível |
+
+- **Onde funciona melhor:** redes e árvores. Seguir quem liga com quem não depende de medir ângulos nem distâncias.
+- **Formas conhecidas** toleram mais: num mapa do Brasil, você percebe o que foi esticado.
+- Quem propôs a ideia do fisheye (Furnas) lembrou, vinte anos depois: decidir **o que mostrar** importa mais que o tipo de distorção.
+
+**Regra prática:** antes de distorcer, tente visão geral e detalhe, ou o destaque de uma camada. São mais simples e enganam menos.
+
+## Zoom semântico {.smaller}
+
+::: {.secao-livro}
+Munzner §11.5.2
+:::
+
+:::: {.columns}
+::: {.column width="60%"}
+<iframe src="figuras/d3-zoom.html" title="Mapa do café no Sul de Minas com zoom semântico e zoom geométrico" width="100%" height="455" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Demonstração própria, em D3. Produção de café por município. Em cinza, sem produção em 2024. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+:::
+::: {.column width="40%"}
+Use **+** e **−**, ou a roda do mouse, nos dois modos.
+
+| Zoom | O que muda |
+|---|---|
+| **geométrico** | só o tamanho: tudo cresce junto |
+| **semântico** | **o que** é desenhado, conforme o espaço |
+
+No semântico, cada município mostra o que **cabe** nele:
+
+1. pouco espaço: só a cor;
+2. espaço médio: o nome;
+3. muito espaço: nome, linha de 2000 a 2024 e valor.
+
+A letra e o contorno **não engrossam**, e a navegação tem **limites** (aula 26).
+:::
+::::
 
 ## LiveRAC: o zoom na prática {.smaller}
 
@@ -67,10 +220,160 @@ As telas estão na Fig. 4.12 do livro (p. 87).
 
 Retoma o [modelo aninhado](../aula-04/slides.qmd), aula 04.
 
-## Range slider e zoom no Plotly
+# No Plotly e no Dash {background-color="#2c3e50"}
 
-*Em construção.*
+## Range slider: foco e contexto {.smaller}
 
-## Demonstração de D3
+:::: {.columns}
+::: {.column width="42%"}
+```python
+import pandas as pd
+import plotly.express as px
 
-*Em construção.*
+pasta = (
+  "https://raw.githubusercontent.com/"
+  "pagliares/visualizacao-de-dados/"
+  "main/dados/")
+cafe = pd.read_csv(pasta +
+  "cafe_sul_de_minas_2000_2024.csv")
+total = cafe.groupby("ano",
+    as_index=False)["quantidade_t"].sum()
+
+fig = px.line(
+    total, x="ano", y="quantidade_t",
+    markers=True,
+    labels={"ano": "Ano",
+            "quantidade_t": "Toneladas"},
+)
+fig.update_xaxes(
+    rangeslider_visible=True,
+    range=[2014.5, 2024.5],
+)
+fig.show()
+```
+:::
+::: {.column width="58%"}
+<iframe src="figuras/px-rangeslider.html" title="Linha da produção de café do Sul de Minas com um controle embaixo que mostra a série inteira e escolhe o trecho ampliado" width="100%" height="300" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fonte: IBGE, Produção Agrícola Municipal, 2000 a 2024.
+:::
+
+- Embaixo, a série **inteira**; em cima, o trecho escolhido. Arraste as **bordas** da janela, ou a janela toda.
+- É **visão geral e detalhe** (aula 27), com navegação ligada.
+- Com 25 pontos é quase luxo. Com dados **diários**, faz falta.
+:::
+::::
+
+## Zoom do Plotly dentro do Dash {.smaller}
+
+Dois ajustes no app da [aula 28](../aula-28/slides.qmd), sem callback novo:
+
+| Quero | Onde | Código |
+|---|---|------|
+| controle de período na linha | em `somar_producao`, antes do `return` | `fig.update_xaxes(rangeslider_visible=True)` |
+| zoom com a roda do mouse | no layout, na peça do gráfico | `dcc.Graph(id="linhas", style=metade, config={"scrollZoom": True})` |
+
+**Que tipo de zoom é esse?** Geométrico, com uma diferença: os pontos e as letras não crescem, só o espaço entre eles.
+
+**E o zoom semântico?** O Plotly não faz sozinho. Um caminho simples é deixar a pessoa escolher o **nível**:
+
+```{.python}
+dcc.RadioItems(id="nivel", options=["microrregiao", "municipio"], value="microrregiao")
+```
+
+No callback, o nível escolhido vira a coluna do `groupby`: `cafe24.groupby(nivel, as_index=False)["quantidade_t"].sum()`. É a agregação em níveis da aula 28, com um `Input`.
+
+**Cuidado:** a cada filtro, o Dash desenha uma figura nova, e o zoom volta ao início. Para manter: `fig.update_layout(uirevision="fixo")`.
+
+# D3: uma demonstração {background-color="#2c3e50"}
+
+## Demonstração de D3 {.smaller}
+
+O **D3** é uma biblioteca para desenhar dados no navegador, em **JavaScript**. As barras da aula 26, os dois mapas e a rede desta unidade foram feitos com ela.
+
+| | Plotly e Dash | D3 |
+|---|------|------|
+| Você diz | **que gráfico** quer | **como desenhar** cada marca |
+| Linguagem | Python | JavaScript, com HTML, CSS e SVG |
+| Um gráfico de barras | uma chamada de função | dezenas de linhas |
+| Um gráfico que ninguém fez antes | difícil | é para isso que existe |
+
+- O D3 não traz um cardápio de gráficos prontos. Ele liga cada linha da tabela a um elemento da página.
+- O próprio Plotly usa o D3 por dentro.
+- É o assunto do livro de **Murray**, da nossa bibliografia. Nesta disciplina você **não** vai programar em D3: basta entender a ideia.
+
+## Cada dado vira um elemento {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+```{.javascript}
+const barras = svg.selectAll("rect")
+  .data(dados)            // uma linha da tabela...
+  .join("rect")           // ...para cada retângulo
+  .attr("x", 160)
+  .attr("y", d => y(d.nome))
+  .attr("width", d => x(d.valor))
+  .attr("height", y.bandwidth())
+  .attr("fill", "#257de0");
+```
+
+Não é para decorar. Procure o que você **já conhece** da aula 5:
+
+- `rect`: a **marca**, uma área.
+- `width`, `y`, `fill`: os **canais**.
+- `x(d.valor)`: a **escala**, que troca toneladas por pixels.
+- `d.nome`, `d.valor`: os **atributos** do item.
+:::
+::: {.column width="50%"}
+<iframe src="../aula-26/figuras/d3-ordenar.html" title="As barras da aula 26, que mudam de ordem com transição animada" width="100%" height="400" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+As barras da aula 26. Código resumido; o completo está em `scripts/d3/ordenar.html`. Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+
+A animação ao mudar a ordem é uma linha a mais: `.transition().duration(1000)`.
+:::
+::::
+
+## Em duplas: qual técnica? {.smaller}
+
+Dez minutos. Para cada caso, escolha entre **visão geral e detalhe**, **zoom semântico**, **fisheye** e **destacar vizinhos**. Diga o que a pessoa ganha e o que perde.
+
+1. Uma série com o preço diário do café em dez anos. A pergunta é sobre a semana da geada.
+2. Uma rede de mil empresas. A pergunta é quem negocia com uma delas.
+3. Um mapa do Brasil que começa nos estados e chega aos bairros.
+4. Um gráfico de barras com 146 municípios, em que os nomes não cabem.
+
+. . .
+
+| Caso | Uma boa escolha | Por quê |
+|:-:|---|------|
+| 1 | visão geral e detalhe (*range slider*) | a semana aparece sem perder os dez anos de vista |
+| 2 | destacar vizinhos | a tarefa é seguir ligações, e nada muda de lugar |
+| 3 | zoom semântico | cada nível pede outro desenho |
+| 4 | visão geral e detalhe, ou filtrar | no fisheye, os **comprimentos** das barras enganariam |
+
+## Resumo da unidade 5 {.smaller}
+
+Cinco jeitos de lidar com dados demais para um gráfico só:
+
+| Jeito | Aula | No Dash ou no Plotly |
+|---|:-:|------|
+| **Derivar** atributos | 13 | pandas, antes do app |
+| **Manipular** a visão | 26 | lista de escolha, zoom, clique |
+| **Dividir** em visões | 27 | dois `dcc.Graph` ligados por `selectedData` |
+| **Reduzir** | 28 | filtros, `groupby` |
+| **Embutir** foco e contexto | 29 | *range slider*; lentes pedem D3 |
+
+- Distorcer cobra um preço: use para seguir ligações, e não para medir.
+- No zoom semântico, muda **o que** se desenha, e não só o tamanho.
+
+**Hoje vence o protótipo** do projeto. **Próxima aula:** oficina, com retorno sobre os protótipos.
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: cap. 14 e §11.5.2.
+- MURRAY, S. *Interactive data visualization for the web*. 2. ed. O'Reilly, 2017.
+- FURNAS, G. W. Generalized fisheye views. *CHI '86*, p. 16–23, 1986.
+- Documentação, em inglês: [range slider no Plotly](https://plotly.com/python/range-slider/) e [exemplos do D3](https://observablehq.com/@d3/gallery).

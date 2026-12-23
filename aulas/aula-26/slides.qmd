@@ -14,27 +14,132 @@ format:
     history: false
     footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
     css: ../../recursos/slides.css
+    code-line-numbers: false
+resources:
+  - figuras/*.html
 ---
 
 ## Roteiro da aula
 
-- Mudar
-- Selecionar
-- Navegar
-- Quanto o leitor pode esperar
-- Ver detalhes: gesto e lugar
-- Primeiro app em Dash: layout
-- Componentes e callbacks
+1. Mudar a visão
+2. Selecionar e destacar
+3. Navegar
+4. Quanto o leitor pode esperar
+5. Primeiro app em Dash: layout, componentes e callbacks
+6. Mão na massa: notebook da aula
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
+Hoje começa a unidade 5. Até aqui, um gráfico era uma imagem pronta. Agora ele **responde** a quem o lê.
 
-## Mudar
+::: {.notes}
+Base: Munzner, cap. 11 (p. 242 a 262), com retomadas dos caps. 6 e 10. Do capítulo 11, só a Fig. 11.1 tem licença aberta; as demais são de outros autores e são citadas com a página. O gráfico que muda de ordem é próprio, em D3 (scripts/gerar_demos_d3.py). O app e a tela dele vêm do código dos slides (scripts/gerar_apps_dash.py 26). Tempo sugerido: teoria 50 min, Dash 30 min, notebook 20 min.
+:::
 
-*Em construção.*
+## Manipular a visão {.smaller}
 
-## Selecionar
+::: {.secao-livro}
+Munzner §11.1, §11.2
+:::
 
-*Em construção.*
+:::: {.columns}
+::: {.column width="54%"}
+Mostrar tudo de uma vez vira confusão. Uma saída é a visão **mudar com o tempo**, em resposta à pessoa. São três famílias:
+
+| Família | O que acontece | No app de café |
+|---|-----|-----|
+| **Mudar** | outro desenho, outra ordem, outros dados | trocar o município |
+| **Selecionar** | a pessoa aponta o que interessa | clicar num ponto |
+| **Navegar** | muda o ponto de vista | aproximar uma parte |
+
+- Só a tela permite isso. No papel, a visão é sempre a mesma.
+- **O preço:** o que saiu da tela fica na memória. Quem compara o "agora" com o "antes" precisa lembrar do antes (aula 14).
+:::
+::: {.column width="46%"}
+![](figuras/munzner-fig11-1.svg){fig-alt="Opções para manipular uma visão: mudar ao longo do tempo; selecionar; navegar, com redução de itens (zoom, deslocamento, navegação com limites) e de atributos (fatiar, cortar, projetar)" width="92%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 11.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), sem alterações.
+:::
+:::
+::::
+
+## Mudar {.smaller}
+
+::: {.secao-livro}
+Munzner §11.3
+:::
+
+Qualquer escolha de projeto que vimos até aqui pode virar um **controle** na mão da pessoa:
+
+| O que muda | Exemplo | Quando ajuda |
+|---|------|------|
+| **o desenho** | de barras para mapa | cada desenho responde a perguntas diferentes |
+| **a ordem** | do nome para o valor | achar os maiores, os menores e os padrões |
+| **o alinhamento** | barras empilhadas passam a partir de outra parte | comparar uma parte que estava sem base comum |
+| **a quantidade de dados** | filtrar, agregar | aula 28 |
+
+- **Reordenar é o mais poderoso.** A posição é o canal mais forte (aula 5), e a ordem decide quem fica perto de quem.
+- Só faz sentido reordenar **categorias**. Meses e faixas de idade já têm ordem própria.
+- No livro, o *LineUp* (Gratzl e colegas, 2013) compara rankings de universidades: a pessoa muda os pesos, e as barras se reordenam (Figs. 11.3 e 11.4, p. 246 e 247).
+
+## Transição animada {.smaller}
+
+::: {.secao-livro}
+Munzner §11.3
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+Mude a ordem com e sem animação. Onde foi parar Varginha?
+
+- Sem animação, há um **corte**: a tela muda de repente, e a pessoa procura tudo de novo.
+- A **transição animada** mostra o caminho de cada barra entre um estado e outro.
+- Funciona quando **pouca coisa** muda, ou quando grupos andam juntos. Com tudo se movendo, ninguém acompanha.
+- Um experimento (Heer e Robertson, 2007) confirmou o ganho, se a transição for bem planejada.
+:::
+::: {.column width="60%"}
+<iframe src="figuras/d3-ordenar.html" title="Barras da produção de café dos 16 municípios da microrregião de Varginha, com botões para mudar a ordem" width="100%" height="450" style="border:0; display:block"></iframe>
+
+::: {style="font-size: 0.55em; color: #666;"}
+Produção de café em 2024, em toneladas, microrregião de Varginha. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+:::
+::::
+
+## Selecionar {.smaller}
+
+::: {.secao-livro}
+Munzner §11.4, §11.4.1
+:::
+
+Quase toda interação começa com uma seleção: primeiro **o quê**, depois **o que fazer** com ele. Quem projeta decide:
+
+| Decisão | Opções |
+|---|------|
+| O que dá para selecionar? | itens, ligações, atributos, uma categoria inteira, uma visão |
+| Quantos de cada vez? | exatamente um; um ou nenhum; vários |
+| Quantos tipos de seleção? | um só; ou dois, como **passar o mouse** e **clicar** |
+| Como desfazer? | clicar de novo, clicar no vazio, botão de limpar |
+
+- **A tarefa decide.** Um painel com os detalhes de um município pede **um** item. Somar a produção de vários pede **muitos**.
+- "Nenhum selecionado" também é um estado. O que a tela mostra nessa hora? No Dash, você vai precisar escrever essa resposta.
+- No celular não há "passar o mouse". Não esconda ali nada essencial.
+
+## Destacar o que foi selecionado {.smaller}
+
+::: {.secao-livro}
+Munzner §11.4.2, §11.4.3
+:::
+
+![](figuras/destaque.svg){fig-alt="Quatro cópias da mesma dispersão colorida por microrregião, com três municípios destacados: com outra cor, com contorno preto, com tamanho maior e ligados por linhas" .nostretch width="96%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, por `scripts/gerar_figuras_interacao.py`. Três municípios destacados em Varginha, Passos e Alfenas. Fonte: IBGE, Produção Agrícola Municipal, 2024.
+:::
+
+- Toda seleção precisa de uma **resposta visível**, na hora: é ela que diz "o clique funcionou".
+- **1** esconde a cor que já significava algo: qual era a microrregião? **2** e **3** preservam a cor.
+- **2** some em pontos pequenos. **4** serve até para itens em gráficos diferentes, mas acrescenta tinta.
+- O destaque pode ser só o começo. O conjunto selecionado vira **entrada** da próxima ação: filtrar, somar, abrir detalhes.
 
 ## Movimento: destaque forte, uso raro {.smaller}
 
@@ -52,9 +157,54 @@ Movimento e pisca-pisca chamam atenção mais do que qualquer canal parado. Isso
 
 No Dash, uma mudança de cor ou de contorno costuma bastar para a seleção.
 
-## Navegar
+## Navegar: a câmera {.smaller}
 
-*Em construção.*
+::: {.secao-livro}
+Munzner §11.5, §11.5.1, §11.5.3
+:::
+
+Navegar é mudar o **ponto de vista**, como quem move uma câmera. O arranjo dos dados não muda.
+
+| Movimento | O que faz | Efeito |
+|---|------|------|
+| **zoom** | aproxima ou afasta | aproximar tira itens da tela; afastar dá a visão geral |
+| **deslocar** (*pan*) | anda para os lados | troca os itens que aparecem |
+| **girar** | roda a câmera | comum em 3D, raro em 2D |
+
+- No zoom **geométrico**, tudo cresce junto, como uma folha perto do rosto. No **semântico**, o desenho muda conforme o espaço (aula 29).
+- **Navegação livre** demais perde a pessoa: ela sai dos dados e encontra uma tela vazia. Um botão de voltar ajuda, mas não basta.
+- **Navegação com limites:** não deixe afastar além do conjunto, nem aproximar além do menor item. Melhor ainda: a pessoa escolhe o item, e o sistema leva a câmera até ele, com transição animada.
+
+No Plotly, o duplo clique volta à visão geral. Conte isso ao leitor.
+
+## Fatiar, cortar, projetar {.smaller}
+
+::: {.secao-livro}
+Munzner §11.6, §11.6.1–11.6.3
+:::
+
+:::: {.columns}
+::: {.column width="60%"}
+A câmera também inspira jeitos de reduzir **atributos**:
+
+| Ação | A ideia | Em medicina | Na tabela de café |
+|---|---|---|---|
+| **Fatiar** (*slice*) | fixar um valor de um atributo | uma fatia da tomografia | só o ano de 2024 |
+| **Cortar** (*cut*) | tirar tudo o que está de um lado | abrir o crânio e ver dentro | |
+| **Projetar** (*project*) | manter os itens e ignorar um atributo | a sombra numa parede | todos os anos, sem mostrar o ano |
+
+- Cortar pede um espaço de verdade, como o corpo humano (Fig. 11.8 do livro, p. 259).
+- `cafe[cafe["ano"] == 2024]` é uma **fatia**. Um controle que escolhe o ano deixa a pessoa passar de fatia em fatia.
+- Mapas também são projeções: da superfície curva da Terra para o plano (aula 20).
+:::
+::: {.column width="40%"}
+![](figuras/munzner-fig11-1-atributos.svg){fig-alt="Redução de atributos: fatiar escolhe um valor de um atributo; cortar elimina um lado do espaço; projetar mantém os itens sem uma das dimensões" width="92%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Fig. 11.1 de T. Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press). Ilustração: Eamonn Maguire. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), recorte.
+:::
+:::
+::::
 
 ## Quanto o leitor pode esperar {.smaller}
 
@@ -108,10 +258,165 @@ Munzner §6.8.2
 
 **No Dash,** cada *callback* vai ao servidor e volta. Calcule os resumos antes de abrir o app e deixe nele só o que muda com o gesto.
 
-## Primeiro app em Dash: layout
+# Primeiro app em Dash {background-color="#2c3e50"}
 
-*Em construção.*
+## O que o Dash acrescenta {.smaller}
 
-## Componentes e callbacks
+Com o Plotly (aula 14), o leitor mexe **no gráfico que você fez**. Com o Dash, o que ele escolhe **roda o seu Python** e devolve um gráfico novo.
 
-*Em construção.*
+| Parte do app | Pergunta que ela responde | Nesta aula |
+|---|------|------|
+| **Layout** | o que aparece na página, e em que ordem? | título, lista de municípios, gráfico |
+| **Callback** | quando isto mudar, o que deve ser refeito? | mudou o município, refaz o gráfico |
+
+O caminho de cada escolha:
+
+1. A pessoa escolhe "Três Pontas" na lista.
+2. O navegador avisa o Python.
+3. O Python roda **uma função sua**, que recebe `"Três Pontas"` e devolve uma figura.
+4. O navegador troca só o gráfico. O resto da página fica como estava.
+
+Vamos usar o mesmo app nas aulas 26, 27 e 28, acrescentando **uma ideia de cada vez**.
+
+## Antes do app: os dados {.smaller}
+
+```{.python filename="app.py"}
+from dash import Dash, dcc, html, Input, Output
+import pandas as pd
+import plotly.express as px
+
+pasta = ("https://raw.githubusercontent.com/pagliares/"
+         "visualizacao-de-dados/main/dados/")
+cafe = pd.read_csv(pasta + "cafe_sul_de_minas_2000_2024.csv")
+cafe = cafe.dropna(subset=["quantidade_t"])
+municipios = sorted(cafe["municipio"].unique())     # lista de nomes, sem repetir
+```
+
+- A primeira linha traz **peças** da biblioteca Dash. As outras você já conhece da aula 14.
+- `html` tem as peças de texto da página: títulos, parágrafos. `dcc` (*Dash Core Components*) tem as interativas: listas, controles, gráficos.
+- No Colab, rode antes `!pip install dash`, numa célula só para isso.
+- Tudo que não depende da escolha da pessoa fica **aqui em cima**, fora do callback: roda uma vez só, e o app responde mais rápido.
+
+## Primeiro app em Dash: layout {.smaller}
+
+```{.python filename="app.py"}
+app = Dash()
+
+app.layout = html.Div([
+    html.H1("Café no Sul de Minas"),
+    dcc.Dropdown(id="municipio", options=municipios, value="Varginha", clearable=False),
+    dcc.Graph(id="linhas"),
+])
+```
+
+- O layout é uma **lista de peças**, na ordem em que aparecem na página. `html.Div` é a caixa que guarda a lista.
+- Cada peça é uma função com argumentos com nome, como no Plotly:
+
+| Argumento | O que é |
+|---|------|
+| `id` | o **nome** da peça. É por ele que o callback a encontra, então cada peça tem um só seu |
+| `options` | o que aparece na lista |
+| `value` | o que está escolhido agora. Aqui, a escolha inicial |
+| `clearable=False` | não deixa a lista ficar vazia |
+
+O gráfico está **sem figura**. Quem vai desenhá-la é o callback.
+
+## Componentes e callbacks {.smaller}
+
+```{.python filename="app.py"}
+@app.callback(
+    Output("linhas", "figure"),        # onde vai o resultado
+    Input("municipio", "value"),       # o que dispara a função
+)
+def desenhar_linhas(nome):
+    escolhido = cafe[cafe["municipio"] == nome]
+    fig = px.line(
+        escolhido, x="ano", y="quantidade_t", markers=True, title=nome,
+        labels={"ano": "Ano", "quantidade_t": "Produção (toneladas)"},
+    )
+    fig.update_yaxes(rangemode="tozero")
+    return fig
+
+app.run(debug=True)
+```
+
+Leia de cima para baixo: "quando `value` de `municipio` mudar, chame a função abaixo e ponha o que ela devolver em `figure` de `linhas`".
+
+- A linha com **`@`** fica **colada** na função e a entrega ao Dash. Você nunca chama `desenhar_linhas`: quem chama é o Dash.
+- O valor do `Input` chega como argumento (`nome`). O `return` vai para o `Output`.
+- `app.run` liga o app. O `debug=True` mostra os erros na própria página.
+
+## O app funcionando {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+![](figuras/app.png){fig-alt="Tela do app: título, lista com Varginha escolhida e gráfico de linhas da produção de café de 2000 a 2024" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Tela do app feito com o código destes slides. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+:::
+::: {.column width="40%"}
+- O callback também roda **ao abrir**, com o `value` inicial.
+- Ao mudar a lista, só o gráfico é refeito.
+- O zoom do Plotly continua valendo.
+
+Das três famílias de hoje, qual é cada uma?
+
+1. Trocar o município na lista.
+2. Arrastar o mouse para aproximar 2015 a 2020.
+3. Parar o mouse em cima de um ano.
+
+::: {.fragment}
+1: mudar. 2: navegar. 3: selecionar, com um item por vez.
+:::
+:::
+::::
+
+## Quando dá errado {.smaller}
+
+| Sintoma | Causa comum | Conserto |
+|------|------|------|
+| Nada acontece ao mudar a lista | a função existe, mas falta o `@app.callback` colado acima | juntar as duas partes, sem linha de código no meio |
+| Erro com *nonexistent object* | o `id` do callback não é igual ao do layout | copiar e colar o `id` |
+| Gráfico vazio | faltou o `return fig` | toda função de callback devolve algo |
+| Erro sobre número de argumentos | há mais `Input` do que argumentos na função, ou menos | um argumento para cada `Input`, **na mesma ordem** |
+| Mudou o código e nada mudou no Colab | a célula antiga ainda está valendo | rodar a célula do app inteira de novo |
+
+**Teste a função sozinha.** Antes de culpar o Dash, rode numa célula à parte:
+
+```{.python}
+desenhar_linhas("Guaxupé").show()
+```
+
+Se o gráfico sair certo aqui, o problema está nos `id` ou no layout, e não no gráfico.
+
+## Notebook da aula {.smaller}
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-26/notebook.ipynb)
+
+O notebook traz o app completo numa célula. No computador, o mesmo código está em [app.py](app.py): rode `python app.py` e abra o endereço que aparece.
+
+1. Rode o app e troque o município.
+2. Mude o município que aparece ao abrir.
+3. Troque `quantidade_t` por `area_colhida_ha`, no gráfico e no rótulo.
+4. Acrescente ao layout um `html.P("Fonte: IBGE, Produção Agrícola Municipal")`.
+5. **Desafio:** acrescente um `dcc.Checklist` com a opção "Mostrar marcadores" e um segundo `Input`.
+
+Este app é o ponto de partida do **protótipo** do projeto.
+
+## Resumo {.smaller}
+
+- **Mudar, selecionar e navegar** são as três famílias de interação dentro de uma visão.
+- Reordenar é barato e poderoso. A **transição animada** ajuda a não perder os itens de vista.
+- Toda seleção pede um **destaque** imediato, de preferência sem apagar a cor que já tinha significado.
+- Navegação com **limites** evita que a pessoa se perca.
+- Um app em Dash é **layout** (o que aparece) mais **callback** (o que refazer quando algo muda).
+
+**Próxima aula:** duas visões na mesma tela, em que mexer numa muda a outra.
+
+## Para saber mais {.smaller}
+
+- MUNZNER, T. *Visualization analysis and design*. CRC Press, 2015: cap. 11; §6.8 (tempo de resposta).
+- HEER, J.; ROBERTSON, G. Animated transitions in statistical data graphics. *IEEE Transactions on Visualization and Computer Graphics*, v. 13, n. 6, p. 1240–1247, 2007.
+- Documentação do Dash, em inglês: [Dash em 20 minutos](https://dash.plotly.com/tutorial) e [callbacks básicos](https://dash.plotly.com/basic-callbacks).

@@ -1,0 +1,86 @@
+<div id="controles">
+  <button data-valor="semantico" aria-pressed="true">Zoom semântico</button>
+  <button data-valor="geometrico" aria-pressed="false">Zoom geométrico</button>
+  <button id="mais" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button>
+  <button id="tudo">Ver tudo</button>
+  <span id="aviso">Mais escuro: mais café em 2024</span>
+</div>
+<svg id="grafico" viewBox="0 0 700 460"></svg>
+<script>
+const L = 700, A = 460;
+const svg = d3.select("#grafico");
+const caminho = d3.geoPath(d3.geoMercator().fitExtent([[10, 10], [L - 10, A - 10]], dados.malha));
+const ultimo = m => m.serie[m.serie.length - 1];
+const cor = d3.scaleSequentialSqrt([0, 31000], d3.interpolateBlues);
+const municipios = dados.malha.features.map(f => {
+  const [[x0, y0], [x1, y1]] = caminho.bounds(f);
+  return { ...dados.municipios[f.id], forma: caminho(f), centro: caminho.centroid(f), largura: x1 - x0, altura: y1 - y0 };
+});
+const micros = d3.groups(municipios, m => m.micro).map(([nome, membros]) => ({
+  nome, centro: [d3.mean(membros, m => m.centro[0]), d3.mean(membros, m => m.centro[1])] }));
+
+const cena = svg.append("g");
+const areas = cena.selectAll("path").data(municipios).join("path").attr("d", m => m.forma)
+  .attr("fill", m => ultimo(m) === null ? CLARO : cor(ultimo(m))).attr("stroke", "#fff");
+const textos = svg.append("g").attr("text-anchor", "middle");
+
+// Uma minilinha da produção, de 2000 a 2024, com 84 por 26 pixels.
+function minilinha(serie) {
+  const x = d3.scaleLinear([0, serie.length - 1], [-42, 42]);
+  const y = d3.scaleLinear([0, d3.max(serie) || 1], [26, 0]);
+  return d3.line().defined(v => v !== null).x((v, i) => x(i)).y(y)(serie);
+}
+const escura = m => ultimo(m) !== null && ultimo(m) > 9000;   // fundo escuro pede letra branca
+
+// O que cabe em cada município depende dos pixels que ele ocupa agora.
+function conteudo(m, k) {
+  const largura = m.largura * k, altura = m.altura * k;
+  const nome = m.nome.length * 8.2 + 14;   // largura aproximada do texto
+  if (largura > Math.max(150, nome) && altura > 110) return "completo";
+  if (largura > nome && altura > 24) return "nome";
+  return "cor";
+}
+
+let modo = "semantico", t = d3.zoomIdentity;
+function desenhar() {
+  cena.attr("transform", t);
+  textos.selectAll("*").remove();
+  if (modo === "geometrico") {   // tudo cresce junto, como numa foto ampliada
+    areas.attr("stroke-width", 0.7);
+    textos.attr("transform", t).selectAll("text").data(micros).join("text")
+      .attr("x", d => d.centro[0]).attr("y", d => d.centro[1]).call(rotulo, 13).text(d => d.nome);
+    return;
+  }
+  textos.attr("transform", null);
+  areas.attr("stroke-width", 0.9 / t.k);   // o contorno não engrossa
+  if (t.k < 1.8) {
+    textos.selectAll("text").data(micros).join("text")
+      .attr("x", d => t.applyX(d.centro[0])).attr("y", d => t.applyY(d.centro[1])).call(rotulo, 13).text(d => d.nome);
+    return;
+  }
+  const visiveis = municipios.filter(m => conteudo(m, t.k) !== "cor");
+  const g = textos.selectAll("g").data(visiveis).join("g").attr("transform", m => `translate(${t.apply(m.centro)})`);
+  const completos = g.filter(m => conteudo(m, t.k) === "completo" && ultimo(m) !== null);
+  g.append("text").attr("font-size", 13).attr("font-weight", 600)
+    .style("fill", m => escura(m) ? "#fff" : "#222")
+    .attr("dy", m => conteudo(m, t.k) === "completo" && ultimo(m) !== null ? -22 : 4).text(m => m.nome);
+  completos.append("path").attr("transform", "translate(0,-14)").attr("d", m => minilinha(m.serie))
+    .attr("fill", "none").attr("stroke", m => escura(m) ? "#fff" : "#222").attr("stroke-width", 1.6);
+  completos.append("text").attr("font-size", 12).attr("dy", 28)
+    .style("fill", m => escura(m) ? "#fff" : "#222").text(m => numero(ultimo(m)) + " t em 2024");
+}
+function rotulo(selecao, tamanho) {
+  selecao.attr("font-size", tamanho).attr("font-weight", 600)
+    .attr("stroke", "#fff").attr("stroke-width", 3).attr("paint-order", "stroke");
+}
+
+const zoom = d3.zoom().scaleExtent([1, 9]).translateExtent([[0, 0], [L, A]])   // navegação com limites
+  .extent([[0, 0], [L, A]]).on("zoom", (evento) => { t = evento.transform; desenhar(); });
+svg.call(zoom);
+const ir = (acao, ...valores) => svg.transition().duration(600).call(acao, ...valores);
+d3.select("#mais").on("click", () => ir(zoom.scaleBy, 1.8));
+d3.select("#menos").on("click", () => ir(zoom.scaleBy, 1 / 1.8));
+d3.select("#tudo").on("click", () => ir(zoom.transform, d3.zoomIdentity));
+botoes(valor => { modo = valor; desenhar(); });
+desenhar();
+</script>

@@ -656,3 +656,37 @@ O README e o script do programa de ensino também citam só o nome. O código fi
 - A oficina leva 25 minutos, em trios e no papel, com um gráfico feito para ter defeitos.
 - Ficam fora: os casos 1 (fundo escuro), 3 (ordem das categorias, já na aula 15) e 5 (alternativas à pizza, já na aula 16) do capítulo 9, e a tabela completa de táticas do artigo (Fig. 7).
 - As figuras do livro e do artigo não entram no repositório. As ideias foram refeitas por `scripts/gerar_figuras_storytelling.py`, com dados do IBGE. O livro da Duarte não foi usado; aparece só como leitura complementar.
+
+## 2026-12-23 · Unidade de interação: Munzner caps. 11, 12 e 14 e a sequência de Dash (aulas 26 a 29)
+
+**Decidido.** Os slides das quatro aulas da unidade 5 ficam completos.
+
+| Seção da Munzner | Aula | Slides |
+|---|:-:|---|
+| §11.1 a 11.3 | 26 | Manipular a visão; Mudar; Transição animada |
+| §11.4 | 26 | Selecionar; Destacar o que foi selecionado |
+| §11.5, §11.5.1 e §11.5.3 | 26 | Navegar: a câmera |
+| §11.6 | 26 | Fatiar, cortar, projetar |
+| §12.1 a 12.3 | 27 | Uma visão só não basta; Justaposição: o que há em comum; Visão geral e detalhe; Small multiples; Brushing e linking |
+| §12.4 | 27 | A divisão muda a pergunta; Ordene os quadros pelos dados |
+| §12.5 | 27 | Sobrepor ou pôr lado a lado?; Camadas que se distinguem |
+| §14.1 a 14.4 | 29 | Foco e contexto; Omitir e sobrepor |
+| §14.5 e 14.6 | 29 | Fisheye; Distorção: quatro decisões; O preço da distorção |
+| §11.5.2 | 29 | Zoom semântico |
+
+A parte de Dash usa sempre a tabela de café e acrescenta uma ideia por aula:
+
+| Aula | App | Ideia nova |
+|:-:|---|---|
+| 26 | `app.py` | layout e um callback: uma lista muda um gráfico |
+| 27 | `app_encadeado.py`, `app_crossfilter.py` | um controle muda outro; marcar num gráfico muda o outro |
+| 28 | `app.py` | dois filtros, aplicados às duas visões por uma função comum |
+| 29 | sem app novo | range slider e zoom, em ajustes de uma linha no app da aula 28 |
+
+- O exercício 3 usa as despesas por função, e não o café: a aula mostra a técnica, e o aluno a aplica a outros dados.
+- As aulas 26 a 28 ganham notebook para o Colab. Slides, apps, notebooks e telas saem do mesmo código (`scripts/gerar_apps_dash.py`).
+- O código evita o que não foi ensinado: compreensão de listas, classes e estilo em CSS além de "lado a lado".
+- D3 aparece só como demonstração: quatro páginas interativas próprias (`scripts/gerar_demos_d3.py`) e um trecho de código para ler na aula 29. O D3 (licença ISC) fica em `recursos/d3/`, para os slides funcionarem sem internet.
+- Das figuras dos capítulos, só as 11.1, 12.6, 12.8 e 14.1 entram, do pacote CC BY 4.0. As de outros autores são citadas com a página. As demais são próprias (`scripts/gerar_figuras_interacao.py`).
+- A §12.4.3 trata os dados de cevada da fazenda Morris como errados. O slide fala em suspeita e cita Wright (2013), que contesta essa conclusão.
+- Ficam fora: HyperSlice, partição recursiva (HiVE), feixes de arestas, campos de magnificação e a matemática da geometria hiperbólica.

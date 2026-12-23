@@ -10,6 +10,8 @@ Filtragem e agregação de itens e atributos; filtros dinâmicos no Dash (dropdo
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-28-slides.pdf"}
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-28/notebook.ipynb)
+- App da aula, para rodar no computador: [app.py](app.py)
 
 ## Entregas
 
