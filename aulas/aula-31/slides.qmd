@@ -18,24 +18,19 @@ format:
 
 ## Roteiro da aula
 
-- Contexto e público
 - Apresentar não é descobrir
+- Contexto e público
 - Escolha do visual
 - Eliminação de entulho
 - Foco da atenção
 - Teste: para onde vai o olho?
 - Títulos e anotações
 
-<!-- Slides em construção: desenvolva o conteúdo abaixo. -->
-
-## Contexto e público
-
-*Em construção.*
-
 ## Apresentar não é descobrir {.smaller}
 
-::: {.secao-livro}
-Munzner §3.4.1.2
+::: {.secao-livro .selo-longo}
+| Munzner §3.4.1.2
+| Knaflic cap. 1, p. 19–20
 :::
 
 | | **Descobrir** | **Apresentar** |
@@ -45,19 +40,246 @@ Munzner §3.4.1.2
 | Onde fizemos isso | EDA (aulas 11 a 13) | hoje e no projeto final |
 
 - As duas se encadeiam: o que você **descobriu** na análise vira a entrada da **apresentação**. O público não precisa refazer seu caminho.
-- Antes de escolher o visual, pense na situação: decisão, planejamento, ensino? Público grande ou pequeno? Ao vivo ou gravado? No mesmo lugar ou a distância?
+- Na imagem de Knaflic, explorar é abrir cem ostras para achar duas pérolas. Mostre **as pérolas**, e não as cem ostras para provar que trabalhou.
 - Apresentar não exige gráfico estático. Interação e animação também servem, se ajudarem a passar a mensagem.
 
 Retoma as [ações e alvos do capítulo 3](../aula-04/slides.qmd), aula 04.
 
+## Três perguntas antes do gráfico {.smaller}
 
-## Escolha do visual
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 1, p. 20–26
+| *Who, what, and how*
+:::
 
-*Em construção.*
+Responda **nesta ordem**. Só a terceira fala de dados.
 
-## Eliminação de entulho
+| | Pergunta | Resposta fraca | Resposta útil |
+|:-:|--------|------|----------|
+| 1 | **Quem** vai ver? | "o público em geral" | quem **decide**: a comissão de orçamento da câmara |
+| 2 | **O que** a pessoa deve saber ou fazer? | "conhecer os números" | pedir a projeção da saúde antes de votar |
+| 3 | **Como** os dados ajudam? | "todos os gráficos que fiz" | a evolução de saúde e educação |
 
-*Em construção.*
+- **Quem** inclui a relação com você: já confiam no seu trabalho ou é preciso conquistar a confiança?
+- **O que** pede coragem. Quem analisou conhece os dados melhor que o público: pode, e deve, recomendar. Se não couber recomendar, proponha próximos passos para discutir.
+- Defina também o **tom**: comemorar, alertar, convencer?
+
+**Cuidado:** "dados que ajudam" não são "só os que me favorecem". Esconder o que contraria a mensagem engana o público e destrói a confiança.
+
+## O mesmo dado, três públicos {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 1, p. 27–28
+| *Who, what, and how: illustrated by example*
+:::
+
+De 2019 a 2024, a despesa com saúde nos municípios do Sul de Minas passou de R$ 2,2 bilhões para R$ 5,0 bilhões. **Para quem você vai contar isso?**
+
+| Quem | O que deve saber ou fazer | Que dados mostrar |
+|---|---|---|
+| Vereadores da comissão de orçamento | pedir uma projeção antes de votar | saúde e educação, ano a ano |
+| Secretários de saúde da região | comparar-se com municípios parecidos | gasto por habitante, município a município |
+| Moradores | saber para onde vai o dinheiro | um número: R$ 33 de cada R$ 100 |
+
+- Um material único para os três não serviria bem a nenhum.
+- **No projeto final:** o público que vocês definiram na proposta é específico? "Estudantes e interessados" não é.
+
+::: {style="font-size: 0.55em; color: #666;"}
+Exemplo próprio. Valores correntes, sem Varginha, que declarou valores errados em 2022 e 2023. Fonte: Tesouro Nacional, SICONFI.
+:::
+
+## Ao vivo ou por escrito? {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 1, p. 23–26
+| *Mechanism*
+:::
+
+| | **Apresentação ao vivo** | **Documento ou dashboard** |
+|---|---|---|
+| Quem controla o ritmo | você | o leitor |
+| Dúvidas | você responde na hora | o texto precisa se antecipar a elas |
+| Quantidade de detalhe | pouca | maior |
+| Texto no gráfico | título e um ou dois rótulos | título, anotações, fonte e método |
+
+- O arquivo que tenta servir aos dois, o *slideumento*, costuma ter texto demais para projetar e explicação de menos para ler sozinho.
+- **Slide não é roteiro de leitura.** Se você precisa ler o slide para falar, falta ensaio: anote os pontos à parte, diga-os em voz alta e apresente antes a um colega.
+
+**No projeto final** há os dois: o dashboard, que alguém usa sozinho, e a apresentação, em que vocês conduzem.
+
+## A grande ideia, em uma frase {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 1, p. 29–31
+| *The 3-minute story & Big Idea*
+:::
+
+Dois testes para saber se a mensagem está clara:
+
+- **História de três minutos:** se só houvesse esse tempo, o que você diria?
+- **Grande ideia:** e se fosse **uma frase**? O conceito é de Nancy Duarte e tem três exigências:
+
+| Exigência | No nosso exemplo |
+|---|---|
+| Mostrar o **seu ponto de vista** | a comissão deve pedir uma projeção antes de votar |
+| Dizer **o que está em jogo** | a saúde pode tomar o espaço de outras áreas |
+| Ser uma **frase completa** | tem sujeito, verbo e pedido |
+
+::: {style="background: #f4f7fb; padding: 0.4em 0.8em; border-radius: 6px;"}
+"A saúde já custa R$ 1,5 bilhão a mais que a educação e pode tomar o espaço de outras áreas: antes de votar o orçamento, a comissão deve pedir uma projeção das duas."
+:::
+
+**Agora vocês (5 min):** escrevam a grande ideia do projeto do grupo. "Vamos falar sobre café" é um **tema**, e não uma ideia.
+
+## Escolha do visual: o mais fácil de ler {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 2, p. 35–37, 69
+| *Choosing an effective visual*
+:::
+
+Knaflic conta que usou só uma dúzia de tipos em mais de 150 visuais feitos num ano. Poucos tipos resolvem quase tudo:
+
+| O que você quer mostrar | Comece por | Onde vimos |
+|---|---|:-:|
+| um ou dois números | o próprio número, em texto | hoje |
+| valores exatos, cada um procura o seu | tabela, ou heatmap | aula 15 |
+| evolução no tempo | linhas | aula 15 |
+| comparação entre categorias | barras horizontais, em ordem | aula 15 |
+| antes e depois de várias categorias | *slopegraph* | hoje |
+| relação entre dois atributos | dispersão | aula 12 |
+
+- **O critério** é sempre o mesmo: o que for mais fácil **para o seu público** ler.
+- **O teste:** mostre a um colega e peça que diga em voz alta o que vê, o que conclui e que dúvidas tem.
+- **Tabela no telão** quase nunca funciona: enquanto o público lê, deixa de ouvir você. Deixe-a no apêndice.
+
+## Às vezes, basta o número {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 2, p. 38–40
+| *Simple text*
+:::
+
+![](figuras/basta-o-numero.svg){fig-alt="À esquerda, duas barras com a parcela da saúde na despesa, 30% em 2015 e 33% em 2024. À direita, a mesma informação em texto, com R$ 33 em destaque" .nostretch style="width: 80%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 2.2 e 2.3 do livro (p. 38–39), gerada por `scripts/gerar_figuras_storytelling.py`. Municípios do Sul de Minas, sem Varginha, que declarou valores errados em 2022 e 2023. Fonte: Tesouro Nacional, SICONFI.
+:::
+
+- Ter números não obriga a fazer um gráfico. Com um ou dois, o texto comunica mais depressa.
+- **Cuidado ao resumir demais:** "a parcela da saúde cresceu 11%" esconde que ela foi de 30 para 33 em cada 100. Mantenha os dois números.
+- Num dashboard, é o **cartão de indicador** do topo da página.
+
+## Slopegraph: antes e depois {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 2, p. 47–49
+| *Slopegraph*
+:::
+
+:::: {.columns}
+::: {.column width="38%"}
+- Uma linha por categoria: a **inclinação** mostra quem subiu e quem desceu.
+- Os rótulos nas pontas dispensam eixo e legenda.
+- Um só destaque: o resto fica como contexto.
+
+**Funciona** com dois momentos e poucas categorias. Se as linhas se amontoam, prefira barras com a diferença.
+
+**O preço:** o caminho entre 2015 e 2024 desaparece. Se ele importa, use linhas.
+:::
+::: {.column width="62%"}
+![](figuras/slopegraph.svg){fig-alt="Parcela de cinco funções na despesa em 2015 e 2024. Urbanismo, em azul, sobe de 8% para 10% e encontra a administração, que cai de 13% para 10%" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 2.10 e 2.11 do livro (p. 48–49), gerada por `scripts/gerar_figuras_storytelling.py`. Municípios do Sul de Minas, sem Varginha, que declarou valores errados em 2022 e 2023. Fonte: Tesouro Nacional, SICONFI.
+:::
+:::
+::::
+
+## Dois eixos verticais: separe {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 2, p. 66–68
+| *Secondary y-axis*
+:::
+
+![](figuras/dois-eixos.svg){fig-alt="Produção e valor da produção de café de 2015 a 2024. À esquerda, duas linhas num gráfico com dois eixos verticais. À direita, dois painéis, um acima do outro, com o mesmo eixo do tempo" .nostretch style="width: 82%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 2.26 e 2.27 do livro (p. 67–68), gerada por `scripts/gerar_figuras_storytelling.py`. Sul de Minas, valores correntes. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- **À esquerda**, é preciso descobrir qual linha usa qual eixo. E os cruzamentos depois de 2021 **não querem dizer nada**: basta mudar uma das escalas para que sumam.
+- **À direita**, cada painel tem sua unidade. A produção de 2024 ficou abaixo da de 2020, mas o valor quase dobrou.
+- **Outra saída:** uma série no gráfico e os valores da outra em texto.
+
+## Eliminação de entulho: ache os problemas {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 3, p. 71–73
+| *Cognitive load; Clutter*
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figuras/entulho-antes.svg){fig-alt="Gráfico de linhas poluído: moldura preta, grade escura, quadrados em todos os pontos, eixo de 0,000 a 5,000, datas na diagonal e legenda separada" width="100%"}
+:::
+::: {.column width="50%"}
+**Entulho** é o que ocupa espaço sem ajudar a entender.
+
+- Cada elemento gasta um pouco da atenção do público: é a **carga cognitiva**.
+- Pesa também o esforço que o gráfico **parece** exigir. Se parece difícil, muita gente nem tenta.
+- É a razão dados-tinta da [aula 17](../aula-17/slides.qmd), agora do ponto de vista de quem lê.
+
+**Em duplas, 3 minutos:** há seis coisas para tirar ou trocar neste gráfico. Quais?
+:::
+::::
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada na Fig. 3.17 do livro (p. 91), gerada por `scripts/gerar_figuras_storytelling.py`. Municípios do Sul de Minas, sem Varginha, que declarou valores errados em 2022 e 2023. Fonte: Tesouro Nacional, SICONFI.
+:::
+
+## Seis cortes {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 3, p. 90–98
+| *Decluttering: step-by-step*
+:::
+
+![](figuras/entulho-antes-depois.svg){fig-alt="À esquerda, o gráfico poluído com seis problemas numerados. À direita, o mesmo gráfico limpo, com duas linhas rotuladas" .nostretch style="width: 72%; display: block; margin: 0 auto;"}
+
+| | Corte | Por que dá para cortar |
+|:-:|------------|------------------|
+| 1 | moldura | fechamento: o olho completa o contorno |
+| 2 | linhas de grade | competem com os dados; se precisar delas, use cinza-claro |
+| 3 | marcador em todo ponto | a linha já mostra; guarde-o para o ponto que importa |
+| 4 | zeros à direita, datas inteiras e na diagonal | "5" diz o mesmo que "5,000"; o ano basta, na horizontal |
+| 5 | legenda separada | proximidade: o rótulo vai para a ponta da linha |
+| 6 | texto preto para linha colorida | semelhança: rótulo na cor da linha |
+
+Fechamento, proximidade e semelhança são leis da Gestalt ([aula 06](../aula-06/slides.qmd)). Símbolos como **%** e **R$** não são entulho.
+
+::: {.notes}
+Figura própria, inspirada na Fig. 3.24 do livro (p. 98), gerada por `scripts/gerar_figuras_storytelling.py`. Fonte dos dados: Tesouro Nacional, SICONFI. O gráfico limpo ainda não está pronto: falta destacar (próximos slides) e falta o texto (Títulos e anotações).
+:::
+
+## Alinhe e deixe respirar {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 3, p. 81–86
+| *Lack of visual order*
+:::
+
+![](figuras/alinhamento.svg){fig-alt="O mesmo slide em duas versões. À esquerda, textos centralizados, nomes na diagonal e uma seta inclinada. À direita, tudo alinhado à esquerda, com barras horizontais e margens livres" .nostretch style="width: 84%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 3.13 e 3.14 do livro (p. 81–82), gerada por `scripts/gerar_figuras_storytelling.py`. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+
+- **Alinhamento:** à direita, os textos começam em três linhas verticais. Centralizado, parecem soltos.
+- **Nada na diagonal:** num estudo de 2005 citado no livro, ler texto girado em 45° levou, em média, 52% mais tempo.
+- **Espaço em branco:** é a pausa de quem fala bem. Não preencha só porque sobrou lugar.
+- **Título no alto, à esquerda:** é por onde a leitura costuma começar.
 
 ## Foco da atenção: um destaque por vez {.smaller}
 
@@ -137,9 +359,46 @@ Em duplas, 5 minutos, com um gráfico do seu exercício 3:
 
 Se não bateu, mude **uma** coisa (cor, tamanho ou posição) e repita.
 
-## Títulos e anotações
+## Títulos: descreva ou conclua? {.smaller}
 
-*Em construção.*
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 5, p. 141
+| *Text is your friend; Action titles on slides*
+:::
+
+Duas pessoas podem olhar o mesmo gráfico e concluir coisas diferentes. Se há uma conclusão, **escreva-a**.
+
+| Título que descreve | Título que conclui |
+|---|---|
+| Despesa por função, 2015 a 2024 | A saúde já custa R$ 1,5 bilhão a mais que a educação |
+| Produção de café em 2024 | Os dez maiores produtores respondem por 31% do café |
+| Valor da produção de café | O valor do café quase dobrou em quatro anos, com produção menor |
+
+- **O teste:** o título tem **verbo**? Dá para **discordar** dele? Então conclui.
+- A descrição não some: vira **subtítulo**, com o quê, onde, quando e a unidade.
+- **O título não pode dizer mais que os dados.** "A pandemia fez a saúde custar mais" afirma uma causa que este gráfico não prova.
+- Na **exploração** (aulas 11 a 13), o título descritivo é o certo: ainda não há conclusão.
+
+## Palavras no gráfico {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 5, p. 141–145
+| *Text is your friend*
+:::
+
+![](figuras/palavras-no-grafico.svg){fig-alt="O mesmo gráfico de saúde e educação em duas versões. À esquerda, só linhas e valores. À direita, com título que conclui, unidade, anotação sobre 2020 e fonte" .nostretch style="width: 80%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 5.8 a 5.10 do livro (p. 143–144), gerada por `scripts/gerar_figuras_storytelling.py`. Municípios do Sul de Minas, sem Varginha, que declarou valores errados em 2022 e 2023. Fonte: Tesouro Nacional, SICONFI.
+:::
+
+| Sempre presente | Quando ajuda |
+|---|---|
+| título; nome e unidade de cada eixo; fonte | anotação: explica um pico, dá contexto, aponta onde olhar |
+
+- **Boa anotação:** curta, ao lado do ponto e com um fato que o desenho não mostra. Uma ou duas bastam.
+- "2020, primeiro ano da pandemia" situa o leitor **sem afirmar a causa**.
+- Eixo sem título só quando o subtítulo já diz a unidade, como aqui.
 
 ## Hierarquia visual no texto {.smaller}
 
@@ -177,3 +436,38 @@ Em 2024, a produção de café do Sul de Minas foi de 707 mil toneladas, contra 
 
 - Cor e tamanho chamam muito. Negrito, um pouco menos. Itálico, bem pouco. Use a força de cada um para marcar **a ordem de leitura**.
 - Só o primeiro nível leva cor e tamanho. O que é necessário, mas não é a mensagem, vai em cinza.
+
+## Agora vocês: reescreva o título {.smaller}
+
+Em duplas, 8 minutos. Para cada gráfico, escreva um **título que conclui**, um **subtítulo** e **uma anotação**.
+
+1. Linha: valor da produção de café no Sul de Minas, em R$ bilhões: 7,6 (2020), 7,9 (2021), 10,7 (2022), 9,4 (2023) e 15,0 (2024).
+2. Slopegraph da despesa municipal, de 2015 para 2024: educação de 25% para 23%, administração de 13% para 10%, saúde de 30% para 33%.
+3. Um gráfico do seu exercício 3.
+
+::: {.fragment}
+**Uma resposta para o 1:** *O valor do café subiu 60% em um ano* · Sul de Minas, em R$ bilhões correntes, 2020 a 2024 · anotação em 2024: "a produção subiu só 6%".
+
+**Para o 2:** *A saúde ganhou espaço no orçamento; educação e administração perderam* · % da despesa municipal, 2015 e 2024.
+:::
+
+**Em casa:** faça o mesmo com um gráfico seu, no [estudo da semana](index.qmd#estudo-da-semana).
+
+::: {.notes}
+Contas do item 1: valor de R$ 9,36 bilhões (2023) para R$ 15,01 bilhões (2024), alta de 60%; produção de 669 para 707 mil toneladas, alta de 6%. No item 2, lembrar que perder parcela não é gastar menos: em reais correntes, as três funções cresceram. Fontes: IBGE (PAM) e Tesouro Nacional (SICONFI).
+:::
+
+## Resumo {.smaller}
+
+1. **Contexto:** quem vai ver e o que deve fazer vêm antes dos dados.
+2. **Visual:** o mais fácil de ler. Às vezes, só o número.
+3. **Entulho:** corte o que não ajuda a entender.
+4. **Foco:** um destaque por vez, o resto em cinza.
+5. **Palavras:** título que conclui, subtítulo com a unidade, uma anotação e a fonte.
+
+**Próxima aula:** pensar como designer e montar a sequência da história.
+
+## Para saber mais {.smaller}
+
+- KNAFLIC, C. N. *Storytelling com dados*. Alta Books, 2019. Capítulos 1 a 5. As páginas indicadas nos slides são as da edição em inglês (*Storytelling with Data*, Wiley, 2015).
+- WILKE, C. O. *Fundamentals of Data Visualization*. O'Reilly, 2019: [cap. 22](https://clauswilke.com/dataviz/figure-titles-captions.html) (títulos, legendas e tabelas), gratuito, em inglês.

@@ -19,16 +19,183 @@ format:
 ## Roteiro da aula
 
 - Pensar como designer
+- Storyboard
 - Arco narrativo
 - Gêneros de visualização narrativa
 - Estudos de caso
 - Oficina de reformulação de um gráfico
 
+## Pensar como designer: pistas de uso {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 5, p. 127–129
+| *Affordances*
+:::
+
+Uma maçaneta pede para ser girada, e um botão, para ser apertado. Essa pista, que dispensa manual, chama-se ***affordance***. O gráfico também precisa dar pistas de como ser lido:
+
+| Pista | Pergunta que ela responde | Como dar |
+|---|---|---|
+| **Destacar** o importante | para onde olho? | um matiz, negrito, tamanho |
+| **Eliminar** distrações | o que posso ignorar? | cortar, resumir, pôr em cinza |
+| Criar **hierarquia** | em que ordem leio? | níveis de tamanho e de cor |
+
+- **Função antes da forma:** primeiro, o que o público deve conseguir **fazer** com os dados. Depois, o desenho que torna isso fácil. É a regra da [aula 17](../aula-17/slides.qmd).
+- **Destaque é escasso.** A recomendação citada no livro é realçar no máximo **10%** do visual.
+- **Num dashboard**, a pista também é de uso: o que é clicável precisa parecer clicável.
+
+Se o leitor se perde, a culpa costuma ser do desenho, e não dele.
+
+## O que mais dá para tirar? {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 5, p. 132–135
+| *Eliminate distractions*
+:::
+
+![](figuras/barras-ou-linhas.svg){fig-alt="Despesas de quatro funções de 2020 a 2024. À esquerda, vinte barras em tons de cinza. À direita, quatro linhas, com educação em azul e o salto de 2022 rotulado" .nostretch style="width: 82%; display: block; margin: 0 auto;"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada nas Figs. 5.2 a 5.5 do livro (p. 130–135), gerada por `scripts/gerar_figuras_storytelling.py`. Valores correntes. Municípios do Sul de Minas, sem Varginha, que declarou valores errados em 2022 e 2023. Fonte: Tesouro Nacional, SICONFI.
+:::
+
+Na aula 31 cortamos **entulho**. Agora o corte chega aos **dados**:
+
+- **Menos peças:** vinte barras viraram quatro linhas, e a legenda dos anos virou eixo.
+- **Menos precisão:** "3,5" basta. Ninguém decide nada pela segunda casa.
+- **Menos categorias:** as outras funções ficaram de fora. Somá-las em "Outras" seria outra opção.
+- **O teste:** se eu tirar isto, a mensagem muda? Se não, tire. Na dúvida, leve para o apêndice.
+
+## A ordem de leitura {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 5, p. 135–138
+| *Create a clear visual hierarchy of information*
+:::
+
+:::: {.columns}
+::: {.column width="38%"}
+Há mais de cem pontos, e o gráfico não parece complicado. Há uma **hierarquia**:
+
+1. **título**: o assunto;
+2. **vermelho**: o problema;
+3. **duas linhas**: a média e o corte de 10 mil hectares;
+4. **cinza**: o contexto.
+
+Os nomes dos quadrantes são **supercategorias**: poupam o leitor de cruzar os eixos.
+
+Só três municípios têm nome. Os oito virariam entulho.
+:::
+::: {.column width="62%"}
+![](figuras/hierarquia-quadrantes.svg){fig-alt="Dispersão da área colhida e do rendimento do café por município em 2024. Oito municípios com mais de 10 mil hectares e rendimento abaixo da média aparecem em vermelho" width="100%"}
+
+::: {style="font-size: 0.55em; color: #666;"}
+Figura própria, inspirada na Fig. 5.6 do livro (p. 136), gerada por `scripts/gerar_figuras_storytelling.py`. Fonte: IBGE, Produção Agrícola Municipal.
+:::
+:::
+::::
+
+::: {.notes}
+A média de 1,5 t/ha é a da região: produção total dividida pela área total. O corte de 10 mil hectares foi escolhido por nós, para separar os grandes. Vale perguntar o que mudaria com outro corte. Knaflic conta que ela lê primeiro os títulos e o marido foi direto ao vermelho: a hierarquia deve funcionar nos dois casos.
+:::
+
+## Simples de ler {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 5, p. 138–141
+| *Accessibility: don’t overcomplicate*
+:::
+
+Aqui, **acessível** quer dizer que pessoas com conhecimentos bem diferentes conseguem usar. Isso se soma à acessibilidade para quem tem daltonismo ([aula 19](../aula-19/slides.qmd)).
+
+**Se é difícil de ler, parece difícil de fazer.** Num estudo de 2008, os mesmos exercícios físicos foram descritos em duas fontes. Quem leu na fonte rebuscada achou que a rotina levaria mais tempo e teve menos vontade de tentar.
+
+| Em vez de | Prefira |
+|---|---|
+| várias fontes, tamanho pequeno | uma fonte, legível do fundo da sala |
+| "despesa empenhada por função (DCA, Anexo I-E)" | "gasto das prefeituras por área", com o termo técnico na nota |
+| siglas sem explicação | nome por extenso na primeira vez |
+| o gráfico mais sofisticado | o mais simples que responde à pergunta |
+
+Simplificar não é empobrecer: é **não complicar além do necessário**.
+
+## Estética: capricho que se nota {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 5, p. 145–148
+| *Aesthetics*
+:::
+
+Um desenho agradável **parece** mais fácil de usar, e o público tem mais paciência com ele. Não é preciso ser artista. Confira três coisas:
+
+| | Pergunta | Sinal de problema |
+|------|-------------|------------|
+| **Cor** | cada cor tem um motivo? | arco-íris, molduras coloridas |
+| **Alinhamento** | os elementos formam linhas verticais e horizontais? | título centralizado sobre rótulos soltos |
+| **Espaço em branco** | separa grupos e preserva as margens? | gráfico esticado até a borda, rótulo longe do dado |
+
+- **Treine o olho:** guarde gráficos de que gostou e anote **o que** funciona neles. Imitar um bom exemplo é um jeito legítimo de aprender.
+- **O limite:** beleza torna o público mais tolerante, mas não conserta gráfico errado. A ordem continua sendo função primeiro, forma depois.
+
+## E se o público não aceitar? {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 5, p. 149–150
+| *Acceptance*
+:::
+
+"Sempre fizemos com pizza em 3D." Mudar o que as pessoas conhecem incomoda. Quatro estratégias:
+
+1. **Explique o ganho:** o que dá para ver agora que antes não dava?
+2. **Mostre lado a lado:** o antes e o depois costumam convencer sozinhos.
+3. **Ofereça opções:** leve duas ou três versões e peça opinião.
+4. **Conquiste um aliado:** converse antes com alguém que o grupo escuta e use as sugestões dele.
+
+**E se o problema for o seu gráfico?** Mostre-o a alguém de fora, sem explicar, e peça que pense em voz alta. A resistência pode ter razão.
+
+## Antes da história: storyboard no papel {.smaller}
+
+::: {.secao-livro .selo-longo}
+| Knaflic cap. 1, p. 31–33
+| *Storyboarding*
+:::
+
+O **storyboard** é o esqueleto da apresentação: uma ideia por papelzinho, em ordem. Faça **fora do computador**: é mais fácil descartar um papel que um slide que deu trabalho.
+
+:::: {style="display: flex; gap: 12px; font-size: 0.8em; margin: 0.6em 0;"}
+::: {style="flex: 1; background: #fff4c2; padding: 0.2em 0.6em; text-align: left;"}
+**1. Situação**
+
+Saúde e educação são os dois maiores gastos das prefeituras
+:::
+::: {style="flex: 1; background: #fff4c2; padding: 0.2em 0.6em; text-align: left;"}
+**2. Mudança**
+
+Em 2019, a diferença era de R$ 0,4 bilhão
+:::
+::: {style="flex: 1; background: #fff4c2; padding: 0.2em 0.6em; text-align: left;"}
+**3. Evidência**
+
+Em 2024, chegou a R$ 1,5 bilhão (gráfico)
+:::
+::: {style="flex: 1; background: #fff4c2; padding: 0.2em 0.6em; text-align: left;"}
+**4. Consequência**
+
+Outras áreas podem perder espaço
+:::
+::: {style="flex: 1; background: #cfe3fa; padding: 0.2em 0.6em; text-align: left;"}
+**5. Pedido**
+
+Projetar as duas áreas antes de votar o orçamento
+:::
+::::
+
+- O papel azul é a **grande ideia** da aula 31. Ela pode vir no fim ou **abrir** a apresentação, para ninguém perder o principal.
+- Mostre o esqueleto a quem pediu o trabalho antes de fazer os slides.
+
+**No projeto final:** montem o storyboard do grupo com cinco papéis. Troquem dois de lugar: a história melhora?
+
 <!-- Slides em construção: desenvolva o conteúdo abaixo. -->
-
-## Pensar como designer
-
-*Em construção.*
 
 ## Arco narrativo
 
