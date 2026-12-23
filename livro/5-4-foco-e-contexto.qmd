@@ -1,13 +1,254 @@
 ---
 title: "5.4 Foco+contexto"
 subtitle: "Capítulo 5 · Interação"
+resources:
+  - figuras/px-*.html
+  - apps/*.py
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [29](../aulas/aula-29/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [29](../aulas/aula-29/index.qmd).
 
-## O que vem nesta seção
+Você abre o mapa do celular e aproxima até ler o nome da rua. Em que parte da cidade ela fica? Para saber, precisa afastar. E, ao afastar, o nome da rua some.
 
-- Omitir, sobrepor e distorcer
-- O preço da distorção
-- Zoom semântico
-- Range slider e zoom no Plotly e no Dash
+É o dilema desta seção: o **foco**, que é o detalhe, e o **contexto**, que é o lugar dele no todo. Queremos os dois ao mesmo tempo.
+
+Um jeito simples você já pode experimentar. A tira de baixo mostra a série inteira. A janela dentro dela diz que parte aparece em cima. Arraste as bordas da janela:
+
+::: {.content-visible when-format="html"}
+<iframe src="figuras/px-periodo.html" title="Admissões por mês no Sul de Minas, com um controle embaixo que mostra a série inteira e escolhe o período ampliado" width="100%" height="440" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible unless-format="html"}
+![Admissões com carteira por mês. No site, a janela da tira de baixo escolhe o período.](figuras/px-periodo.svg)
+:::
+
+Fonte: Ministério do Trabalho e Emprego, Novo CAGED, janeiro de 2020 a outubro de 2026.
+
+Em cima, você vê a queda de cada dezembro. Embaixo, sabe em que ponto da história está.
+
+## Quatro caminhos
+
+| Caminho | O que acontece com o contexto | Exemplo |
+|---|---|---|
+| **Duas visões** | fica num gráfico à parte | a tira do gráfico acima |
+| **Omitir** (*elide*) | vira resumo, ou some | o sumário de um livro |
+| **Sobrepor** (*superimpose*) | continua atrás de uma lente | a lupa de um site de compras |
+| **Distorcer** (*distort*) | é espremido em volta | o olho mágico da porta |
+
+: {tbl-colwidths="[24,40,36]"}
+
+O primeiro é a visão geral com detalhe, da seção [5.2](5-2-multiplas-visoes.qmd). Os outros três põem foco e contexto **no mesmo gráfico**, e esse é o sentido estrito de **foco+contexto** (*focus+context*).
+
+### Omitir
+
+Pense no menu deste livro, no site, à esquerda da página. O capítulo que você lê está aberto, com todas as seções. Os outros mostram só o título. O programa deu a cada item um **grau de interesse**, conforme a importância dele e a distância até onde você está.
+
+Essa conta foi proposta por George Furnas nos anos 1980 e é a base de quase tudo o que veio depois.
+
+### Sobrepor e distorcer
+
+Experimente as três lentes nesta rede de divisas, a mesma da seção [4.6](4-6-redes-e-arvores.qmd):
+
+::: {.content-visible when-format="html"}
+<iframe src="../aulas/aula-29/figuras/d3-lentes.html" title="Rede de divisas dos municípios do Sul de Minas com três lentes: fisheye, lupa comum e destaque dos vizinhos" width="100%" height="470" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible unless-format="html"}
+![A rede de divisas com a lente. No site, há três lentes para comparar.](figuras/d3-lentes.png)
+:::
+
+Fonte: IBGE, malha municipal. Demonstração em D3.
+
+- A **lupa** aumenta e **cobre** o que está em volta. Você lê o nome e perde os vizinhos.
+- O **fisheye**, ou olho de peixe, aumenta o centro e **espreme** o que está em volta. Nada é coberto, e tudo muda de forma.
+- **Destacar os vizinhos** não aumenta nada. Se a pergunta é "quem faz divisa com quem?", responde melhor do que as outras duas.
+
+## O preço da distorção
+
+As três barras da figura medem **o mesmo**. À direita, passou uma lente:
+
+![Três barras iguais, sem lente e com lente. Dados inventados.](figuras/distorcao.svg){fig-alt="À esquerda, três barras do mesmo tamanho, em azul, laranja e verde, sobre uma grade regular. À direita, a grade está esticada no centro e espremida nas bordas. A barra laranja, no centro, ficou três vezes mais comprida do que as outras duas."}
+
+A laranja ficou com o **triplo** do comprimento das outras. Todo o trabalho da seção [4.2](4-2-regras-de-design.qmd), de fazer o tamanho acompanhar o número, foi desfeito.
+
+Três problemas aparecem juntos:
+
+1. **Comprimentos e distâncias deixam de valer.** Nunca distorça quando a tarefa for medir.
+2. **O leitor pode não perceber.** Sem a grade ao fundo, quem diria que as barras eram iguais? Se for distorcer, mostre a grade ou a borda da lente.
+3. **As coisas mudam de lugar** a cada movimento, e a pessoa se perde.
+
+A distorção funciona melhor em **redes e árvores**, em que importa quem está ligado a quem, e não o tamanho da linha. Também vai bem com formas muito conhecidas: num mapa do Brasil, você nota o que foi esticado.
+
+A minha sugestão é tentar nesta ordem: duas visões, depois destaque, depois filtro. A distorção é o último recurso.
+
+## Zoom semântico
+
+No zoom comum, o **geométrico**, tudo cresce junto, como numa foto. No **zoom semântico** (*semantic zoom*), o que é desenhado **muda** conforme o espaço. É o que o mapa do celular faz: de longe, estradas e cidades; de perto, ruas; mais perto, lojas.
+
+Compare os dois:
+
+::: {.content-visible when-format="html"}
+<iframe src="../aulas/aula-29/figuras/d3-zoom.html" title="Mapa do café no Sul de Minas com zoom semântico e zoom geométrico" width="100%" height="470" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible unless-format="html"}
+![O mapa do café. No site, aproxime nos dois modos e compare o que aparece.](figuras/d3-zoom.png)
+:::
+
+Fonte: IBGE, Produção Agrícola Municipal. Demonstração em D3.
+
+No semântico, um município pequeno na tela mostra só a cor. Quando ganha espaço, mostra o nome. Com mais espaço ainda, mostra a história da produção. Cada nível responde a uma pergunta diferente:
+
+| Distância | Pergunta | O que desenhar |
+|---|---|---|
+| Longe | Onde há mais? | cor |
+| No meio | Quem são? | cor e nome |
+| Perto | Como mudou? | nome, linha do tempo e valor |
+
+: {tbl-colwidths="[20,34,46]"}
+
+## No Plotly
+
+A tira do primeiro gráfico se chama **range slider** e custa uma linha:
+
+```python
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+emprego["data"] = pd.to_datetime(dict(year=emprego["ano"], month=emprego["mes"], day=1))
+
+mensal = emprego.groupby("data", as_index=False)["admissoes"].sum()
+
+fig = px.line(mensal, x="data", y="admissoes", template="plotly_white",
+              labels={"data": "", "admissoes": "Admissões no mês"})
+fig.update_xaxes(
+    rangeslider_visible=True,                 # a tira de baixo
+    range=["2023-01-01", "2024-12-31"],       # o período que abre em foco
+)
+fig.update_yaxes(rangemode="tozero", tickformat=",.0f")
+fig.update_layout(separators=",.")
+fig.show()
+```
+
+<!-- figura: px-periodo -->
+
+O `range` escolhe com que período o gráfico abre. Comece por um trecho que tenha algo a mostrar. Se abrir com tudo, muita gente não percebe que a tira se mexe.
+
+## No Dash
+
+Um zoom semântico completo pede D3. Um caminho mais simples é deixar o leitor escolher o **nível**:
+
+![O app com o nível de microrregião. Fonte: Ministério do Trabalho e Emprego, Novo CAGED.](figuras/app-5-4.png){fig-alt="Página com três opções de nível, região, microrregião e maiores municípios, com microrregião escolhida. Embaixo, um gráfico com dez linhas de emprego e uma tira para escolher o período."}
+
+```{.python filename="app.py"}
+from dash import Dash, dcc, html, Input, Output
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+emprego["data"] = pd.to_datetime(dict(year=emprego["ano"], month=emprego["mes"], day=1))
+emprego["regiao"] = "Sul de Minas"
+
+maiores = emprego.groupby("municipio")["estoque"].max().nlargest(10).index
+```
+
+```{.python filename="app.py"}
+app = Dash()
+
+app.layout = html.Div([
+    html.H1("Empregos com carteira no Sul de Minas"),
+    dcc.RadioItems(id="nivel", value="regiao", inline=True, options=[
+        {"label": "Região", "value": "regiao"},
+        {"label": "Microrregiões", "value": "microrregiao"},
+        {"label": "Dez maiores municípios", "value": "municipio"},
+    ]),
+    dcc.Graph(id="linhas"),
+])
+
+@app.callback(
+    Output("linhas", "figure"),
+    Input("nivel", "value"),
+)
+def desenhar_linhas(nivel):
+    dados = emprego
+    if nivel == "municipio":
+        dados = emprego[emprego["municipio"].isin(maiores)]
+    soma = dados.groupby(["data", nivel], as_index=False)["estoque"].sum()
+    fig = px.line(soma, x="data", y="estoque", color=nivel, template="plotly_white",
+                  labels={"data": "", "estoque": "Empregos", nivel: ""})
+    fig.update_xaxes(rangeslider_visible=True)
+    fig.update_layout(uirevision="fixo")     # não perder o zoom ao trocar de nível
+    return fig
+
+app.run(debug=True)
+```
+
+O arquivo completo está em [app-5-4.py](apps/app-5-4.py). O nível escolhido é o **nome de uma coluna**, e vai direto para o `groupby`. É a agregação da seção [5.3](5-3-reducao-de-dados.qmd), com um botão na frente.
+
+O `uirevision="fixo"` resolve um incômodo comum. Cada callback devolve uma figura nova, e o zoom do leitor voltaria ao começo. Com essa linha, o Plotly mantém o período que ele escolheu.
+
+Nas opções, `label` é o que aparece na tela, e `value` é o que chega na função. Ninguém precisa ler `microrregiao` sem acento.
+
+## O capítulo inteiro, em cinco saídas
+
+Quando os dados não cabem num gráfico, há cinco coisas a tentar:
+
+| Saída | Seção | Cuidado principal |
+|---|---|---|
+| **Derivar** um atributo melhor | [3.6](3-6-qualidade-e-transformacao.qmd) | dizer a conta que foi feita |
+| **Mudar** a visão | [5.1](5-1-manipular-a-visao.qmd) | a memória do leitor |
+| **Dividir** em visões | [5.2](5-2-multiplas-visoes.qmd) | mesma escala, ligação entre elas |
+| **Reduzir** | [5.3](5-3-reducao-de-dados.qmd) | avisar o que ficou de fora |
+| **Juntar** foco e contexto | esta | a distorção engana |
+
+: {tbl-colwidths="[32,14,54]"}
+
+Elas se combinam. O app desta seção deriva, muda e reduz. E vale lembrar que interação é um custo para quem usa. Se todo mundo precisa dar o mesmo clique para ver o que importa, mostre isso já na abertura.
+
+## Pratique
+
+1. Que caminho você usaria? a) Dez anos do preço diário do café, e a pergunta é sobre a semana da geada. b) Uma rede com mil empresas, e a pergunta é quem negocia com uma delas. c) Um mapa que vai dos estados até os bairros.
+2. Por que um fisheye num gráfico de barras é uma má ideia?
+3. O zoom do Plotly, ao arrastar o mouse, é geométrico ou semântico?
+4. No primeiro gráfico, ponha a janela em 2020. Em que mês houve menos admissões?
+5. Tire o `uirevision` do app, escolha um período e troque de nível. O que acontece?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) Duas visões, com range slider. b) Destacar os vizinhos. c) Zoom semântico.
+
+**2.** A barra existe para ser medida, e a lente muda o comprimento de cada uma conforme o lugar.
+
+**3.** Geométrico, com um detalhe: os pontos e as letras não crescem, só o espaço entre eles. Se ao aproximar surgissem os nomes, seria semântico.
+
+**4.** Em abril, com cerca de 8,5 mil, no começo da pandemia.
+
+**5.** O gráfico volta a mostrar a série inteira a cada troca, e é preciso escolher o período de novo.
+:::
+
+## Resumo
+
+- Foco é o detalhe, e contexto é o lugar dele no todo.
+- Há quatro caminhos: duas visões, omitir, sobrepor e distorcer.
+- A distorção estraga comprimentos e distâncias. Deixe-a para redes, e por último.
+- No zoom semântico, muda o que é desenhado, e não só o tamanho.
+- No Plotly, `rangeslider_visible=True`. No Dash, um controle de nível é um bom começo.
+- O que todos precisam ver não deve depender de um clique.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Admissões e empregos por mês.)
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (O mapa do zoom semântico.)
+- FURNAS, George W. Generalized fisheye views. In: *Proceedings of CHI '86*. New York: ACM, 1986. p. 16–23. (O grau de interesse e a ideia do fisheye. Em inglês.)
+
+Para ir além:
+
+- MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 14. (Foco+contexto e o custo da distorção. Em inglês.)
+- MURRAY, Scott. *Interactive data visualization for the web*. 2. ed. Sebastopol: O'Reilly, 2017. (Para quem quiser aprender D3, a biblioteca das demonstrações deste capítulo. Em inglês.)
+- PLOTLY. *Range slider and selector in Python*. Disponível em: <https://plotly.com/python/range-slider/>. (Mais opções da tira. Em inglês.)
