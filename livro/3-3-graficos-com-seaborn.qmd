@@ -70,7 +70,7 @@ Agora se vê. A nuvem **desce** da esquerda para a direita. Entre os municípios
 
 Por quê? O gráfico não diz. Um palpite razoável é que uma escola tem custos que não diminuem muito quando há poucos alunos, e em cidade pequena eles se dividem por menos gente. É uma hipótese para investigar, e não uma conclusão.
 
-Dois pontos fogem da nuvem. **Extrema** gasta como uma cidade de 2 mil habitantes, e já vimos que o PIB dela é muito alto. **Carmo do Rio Claro** declarou R\$ 436 por habitante, quando no ano anterior eram R\$ 1.318. Desconfie. A seção [3.6](3-6-qualidade-e-transformacao.qmd) trata disso.
+Dois pontos fogem da nuvem. **Extrema** gasta como uma cidade de 2 mil habitantes, e o PIB por habitante dela é o maior da região, como veremos na seção [3.4](3-4-distribuicoes.qmd). **Carmo do Rio Claro** declarou R\$ 436 por habitante, quando no ano anterior eram R\$ 1.318. Desconfie. A seção [3.6](3-6-qualidade-e-transformacao.qmd) trata disso.
 
 A escala logarítmica tem dois cuidados. Ela não aceita zero nem valor negativo. E muita gente lê o eixo como se fosse comum, por isso o aviso no nome dele.
 

@@ -172,7 +172,7 @@ def duas_dimensoes():
                               (20000, 1e9, LARANJA, "mais de 20 mil")]:
         m = ((pop > lo) & (pop <= hi)).to_numpy()
         ax.scatter(xy[m, 0], xy[m, 1], s=34, color=cor, label=nome, edgecolors="white", linewidths=0.5, zorder=2 if cor != "#c3c8d0" else 1)
-    for n in ["Carmo do Rio Claro"]:
+    for n in ["Carmo do Rio Claro", "Fortaleza de Minas"]:
         i = list(z.index).index(n)
         ax.annotate(n, xy[i], xytext=(8, 4), textcoords="offset points", fontsize=10, color=APOIO)
     ax.legend(frameon=False, fontsize=10, loc="lower left")
