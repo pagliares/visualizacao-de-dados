@@ -115,7 +115,7 @@ def partes():
 def paralelas():
     nomes = ["Varginha", "Extrema", "Ibiraci", "Senador José Bento"]
     t = indicadores.merge(cafe24[["cod_ibge", "area_colhida_ha"]], on="cod_ibge", how="left")
-    t["cafe_pct"] = (t["area_colhida_ha"].fillna(0) / 100 / t["area_km2"] * 100)
+    t["cafe_pct"] = t["area_colhida_ha"] / 100 / t["area_km2"] * 100  # sem dado: a linha para antes deste eixo
     colunas = [("populacao_2022", "População", True), ("pib_per_capita_2022_reais", "PIB por\nhabitante", True),
                ("cresc_pop_2010_2022_pct_aa", "Crescimento\nda população", False), ("cafe_pct", "Território\ncom café", False)]
     y, limites = {}, []

@@ -185,7 +185,7 @@ Troque as colunas de lugar e veja o que acontece. Com `hue="rendimento_kg_ha"` e
 
 **4.** A comparação depende do ângulo e da área, e as diferenças são pequenas. Barras alinhadas usam a posição numa mesma escala e mostram a ordem de imediato. Com os números escritos, ficaria ainda mais claro.
 
-**5.** Que a produção quadruplicou, ou quase isso. A área da segunda xícara é quatro vezes maior. Bastaria desenhar duas xícaras iguais, ou duas barras.
+**5.** Que a produção cresceu bem mais do que o dobro. A área da segunda xícara é quatro vezes maior. Pela conta da seção, 4^0,7^, ela parece cerca de 2,6 vezes maior. E quem calcular pela área vai achar que a produção quadruplicou. Bastaria desenhar duas xícaras iguais, ou duas barras.
 :::
 
 ## Resumo

@@ -181,7 +181,7 @@ bebes["capitulo_cid10"].value_counts().head(3)
 
 Das 287 mortes, 173 têm origem na gestação, no parto ou nos primeiros dias de vida. A próxima pergunta seria se a proporção é parecida entre os municípios, e qual é o acesso ao pré-natal em cada um. O arquivo não responde a tudo, mas agora sabemos o que perguntar.
 
-Nenhum dos oito números do `describe` avisou sobre os bebês. Foi o desenho.
+O `describe` até deu uma pista: o `min` igual a 0. Mas um mínimo pode ser uma pessoa só. Quem mostrou que eram 287 foi o desenho.
 
 ## Que gráfico usar
 
