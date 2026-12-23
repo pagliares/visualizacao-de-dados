@@ -174,7 +174,7 @@ Troque o 1 por outros números. Em vários sorteios, nenhum ponto cai perto do t
 Para os conceitos:
 
 - MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Cap. 8. (Campos escalares e vetoriais. Em inglês.)
-- TELEA, Alexandru C. *Data visualization: principles and practice*. 2. ed. Boca Raton: CRC Press, 2015. (O livro da bibliografia que mais se dedica a campos, com um capítulo sobre amostragem. Em inglês.)
+- TELEA, Alexandru C. *Data visualization: principles and practice*. 2. ed. Boca Raton: CRC Press, 2015. (O livro da bibliografia que mais se dedica a campos, e o capítulo 3 trata da amostragem. Em inglês.)
 
 Para ir além:
 

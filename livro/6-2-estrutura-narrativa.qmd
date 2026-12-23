@@ -83,7 +83,7 @@ Numa apresentação, você conduz. Num painel, o leitor. Entre os dois há muito
 
 Eles se misturam, e nenhum é o melhor. Slides podem ter gráficos anotados, e uma página pode ter um vídeo.
 
-A outra descoberta do estudo é a mais útil para quem faz um painel. Uma estrutura muito comum é a **taça de martíni** (*martini glass*). A haste é estreita: o autor conta **uma** história, com começo e fim. Depois a taça se abre, e o leitor explora à vontade.
+A outra descoberta do estudo é a mais útil para quem faz um painel. A estrutura mais comum entre as visualizações interativas que eles examinaram é a **taça de martíni** (*martini glass*). A haste é estreita: o autor conta **uma** história, com começo e fim. Depois a taça se abre, e o leitor explora à vontade.
 
 No Dash, isso quer dizer que o painel **abre** com um título que conclui, um destaque e uma anotação. Os filtros vêm depois. É o contrário do painel que abre em branco com seis listas, à espera de que alguém saiba o que perguntar.
 

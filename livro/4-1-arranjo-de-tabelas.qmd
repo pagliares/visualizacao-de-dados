@@ -233,7 +233,7 @@ Para os dados e os fatos:
 - IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Café colhido, área e rendimento.)
 - IBGE. *Censo Demográfico 2022* e *Produto Interno Bruto dos Municípios 2022*. Disponível em: <https://sidra.ibge.gov.br>. (População, crescimento e PIB.)
 - ZACKS, Jeff; TVERSKY, Barbara. Bars and lines: a study of graphic communication. *Memory & Cognition*, v. 27, n. 6, p. 1073–1079, 1999. (O experimento das barras e das linhas. Em inglês.)
-- SHNEIDERMAN, Ben. Tree visualization with tree-maps: 2-d space-filling approach. *ACM Transactions on Graphics*, v. 11, n. 1, p. 92–99, 1992. (A invenção do treemap. Em inglês.)
+- SHNEIDERMAN, Ben. Tree visualization with tree-maps: a 2-d space-filling approach. *ACM Transactions on Graphics*, v. 11, n. 1, p. 92–99, 1992. (A invenção do treemap. Em inglês.)
 
 Para ir além:
 

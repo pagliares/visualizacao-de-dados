@@ -88,7 +88,7 @@ O **viridis**, à direita, foi feito para corrigir isso. Ele muda de matiz, o qu
 
 ## Quem não vê como você
 
-Cerca de **1 em cada 12 homens** e 1 em cada 200 mulheres têm alguma forma de daltonismo, segundo estudos feitos principalmente com europeus. Numa sala com 40 alunos, é provável que haja um ou dois. O tipo mais comum dificulta separar o vermelho do verde.
+Cerca de **1 em cada 12 homens** e 1 em cada 250 mulheres confundem o vermelho e o verde, segundo estudos feitos principalmente com europeus. Numa sala com 40 alunos, é provável que haja um ou dois. Esse é o tipo mais comum de **daltonismo**.
 
 ![Saldo de empregos com carteira em cada mês de 2025, no Sul de Minas. À direita, uma simulação de deuteranopia, um dos tipos de daltonismo. Fonte: Ministério do Trabalho e Emprego, Novo CAGED.](figuras/daltonismo.svg){fig-alt="Quatro gráficos de barras iguais. Em verde e vermelho, a simulação deixa as barras positivas e negativas no mesmo tom de oliva. Em azul e laranja, a simulação deixa as positivas azuis e as negativas em amarelo escuro, bem diferentes."}
 

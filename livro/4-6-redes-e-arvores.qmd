@@ -78,7 +78,7 @@ A ordem importa muito. Aqui, escolhi uma que aproxima os vizinhos, e os azuis se
 
 : {tbl-colwidths="[40,30,30]"}
 
-Mohammad Ghoniem e colegas compararam os dois em 2005. O nó-aresta foi melhor em redes pequenas e em seguir caminhos. Com mais de vinte nós e muitas ligações, a matriz ganhou em quase todo o resto.
+Mohammad Ghoniem e colegas compararam os dois em 2005. O nó-aresta foi melhor em redes pequenas e em seguir caminhos. Com mais de vinte nós, a matriz ganhou na maioria das outras tarefas.
 
 ## Desenhar árvores
 
@@ -217,7 +217,7 @@ Para os dados e os fatos:
 - IBGE. *API de malhas geográficas*. [Documentação](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3). (As divisas foram calculadas a partir dos contornos dos municípios.)
 - BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E, 2024. Disponível em: <https://siconfi.tesouro.gov.br>. (Gasto das prefeituras por área.)
 - FRUCHTERMAN, Thomas M. J.; REINGOLD, Edward M. Graph drawing by force-directed placement. *Software: Practice and Experience*, v. 21, n. 11, p. 1129–1164, 1991. (O método usado pelo `spring_layout`. Em inglês.)
-- GHONIEM, Mohammad; FEKETE, Jean-Daniel; CASTAGLIOLA, Philippe. On the readability of graphs using node-link and matrix-based representations. *Information Visualization*, v. 4, n. 2, p. 114–135, 2005. (A comparação entre os dois desenhos. Em inglês.)
+- GHONIEM, Mohammad; FEKETE, Jean-Daniel; CASTAGLIOLA, Philippe. On the readability of graphs using node-link and matrix-based representations: a controlled experiment and statistical analysis. *Information Visualization*, v. 4, n. 2, p. 114–135, 2005. (A comparação entre os dois desenhos. Em inglês.)
 
 Para ir além:
 

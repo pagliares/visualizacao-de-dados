@@ -144,7 +144,7 @@ O preço são as pontas. A linha azul começa depois e termina antes, porque ali
 
 ## Quando o grupo muda a resposta
 
-Em 344 pinguins da Antártida, foram medidos o comprimento e a altura do bico. Bico mais comprido é bico mais baixo?
+Em 342 pinguins da Antártida, foram medidos o comprimento e a altura do bico. Bico mais comprido é bico mais baixo?
 
 ![Medidas do bico de pinguins de três espécies. Dados: Horst, Hill e Gorman (2020), domínio público.](figuras/simpson.svg){fig-alt="Duas dispersões com os mesmos pontos. À esquerda, todos em cinza, com uma reta que desce. À direita, coloridos por espécie, com três retas que sobem: Adélia, Barbicha e Gentoo."}
 
@@ -216,7 +216,7 @@ Para os dados e os fatos:
 - BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Empregos e admissões por município.)
 - BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*, 2020. Disponível em: <https://opendatasus.saude.gov.br>. (Óbitos por município de residência.)
 - HORST, Allison; HILL, Alison; GORMAN, Kristen. *palmerpenguins*. 2020. Disponível em: <https://allisonhorst.github.io/palmerpenguins/>. (Os pinguins. Em inglês.)
-- SIMPSON, E. H. The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society, Series B*, v. 13, n. 2, p. 238–241, 1951. (O artigo que deu nome ao paradoxo. Em inglês.)
+- SIMPSON, E. H. The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society, Series B*, v. 13, n. 2, p. 238–241, 1951. (O paradoxo ganhou o nome do autor deste artigo. Em inglês.)
 
 Para ir além:
 
