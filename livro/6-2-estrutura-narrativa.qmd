@@ -5,7 +5,7 @@ subtitle: "Capítulo 6 · Storytelling"
 
 [Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [32](../aulas/aula-32/index.qmd).
 
-"Em 2025, o Sul de Minas nunca recebeu tanto por café. **Mas** vendeu menos. **E** os maiores clientes foram os que mais recuaram."
+"Em 2025, o Sul de Minas nunca recebeu tanto por café. **Mas** vendeu menos. **E** os três maiores clientes compraram menos."
 
 São três frases, e você quer saber o que vem depois. Agora a versão que costuma aparecer em apresentações: "Neste slide, o valor exportado. Neste, o volume. Neste, os destinos."
 

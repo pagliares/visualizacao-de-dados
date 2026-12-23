@@ -162,7 +162,7 @@ E olhe o que apareceu: os pontos se **empilham** em certos valores, como 1.500 e
 
 ## Trabalho de detetive
 
-John Tukey, que criou o boxplot e deu nome à análise exploratória, comparava a exploração ao trabalho de um **detetive**: juntar pistas, sem saber ainda quem é o culpado. O juiz vem depois, com outros métodos.
+John Tukey, que criou o boxplot e popularizou o nome "análise exploratória", comparava a exploração ao trabalho de um **detetive**: juntar pistas, sem saber ainda quem é o culpado. O juiz vem depois, com outros métodos.
 
 Na prática, é um ciclo. Uma pergunta leva a um gráfico, o gráfico traz uma surpresa, e a surpresa vira outra pergunta. A nossa surpresa foi o pico no zero:
 
