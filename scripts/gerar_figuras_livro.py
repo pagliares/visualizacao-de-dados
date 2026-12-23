@@ -1,4 +1,4 @@
-"""Gera as figuras do livro, em SVG, na pasta livro/figuras/.
+"""Gera as figuras dos capítulos 1 e 2 do livro, em SVG, na pasta livro/figuras/.
 
 Seção 1.1
 1. anscombe.svg: os quatro conjuntos de Anscombe (1973), redesenhados.
@@ -492,6 +492,9 @@ def retangulos():
     salvar(fig, "retangulos")
 
 
-for figura in (anscombe, duas_cidades, analise, comunicacao, quatro_tipos, tres_ordens, tres_tarefas,
-               cinco_canais, microrregioes_cor, municipios_cafe, destaque, gestalt, weber, retangulos):
-    figura()
+# Os scripts dos capítulos seguintes (gerar_figuras_livro_cap3.py em diante)
+# importam daqui as cores, os dados e a função salvar().
+if __name__ == "__main__":
+    for figura in (anscombe, duas_cidades, analise, comunicacao, quatro_tipos, tres_ordens, tres_tarefas,
+                   cinco_canais, microrregioes_cor, municipios_cafe, destaque, gestalt, weber, retangulos):
+        figura()

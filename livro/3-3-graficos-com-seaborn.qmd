@@ -3,10 +3,267 @@ title: "3.3 Gráficos com seaborn"
 subtitle: "Capítulo 3 · Ferramental e EDA"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [10](../aulas/aula-10/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [10](../aulas/aula-10/index.qmd).
 
-## O que vem nesta seção
+Cidade maior é cidade mais rica? Temos a população e o PIB por habitante dos 146 municípios do Sul de Minas. Fiz o gráfico mais simples possível, com uma linha de código, e ele não respondeu nada: quase todos os pontos se amontoaram num canto. Três mudanças depois, a resposta apareceu.
 
-- Das colunas da tabela às marcas e aos canais
-- Cor, tamanho e facetas
-- Eixos e sistemas de coordenadas
+![O mesmo dado em quatro passos. Os painéis 3 e 4 mostram só duas microrregiões, e o tamanho é a área do município. Fonte: IBGE, Censo 2022 e PIB dos Municípios 2022.](figuras/camadas.svg){fig-alt="Quatro gráficos de dispersão de PIB por habitante contra população. No primeiro, os pontos se amontoam no canto inferior esquerdo, com um ponto isolado no alto. No segundo, com escalas logarítmicas, a nuvem se espalha e sobe de leve. No terceiro, só duas microrregiões, em azul e laranja. No quarto, o tamanho do ponto muda conforme a área."}
+
+Esta seção mostra como dar cada um desses passos. O conteúdo novo é pouco, porque o vocabulário você já tem: são as marcas e os canais da seção [2.3](2-3-marcas-e-canais.qmd), agora escritos em Python.
+
+## Uma frase com lacunas
+
+O **seaborn** é uma biblioteca de gráficos estatísticos. Quase todas as suas funções seguem o mesmo molde:
+
+> Com **esta tabela**, desenhe **esta marca**, com **esta coluna** em cada **canal**.
+
+A função diz a marca. Os argumentos dizem os canais:
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+cidades = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+
+sns.scatterplot(data=cidades, x="populacao_2022", y="pib_per_capita_2022_reais")
+plt.show()
+```
+
+É o painel 1 da figura. Repare que `x` e `y` recebem o **nome** da coluna, entre aspas. O seaborn vai à tabela buscar os valores.
+
+| Canal | Argumento | Combina com |
+|---|---|---|
+| Posição | `x`, `y` | Qualquer tipo |
+| Cor | `hue` | Categórico (matiz) ou quantitativo (do claro ao escuro) |
+| Tamanho | `size` | Quantitativo |
+| Forma | `style` | Categórico, com poucas categorias |
+| Região do espaço | `col`, `row` | Categórico |
+
+: {tbl-colwidths="[24,22,54]"}
+
+E a marca vem da função:
+
+| Função | Marca | Pergunta típica |
+|---|---|---|
+| `scatterplot` | Ponto | Dois atributos andam juntos? |
+| `lineplot` | Linha | Como muda ao longo do tempo? |
+| `barplot` | Barra | Quem tem mais? |
+| `histplot` | Barra de contagem | Como os valores se distribuem? |
+| `heatmap` | Célula colorida | Onde estão os altos, numa tabela grande? |
+
+: {tbl-colwidths="[22,28,50]"}
+
+Trocar de gráfico é trocar uma palavra. Esse é o motivo para usar o seaborn na análise exploratória: errar custa dez segundos.
+
+## A escala: do dado ao desenho
+
+Entre o número e o desenho existe uma regra de conversão, a **escala** (*scale*). Ela decide que 50 mil habitantes ficam a tantos centímetros da borda, ou que a microrregião de Varginha é laranja. O leitor vê a escala no **eixo** e na **legenda**, e sem os dois ele não tem como fazer o caminho de volta.
+
+O seaborn escolhe as escalas sozinho. Quase sempre acerta. No painel 1, errou, ou melhor, eu é que não avisei o que queria.
+
+### Quando os valores têm tamanhos muito diferentes
+
+Das 146 cidades, 114 têm menos de 20 mil habitantes, e quatro passam de 100 mil. Num eixo comum, que chamamos de **linear**, as quatro grandes esticam a escala, e as 114 disputam um cantinho.
+
+A saída é a escala **logarítmica** (*log scale*). Nela, passos iguais são **multiplicações** iguais: a distância de 2 mil a 20 mil é a mesma de 20 mil a 200 mil, porque nos dois casos se multiplicou por dez.
+
+```python
+sns.scatterplot(data=cidades, x="populacao_2022", y="pib_per_capita_2022_reais")
+plt.xscale("log")
+plt.yscale("log")
+plt.show()
+```
+
+É o painel 2, e agora dá para responder à pergunta. A nuvem sobe, mas é larga: as cidades maiores **tendem** a ter PIB por habitante mais alto, com muitas exceções. Entre as de 10 mil habitantes, há de R$ 15 mil a R$ 100 mil por pessoa.
+
+O ponto isolado no alto é **Extrema**, na divisa com São Paulo, com R$ 327 mil por habitante. O PIB mede o que se produz no município, e não o que os moradores ganham. Muitas empresas e pouca gente dão um número assim.
+
+Use a escala logarítmica quando os valores forem de unidades a milhares e a pergunta for "quantas **vezes** maior?". Três cuidados:
+
+- não serve para zero nem para números negativos, que não têm logaritmo;
+- não serve para barras, porque o comprimento da barra perde o sentido;
+- avise o leitor, porque muita gente lê como se fosse linear.
+
+## Mais um atributo
+
+### Cor
+
+Será que as microrregiões se comportam de modo diferente? Para comparar duas, uso a cor:
+
+```python
+duas = cidades[cidades["microrregiao"].isin(["Pouso Alegre", "Varginha"])]
+
+sns.scatterplot(data=duas, x="populacao_2022", y="pib_per_capita_2022_reais", hue="microrregiao")
+plt.xscale("log")
+plt.yscale("log")
+plt.show()
+```
+
+O painel 3 traz uma descoberta. Os pontos de Varginha, em laranja, formam uma faixa que sobe com regularidade. Os de Pouso Alegre estão espalhados: há cidades de 12 mil habitantes perto do ponto mais baixo e do mais alto do gráfico. Na microrregião de Varginha, quem sabe a população chega perto do PIB por habitante. Na de Pouso Alegre, erra feio com frequência.
+
+O seaborn olha o **tipo da coluna** para escolher as cores. Coluna de texto recebe matizes diferentes. Coluna de números recebe um degradê. Por isso, ele erra com o `cod_ibge` e com o ano, que são números com cara de categoria. Quando quiser matizes, transforme em texto: `hue=tabela["ano"].astype(str)`.
+
+### Tamanho
+
+O painel 4 acrescenta a área do município:
+
+```python
+sns.scatterplot(
+    data=duas, x="populacao_2022", y="pib_per_capita_2022_reais",
+    hue="microrregiao", size="area_km2", sizes=(20, 400), alpha=0.6,
+)
+```
+
+O argumento `sizes` diz o menor e o maior tamanho, e o `alpha` deixa os pontos meio transparentes.
+
+Valeu a pena? Olhe o painel 4 e tente dizer algo novo que ele ensina. Vê-se que Varginha tem alguns municípios extensos, e não muito mais. São quatro atributos no gráfico e só três na conversa. Eu voltaria ao painel 3.
+
+Dá para fazer isso com todo canal que você acrescentar: **olhe de novo e diga em voz alta o que aprendeu**. Se não sair nada, tire.
+
+## Um painel para cada grupo
+
+Com dez microrregiões, dez cores não funcionam. Vimos o motivo na seção [2.4](2-4-percepcao-visual.qmd): não distinguimos tantos matizes. A alternativa é usar o canal mais forte, o espaço, e repetir o gráfico em **facetas** (*facets*), uma para cada grupo.
+
+```python
+emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+emprego["data"] = pd.to_datetime(dict(year=emprego["ano"], month=emprego["mes"], day=1))
+
+maiores = ["Poços de Caldas", "Pouso Alegre", "Varginha", "Passos", "Extrema", "Itajubá"]
+
+sns.relplot(
+    data=emprego[emprego["municipio"].isin(maiores)],
+    x="data", y="estoque", kind="line",
+    col="municipio", col_wrap=3, height=2.5,
+)
+```
+
+![Empregos com carteira nos seis municípios que mais empregavam em janeiro de 2020. Fonte: Ministério do Trabalho e Emprego, Novo CAGED, até outubro de 2026.](figuras/emprego-facetas.svg){fig-alt="Seis painéis com linhas na mesma escala. Extrema sobe de 22 mil para 44 mil empregos. Pouso Alegre sobe de 48 para 64 mil. Varginha, de 38 para 47 mil. Poços de Caldas, Passos e Itajubá mudam pouco."}
+
+Extrema dobrou o número de empregos em menos de sete anos, de 22 mil para 44 mil. Começou no nível de Passos e alcançou quase Varginha. No desenho isso salta aos olhos, porque **todos os painéis têm a mesma escala**. O seaborn faz assim por padrão. Se cada painel tivesse a sua, a subida leve de Itajubá pareceria tão forte quanto a de Extrema.
+
+Duas observações sobre o código:
+
+- `col` cria um painel por categoria, e `col_wrap=3` quebra a linha a cada três;
+- facetas pedem as funções que cuidam da **figura inteira**, como `relplot`, `displot` e `catplot`. As que vimos antes, como `scatterplot`, desenham **um** quadro e não aceitam `col`.
+
+## Barras: cuidado com a média
+
+O `barplot` tem uma mania que pega muita gente:
+
+```python
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
+tres = cafe[cafe["municipio"].isin(["Varginha", "Alfenas", "Guaxupé"])]
+
+sns.barplot(data=tres, x="quantidade_t", y="municipio")
+```
+
+A tabela tem 25 linhas para cada município, uma por ano. A barra não pode mostrar as 25, então o seaborn desenha a **média** e acrescenta um risco preto na ponta, que indica a incerteza dessa média. Se você queria a safra de 2024, filtre antes. Se queria o total, some antes. O gráfico não avisa que fez uma conta por você.
+
+Regra geral: antes de um `barplot`, confira se há **uma linha por barra**.
+
+## Os eixos também falam
+
+### A proporção
+
+A mesma série, duas molduras:
+
+![Empregos com carteira em Varginha, em milhares, de 2020 a 2026. Os dois gráficos têm os mesmos dados e os mesmos eixos. Fonte: Ministério do Trabalho e Emprego, Novo CAGED.](figuras/proporcao.svg){fig-alt="Dois gráficos de linha da mesma série. O largo e baixo mostra uma subida suave. O estreito e alto mostra uma subida íngreme."}
+
+À esquerda, uma cidade que cresce devagar. À direita, uma disparada. Nenhum dos dois mente, porque os eixos estão marcados. Mas a impressão é outra, e quem escolhe é você:
+
+```python
+varginha = emprego[emprego["municipio"] == "Varginha"]
+
+plt.figure(figsize=(9, 3))      # largura e altura, em polegadas
+sns.lineplot(data=varginha, x="data", y="estoque")
+plt.ylabel("Empregos com carteira")
+plt.xlabel("")
+plt.show()
+```
+
+Um bom começo para séries longas é a moldura larga, com subidas e descidas perto de 45 graus. Inclinações muito fortes ou muito fracas são difíceis de comparar. Quando os dois eixos têm a **mesma unidade**, como a nota da primeira e da segunda prova, deixe a escala igual nos dois, com `plt.axis("equal")`.
+
+Repare que o eixo dessa linha não começa em zero. Para linhas e pontos, que se leem pela posição, isso é aceitável. Para barras, que se leem pelo comprimento, o zero é obrigatório. A seção [4.2](4-2-regras-de-design.qmd) volta ao assunto.
+
+### Eixos em círculo
+
+Até aqui, os eixos são duas retas em ângulo reto, o sistema **cartesiano**. Existe também o **polar**, em que uma posição é o ângulo e a outra é a distância ao centro. Ele serve para o que dá a volta, como os meses e as horas, e foi o que usei para as admissões por mês na seção 2.1. O custo é conhecido: ângulos são menos precisos do que posições numa reta.
+
+O terceiro sistema comum é o dos **mapas**, em que as posições são a longitude e a latitude. Fica para a seção [4.4](4-4-mapas.qmd).
+
+## Acabamento mínimo
+
+Mesmo um gráfico de análise merece um eixo com nome e unidade, porque você vai voltar a ele daqui a um mês sem lembrar o que é `pib_per_capita_2022_reais`:
+
+```python
+sns.set_theme(style="whitegrid")          # fundo branco com grade leve, vale para todos
+
+ax = sns.scatterplot(data=duas, x="populacao_2022", y="pib_per_capita_2022_reais", hue="microrregiao")
+ax.set(
+    xscale="log", yscale="log",
+    xlabel="População em 2022",
+    ylabel="PIB por habitante (reais)",
+    title="PIB por habitante e população",
+)
+ax.legend(title="")
+plt.savefig("pib.png", dpi=200, bbox_inches="tight")
+```
+
+A função devolve o quadro do gráfico, que guardei em `ax`, e o `ax.set` ajusta tudo de uma vez. O `savefig` salva a imagem. Com `.svg` no lugar de `.png`, ela não perde qualidade quando ampliada.
+
+## Pratique
+
+1. Ligue cada pergunta a uma função e diga o que vai para `x`, `y` e `hue`:
+    a. A população dos municípios tem relação com a receita por habitante?
+    b. Como evoluiu a produção de café de Varginha e de Alfenas?
+    c. Quais são os dez municípios com mais empregos em outubro de 2026?
+2. Um colega escreveu `sns.scatterplot(data=cafe, x="ano", y="quantidade_t", hue="cod_ibge")`. Que problema a cor vai ter?
+3. Faça a dispersão da receita por habitante contra a população, com as escalas adequadas. O que ela mostra?
+4. Refaça as facetas de emprego com `facet_kws={"sharey": False}`. Qual cidade parece crescer mais? Por que esse gráfico é perigoso?
+5. O `barplot` de um relatório tem um risco preto em cada barra, e o texto diz "total de vendas por loja". Do que você desconfia?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** a) `scatterplot`, com população em `x` e receita em `y`. Não precisa de `hue`. b) `lineplot`, com ano em `x`, produção em `y` e município em `hue`. c) `barplot`, com empregos em `x` e município em `y`, depois de filtrar o mês e ficar com os dez maiores.
+
+**2.** O código do IBGE é número, e o seaborn vai pintar com um degradê, como se um município tivesse "mais código" do que outro. Além disso, são 146 municípios: nenhuma cor daria conta. Facetas ou um destaque funcionariam melhor.
+
+**3.** A nuvem **desce**. Municípios pequenos recebem mais por habitante, em boa parte porque a principal transferência do governo federal, o Fundo de Participação dos Municípios, dá a todos os que têm até cerca de 10 mil moradores a mesma cota.
+
+```python
+sns.scatterplot(data=cidades, x="populacao_2022", y="receita_corrente_per_capita_2024_reais")
+plt.xscale("log")
+plt.yscale("log")
+```
+
+**4.** Todas parecem crescer com força, porque cada painel estica a própria linha até ocupar a altura toda. Quem não ler os números dos eixos conclui que são iguais.
+
+**5.** Que as barras são **médias**, e não totais. O risco é a marca de incerteza que o seaborn desenha quando há várias linhas por barra.
+:::
+
+## Resumo
+
+- No seaborn, a função escolhe a marca, e os argumentos ligam colunas a canais.
+- A escala converte valores em desenho. A logarítmica ajuda quando os tamanhos são muito diferentes.
+- Cada canal a mais precisa ensinar algo novo. Se não ensina, tire.
+- Quando há grupos demais para a cor, use facetas com a mesma escala.
+- O `barplot` calcula a média sem avisar. Confira se há uma linha por barra.
+- A proporção da moldura muda a impressão, mesmo com os eixos corretos.
+
+## Fontes
+
+Para os dados:
+
+- IBGE. *Produto Interno Bruto dos Municípios*. Tabela 5938. Disponível em: <https://sidra.ibge.gov.br/tabela/5938>. (PIB de 2022.)
+- IBGE. *Censo Demográfico 2022*. Tabela 4709. Disponível em: <https://sidra.ibge.gov.br/tabela/4709>. (População.)
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Empregos com carteira por município e mês.)
+- BRASIL. *Decreto-Lei nº 1.881, de 27 de agosto de 1981*. (As cotas do Fundo de Participação dos Municípios por faixa de população, citadas na resposta 3.)
+
+Para ir além:
+
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. Caps. 2 e 3. [Versão gratuita](https://clauswilke.com/dataviz/). (Escalas e sistemas de coordenadas. Em inglês.)
+- WASKOM, Michael. *User guide and tutorial*. Documentação do seaborn. Disponível em: <https://seaborn.pydata.org/tutorial.html>. (Pelo autor da biblioteca. Comece por "Overview of seaborn plotting functions". Em inglês.)
+- CLEVELAND, William S. *The elements of graphing data*. 2. ed. Summit: Hobart Press, 1994. (A ideia de aproximar as inclinações de 45 graus. Em inglês.)

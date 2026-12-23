@@ -770,3 +770,22 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - **Entrega** da versão final em 7/7, às 21h, no início das apresentações, para que os grupos aproveitem a oficina da véspera.
 
 Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. O professor ainda não sabe o horário. O PDF oficial do programa de ensino ainda diz que o projeto é apresentado nas aulas 34 e 35: corrigir no sistema acadêmico e trocar o arquivo.
+
+## 2026-12-23 · Selos do livro e PDF com gráficos interativos
+
+**Em avaliação.** O professor fará só revisões rápidas até o livro terminar e depois relerá tudo desde o início. Até essa releitura, as seções do capítulo 2 em diante ficam com o selo "Em construção".
+
+- Gráficos interativos do livro: `scripts/gerar_interativos_livro.py` executa o código da própria seção e grava `livro/figuras/int-*.html`. O PDF usa uma imagem de mesmo nome, feita por `scripts/capturar_interativos_livro.js`.
+- As figuras paradas de cada capítulo ficam num script próprio (`gerar_figuras_livro_cap3.py` em diante). O `gerar_figuras_livro.py` continua com os capítulos 1 e 2.
+
+## 2026-12-23 · Capítulo 3 do livro
+
+**Em avaliação.** Rascunho das seções 3.1 a 3.7. Texto, exemplos e figuras são próprios. Todos os blocos de código foram executados.
+
+- Seção 3.1: o Python é apresentado para responder por que Varginha colheu 37% menos café e recebeu 84% mais entre 2018 e 2024. O preço da saca é calculado com a PAM, em reais de cada ano.
+- Seção 3.2: café por morador exige juntar duas tabelas. O `merge` entra aqui, embora não esteja nos slides da aula 9.
+- Seção 3.3: o PIB por habitante contra a população, um canal de cada vez.
+- Seção 3.4: óbitos de 2020, com medianas por sexo e o que o boxplot esconde.
+- Seção 3.5: empregos e óbitos andam juntos no total e não por habitante. O paradoxo de Simpson usa os pinguins de Palmer e o caso de Berkeley.
+- Seção 3.6: o erro de declaração de Varginha em 2022 e 2023 leva a microrregião do primeiro ao último lugar na despesa média com educação.
+- Seção 3.7: mesma lógica do seaborn, com o cuidado de não esconder no mouse o que é essencial.

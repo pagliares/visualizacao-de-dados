@@ -3,10 +3,302 @@ title: "3.2 Tabelas com pandas"
 subtitle: "Capítulo 3 · Ferramental e EDA"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [9](../aulas/aula-09/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [9](../aulas/aula-09/index.qmd).
 
-## O que vem nesta seção
+Há municípios no Sul de Minas onde se colhem quase **três toneladas de café para cada morador**. Você saberia dizer quais são?
 
-- O DataFrame
-- Ler um arquivo CSV
-- Selecionar colunas e filtrar linhas
+Não basta procurar os maiores produtores, porque alguns são cidades grandes. Também não basta procurar as cidades pequenas, porque muitas não plantam café. A resposta depende de duas informações que estão em **duas tabelas** diferentes: a produção, com 3.650 linhas, e a população, com 146.
+
+Vamos chegar lá em cinco passos: ler, conferir, filtrar, juntar e ordenar. Quase toda análise deste livro começa por eles.
+
+## A tabela no Python
+
+A biblioteca **pandas** traz para o Python um tipo de valor novo, o **DataFrame**, que é uma tabela. Cada linha é um item e cada coluna é um atributo, como na seção [2.1](2-1-abstracao-de-dados.qmd).
+
+Dá para montar uma a partir de um dicionário, com uma lista para cada coluna:
+
+```python
+import pandas as pd
+
+mini = pd.DataFrame({
+    "municipio": ["Varginha", "Claraval", "Ibiraci"],
+    "populacao": [136467, 4658, 10948],
+})
+print(mini)
+```
+
+```
+  municipio  populacao
+0  Varginha     136467
+1  Claraval       4658
+2   Ibiraci      10948
+```
+
+Os números 0, 1 e 2 à esquerda são o **índice** (*index*), um rótulo que o pandas dá a cada linha. Eles não fazem parte dos dados.
+
+Cada coluna sozinha é uma **Series**. Você vai encontrar esse nome nas mensagens de erro e na documentação.
+
+## Ler um arquivo
+
+Na prática, ninguém digita a tabela. Ela vem num arquivo, e o formato mais comum é o **CSV** (*comma-separated values*), um texto simples com uma linha por item e vírgulas entre as colunas. O pandas lê do seu computador ou direto da internet:
+
+```python
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
+cidades = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+```
+
+### O CSV brasileiro
+
+No Brasil, a vírgula já tem dono: ela separa os centavos. Por isso, muitos arquivos do governo usam **ponto e vírgula** entre as colunas. Se você ler um deles sem avisar, às vezes aparece um erro. No caso mais traiçoeiro, não aparece nada, e a tabela vem com **uma coluna só**, com tudo dentro.
+
+Veja a leitura certa com um arquivo de mentira, escrito aqui mesmo:
+
+```python
+from io import StringIO
+
+texto = "cidade;preco\nVarginha;1.260,50\nAlfenas;1.255,00"
+
+precos = pd.read_csv(StringIO(texto), sep=";", decimal=",", thousands=".")
+print(precos)
+```
+
+```
+     cidade   preco
+0  Varginha  1260.5
+1   Alfenas  1255.0
+```
+
+- `sep=";"` diz o que separa as colunas.
+- `decimal=","` e `thousands="."` dizem como os números foram escritos.
+- `encoding="latin-1"` resolve arquivos antigos em que "São" aparece como "SÃ£o" ou que dão `UnicodeDecodeError`.
+
+## Conferir antes de confiar
+
+Leu o arquivo? Olhe para ele. Estes quatro comandos levam um minuto e evitam horas de trabalho perdido:
+
+```python
+print(cafe.shape)     # (3650, 8): linhas e colunas
+print(cafe.head())    # as cinco primeiras linhas
+cafe.info()           # nome, tipo e quantos valores preenchidos em cada coluna
+print(cafe.describe())   # média, mínimo, máximo e quartis das colunas numéricas
+```
+
+Faça três perguntas ao resultado:
+
+1. **O tamanho é o que eu esperava?** São 146 municípios vezes 25 anos, que dão 3.650. Confere.
+2. **Os tipos fazem sentido?** Uma coluna de números que aparece como texto (`object` ou `str`, conforme a versão do pandas) tem alguma coisa escrita no meio: um traço, um "não informado", uma vírgula.
+3. **Falta alguma coisa?** O `info` conta os preenchidos. A coluna `quantidade_t` tem menos de 3.650, porque nem todo município planta café. O vazio aparece como `NaN`, e a seção [3.6](3-6-qualidade-e-transformacao.qmd) cuida dele.
+
+## Escolher colunas
+
+Um nome entre colchetes pega uma coluna. Uma **lista** de nomes pega várias, e por isso há dois pares de colchetes:
+
+```python
+cafe["municipio"]                           # uma coluna
+cafe[["municipio", "ano", "quantidade_t"]]  # três colunas
+```
+
+Sobre uma coluna você faz perguntas:
+
+```python
+print(cafe["quantidade_t"].max())        # o maior valor
+print(cafe["microrregiao"].nunique())    # quantos valores diferentes: 10
+print(cidades["microrregiao"].value_counts())  # quantos municípios em cada uma
+```
+
+## Filtrar linhas
+
+Quero só a safra de 2024. O pandas faz isso em duas etapas, e entendê-las evita muita dor de cabeça.
+
+Primeiro, uma pergunta. A linha abaixo compara **cada linha** da coluna com 2024 e devolve uma coluna de `True` e `False`:
+
+```python
+cafe["ano"] == 2024
+```
+
+Depois, essa coluna de respostas vai entre colchetes, e a tabela fica só com as linhas de resposta `True`:
+
+```python
+safra = cafe[cafe["ano"] == 2024]
+print(len(safra))     # 146
+```
+
+A figura mostra o mesmo mecanismo com outra pergunta, a que faremos daqui a pouco:
+
+![O filtro é uma pergunta feita a cada linha. Ficam as que respondem True. Fonte: IBGE, Censo 2022.](figuras/filtro.svg){fig-alt="Uma tabela com seis municípios e suas populações. Ao lado, a resposta à pergunta 'menor que 10 mil?': falso para Alfenas, Ibiraci, Itamogi e Varginha, verdadeiro para Claraval e São Pedro da União. À direita, só os dois verdadeiros."}
+
+### Juntar condições
+
+Use `&` para "e", `|` para "ou" e `~` para "não". **Cada condição vai entre parênteses**:
+
+```python
+grandes = cafe[(cafe["ano"] == 2024) & (cafe["quantidade_t"] > 20000)]
+print(grandes[["municipio", "quantidade_t"]])
+```
+
+Saem seis municípios: Alfenas, Campos Gerais, Carmo do Rio Claro, Ibiraci, Machado e Três Pontas.
+
+Esquecer os parênteses é o erro mais comum desta seção, e a mensagem que aparece não ajuda. Escrever `and` no lugar de `&` também dá erro.
+
+Duas formas mais curtas para casos frequentes:
+
+```python
+cafe[cafe["municipio"].isin(["Varginha", "Alfenas"])]   # está nesta lista?
+cafe.query("ano == 2024 and quantidade_t > 20000")      # condição escrita como texto
+```
+
+### Linhas e colunas ao mesmo tempo
+
+O `loc` recebe primeiro as linhas e depois as colunas:
+
+```python
+cafe.loc[cafe["municipio"] == "Ibiraci", ["ano", "quantidade_t"]]
+```
+
+Existe também o `iloc`, que usa a **posição**: `cafe.iloc[0:5, 0:3]` traz as cinco primeiras linhas e as três primeiras colunas. Prefira o `loc`. Um código que pede "a coluna `quantidade_t`" continua certo quando alguém acrescenta uma coluna no arquivo. Um que pede "a sexta coluna", não.
+
+## Criar uma coluna
+
+A conta vale para a coluna inteira, sem `for`:
+
+```python
+cafe["sacas"] = cafe["quantidade_t"] * 1000 / 60
+```
+
+O pandas repete a operação em cada linha. É o passo de **derivar** da seção 2.1. Se faltar um valor, o resultado daquela linha também fica vazio, e isso está certo: não se inventa uma conta sem os números.
+
+## Juntar duas tabelas
+
+A produção está em `cafe`, e a população está em `cidades`. Para dividir uma pela outra, preciso das duas na mesma tabela. A operação se chama **junção** (*join*), e a função do pandas é `merge`:
+
+```python
+tabela = safra.merge(cidades[["cod_ibge", "populacao_2022"]], on="cod_ibge")
+print(len(tabela))    # 146
+```
+
+O argumento `on` diz qual coluna liga as duas. Para cada linha da safra, o pandas procura em `cidades` a linha com o mesmo código e copia a população.
+
+Usei o **código do IBGE**, e não o nome. Nomes têm acento, hífen e grafias antigas, e "São Tomé das Letras" não é igual a "São Thomé das Letras" para o computador. Aqui está a utilidade daquele código feio da seção 2.1: ele é uma boa **chave**.
+
+**Conte as linhas antes e depois de juntar.** Se diminuíram, algum código não achou par, e o `merge` o descartou em silêncio. Se aumentaram, a chave se repetia numa das tabelas. Aqui, 146 antes e 146 depois.
+
+## Ordenar e responder
+
+Agora é só dividir e pôr em ordem:
+
+```python
+tabela["t_por_morador"] = tabela["quantidade_t"] / tabela["populacao_2022"]
+
+resposta = tabela.sort_values("t_por_morador", ascending=False)
+print(resposta[["municipio", "quantidade_t", "populacao_2022", "t_por_morador"]].head(5))
+```
+
+| Município | Café (t) | População | Toneladas por morador |
+|---|:-:|:-:|:-:|
+| Ibiraci | 31.254 | 10.948 | 2,9 |
+| São Tomás de Aquino | 13.462 | 6.740 | 2,0 |
+| São Pedro da União | 7.752 | 4.885 | 1,6 |
+| Carmo da Cachoeira | 17.280 | 11.547 | 1,5 |
+| Claraval | 6.912 | 4.658 | 1,5 |
+
+: {tbl-colwidths="[34,20,20,26]"}
+
+Está respondido. Em Ibiraci, no extremo oeste da região, são quase três toneladas por morador, ou umas 48 sacas. Em Varginha, a conta dá 80 **quilos**. A cidade que todos ligam ao café quase não vive da lavoura: vive do comércio do café que os outros colhem.
+
+Se eu quisesse só os municípios pequenos, bastaria juntar um filtro no caminho:
+
+```python
+pequenos = tabela[tabela["populacao_2022"] < 10000]
+print(pequenos.nlargest(3, "quantidade_t")[["municipio", "quantidade_t"]])
+```
+
+O `nlargest` é um atalho para ordenar e pegar os primeiros.
+
+### Vários passos numa frase só
+
+Cada operação do pandas devolve uma tabela nova, então dá para emendar uma na outra. Os parênteses de fora permitem quebrar as linhas:
+
+```python
+(
+    cafe
+    .query("ano == 2024")
+    .merge(cidades[["cod_ibge", "populacao_2022"]], on="cod_ibge")
+    .assign(t_por_morador=lambda t: t["quantidade_t"] / t["populacao_2022"])
+    .nlargest(5, "t_por_morador")
+    [["municipio", "t_por_morador"]]
+)
+```
+
+Lê-se de cima para baixo, como uma receita: pegue o café, fique com 2024, junte a população, calcule, mostre os cinco maiores. O `assign` cria uma coluna, e o `lambda t:` quer dizer "usando a tabela como ela está neste ponto". Enquanto estiver aprendendo, prefira um passo por linha, com nomes. Encadeie quando já souber o que cada um faz.
+
+## Três enganos que não dão erro
+
+- **Esquecer o filtro do ano.** A soma de `cafe["quantidade_t"]` junta 25 safras. O número sai enorme, e ninguém avisa.
+- **Achar que ordenar muda a tabela.** `cafe.sort_values("ano")` devolve uma tabela nova e deixa `cafe` como estava. Guarde o resultado: `cafe = cafe.sort_values("ano")`.
+- **Confundir o índice com a posição.** Depois de um filtro, as linhas mantêm os números antigos. A primeira linha da safra de 2024 não tem o índice 0, e sim 3504. Se isso atrapalhar, use `reset_index(drop=True)`.
+
+## Pratique
+
+Use as tabelas `cafe` e `cidades`.
+
+1. Quantos municípios têm mais de 100 mil habitantes? Quais são?
+2. Mostre o ano e a produção de Três Pontas, do maior para o menor. Em que ano ela colheu mais?
+3. Por que este código dá erro? Corrija-o.
+
+    ```python
+    cafe[cafe["ano"] == 2024 & cafe["municipio"] == "Alfenas"]
+    ```
+
+4. Calcule a densidade demográfica (habitantes por km²) e mostre os três municípios mais densos.
+5. Você juntou uma tabela de 146 municípios com outra e obteve 152 linhas. O que aconteceu?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** São quatro: Passos, Poços de Caldas, Pouso Alegre e Varginha.
+
+```python
+print(cidades[cidades["populacao_2022"] > 100000]["municipio"])
+```
+
+**2.** Em 2018, com 43.290 toneladas:
+
+```python
+tp = cafe[cafe["municipio"] == "Três Pontas"]
+print(tp.sort_values("quantidade_t", ascending=False)[["ano", "quantidade_t"]])
+```
+
+**3.** Faltam os parênteses em volta de cada condição. Sem eles, o Python tenta resolver primeiro o `2024 & cafe["municipio"]`, que não faz sentido. O certo é `cafe[(cafe["ano"] == 2024) & (cafe["municipio"] == "Alfenas")]`.
+
+**4.** São Lourenço (772 habitantes por km²), Varginha (345) e Itajubá (316):
+
+```python
+cidades["densidade"] = cidades["populacao_2022"] / cidades["area_km2"]
+print(cidades.nlargest(3, "densidade")[["municipio", "densidade"]])
+```
+
+**5.** Algum código aparece mais de uma vez na outra tabela, e o `merge` criou uma linha para cada combinação. Procure as repetições com `outra["cod_ibge"].duplicated().sum()` antes de juntar.
+:::
+
+## Resumo
+
+- O DataFrame é uma tabela: linhas são itens, colunas são atributos.
+- Arquivos brasileiros costumam pedir `sep=";"` e `decimal=","`.
+- Depois de ler, confira o tamanho, os tipos e os vazios.
+- Um filtro é uma pergunta feita a cada linha. Condições combinadas vão entre parênteses, com `&` ou `|`.
+- Uma conta com colunas vale para todas as linhas de uma vez.
+- `merge` junta tabelas por uma chave. Use códigos, e conte as linhas antes e depois.
+
+## Fontes
+
+Para os dados:
+
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Produção de café por município.)
+- IBGE. *Censo Demográfico 2022*. Tabela 4709. Disponível em: <https://sidra.ibge.gov.br/tabela/4709>. (População.)
+
+Para ir além:
+
+- MCKINNEY, Wes. *Python para análise de dados*. 3. ed. São Paulo: Novatec, 2023. [Versão gratuita em inglês](https://wesmckinney.com/book/). (Escrito pelo criador do pandas. Os capítulos 5, 6 e 8 aprofundam esta seção.)
+- PANDAS. *10 minutes to pandas*. Disponível em: <https://pandas.pydata.org/docs/user_guide/10min.html>. (Um passeio rápido pela biblioteca, na documentação oficial. Em inglês.)

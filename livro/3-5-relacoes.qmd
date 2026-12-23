@@ -3,11 +3,206 @@ title: "3.5 Relações"
 subtitle: "Capítulo 3 · Ferramental e EDA"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [12](../aulas/aula-12/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [12](../aulas/aula-12/index.qmd).
 
-## O que vem nesta seção
+Descobri uma coisa preocupante. Nos municípios do Sul de Minas, **quanto mais empregos com carteira, mais mortes**. A relação é forte e quase não tem exceção. Será que trabalhar faz mal à saúde?
 
-- Dispersão e correlação
-- Matriz de dispersão
-- Séries temporais
-- O paradoxo de Simpson
+![Empregos com carteira em dezembro de 2024 e óbitos de 2020 nos 146 municípios. Fontes: Ministério do Trabalho e Emprego, Novo CAGED; Ministério da Saúde, SIM; IBGE, Censo 2022.](figuras/empregos-obitos.svg){fig-alt="Dois gráficos de dispersão. À esquerda, óbitos contra empregos no total: os pontos sobem quase em linha reta, com r de 0,91. À direita, os mesmos dados por mil habitantes: uma nuvem sem direção clara, com r de menos 0,18."}
+
+Você já deve ter visto o truque. Cidade grande tem mais gente, e onde há mais gente há mais empregos **e** mais mortes. Quando divido os dois pela população, no gráfico da direita, a relação desaparece.
+
+O engano parece bobo com esse exemplo, e só porque a conclusão é absurda. Quando ela parece razoável, quase ninguém confere. Esta seção trata de como mostrar que duas coisas andam juntas e de como não se enganar com isso.
+
+## Ler uma dispersão
+
+O gráfico para dois atributos quantitativos é a **dispersão** (*scatterplot*). Cada item é um ponto. Diante da nuvem, faça quatro perguntas:
+
+1. **Direção.** Sobe, desce ou nenhuma das duas?
+2. **Forma.** É uma reta, uma curva ou vários grupos?
+3. **Força.** Os pontos estão juntos ou espalhados?
+4. **Exceções.** Alguém foge do conjunto?
+
+No gráfico da esquerda, a nuvem sobe, em linha reta, com força. E há uma exceção: o ponto sozinho à direita e embaixo, com 39 mil empregos e 247 óbitos. É Extrema outra vez, que tem mais empregos do que uma cidade do seu tamanho costuma ter.
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+cidades = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+emprego = pd.read_csv(endereco + "emprego_formal_sul_de_minas_2020_2026.csv")
+obitos = pd.read_csv(endereco + "obitos_sul_de_minas_2020.csv")
+
+vagas = emprego.query("ano == 2024 and mes == 12")[["cod_ibge", "estoque"]]
+mortes = obitos.groupby("cod_ibge_residencia").size().reset_index(name="obitos")
+
+t = cidades.merge(vagas, on="cod_ibge").merge(mortes, left_on="cod_ibge", right_on="cod_ibge_residencia")
+sns.scatterplot(data=t, x="estoque", y="obitos")
+```
+
+O `groupby(...).size()` conta quantas linhas há para cada município. Vamos vê-lo com calma na seção [3.6](3-6-qualidade-e-transformacao.qmd).
+
+### Quando os pontos se cobrem
+
+Com milhares de itens, os pontos caem uns sobre os outros, e a nuvem vira um borrão. Três saídas, na ordem em que eu tentaria:
+
+- **Transparência:** `alpha=0.3`. Onde há mais pontos, a cor fica mais forte.
+- **Pequeno desvio** (*jitter*): quando os valores são inteiros, como mês e idade, some um pouco de acaso à posição. Avise o leitor.
+- **Contar em vez de desenhar:** `sns.histplot(data=obitos, x="mes", y="idade_anos", discrete=(True, False))` divide o quadro em retângulos e pinta cada um conforme a quantidade. É um histograma em duas direções.
+
+## Um número para a relação
+
+O **coeficiente de correlação** (*correlation coefficient*), ou **r**, resume a nuvem num número entre −1 e 1:
+
+- o **sinal** diz a direção: positivo se sobem juntos, negativo se um sobe e o outro desce;
+- o **tamanho** diz o quanto os pontos se aproximam de uma **reta**: perto de 1 ou −1, muito; perto de 0, nada.
+
+```python
+print(t["estoque"].corr(t["obitos"]))      # 0.91
+```
+
+Dois limites do *r* merecem um desenho:
+
+![Pontos inventados. O r só enxerga retas e se deixa levar por um único ponto.](figuras/r-engana.svg){fig-alt="Três dispersões. A primeira forma um U perfeito, com r igual a zero. A segunda é uma nuvem redonda com um ponto muito distante no canto, com r de 0,69. A terceira é uma nuvem inclinada, com r de 0,77."}
+
+- **Uma curva.** Há uma relação evidente entre os dois atributos, e o *r* é zero. "Correlação zero" quer dizer "nenhuma **reta**", e não "nenhuma relação".
+- **Um ponto só.** A nuvem não tem direção nenhuma, e um único ponto distante leva o *r* a 0,69. É quase o valor do terceiro quadro, em que a relação existe de fato.
+
+A regra é a mesma do quarteto de Anscombe, na seção [1.1](1-1-o-que-e-visualizacao.qmd): **não acredite num *r* sem ver o gráfico**.
+
+### Muitos atributos de uma vez
+
+Com quatro ou cinco atributos, há dois gráficos para o primeiro olhar:
+
+```python
+colunas = ["populacao_2022", "pib_per_capita_2022_reais",
+           "receita_corrente_per_capita_2024_reais", "cresc_pop_2010_2022_pct_aa"]
+
+sns.pairplot(cidades[colunas], corner=True)          # todas as dispersões, duas a duas
+
+plt.figure()
+r = cidades[colunas].corr()
+sns.heatmap(r, annot=True, vmin=-1, vmax=1, cmap="RdBu")   # só os números, em cores
+```
+
+A **matriz de dispersão** (`pairplot`) mostra todos os pares. O **correlograma** (`heatmap` das correlações) mostra só o *r* de cada par, e cabe para vinte atributos. Use o segundo para achar pares interessantes e o primeiro para conferir se são de verdade. Os limites `vmin=-1` e `vmax=1` mantêm o zero no meio das duas cores.
+
+## Correlação não é causa
+
+Quando A e B andam juntos, há quatro explicações possíveis:
+
+| Explicação | Exemplo |
+|---|---|
+| A causa B | Mais chuva na florada, mais café |
+| B causa A | Onde há mais bombeiros, há mais estrago: o incêndio grande é que chama mais bombeiros |
+| C causa os dois | A população aumenta os empregos e as mortes |
+| Coincidência | Com atributos suficientes, algum par combina por acaso |
+
+: {tbl-colwidths="[28,72]"}
+
+O gráfico é igual nos quatro casos. Quem separa um do outro é o que você sabe do assunto, ou um experimento.
+
+O terceiro caso é o mais frequente com dados de municípios, e o suspeito de sempre é a população. Antes de cruzar dois **totais**, pergunte se os dois não crescem com o número de pessoas. Se crescem, divida.
+
+## Quando o grupo muda tudo
+
+Agora um caso mais sutil. Estas são as medidas do bico de 342 pinguins da Antártica:
+
+![Os mesmos pinguins, juntos e separados por espécie. Dados: Horst, Hill e Gorman (2020), CC0.](figuras/pinguins.svg){fig-alt="Dois gráficos de dispersão da altura do bico contra o comprimento. À esquerda, todos em cinza, com uma reta que desce. À direita, três grupos coloridos, Adelie, Chinstrap e Gentoo, cada um com uma reta que sobe."}
+
+À esquerda, a reta **desce**: bicos mais compridos parecem ser mais baixos. À direita, com cada espécie na sua cor, as três retas **sobem**: dentro de cada espécie, bico mais comprido é também mais alto.
+
+O que aconteceu? Os Gentoo têm bico comprido e baixo. Os Adelie têm bico curto e alto. Ao misturar todos, a diferença **entre** as espécies esconde o que acontece **dentro** delas.
+
+Esse fenômeno se chama **paradoxo de Simpson** (*Simpson's paradox*): uma relação que vale para o total enfraquece, some ou se inverte quando os dados são separados em grupos.
+
+Isso já esteve nos jornais. Em 1973, a Universidade da Califórnia em Berkeley admitiu, nos seus seis maiores departamentos, 45% dos homens e 30% das mulheres que se candidataram à pós-graduação. Parecia discriminação. Ao olhar por departamento, a taxa das mulheres era **maior** em quatro dos seis. Elas se candidatavam mais aos cursos concorridos, que recusavam quase todo mundo, e eles, aos cursos com muitas vagas.
+
+Qual das duas leituras é a certa, a do total ou a dos grupos? Depende da pergunta. "Este departamento trata diferente homens e mulheres?" pede os grupos. "As mulheres chegam menos à pós-graduação?" pede o total, e leva a outra pergunta: por que os cursos que elas procuram têm menos vagas?
+
+O gráfico não decide por você, mas mostra que há o que decidir. **Antes de concluir, pinte os pontos pelo grupo mais óbvio e veja se a história se mantém.**
+
+## Quando um dos eixos é o tempo
+
+Uma **série temporal** (*time series*) também relaciona dois atributos, com uma diferença: os pontos têm ordem. Cada ano tem um antes e um depois, e a linha mostra essa ordem.
+
+![Produção de café do Sul de Minas, em cinza, e duas médias móveis. Fonte: IBGE, Produção Agrícola Municipal.](figuras/safra-media-movel.svg){fig-alt="Linha cinza em ziguezague de 2000 a 2024, entre 340 e 940 mil toneladas. Uma linha azul, média de 2 anos, é mais suave. Uma linha laranja, média de 6 anos, sobe aos poucos de 2006 a 2021 e depois cai."}
+
+O café tem um ritmo próprio, a **bienalidade**: depois de carregar muito, a planta se recupera e dá menos no ano seguinte. O ziguezague cinza é esse ritmo, e atrapalha quem quer saber se a produção cresce.
+
+A **média móvel** (*moving average*) alisa a linha. Cada ano passa a valer a média dele com os anteriores:
+
+```python
+cafe = pd.read_csv(endereco + "cafe_sul_de_minas_2000_2024.csv")
+total = cafe.groupby("ano")["quantidade_t"].sum()
+
+total.plot(color="lightgray", marker="o")
+total.rolling(2).mean().plot()     # cada ano com o anterior
+total.rolling(6).mean().plot()     # cada ano com os cinco anteriores
+plt.ylim(0)
+```
+
+Com janela de 2 anos, o ziguezague quase some, porque cada ponto junta um ano bom e um ruim. Aparece o crescimento entre 2010 e 2020 e o tombo de 2021 e 2022, depois da seca e das geadas. Com 6 anos, a linha fica bem lisa, e o tombo aparece atrasado e fraco.
+
+É a mesma troca da largura do histograma: alisar mais mostra a tendência e apaga os acontecimentos. Diga sempre o tamanho da janela, e deixe a série original ao fundo.
+
+Três cuidados com séries:
+
+- a linha entre dois anos é um guia para o olho, e não uma medida. Se faltarem anos, mostre os pontos;
+- comece e termine a comparação em momentos equivalentes. De 2020, ano de safra recorde, a 2022, a produção caiu 44%. De 2018 a 2024, dois anos que seriam de carga alta, caiu 18%;
+- duas séries que crescem têm *r* alto, ainda que uma seja a produção de café e a outra o número de celulares. O tempo é o C da tabela.
+
+## Pratique
+
+1. Leia a dispersão de `pib_per_capita_2022_reais` contra `cresc_pop_2010_2022_pct_aa` com as quatro perguntas. Calcule o *r* com e sem Extrema.
+2. "Cidades com mais farmácias têm mais doentes." Que explicação da tabela se aplica? O que você faria com os dados?
+3. O *r* entre a hora do dia e a temperatura, de meia-noite a meia-noite, é próximo de zero. A temperatura não depende da hora?
+4. Um hospital tem mais mortes por cirurgia do que outro. Ao separar os pacientes em casos leves e graves, ele tem taxa **menor** nos dois grupos. Como é possível?
+5. As vendas de uma loja têm um pico em todo dezembro. Que janela de média móvel você usaria para ver a tendência, com dados mensais?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+
+**1.** Com Extrema, o *r* é 0,53. Sem ela, 0,23. Um município em 146 responde por mais da metade do número. A nuvem sobe de leve, é larga, e há uma exceção enorme.
+
+```python
+pib, cresc = "pib_per_capita_2022_reais", "cresc_pop_2010_2022_pct_aa"
+print(cidades[pib].corr(cidades[cresc]))
+sem = cidades[cidades["municipio"] != "Extrema"]
+print(sem[pib].corr(sem[cresc]))
+```
+
+**2.** Uma terceira causa: a população. Eu dividiria farmácias e doentes pelo número de habitantes e refaria o gráfico.
+
+**3.** Depende, e muito. A relação é uma curva: sobe de manhã, atinge o máximo à tarde e desce à noite. O *r* só mede retas.
+
+**4.** É o paradoxo de Simpson. O primeiro hospital recebe mais casos graves, que morrem mais em qualquer lugar. No total, ele parece pior, embora trate melhor cada tipo de paciente.
+
+**5.** Doze meses. Cada média passa a incluir exatamente um dezembro, e o pico deixa de aparecer.
+:::
+
+## Resumo
+
+- Leia uma dispersão pela direção, pela forma, pela força e pelas exceções.
+- O *r* mede só o quanto os pontos se aproximam de uma reta, e um ponto distante pode enganá-lo.
+- Duas coisas que andam juntas podem ter uma causa comum. Com municípios, desconfie da população.
+- Uma relação pode se inverter quando você separa os grupos. Teste antes de concluir.
+- A média móvel mostra a tendência de uma série com ritmo. Informe a janela.
+
+## Fontes
+
+Para os dados e os fatos:
+
+- BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Empregos com carteira.)
+- BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*. Óbitos de 2020. Disponível em: <https://opendatasus.saude.gov.br>.
+- IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Safras de 2000 a 2024.)
+- HORST, Allison; HILL, Alison; GORMAN, Kristen. *palmerpenguins: Palmer Archipelago (Antarctica) penguin data*. 2020. Disponível em: <https://allisonhorst.github.io/palmerpenguins/>. (As medidas dos pinguins. No seaborn, `sns.load_dataset("penguins")`.)
+- BICKEL, P. J.; HAMMEL, E. A.; O'CONNELL, J. W. Sex bias in graduate admissions: data from Berkeley. *Science*, v. 187, n. 4175, p. 398–404, 1975. (O caso de Berkeley. Em inglês.)
+- GUIMARÃES, Daniel Pereira; LANDAU, Elena Charlotte. *Comunicado Técnico 250*. Sete Lagoas: Embrapa Milho e Sorgo, 2021. [Disponível em PDF](https://ainfo.cnptia.embrapa.br/digital/bitstream/item/226434/1/COT-250-EfeitoGeadas2021CafeMG.pdf). (As geadas de 2021 nos cafezais de Minas, vistas por satélite.)
+- MINAS GERAIS. *Conab estima redução de 38,1% na safra de café em Minas Gerais*. 2021. [Disponível na internet](https://www.mg.gov.br/agricultura/noticias/conab-estima-reducao-de-381-na-safra-de-cafe-em-minas-gerais). (A bienalidade e o clima na safra de 2021.)
+
+Para ir além:
+
+- WILKE, Claus O. *Fundamentals of data visualization*. Sebastopol: O'Reilly, 2019. Caps. 12 a 14 e 18. [Versão gratuita](https://clauswilke.com/dataviz/). (Associações, séries, tendências e pontos sobrepostos. Em inglês.)
+- SIMPSON, E. H. The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society: Series B*, v. 13, n. 2, p. 238–241, 1951. (O artigo que deu nome ao paradoxo. Em inglês.)
