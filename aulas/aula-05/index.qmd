@@ -10,7 +10,7 @@ Expressividade e efetividade, ranking de canais, experimentos de Cleveland e McG
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-05-slides.pdf"}
-- Livro: [capítulo 4, Marcas e canais](../../livro/04-marcas-e-canais.qmd)
+- Livro: [seção 2.3, Marcas e canais](../../livro/2-3-marcas-e-canais.qmd)
 
 ## Entregas
 

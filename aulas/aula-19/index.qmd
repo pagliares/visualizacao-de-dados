@@ -10,7 +10,7 @@ Daltonismo e acessibilidade, cor de destaque e cor com propósito, paletas no Pl
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-19-slides.pdf"}
-- Livro: [capítulo 15, Cor](../../livro/15-cor.qmd)
+- Livro: [seção 4.3, Cor](../../livro/4-3-cor.qmd)
 
 ## Entregas
 

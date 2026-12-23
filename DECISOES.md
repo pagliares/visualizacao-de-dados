@@ -720,3 +720,12 @@ Pendente, antes de 2/6: tamanho dos grupos (o enunciado calcula o tempo para tr�
 - O capítulo 18, sobre redes e árvores, acompanha a aula 25, mas fica na unidade 4, como no cronograma.
 - As aulas de apresentação, revisão, prova, projeto e retrospectiva não têm capítulo.
 - Continua valendo a regra da entrada "Livro-texto": nada adaptado de Munzner, a não ser as figuras com licença CC BY 4.0, com atribuição.
+
+## 2026-12-23 · Capítulos, seções e PDF do livro
+
+**Decidido.** No livro, "unidade" passa a se chamar "capítulo". São seis capítulos, um por unidade da disciplina, e os textos de cada aula viram seções numeradas dentro deles (1.1, 1.2...). O livro ganha um PDF para baixar, na página "Sobre o livro".
+
+- Substitui os números de capítulo da entrada "Título e capítulos do livro": os antigos capítulos são agora as seções, na mesma ordem e com os mesmos temas.
+- No cronograma, nas páginas das aulas e no programa de ensino, a divisão da disciplina continua a se chamar "unidade".
+- O selo de situação (em breve, em construção, publicada) fica em cada seção.
+- O PDF é gerado a cada publicação do site por `scripts/livro-pdf.js`, com capa, data da versão, sumário com números de página e links para as páginas das aulas. As seções ainda não escritas aparecem com o selo "Em breve" e os temas previstos.

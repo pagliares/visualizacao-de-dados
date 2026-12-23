@@ -11,7 +11,7 @@ Proporções (pizza, barra em 100% e barras lado a lado); treemap; coordenadas p
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-16-slides.pdf"}
 - [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-16/notebook.ipynb)
-- Livro: [capítulo 13, Arranjo de tabelas](../../livro/13-arranjo-de-tabelas.qmd)
+- Livro: [seção 4.1, Arranjo de tabelas](../../livro/4-1-arranjo-de-tabelas.qmd)
 
 ## Entregas
 

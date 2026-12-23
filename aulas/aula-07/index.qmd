@@ -11,7 +11,7 @@ Jupyter e Colab; Python como calculadora; variáveis, tipos, textos e listas; mo
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-07-slides.pdf"}
 - [Notebook da aula](Primeiros_Passos_Python.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/aulas/aula-07/Primeiros_Passos_Python.ipynb)
-- Livro: [capítulo 6, Python para visualização](../../livro/06-python-para-visualizacao.qmd)
+- Livro: [seção 3.1, Python para visualização](../../livro/3-1-python-para-visualizacao.qmd)
 
 ## Entregas
 

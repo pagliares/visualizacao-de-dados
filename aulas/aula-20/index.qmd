@@ -10,7 +10,7 @@ Mapas geográficos, coropléticos, projeções, cartogramas; mapas no Plotly.
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="vis-dados-aula-20-slides.pdf"}
-- Livro: [capítulo 16, Mapas](../../livro/16-mapas.qmd)
+- Livro: [seção 4.4, Mapas](../../livro/4-4-mapas.qmd)
 
 ## Entregas
 
