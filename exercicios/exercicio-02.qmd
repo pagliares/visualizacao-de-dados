@@ -32,6 +32,12 @@ Fornecerei, na pasta `dados/`, a malha dos 146 municípios do Sul/Sudoeste de Mi
 
 Há indicadores que pedem um mapa de cor sequencial e um que pede um divergente (o crescimento da população, com o zero no centro). Lembre que, em municípios pequenos, taxas e valores per capita variam muito com poucas pessoas: isso é uma limitação que vale comentar na tarefa 6.
 
+## Notebook modelo
+
+- [Notebook modelo](exercicio-02/modelo.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/exercicios/exercicio-02/modelo.ipynb)
+
+Ele carrega a tabela e a malha, confere a ligação entre as duas e traz uma seção para cada tarefa. No Colab, salve uma cópia no seu Drive antes de começar.
+
 ## Tarefas
 
 | Tarefa | Tempo |

@@ -41,6 +41,12 @@ Fornecerei três datasets, já baixados e filtrados para os 146 municípios da m
 
 Os três trazem dados faltantes e outliers reais, como a escolaridade "ignorada" nos óbitos, os municípios sem café em alguns anos ou um erro de declaração nas finanças de Varginha. A fonte, a licença e a data de obtenção de cada arquivo estão em `dados/README.md`.
 
+## Notebook modelo
+
+- [Notebook modelo](exercicio-01/modelo.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/visualizacao-de-dados/blob/main/exercicios/exercicio-01/modelo.ipynb)
+
+Ele carrega o dataset que você escolher e traz uma seção para cada tarefa. No Colab, salve uma cópia no seu Drive antes de começar.
+
 ## Entregável
 
 Um notebook `.ipynb` que execute do início ao fim sem erros.
