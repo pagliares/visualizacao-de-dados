@@ -117,7 +117,13 @@ Com cinco ou dez grupos, as curvas se embaraçam. O **boxplot**, ou diagrama de 
 
 ## Violino: a forma de volta
 
-O boxplot esconde a forma. Um grupo com dois picos e outro com um só podem ter a mesma caixa. O **violino** (*violin plot*) desenha a densidade dos dois lados de um eixo e devolve essa informação:
+O boxplot esconde a forma. Inventei as notas de duas turmas:
+
+![Duas turmas inventadas, com 18 notas cada. As caixas são idênticas.](figuras/mesma-caixa.svg){fig-alt="Dois boxplots iguais, com mínimo 1, quartis 4, 5 e 6, e máximo 9. Embaixo, os pontos. Na turma A, as notas se espalham em torno de 5. Na turma B, há um grupo perto de 4 e outro perto de 6, e ninguém em 5."}
+
+Na turma A, a nota típica é mesmo 5. Na turma B, **ninguém** tirou 5: há um grupo perto de 4 e outro perto de 6. Quem visse só as caixas daria a mesma aula às duas.
+
+O **violino** (*violin plot*) desenha a densidade dos dois lados de um eixo e devolve a forma:
 
 ```python
 causas = ["Doenças do aparelho circulatório", "Neoplasias", "Doenças do aparelho respiratório",

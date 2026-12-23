@@ -13,7 +13,7 @@ import numpy as np
 from matplotlib import colormaps
 from matplotlib.collections import PatchCollection
 from matplotlib.colors import BoundaryNorm, ListedColormap, LogNorm, TwoSlopeNorm, to_rgb
-from matplotlib.patches import Polygon, Rectangle
+from matplotlib.patches import Circle, Polygon, Rectangle
 
 from livro_comum import (APOIO, AZUL, CINZA, GRADE, LARANJA, PALETA, RAIZ, ROXO, TEXTO, VERDE, gerar, ler,
                          limpar, milhar, numero, plt, salvar)
@@ -162,6 +162,24 @@ def truncado():
     eixos[0].set_ylabel("Receita por habitante, reais")
     fig.tight_layout(w_pad=3)
     salvar(fig, "eixo-truncado")
+
+
+def raio_area():
+    v = exporta[exporta["municipio"] == "Varginha"].groupby("ano")[["valor_fob_dolares", "peso_kg"]].sum()
+    preco = (v["valor_fob_dolares"] / v["peso_kg"]).loc[[2020, 2025]]
+    vezes = preco[2025] / preco[2020]
+    print("preço", preco.round(2).to_dict(), "vezes", round(vezes, 2))
+    fig, eixos = plt.subplots(1, 2, figsize=(9, 3.5))
+    for ax, raio, titulo in zip(eixos, (vezes, np.sqrt(vezes)), ("O raio triplicou", "A área triplicou")):
+        x = 0
+        for r, ano in zip((1, raio), preco.index):
+            ax.add_patch(Circle((x + r, r), r, color=AZUL))
+            ax.text(x + r, -0.4, f"US$ {numero(preco[ano], 2)}\n{ano}", ha="center", va="top", fontsize=11)
+            x += 2 * r + 0.9
+        ax.set(xlim=(-0.6, 9.2), ylim=(-1.9, 6.1), aspect="equal", title=titulo)
+        limpar(ax)
+    fig.tight_layout()
+    salvar(fig, "raio-area")
 
 
 def tres_d():
@@ -415,6 +433,10 @@ def projecoes():
 
     fig, eixos = plt.subplots(1, 2, figsize=(9.6, 4.3))
     for ax, f, titulo in [(eixos[0], mercator, "Mercator"), (eixos[1], equal_earth, "Equal Earth")]:
+        # o contorno do mundo mostra que nada foi cortado: é a projeção que achata os polos
+        lat = np.linspace(-60, 83 if f is mercator else 90, 90)
+        x, y = f(np.r_[np.full(90, -180.0), np.full(90, 180.0)], np.r_[lat, lat[::-1]])
+        mundo = ax.add_patch(Polygon(np.column_stack([x, y]), facecolor="#f4f6f8", edgecolor=CINZA, linewidth=0.8, zorder=0))
         for pais in m["features"]:
             nome = pais["properties"]["nome"]
             if nome == "Antarctica":
@@ -423,8 +445,12 @@ def projecoes():
             cor = {"Greenland": LARANJA, "Brazil": AZUL}.get(nome, "#d5d9de")
             for parte in [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]:
                 p = np.array(parte[0])
-                p[:, 0] = np.unwrap(p[:, 0], period=360)    # a Rússia passa do meridiano 180
-                ax.add_patch(Polygon(np.column_stack(f(p[:, 0], p[:, 1])), facecolor=cor, edgecolor="white", linewidth=0.3))
+                p[:, 0] = np.unwrap(p[:, 0], period=360)    # a Rússia passa do meridiano 180 e continua do outro lado
+                for volta in (0, -360):
+                    if p[:, 0].max() + volta > -180:
+                        forma = Polygon(np.column_stack(f(p[:, 0] + volta, p[:, 1])), facecolor=cor, edgecolor="white", linewidth=0.3)
+                        ax.add_patch(forma)
+                        forma.set_clip_path(mundo)
         for nome, cor, lon, lat in [("Groenlândia", LARANJA, -40, 57), ("Brasil", AZUL, -30, -22)]:
             x, y = f(np.array([lon]), np.array([lat]))
             ax.text(x[0] + (0 if nome == "Brasil" else 4), y[0], nome, color=cor, fontweight="bold", fontsize=11, va="center")
@@ -487,6 +513,25 @@ def faixas_mudam():
     print("maior faixa igual:", (s <= iguais[1]).sum(), "de", len(s), iguais.round(1), q.round(1))
     fig.tight_layout(w_pad=1)
     salvar(fig, "mapa-faixas")
+
+
+def recorte_muda():
+    t = indicadores.set_index("cod_ibge")
+    s = t["pib_per_capita_2022_reais"] / 1000
+    soma = t.groupby("microrregiao")[["pib_2022_mil_reais", "populacao_2022"]].sum()
+    por_micro = soma["pib_2022_mil_reais"] / soma["populacao_2022"]
+    print(por_micro.round(1).sort_values().to_dict())
+    pa = t["microrregiao"] == "Pouso Alegre"
+    print("abaixo da média de Pouso Alegre:", (s[pa] < por_micro["Pouso Alegre"]).sum(), "de", pa.sum(), s[pa].sort_values().round(1).tolist())
+    lim, textos = [0, 20, 30, 40, 80, 330], ["até 20", "20 a 30", "30 a 40", "40 a 80", "mais de 80"]
+    cores = [colormaps["YlGnBu"](v) for v in (0.08, 0.3, 0.5, 0.72, 0.97)]
+    fig, eixos = plt.subplots(1, 2, figsize=(9.6, 4.9))
+    for ax, v, titulo in [(eixos[0], s, "146 municípios"), (eixos[1], t["microrregiao"].map(por_micro), "10 microrregiões")]:
+        mapa(ax, v, ListedColormap(cores), BoundaryNorm(lim, 5), borda="#c9ccd2" if v is s else "face")
+        ax.set_title(titulo)
+        legenda_faixas(ax, cores, textos, "PIB por habitante em 2022, mil reais")
+    fig.tight_layout(w_pad=1)
+    salvar(fig, "mapa-recorte")
 
 
 # ---------- 4.5 ----------
@@ -714,7 +759,7 @@ def arvore():
     salvar(fig, "arvore-treemap")
 
 
-gerar([destinos, empilhadas, calor, partes, paralelas, truncado, tres_d, dados_tinta, dois_eixos, tres_canais_cor,
+gerar([destinos, empilhadas, calor, partes, paralelas, truncado, raio_area, tres_d, dados_tinta, dois_eixos, tres_canais_cor,
        crescimento_mapas, arco_iris, daltonismo, cor_destaque, total_ou_razao, pontos_ou_cor, projecoes, cartograma,
-       faixas_mudam,
+       faixas_mudam, recorte_muda,
        amostras, tres_desenhos, corte, vento, rede_caminho, tres_layouts, rede_matriz, arvore])

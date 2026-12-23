@@ -165,6 +165,14 @@ Cada tipo de atributo pede um controle:
 
 E decida o que quer dizer o filtro **vazio**. Lista sem nada escolhido é "todos" ou é "nenhum"? As duas respostas servem. O que não serve é o leitor não saber.
 
+### Quando sobra pouca gente
+
+Ao combinar filtros, chega-se depressa a meia dúzia de casos. Aparecem dois problemas.
+
+O primeiro é concluir **sem base**. Três casos não formam uma tendência.
+
+O segundo é a **privacidade**. O arquivo de óbitos da seção [3.4](3-4-distribuicoes.qmd) não tem nomes. Mesmo assim, em 78% das linhas, a combinação de município, idade, sexo e mês é única. Numa cidade pequena, quem conhecia a pessoa a reconheceria, e descobriria a causa da morte. Num painel público, junte os grupos pequenos ou não mostre o recorte.
+
 ## Pratique
 
 1. Filtrar ou agregar? Itens ou atributos? a) Mostrar só o ano de 2024. b) Trocar vendas diárias por mensais. c) Tirar a coluna "observações". d) Transformar as notas de cinco provas numa média.
@@ -200,6 +208,7 @@ com `resumo` valendo `"median"` ou `"mean"`. A diferença depende dos extremos d
 - O que é agregado esconde a variação: deixe o leitor abrir o grupo.
 - Um controle com pista mostra onde há dados.
 - Na redução de dimensionalidade, procure grupos e isolados. Os eixos não têm nome.
+- Quando sobra pouca gente, a conclusão perde a base, e alguém pode ser reconhecido.
 - No Dash, um filtro é um controle no layout e um `Input` no callback.
 
 ## Fontes
@@ -208,6 +217,7 @@ Para os dados e os fatos:
 
 - BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Empregos com carteira, mês a mês.)
 - BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, Anexo I-E, 2024. Disponível em: <https://siconfi.tesouro.gov.br>. (Gasto das prefeituras por área.)
+- BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*, 2020. Disponível em: <https://opendatasus.saude.gov.br>. (Os óbitos do exemplo sobre privacidade.)
 - AHLBERG, Christopher; SHNEIDERMAN, Ben. Visual information seeking: tight coupling of dynamic query filters with starfield displays. In: *Proceedings of CHI '94*. New York: ACM, 1994. p. 313–317. (As consultas dinâmicas, num catálogo de filmes. Em inglês.)
 - WILLETT, Wesley; HEER, Jeffrey; AGRAWALA, Maneesh. Scented widgets: improving navigation cues with embedded visualizations. *IEEE Transactions on Visualization and Computer Graphics*, v. 13, n. 6, p. 1129–1136, 2007. (Os controles com pista. Em inglês.)
 

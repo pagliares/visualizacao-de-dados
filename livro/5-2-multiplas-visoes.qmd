@@ -2,6 +2,7 @@
 title: "5.2 Múltiplas visões"
 subtitle: "Capítulo 5 · Interação"
 resources:
+  - figuras/px-*.html
   - apps/*.py
 ---
 
@@ -77,6 +78,41 @@ Dois gráficos lado a lado só ajudam se conversarem. As combinações mais úte
 O que liga as visões é a **seleção**. Marcar itens num gráfico, arrastando o mouse, chama-se **brushing**, de pincel. Ver os mesmos itens destacados no outro chama-se **linking**, de ligação. Quando a seleção num gráfico **filtra** o outro, o nome é **crossfilter**.
 
 Sem a ligação, a pessoa vê um ponto estranho à esquerda, decora o nome e o procura à direita. Com ela, o computador faz esse trabalho.
+
+### Uma ligação que já vem pronta
+
+Quem gasta muito com educação gasta muito também com saúde? E com a administração? Na **matriz de dispersão**, da seção [3.5](3-5-relacoes.qmd), cada quadro cruza duas áreas. No Plotly, os quadros já nascem ligados. Arraste uma caixa em volta de alguns pontos e procure-os nos outros quadros:
+
+::: {.content-visible when-format="html"}
+<iframe src="figuras/px-matriz.html" title="Matriz de dispersão com o gasto por habitante em saúde, educação e administração; marcar pontos num quadro os destaca nos outros" width="100%" height="560" style="border:0; display:block"></iframe>
+:::
+
+::: {.content-visible unless-format="html"}
+![Gasto por habitante em três áreas, em reais. No site, marcar pontos num quadro os destaca nos outros.](figuras/px-matriz.svg)
+:::
+
+Fonte: Tesouro Nacional, SICONFI, 2024.
+
+```python
+import pandas as pd
+import plotly.express as px
+
+endereco = "https://raw.githubusercontent.com/pagliares/visualizacao-de-dados/main/dados/"
+despesas = pd.read_csv(endereco + "despesas_funcao_sul_de_minas_2015_2024.csv")
+gastos = despesas[despesas["ano"] == 2024].copy()
+gastos["por_habitante"] = gastos["despesa_empenhada_reais"] / gastos["populacao"]
+largo = gastos.pivot(index="municipio", columns="funcao", values="por_habitante").reset_index()
+
+fig = px.scatter_matrix(largo, dimensions=["Saúde", "Educação", "Administração"],
+                        hover_name="municipio", template="plotly_white")
+fig.update_traces(diagonal_visible=False, showupperhalf=False, marker_size=5)
+fig.update_layout(dragmode="select", separators=",.")    # arrastar marca, em vez de aproximar
+fig.show()
+```
+
+<!-- figura: px-matriz -->
+
+Marque os pontos mais altos em educação e veja que quase todos também gastam bastante com saúde. Dois cliques desfazem a marca.
 
 ## No Dash: um gráfico comanda o outro
 

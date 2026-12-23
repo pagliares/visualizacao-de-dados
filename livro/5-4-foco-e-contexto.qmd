@@ -37,7 +37,9 @@ Em cima, você vê a queda de cada dezembro. Embaixo, sabe em que ponto da hist�
 
 : {tbl-colwidths="[24,40,36]"}
 
-O primeiro é a visão geral com detalhe, da seção [5.2](5-2-multiplas-visoes.qmd). Os outros três põem foco e contexto **no mesmo gráfico**, e esse é o sentido estrito de **foco+contexto** (*focus+context*).
+O primeiro é a visão geral com detalhe, da seção [5.2](5-2-multiplas-visoes.qmd). Os outros três põem foco e contexto **no mesmo gráfico**, e esse é o sentido estrito de **foco+contexto** (*focus+context*). Num mapa, eles ficam assim:
+
+![A microrregião de Varginha como foco, de três maneiras. Fonte: IBGE, malha municipal.](figuras/mapa-foco.svg){fig-alt="Três mapas do Sul de Minas. Omitir: a microrregião de Varginha tem os municípios desenhados, e as outras são manchas cinzentas só com o nome. Sobrepor: uma lente redonda aumenta a microrregião e cobre o que está em volta. Distorcer: a microrregião cresce, e o resto do mapa é espremido nas bordas."}
 
 ### Omitir
 

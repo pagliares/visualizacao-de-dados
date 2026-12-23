@@ -782,6 +782,15 @@ Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. 
 - **Capítulo 6:** a história da seção 6.1 é o café vendido aos Estados Unidos em 2025. A tarifa extra entra como anotação, sem ser tratada como causa. O público, a diretoria de uma cooperativa, é inventado, e o texto avisa.
 - As figuras são geradas por `scripts/gerar_figuras_livro_cap3.py` e pelos scripts dos outros capítulos, com o estilo comum de `scripts/livro_comum.py`. As interativas saem de `scripts/gerar_figuras_plotly.py`, que passou a aceitar uma seção do livro.
 
+## 2026-12-23 · Trechos do PR 98 no livro
+
+**Em avaliação.** Os capítulos 3 a 6 foram escritos duas vezes, em conversas separadas. A versão do PR 97 fica como base, e doze seções recebem trechos da versão do PR 98, reescritos com os exemplos do livro.
+
+- **Entraram:** o preço da saca, como exercício (3.1); juntar tabelas com `merge` (3.2); duas turmas com o mesmo boxplot (3.4); o caso de Berkeley (3.5); o formato longo com `melt` (3.6); raio contra área (4.2); o recorte que muda o mapa (4.4); botões sem app (5.1); matriz de dispersão ligada (5.2); privacidade quando sobram poucos casos (5.3); três modos de foco num mapa (5.4); e o gráfico de inclinação (6.1).
+- **Ficaram de fora por repetir o que a seção já tem:** o gráfico em quatro passos (3.3), a abertura com o nome dos pontos (3.7), o treemap dos destinos (4.1), as três paletas (4.3), os estados em quadrados (4.4), o caminho até Extrema (4.6) e o preço em três painéis (6.2).
+- **Ficou de fora pela licença:** o relevo de um vulcão real (4.5), porque os dados vêm com a licença GPL. O relevo da seção continua inventado, com aviso.
+- Os números foram refeitos com os arquivos de `dados/`. Nenhum app do PR 98 foi trazido.
+
 ## 2026-12-23 · Notebooks modelo dos exercícios 1 e 2
 
 **Em avaliação.** Os dois notebooks prometidos nos enunciados ficam em `exercicios/exercicio-01/modelo.ipynb` e `exercicios/exercicio-02/modelo.ipynb`, com link para o Colab na página de cada exercício.

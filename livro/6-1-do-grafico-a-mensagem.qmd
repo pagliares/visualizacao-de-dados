@@ -55,6 +55,18 @@ Um ou dois números não precisam de gráfico:
 
 O texto da direita ganha em rapidez. E repare que, abaixo da porcentagem, estão os **dois valores**. "Caiu 25%" sozinho pode ser de 4 para 3 ou de 4 milhões para 3 milhões.
 
+### Antes e depois
+
+Para comparar **dois momentos** em poucos grupos, existe um desenho feito sob medida, o **gráfico de inclinação** (*slopegraph*). Um exemplo fora do café:
+
+![Expectativa de vida ao nascer, em anos, antes da pandemia e no segundo ano dela. Fonte: IBGE, Projeções da População, revisão 2024.](figuras/vida-inclinacao.svg){fig-alt="Quatro linhas que descem de 2019 para 2021. Em Minas Gerais, mulheres de 80,4 para 77,2 e homens de 74,0 para 70,9. No Brasil, mulheres de 79,6 para 76,4 e homens de 72,8 para 69,3."}
+
+Os números ficam nas pontas, sem eixo e sem legenda. A inclinação mostra quem perdeu mais: os homens do Brasil, com cerca de três anos e meio. Com mais de seis ou sete linhas, elas se amontoam, e barras com a diferença funcionam melhor.
+
+Uma nota honesta: essa medida supõe que as condições daquele ano durariam para sempre. As de 2021 não duraram. Em 2022, o número já tinha subido.
+
+### O mais fácil de ler
+
 Quando for o caso de um gráfico, escolha o mais fácil de ler **para aquele público**. Coordenadas paralelas podem ser perfeitas para você e um susto para a diretoria. Na dúvida, linhas para o tempo e barras para categorias resolvem quase tudo.
 
 ## Tirar o entulho
@@ -176,7 +188,7 @@ Mostre o gráfico a alguém que não conhece o assunto, sem explicar. Pergunte: 
 - Explorar é para você. Apresentar é para outra pessoa.
 - Quem, o quê e como, nesta ordem.
 - Escreva a mensagem numa frase antes de desenhar.
-- Um ou dois números dispensam o gráfico.
+- Um ou dois números dispensam o gráfico. Para dois momentos, há o gráfico de inclinação.
 - Tire o entulho, ponha tudo em cinza e dê cor ao que a frase cita.
 - O título diz a conclusão, e nunca mais do que os dados sustentam.
 
@@ -185,6 +197,7 @@ Mostre o gráfico a alguém que não conhece o assunto, sem explicar. Pergunte: 
 Para os dados e os fatos:
 
 - BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>. (Exportação de café por município e destino.)
+- IBGE. *Projeções da População do Brasil e das Unidades da Federação: revisão 2024*. Tábuas de mortalidade. Disponível em: <https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/>. (Expectativa de vida.)
 - REVISTA CULTIVAR. *Reversão de tarifas dos EUA garante alívio ao café brasileiro*. 2025. [Disponível no site da revista](https://revistacultivar.com.br/noticias/reversao-de-tarifas-dos-eua-garante-alivio-ao-cafe-brasileiro). (A tarifa extra e a retirada dela.)
 - DUARTE, Nancy. *Resonate*: present visual stories that transform audiences. Hoboken: Wiley, 2010. (A origem da "grande ideia", que Knaflic retoma no capítulo 1. Em inglês.)
 

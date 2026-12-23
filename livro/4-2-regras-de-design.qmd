@@ -59,6 +59,16 @@ E se a diferença entre as barras for pequena e **importante**? Há saídas melh
 
 O matplotlib e o seaborn começam as barras no zero sozinhos. Para errar, é preciso pedir com `plt.ylim(8150, 8250)`. Planilhas e jornais nem sempre têm esse cuidado.
 
+### Quando o desenho cresce para os dois lados
+
+De 2020 a 2025, o preço médio do quilo de café exportado por Varginha triplicou. Vamos mostrar isso com círculos:
+
+![O mesmo aumento, de três vezes, desenhado de dois modos. Preço médio, em dólares de cada ano. Fonte: Comex Stat.](figuras/raio-area.svg){fig-alt="À esquerda, um círculo pequeno e outro com o raio três vezes maior, que parece enorme. À direita, um círculo pequeno e outro com a área três vezes maior, de tamanho mais moderado."}
+
+À esquerda, triplicou o **raio**. Só que a área cresce com o quadrado do raio, e o segundo círculo ficou com **nove** vezes mais tinta. À direita, triplicou a **área**, e o desenho corresponde ao aumento.
+
+A armadilha está em toda ilustração que cresce: sacos de dinheiro, bonequinhos, xícaras. Quem dobra a altura de um desenho dobra também a largura, e a tinta quadruplica. A saída é **repetir** o desenho, em vez de aumentá-lo. Três xícaras iguais dizem "três vezes".
+
 ## Dois eixos, duas histórias
 
 O preço do café subiu. E a quantidade exportada, acompanhou? Depende de qual gráfico eu mostrar:
@@ -180,6 +190,7 @@ O sexto item é o que faz a diferença. Apontar defeito é fácil. Uma crítica 
 
 - Um gráfico pode mentir com todos os números certos.
 - Barras e áreas começam no zero. Linhas e pontos podem não começar, desde que o eixo avise.
+- Em círculos e desenhos, quem acompanha o número é a área, e não o raio nem a altura.
 - Evite dois eixos verticais: quem escolhe as escalas escolhe a história.
 - Use 3D quando o assunto é tridimensional, e não para enfeitar uma tabela.
 - Ponha à vista o que será comparado. Os olhos vencem a memória.
@@ -190,7 +201,7 @@ O sexto item é o que faz a diferença. Apontar defeito é fácil. Uma crítica 
 Para os dados e os fatos:
 
 - BRASIL. Tesouro Nacional. *SICONFI*, Declaração de Contas Anuais, 2024. Disponível em: <https://siconfi.tesouro.gov.br>. (Receita das prefeituras.)
-- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>. (Exportação de café.)
+- BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. *Comex Stat*. Disponível em: <https://comexstat.mdic.gov.br>. (Exportação de café. O município é o da empresa que exporta.)
 - IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Café colhido em 2024.)
 - TUFTE, Edward R. *The visual display of quantitative information*. 2. ed. Cheshire: Graphics Press, 2001. (O fator de mentira e a razão dados-tinta. A primeira edição é de 1983. Em inglês.)
 - BATEMAN, Scott *et al*. Useful junk? The effects of visual embellishment on comprehension and memorability of charts. In: *Proceedings of CHI 2010*. New York: ACM, 2010. p. 2573–2582. (O estudo a favor dos enfeites. Em inglês.)
