@@ -55,6 +55,15 @@ Cada grupo escolhe um dos temas abaixo. São dados reais, abertos e públicos, d
 | 4. Segurança pública | SEJUSP-MG, crimes violentos por município (lidos direto do portal de dados abertos de Minas Gerais) | Direito, Administração Pública |
 | 5. Emprego formal | Ministério do Trabalho, Novo CAGED | Ciências Econômicas, Administração Pública |
 
+Arquivos prontos, na [pasta `dados/`](https://github.com/pagliares/visualizacao-de-dados/tree/main/dados) do repositório. A [descrição dos dados](https://github.com/pagliares/visualizacao-de-dados/blob/main/dados/README.md) explica as colunas, a fonte e os cuidados de cada um:
+
+| Tema | Arquivos |
+|---|---|
+| 1. Café | `cafe_sul_de_minas_2000_2024.csv`, `exportacao_cafe_sul_de_minas_2000_2025.csv` |
+| 2. Finanças | `despesas_funcao_sul_de_minas_2015_2024.csv` |
+| 3. Mortalidade | `obitos_sul_de_minas_2020.csv`, `tabuas_mortalidade_mg_brasil_2000_2070.csv`, `tabua_completa_mortalidade_brasil_2025.csv` |
+| 5. Emprego | `emprego_formal_sul_de_minas_2020_2026.csv` |
+
 ## Requisitos mínimos
 
 - Abstração de dados e de tarefas documentada (Munzner caps. 2 a 4).

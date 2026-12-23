@@ -6,7 +6,7 @@ Para cada arquivo, registre aqui a fonte, a licença e a data de obtenção.
 
 ## Recorte
 
-Todos os arquivos abaixo cobrem os **146 municípios da mesorregião Sul/Sudoeste de Minas** (IBGE, código 3110), onde fica Varginha. A coluna `cod_ibge` (7 dígitos) liga as tabelas entre si e à malha.
+Quase todos os arquivos abaixo cobrem os **146 municípios da mesorregião Sul/Sudoeste de Minas** (IBGE, código 3110), onde fica Varginha. A coluna `cod_ibge` (7 dígitos) liga as tabelas entre si e à malha.
 
 ## Arquivos
 
@@ -22,12 +22,18 @@ Todos os arquivos abaixo cobrem os **146 municípios da mesorregião Sul/Sudoest
 | `malha_ufs_brasil.geojson` | Polígonos das 27 unidades da federação (`codarea` = código IBGE) | 27 feições | 98 KB | Aula 20 | IBGE, API de malhas, qualidade mínima | 22/12/2026 |
 | `paises_110m.geojson` | Contornos dos países, escala 1:110 milhões | 177 feições | 171 KB | Aula 20 | [Natural Earth](https://www.naturalearthdata.com/), pelo pacote `world-atlas` 2.0.2 | 22/12/2026 |
 | `vizinhanca_sul_de_minas.csv` | Rede de divisas: cada linha é um par de municípios que fazem divisa | 381 × 4 | 16 KB | Aula 25 | Derivado de `malha_sul_de_minas.geojson` (IBGE) por `scripts/gerar_rede_vizinhanca.py` | 23/12/2026 |
+| `exportacao_cafe_sul_de_minas_2000_2025.csv` | Exportação de café (posição SH4 0901), por município, ano e país de destino | 10.473 × 7 | 664 KB | Projeto, tema 1 | MDIC, Comex Stat, dados por município ([API](https://api-comexstat.mdic.gov.br/docs)) | 23/12/2026 |
+| `tabuas_mortalidade_mg_brasil_2000_2070.csv` | Tábuas de mortalidade de Minas Gerais e do Brasil, por ano, sexo e faixa etária | 8.520 × 10 | 608 KB | Projeto, tema 3 | IBGE, [Projeções da População, Revisão 2024](https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/), tabela 5 | 23/12/2026 |
+| `tabua_completa_mortalidade_brasil_2025.csv` | Tábua completa do Brasil em 2025, idade a idade, por sexo | 273 × 6 | 10 KB | Projeto, tema 3 | IBGE, [Tábuas Completas de Mortalidade](https://ftp.ibge.gov.br/Tabuas_Completas_de_Mortalidade/) | 23/12/2026 |
+| `emprego_formal_sul_de_minas_2020_2026.csv` | Emprego com carteira, por município e mês, de janeiro de 2020 a outubro de 2026 | 11.972 × 9 | 668 KB | Projeto, tema 5 | Ministério do Trabalho e Emprego, [Novo CAGED](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged), tabela 8.1 | 23/12/2026 |
 
-Os arquivos das unidades da federação e dos países fogem do recorte regional: servem para as projeções e para o cartograma da aula 20.
+Os quatro últimos são gerados por `scripts/preparar_dados_projeto.py`, que explica no início como atualizá-los.
+
+As tábuas de mortalidade cobrem Minas Gerais e o Brasil, porque o IBGE não as publica por município. Os arquivos das unidades da federação e dos países fogem do recorte regional: servem para as projeções e para o cartograma da aula 20.
 
 ## Licença
 
-Todos são dados públicos de órgãos federais, publicados como dados abertos nos termos da Política de Dados Abertos do Poder Executivo federal (Decreto nº 8.777/2016), que permite uso e redistribuição livres com citação da fonte. Nenhum dos portais consultados exibe uma licença específica (como CC BY) nas páginas desses conjuntos. Cite sempre a fonte: "Fonte: IBGE", "Fonte: Tesouro Nacional, SICONFI" ou "Fonte: Ministério da Saúde, SIM".
+Todos são dados públicos de órgãos federais, publicados como dados abertos nos termos da Política de Dados Abertos do Poder Executivo federal (Decreto nº 8.777/2016), que permite uso e redistribuição livres com citação da fonte. Nenhum dos portais consultados exibe uma licença específica (como CC BY) nas páginas desses conjuntos. As páginas do MDIC e do Ministério do Trabalho no gov.br trazem no rodapé a licença CC BY-ND 3.0 para o conteúdo do site, sem dizer se ela alcança os dados. Os arquivos daqui são recortes desses dados, com os valores publicados. Cite sempre a fonte: "Fonte: IBGE", "Fonte: Tesouro Nacional, SICONFI", "Fonte: Ministério da Saúde, SIM", "Fonte: MDIC, Comex Stat" ou "Fonte: Ministério do Trabalho e Emprego, Novo CAGED".
 
 Os dados de segurança pública da SEJUSP-MG (tema 4 do projeto) aparecem no portal de Minas Gerais como "Nenhuma licença fornecida". Por isso não são copiados para cá: o notebook do grupo deve ler os arquivos direto de [dados.mg.gov.br](https://dados.mg.gov.br/dataset/crimes-violentos).
 
@@ -64,6 +70,32 @@ Os contornos do Natural Earth estão em domínio público.
 
 - Área em hectares, quantidade em toneladas, rendimento em kg/ha e valor em mil reais correntes.
 - Célula vazia indica município sem produção de café informada naquele ano, ou valor não divulgado pelo IBGE.
+
+### Exportação de café (Comex Stat)
+
+- **O município é o do domicílio fiscal da empresa que exporta**, e não o da lavoura. Em 2024, Varginha exportou 464 mil toneladas e colheu 11 mil. Este arquivo mostra onde estão os exportadores; para saber onde o café é produzido, use o da PAM.
+- Peso líquido em quilogramas e valor FOB em dólares correntes (sem o frete e o seguro internacionais). Para preço médio, divida o valor pelo peso; em 8 linhas o peso é zero.
+- A posição 0901 inclui café em grão, torrado e descafeinado. O café solúvel fica em outra posição (2101) e não entra.
+- Só aparecem os 60 municípios que exportaram em algum ano. Município, ano ou país ausente quer dizer que não houve exportação registrada.
+- Os nomes dos países são os do MDIC. Alguns deixaram de existir, como a Iugoslávia.
+
+### Tábuas de mortalidade (IBGE)
+
+- `tipo` separa a **estimativa** (2000 a 2022, com dados observados) da **projeção** (2023 a 2070, um cenário calculado pelo IBGE). Num gráfico, mostre a diferença.
+- `taxa_mortalidade_por_mil`: óbitos por mil pessoas-ano na faixa. `prob_morte_por_mil`: probabilidade de morrer antes de chegar à faixa seguinte, por mil. `sobreviventes`: quantos, de 100 mil nascidos, chegam ao início da faixa. `expectativa_de_vida`: anos que restam, em média, a quem chega ao início da faixa.
+- As faixas têm tamanhos diferentes (menos de 1 ano, 1 a 4, depois de 5 em 5). Para comparar faixas, use a taxa, e não a probabilidade.
+- A expectativa de vida **ao nascer** é a da linha com `idade_inicial` igual a 0.
+- A queda de 2020 e 2021 é o efeito da pandemia: em Minas, de 77,2 anos em 2019 para 74,0 em 2021.
+- Não junte estes números com as tábuas anuais antigas do IBGE (até 2021), feitas com a metodologia anterior.
+- A tábua completa de 2025 traz também `obitos`: mortes entre uma idade e a seguinte, em 100 mil nascidos.
+
+### Emprego formal (Novo CAGED)
+
+- `estoque` é o total de vínculos com carteira no fim do mês; `saldo` é admissões menos desligamentos. É a série **com ajustes**, que inclui as declarações entregues fora do prazo.
+- Só entra o emprego **com carteira**. Trabalho informal, por conta própria e servidores estatutários ficam de fora.
+- 2026 vai só até outubro: não compare o total desse ano com o dos anos completos.
+- Dezembro costuma ter saldo negativo e há safras no meio do ano. Compare um mês com o mesmo mês de outro ano.
+- **O arquivo não traz o setor de atividade.** O Ministério só publica as tabelas por setor para o país e os estados; por município, o setor está nos microdados.
 
 ### Indicadores do exercício 2
 
