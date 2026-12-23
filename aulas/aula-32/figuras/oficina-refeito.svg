@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 356" width="600" height="356">
+<text x="0.0" y="20.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#333333">Nenhuma microrregião voltou à colheita de 2020,</text>
+<text x="0.0" y="43.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#333333">e Varginha é a mais distante: 35% abaixo</text>
+<text x="0.0" y="68.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666666">Cinco maiores do Sul de Minas, mil toneladas de café</text>
+<polyline points="56.0,179.6 146.0,238.0 236.0,235.4 326.0,220.7 416.0,215.8" fill="none" stroke="#b5bac1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="179.6" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="416.0" cy="215.8" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="44.0" y="184.6" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#666c75">188</text>
+<text x="428.0" y="216.8" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666c75">143  S. S. do Paraíso</text>
+<polyline points="56.0,203.4 146.0,260.4 236.0,260.4 326.0,233.1 416.0,230.1" fill="none" stroke="#b5bac1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="203.4" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="416.0" cy="230.1" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="44.0" y="208.4" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#666c75">158</text>
+<text x="428.0" y="238.1" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666c75">125  Alfenas</text>
+<polyline points="56.0,239.8 146.0,281.4 236.0,281.7 326.0,265.4 416.0,256.0" fill="none" stroke="#b5bac1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="239.8" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="416.0" cy="256.0" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="44.0" y="244.8" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#666c75">113</text>
+<text x="428.0" y="263.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666c75">92  Passos</text>
+<polyline points="56.0,255.3 146.0,287.4 236.0,290.0 326.0,280.8 416.0,275.5" fill="none" stroke="#b5bac1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="255.3" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="416.0" cy="275.5" r="5" fill="#b5bac1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="44.0" y="260.3" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#666c75">93</text>
+<text x="428.0" y="286.5" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#666c75">68  Poços de Caldas</text>
+<polyline points="56.0,98.9 146.0,190.3 236.0,221.2 326.0,179.4 416.0,180.6" fill="none" stroke="#257de0" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="98.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="416.0" cy="180.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="44.0" y="103.9" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#1b64be">289</text>
+<text x="428.0" y="185.6" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1b64be">187  Varginha</text>
+<line x1="40.0" y1="330.0" x2="430.0" y2="330.0" stroke="#dfe2e6" stroke-width="1"/>
+<text x="56.0" y="349.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2020</text>
+<text x="146.0" y="349.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2021</text>
+<text x="236.0" y="349.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2022</text>
+<text x="326.0" y="349.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2023</text>
+<text x="416.0" y="349.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+</svg>

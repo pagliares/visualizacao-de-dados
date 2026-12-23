@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+<text x="0.0" y="18.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#333333">1. Até 2020, entre 6,6 e 8,1</text>
+<line x1="0.0" y1="180.0" x2="452.0" y2="180.0" stroke="#dfe2e6" stroke-width="1"/>
+<text x="14.0" y="198.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="156.0" y="198.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2018</text>
+<text x="298.0" y="198.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2021</text>
+<text x="440.0" y="198.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<polyline points="14.0,140.2 61.3,136.8 108.7,138.7 156.0,139.7 203.3,143.1 250.7,135.0" fill="none" stroke="#b5bac1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="14.0,140.2 61.3,136.8 108.7,138.7 156.0,139.7 203.3,143.1 250.7,135.0" fill="none" stroke="#257de0" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="14.0" cy="140.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="14.0" y="129.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">7,1</text>
+<circle cx="250.7" cy="135.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="250.7" y="124.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">8,1</text>
+<text x="505.0" y="18.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#333333">2. Em dois anos, o valor sobe duas vezes e meia</text>
+<line x1="505.0" y1="180.0" x2="957.0" y2="180.0" stroke="#dfe2e6" stroke-width="1"/>
+<text x="519.0" y="198.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="661.0" y="198.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2018</text>
+<text x="803.0" y="198.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2021</text>
+<text x="945.0" y="198.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<polyline points="519.0,140.2 566.3,136.8 613.7,138.7 661.0,139.7 708.3,143.1 755.7,135.0 803.0,102.5 850.3,65.2" fill="none" stroke="#b5bac1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="755.7,135.0 803.0,102.5 850.3,65.2" fill="none" stroke="#257de0" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="755.7" cy="135.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="755.7" y="124.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">8,1</text>
+<circle cx="850.3" cy="65.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="850.3" y="54.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">20,6</text>
+<text x="0.0" y="233.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#333333">3. Em 2023, recua ao nível de 2021</text>
+<line x1="0.0" y1="395.0" x2="452.0" y2="395.0" stroke="#dfe2e6" stroke-width="1"/>
+<text x="14.0" y="413.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="156.0" y="413.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2018</text>
+<text x="298.0" y="413.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2021</text>
+<text x="440.0" y="413.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<polyline points="14.0,355.2 61.3,351.8 108.7,353.7 156.0,354.7 203.3,358.1 250.7,350.0 298.0,317.5 345.3,280.2 392.7,316.9" fill="none" stroke="#b5bac1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="345.3,280.2 392.7,316.9" fill="none" stroke="#257de0" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="298.0" cy="317.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="286.0" y="306.5" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">13,9</text>
+<circle cx="392.7" cy="316.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="392.7" y="338.9" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">14,0</text>
+<text x="505.0" y="233.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#333333">4. Versão escrita: o valor subiu e ficou instável</text>
+<line x1="505.0" y1="395.0" x2="957.0" y2="395.0" stroke="#dfe2e6" stroke-width="1"/>
+<text x="519.0" y="413.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2015</text>
+<text x="661.0" y="413.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2018</text>
+<text x="803.0" y="413.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2021</text>
+<text x="945.0" y="413.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#666666">2024</text>
+<polyline points="519.0,355.2 566.3,351.8 613.7,353.7 661.0,354.7 708.3,358.1 755.7,350.0 803.0,317.5 850.3,280.2 897.7,316.9 945.0,276.4" fill="none" stroke="#b5bac1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="519.0,355.2 566.3,351.8 613.7,353.7 661.0,354.7 708.3,358.1 755.7,350.0 803.0,317.5 850.3,280.2 897.7,316.9 945.0,276.4" fill="none" stroke="#257de0" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="519.0" cy="355.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="519.0" y="344.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">7,1</text>
+<circle cx="755.7" cy="350.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="755.7" y="339.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">8,1</text>
+<circle cx="850.3" cy="280.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="850.3" y="269.2" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">20,6</text>
+<circle cx="897.7" cy="316.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="897.7" y="338.9" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">14,0</text>
+<circle cx="945.0" cy="276.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="945.0" y="265.4" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#333333">21,3</text>
+<text x="545.0" y="277.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#666666">Até 2020, o valor</text>
+<text x="545.0" y="293.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#666666">quase não muda.</text>
+<text x="705.0" y="277.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#666666">Em dois anos,</text>
+<text x="705.0" y="293.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#666666">sobe 2,5 vezes...</text>
+<text x="877.0" y="369.0" font-family="Source Sans Pro, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#666666">...mas oscila.</text>
+</svg>
