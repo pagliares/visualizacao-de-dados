@@ -816,3 +816,11 @@ Pendente: horário da Prova Especial, marcada para 6/7, o mesmo dia da aula 34. 
 
 - Seção 6.1: expectativa de vida em Minas Gerais e a pandemia (IBGE), com nota sobre o que a medida significa.
 - Seção 6.2: preço do café exportado por Varginha, em dólares correntes. O texto diz que o pico de 2011 é motivo para cautela, e não previsão, e avisa que a inflação não foi descontada.
+
+## 2026-12-23 · Notebooks modelo dos exercícios 1 e 2
+
+**Em avaliação.** Os dois notebooks prometidos nos enunciados ficam em `exercicios/exercicio-01/modelo.ipynb` e `exercicios/exercicio-02/modelo.ipynb`, com link para o Colab na página de cada exercício.
+
+- **Exercício 1:** carrega um dos três datasets, à escolha do aluno, e traz uma seção para cada tarefa. Nenhum gráfico vem pronto.
+- **Exercício 2:** carrega a tabela e a malha, confere se os 146 municípios foram ligados e desenha um mapa de uma cor só. O indicador, a normalização e o mapa de cor ficam para o aluno.
+- Os modelos rodam do início ao fim antes de o aluno preencher qualquer coisa.
