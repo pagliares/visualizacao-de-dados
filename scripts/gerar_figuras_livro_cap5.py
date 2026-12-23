@@ -5,10 +5,13 @@ demonstrações em D3 saem de scripts/gerar_apps_livro.py.
 
 Uso: python3 scripts/gerar_figuras_livro_cap5.py [nome_da_funcao ...]
 """
-import numpy as np
-from matplotlib.patches import Rectangle
+import json
 
-from livro_comum import (APOIO, AZUL, CINZA, GRADE, LARANJA, PALETA, TEXTO, VERDE, gerar, ler, limpar, milhar,
+import numpy as np
+from matplotlib.collections import PolyCollection
+from matplotlib.patches import Circle, Rectangle
+
+from livro_comum import (APOIO, AZUL, CINZA, GRADE, LARANJA, PALETA, RAIZ, TEXTO, VERDE, gerar, ler, limpar, milhar,
                          numero, plt, salvar)
 
 despesas = ler("despesas_funcao_sul_de_minas_2015_2024")
@@ -180,6 +183,64 @@ def duas_dimensoes():
 
 # ---------- 5.4 ----------
 
+def mapa_foco():
+    """O mesmo foco, a microrregião de Varginha, por três caminhos."""
+    municipios = ler("indicadores_sul_de_minas").set_index("cod_ibge")
+    micro, nome = municipios["microrregiao"], municipios["municipio"]
+    formas = {}
+    escala = np.array([np.cos(np.radians(21.6)), 1])    # um grau de longitude é mais curto do que um de latitude
+    for f in json.loads((RAIZ / "dados" / "malha_sul_de_minas.geojson").read_text(encoding="utf-8"))["features"]:
+        g = f["geometry"]
+        partes = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        formas[int(f["properties"]["codarea"])] = [np.array(p[0]) * escala for p in partes]
+    meio = {c: (lambda p: (p.min(axis=0) + p.max(axis=0)) / 2)(max(v, key=len)) for c, v in formas.items()}
+    foco = np.mean([meio[c] for c in formas if micro[c] == "Varginha"], axis=0)
+
+    def pintar(ax, muda, zorder=1, recorte=None, juntar=False):
+        for c, partes in formas.items():
+            dentro = micro[c] == "Varginha"
+            cor = "#a9c9ef" if dentro else "#e0e4e9"
+            m = PolyCollection([muda(p - foco) for p in partes], facecolor=cor, linewidth=0.5, zorder=zorder,
+                               edgecolor=cor if juntar and not dentro else "white")
+            ax.add_collection(m)
+            if recorte is not None:
+                m.set_clip_path(recorte)
+
+    def escrever(ax, muda, raio=9):
+        for c in formas:
+            if nome[c] in ("Varginha", "Três Pontas", "Três Corações", "Boa Esperança", "Campos Gerais", "Guapé"):
+                x, y = muda((meio[c] - foco)[None])[0]
+                if np.hypot(x, y) < raio:
+                    ax.text(x, y, nome[c], ha="center", va="center", fontsize=8.5, zorder=9)
+
+    def peixe(p, alcance=1.5, forca=2.6):
+        r = np.clip(np.hypot(p[:, 0], p[:, 1]) / alcance, 1e-9, None)
+        return p * np.where(r < 1, (forca + 1) / (forca * r + 1), 1)[:, None]
+
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(10.4, 4.1))
+    pintar(a, lambda p: p, juntar=True)
+    ajuste = {"São Lourenço": (0.08, 0.09), "Santa Rita do Sapucaí": (-0.1, -0.02)}
+    for m in sorted(set(micro) - {"Varginha"}):
+        x, y = np.mean([meio[k] for k in formas if micro[k] == m], axis=0) - foco + ajuste.get(m, (0, 0))
+        texto = m.replace("São Sebastião do ", "S. Sebastião\ndo ").replace("Rita do ", "Rita\ndo ").replace("Poços de ", "Poços\nde ")
+        a.text(x, y, texto, ha="center", va="center", fontsize=8, color=APOIO)
+    pintar(b, lambda p: p)
+    lente = Circle((0, 0), 0.95, facecolor="white", zorder=3)
+    b.add_patch(lente)
+    pintar(b, lambda p: p * 2.1, zorder=4, recorte=lente)
+    b.add_patch(Circle((0, 0), 0.95, fill=False, edgecolor=APOIO, linewidth=1.6, zorder=5))
+    escrever(b, lambda p: p * 2.1, raio=0.68)
+    pintar(c, peixe)
+    escrever(c, peixe)
+    a.autoscale_view()
+    for ax, titulo in zip((a, b, c), ("Omitir", "Sobrepor", "Distorcer")):
+        ax.set(xlim=a.get_xlim(), ylim=a.get_ylim(), aspect="equal")
+        ax.set_title(titulo)
+        limpar(ax)
+    fig.tight_layout()
+    salvar(fig, "mapa-foco")
+
+
 def distorcao():
     """As mesmas barras, retas e sob uma lente que aumenta o centro."""
     def lente(x, centro=4.5, raio=4.5, forca=3):
@@ -203,4 +264,4 @@ def distorcao():
     salvar(fig, "distorcao")
 
 
-gerar([destaque_selecao, juntas_separadas, divisao_pergunta, controle_pista, niveis, duas_dimensoes, distorcao])
+gerar([destaque_selecao, juntas_separadas, divisao_pergunta, controle_pista, niveis, duas_dimensoes, mapa_foco, distorcao])

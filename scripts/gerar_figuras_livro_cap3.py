@@ -1,7 +1,7 @@
 """Gera as figuras do capítulo 3 do livro, em SVG, na pasta livro/figuras/.
 
 Os dados vêm da pasta dados/, menos os das figuras correlacoes (simulados),
-boxplot-partes (inventados) e simpson (pinguins de Palmer, baixados pelo seaborn).
+boxplot-partes e mesma-caixa (inventados) e simpson (pinguins de Palmer, baixados pelo seaborn).
 Os gráficos interativos da seção 3.7 são feitos por gerar_plotly_livro.py.
 
 Uso: python3 scripts/gerar_figuras_livro_cap3.py [nome_da_funcao ...]
@@ -181,6 +181,27 @@ CAUSAS = {"Doenças do aparelho circulatório": "Aparelho circulatório", "Neopl
           "Transtornos mentais": "Transtornos mentais"}
 
 
+def mesma_caixa():
+    a = np.array([1, 3, 3.6, 4, 4, 4, 4.6, 4.8, 5, 5, 5.2, 5.4, 6, 6, 6, 6.4, 7, 9])
+    b = np.array([1, 3.6, 3.8, 3.9, 4, 4, 4, 4.1, 4.2, 5.8, 5.9, 6, 6, 6, 6.1, 6.2, 6.4, 9])
+    print([np.percentile(t, [0, 25, 50, 75, 100]).round(2).tolist() for t in (a, b)])
+    fig, eixos = plt.subplots(2, 2, figsize=(9, 3.5), sharex=True, height_ratios=[1, 1.6])
+    sorteio = np.random.default_rng(2)
+    for (caixa, pontos), notas, nome in zip(eixos.T, (a, b), ("Turma A", "Turma B")):
+        caixa.boxplot(notas, orientation="horizontal", widths=0.5, whis=(0, 100), patch_artist=True,
+                      boxprops={"facecolor": "#cfe2f8", "edgecolor": AZUL}, medianprops={"color": TEXTO, "linewidth": 2},
+                      whiskerprops={"color": AZUL}, capprops={"color": AZUL})
+        caixa.set_title(nome)
+        pontos.plot(notas, sorteio.uniform(-0.3, 0.3, len(notas)), "o", color=AZUL, markersize=8, alpha=0.7, markeredgewidth=0)
+        pontos.set(ylim=(-0.6, 0.6), xlim=(0, 10), xticks=range(0, 11, 2), xlabel="Nota")
+        for ax in (caixa, pontos):
+            ax.set_yticks([])
+            ax.spines["left"].set_visible(False)
+            ax.grid(axis="x")
+    fig.tight_layout()
+    salvar(fig, "mesma-caixa")
+
+
 def causas():
     dados = obitos[obitos["capitulo_cid10"].isin(CAUSAS)].assign(causa=lambda d: d["capitulo_cid10"].map(CAUSAS))
     ordem = list(CAUSAS.values())
@@ -327,5 +348,5 @@ def idade_escolaridade():
 
 
 gerar([primeiro_grafico, selecionar_filtrar, educacao_primeiro, educacao_log, educacao_cor, educacao_facetas,
-       larguras, sexo_densidade, boxplot_partes, causas, rendimento_pontos, obitos_empregos, correlacoes,
+       larguras, sexo_densidade, boxplot_partes, mesma_caixa, causas, rendimento_pontos, obitos_empregos, correlacoes,
        serie_emprego, simpson, varginha_despesa, populacao_log, idade_escolaridade])

@@ -127,6 +127,29 @@ A tabela raramente chega com o número de que você precisa. Boa parte do trabal
 
 Se a mensagem é a diferença, desenhe a diferença. Se o leitor precisar fazer a conta de cabeça, faça-a por ele.
 
+### De larga a longa
+
+Às vezes os números estão todos ali, e o que atrapalha é o formato. Muita planilha vem **larga**, com uma coluna para cada ano. O seaborn e o Plotly preferem a tabela **longa**, com uma linha para cada observação. O `melt` converte:
+
+```python
+larga = pd.DataFrame({
+    "municipio": ["Varginha", "Alfenas"],
+    "2023": [13828, 22190],
+    "2024": [10971, 20906],
+})
+larga.melt(id_vars="municipio", var_name="ano", value_name="toneladas")
+```
+
+```
+  municipio   ano  toneladas
+0  Varginha  2023      13828
+1   Alfenas  2023      22190
+2  Varginha  2024      10971
+3   Alfenas  2024      20906
+```
+
+Agora existe uma coluna `ano`, que pode ir para o eixo horizontal. O `id_vars` é o que se repete em cada linha, e os outros dois argumentos dão nome às colunas novas. O caminho de volta é o `pivot`.
+
 ## Agrupar
 
 Quanto café cada microrregião colheu em 2024? A tabela tem uma linha por município. É preciso juntar as linhas de cada microrregião e somar. O `groupby` faz isso em três passos:
@@ -249,6 +272,7 @@ print(d.nlargest(5, "por_habitante").round(0))
 - Dados oficiais também têm erros. Olhe antes de calcular.
 - Conte os vazios e descubra o que significam antes de decidir o que fazer com eles.
 - Um valor extremo pode ser erro ou achado. A regra aponta, e a investigação decide.
+- O `melt` transforma a tabela larga em longa, o formato que as bibliotecas de gráficos preferem.
 - Derivar e agrupar dão aos dados a forma que a pergunta pede.
 - Peça a contagem junto com a média. E cuidado com a média das médias.
 - Pergunte sempre quem ficou fora da tabela.
@@ -264,5 +288,6 @@ Para os dados:
 Para ir além:
 
 - WICKHAM, Hadley. The split-apply-combine strategy for data analysis. *Journal of Statistical Software*, v. 40, n. 1, p. 1–29, 2011. [Texto gratuito](https://www.jstatsoft.org/article/view/v040i01). (Dividir, aplicar e combinar. Em inglês.)
+- WICKHAM, Hadley. Tidy data. *Journal of Statistical Software*, v. 59, n. 10, p. 1–23, 2014. [Texto gratuito](https://www.jstatsoft.org/article/view/v059i10). (Por que preferir a tabela longa. Em inglês.)
 - MUNZNER, Tamara. *Visualization analysis and design*. Boca Raton: CRC Press, 2015. Caps. 3 e 13. (Derivar, filtrar e agregar como decisões de projeto. Em inglês.)
 - MCKINNEY, Wes. *Python for data analysis*. 3. ed. Sebastopol: O'Reilly, 2022. [Leitura gratuita](https://wesmckinney.com/book/). Caps. 7 e 10. (Limpeza e `groupby`. Em inglês.)

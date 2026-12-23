@@ -267,6 +267,7 @@ Pode pedir ajuda a uma inteligência artificial? Para entender um erro, ela é �
 
 4. Com um `for`, mostre só os anos em que a safra de Varginha passou de 11 mil toneladas.
 5. Um colega diz que o notebook dele funciona, mas no seu computador aparece `NameError`. Qual é a explicação mais provável?
+6. Em 2018, Varginha colheu 17.367 toneladas, que valeram R\$ 125.042.000. Em 2024, colheu 10.971 toneladas, que valeram R\$ 230.323.000. Use a função `variacao` para comparar as duas safras em peso e em valor. Depois, com a função `sacas`, descubra o preço médio da saca em cada ano. O que explica a diferença?
 
 ::: {.callout-tip collapse="true"}
 ## Respostas
@@ -298,6 +299,17 @@ for i in range(len(safras)):
 ```
 
 **5.** Ele executou uma célula e depois a apagou ou mudou. A variável ficou na memória dele, mas não está mais escrita em lugar nenhum. "Reiniciar e executar tudo" mostraria o problema.
+
+**6.** Foram **37% menos** café e **84% mais** dinheiro. O preço da saca quase triplicou:
+
+```python
+print(variacao(17367, 10971))               # -36.8
+print(variacao(125042000, 230323000))       # 84.2
+print(125042000 / sacas(17367))             # 431.99...
+print(230323000 / sacas(10971))             # 1259.62...
+```
+
+São reais de cada ano, sem descontar a inflação, que explica uma parte da alta.
 :::
 
 ## Resumo

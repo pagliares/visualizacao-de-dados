@@ -189,6 +189,34 @@ print(safra["reais_por_saca"].median().round())   # 1263.0
 
 A saca saiu, no município do meio da fila, por volta de R\$ 1.263 em 2024. Esse valor não estava escrito em lugar nenhum do arquivo.
 
+## Juntar duas tabelas
+
+Há lugares no Sul de Minas em que se colhem quase três toneladas de café **para cada morador**. Quais? A produção está numa tabela, e a população, em outra. É preciso juntá-las:
+
+```python
+cidades = pd.read_csv(endereco + "indicadores_sul_de_minas.csv")
+
+junta = safra.merge(cidades[["cod_ibge", "populacao_2022"]], on="cod_ibge")
+junta["t_por_morador"] = junta["quantidade_t"] / junta["populacao_2022"]
+junta.nlargest(3, "t_por_morador")[["municipio", "quantidade_t", "populacao_2022", "t_por_morador"]].round(2)
+```
+
+| municipio | quantidade_t | populacao_2022 | t_por_morador |
+|---|:-:|:-:|:-:|
+| Ibiraci | 31254.0 | 10948 | 2.85 |
+| São Tomás de Aquino | 13462.0 | 6740 | 2.00 |
+| São Pedro da União | 7752.0 | 4885 | 1.59 |
+
+: {tbl-colwidths="[34,22,24,20]"}
+
+Em Ibiraci, são quase três toneladas por morador. Em Varginha, 80 **quilos**.
+
+Essa operação se chama **junção** (*join*), e a função do pandas é o `merge`. Para cada linha da safra, ele procura em `cidades` a linha com o mesmo `cod_ibge` e copia a população. A coluna que liga as duas tabelas é a **chave**.
+
+Usei o código, e não o nome. Para o computador, "São Tomé das Letras" e "São Thomé das Letras" são lugares diferentes.
+
+E **conte as linhas antes e depois**. Aqui, são 146 e 146. Se diminuírem, algum código não achou par, e o `merge` descartou a linha sem avisar. Se aumentarem, a chave está repetida numa das tabelas.
+
 ## Ler uma cadeia de comandos
 
 Você vai encontrar códigos assim:
@@ -221,6 +249,7 @@ Use a tabela `cafe` desta seção.
     c. `cafe[cafe["ano"] == 2024 and cafe["municipio"] == "Varginha"]`
 4. Crie a coluna `rendimento_sacas`, em sacas de 60 kg por hectare, para 2024. Conte os valores com `value_counts()`. O que chama a atenção nos mais frequentes?
 5. Você leu um arquivo, e `shape` respondeu `(500, 1)`. O arquivo deveria ter 12 colunas. O que aconteceu?
+6. Você juntou uma tabela de 146 municípios com outra e obteve 152 linhas. O que houve?
 
 ::: {.callout-tip collapse="true"}
 ## Respostas
@@ -246,6 +275,8 @@ print(safra["rendimento_sacas"].value_counts().head(4))
 Os mais frequentes são redondos: 25, 26, 30 e 22 sacas. Em 78 dos 120 municípios com dado, o rendimento é um número inteiro de sacas por hectare. Isso sugere que muitos valores nasceram de uma **estimativa** em sacas, e não de uma medida. É bom saber antes de discutir a diferença entre 1.500 e 1.510 kg.
 
 **5.** O separador não era a vírgula. Tente `sep=";"`.
+
+**6.** Algum código aparece mais de uma vez na outra tabela, e o `merge` criou uma linha para cada par. Conte as repetições com `outra["cod_ibge"].duplicated().sum()`.
 :::
 
 ## Resumo
@@ -255,6 +286,7 @@ Os mais frequentes são redondos: 25, 26, 30 e 22 sacas. Em 78 dos 120 municípi
 - Selecionar escolhe colunas pelo nome. Filtrar escolhe linhas por uma condição.
 - Para juntar condições, use `&`, `|` e `~`, com parênteses, ou o método `query`.
 - Uma conta com colunas vale para todas as linhas, sem repetição.
+- `merge` junta duas tabelas por uma chave. Use códigos, e conte as linhas antes e depois.
 - Desconfie dos extremos de uma lista: muitas vezes são os itens menores.
 
 ## Fontes
@@ -262,9 +294,10 @@ Os mais frequentes são redondos: 25, 26, 30 e 22 sacas. Em 78 dos 120 municípi
 Para os dados:
 
 - IBGE. *Produção Agrícola Municipal*. Tabela 1613. Disponível em: <https://sidra.ibge.gov.br/tabela/1613>. (Área, produção, rendimento e valor do café por município.)
+- IBGE. *Censo Demográfico 2022*. Tabela 4709. Disponível em: <https://sidra.ibge.gov.br/tabela/4709>. (População.)
 
 Para ir além:
 
 - PANDAS. *10 minutes to pandas*. Disponível em: <https://pandas.pydata.org/docs/user_guide/10min.html>. (Um passeio rápido pelos comandos. Em inglês.)
 - PANDAS. *Cheat sheet*. Disponível em: <https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf>. (Duas páginas para imprimir e deixar ao lado do teclado. Em inglês.)
-- MCKINNEY, Wes. *Python for data analysis*. 3. ed. Sebastopol: O'Reilly, 2022. [Leitura gratuita](https://wesmckinney.com/book/). Caps. 5 e 6. (Pelo criador do pandas. Em inglês.)
+- MCKINNEY, Wes. *Python for data analysis*. 3. ed. Sebastopol: O'Reilly, 2022. [Leitura gratuita](https://wesmckinney.com/book/). Caps. 5, 6 e 8. (Pelo criador do pandas. Em inglês.)

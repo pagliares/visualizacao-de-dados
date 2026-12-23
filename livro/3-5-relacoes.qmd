@@ -22,7 +22,7 @@ O **gráfico de dispersão** (*scatter plot*) põe cada atributo num eixo. Diant
 3. **Força.** Os pontos estão juntos ou muito espalhados?
 4. **Exceções.** Alguém foge do padrão? Quem é?
 
-Este é o código do gráfico da direita. A primeira parte junta três tabelas, e o `merge` usa o código do IBGE como chave:
+Este é o código do gráfico da direita. A primeira parte junta três tabelas com o `merge`, da seção [3.2](3-2-tabelas-com-pandas.qmd):
 
 ```python
 import pandas as pd
@@ -164,6 +164,8 @@ O exemplo dos pinguins é inofensivo. Este, com números inventados, não é:
 
 No total, o hospital B parece muito melhor. Nos casos leves, o A é melhor. Nos graves, também. O A perde no total porque recebe os doentes que os outros não querem.
 
+Isso já aconteceu de verdade. Em 1973, a Universidade da Califórnia em **Berkeley** admitiu, nos seis maiores departamentos, 45% dos homens e 30% das mulheres que se candidataram à pós-graduação. Parecia discriminação. Departamento por departamento, a taxa das mulheres era **maior** em quatro dos seis. Elas se candidatavam mais aos cursos concorridos, que recusavam quase todo mundo.
+
 Para qual número olhar? Depende da pergunta, e nenhum gráfico decide por você. É preciso saber como os dados surgiram. O hábito que protege é este: diante de uma relação forte, pergunte **que grupos estão misturados aqui** e refaça o gráfico com `hue` ou `col`.
 
 ## Pratique
@@ -216,6 +218,7 @@ Para os dados e os fatos:
 - BRASIL. Ministério do Trabalho e Emprego. *Novo CAGED*. [Página das estatísticas](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged). (Empregos e admissões por município.)
 - BRASIL. Ministério da Saúde. *Sistema de Informações sobre Mortalidade (SIM)*, 2020. Disponível em: <https://opendatasus.saude.gov.br>. (Óbitos por município de residência.)
 - HORST, Allison; HILL, Alison; GORMAN, Kristen. *palmerpenguins*. 2020. Disponível em: <https://allisonhorst.github.io/palmerpenguins/>. (Os pinguins. Em inglês.)
+- BICKEL, P. J.; HAMMEL, E. A.; O'CONNELL, J. W. Sex bias in graduate admissions: data from Berkeley. *Science*, v. 187, n. 4175, p. 398–404, 1975. (O caso de Berkeley. Em inglês.)
 - SIMPSON, E. H. The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society, Series B*, v. 13, n. 2, p. 238–241, 1951. (O paradoxo ganhou o nome do autor deste artigo. Em inglês.)
 
 Para ir além:

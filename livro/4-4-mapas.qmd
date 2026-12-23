@@ -32,7 +32,7 @@ Ter o código do município na tabela não obriga ninguém a desenhar um mapa.
 
 ## O mapa coroplético
 
-O **mapa coroplético** (*choropleth map*) pinta cada região conforme um valor. É o tipo mais comum, e tem três armadilhas.
+O **mapa coroplético** (*choropleth map*) pinta cada região conforme um valor. É o tipo mais comum, e tem quatro armadilhas.
 
 ### Armadilha 1: total no lugar da taxa
 
@@ -65,17 +65,27 @@ Este é o mesmo dado, o PIB por habitante, com a mesma paleta de cores:
 
 Nenhum dos dois mente, e os dois escondem algo. Mostre sempre os **limites** na legenda. Se puder, use limites redondos e com sentido, como 20, 30, 40 e 80 mil. E olhe antes o histograma, da seção [3.4](3-4-distribuicoes.qmd): ele mostra se há alguém esticando a escala.
 
+### Armadilha 4: quem escolhe o recorte também
+
+Agora as faixas são iguais nos dois mapas, e o dado também. Só mudou a área em que ele foi somado:
+
+![PIB por habitante em 2022, por município e por microrregião. Fonte: IBGE, PIB dos Municípios e Censo 2022.](figuras/mapa-recorte.svg){fig-alt="Dois mapas com as mesmas cinco faixas. À esquerda, os municípios formam um mosaico, e só cinco estão na faixa mais escura. À direita, as dez microrregiões, e a de Pouso Alegre, no sul, aparece inteira na faixa mais escura."}
+
+No mapa da direita, toda a microrregião de Pouso Alegre parece rica, com R\$ 95 mil por habitante. Olhe à esquerda: 18 dos seus 20 municípios ficam **abaixo** disso. Extrema puxa o conjunto.
+
+Esse efeito tem nome, **problema da unidade de área modificável** (*modifiable areal unit problem*), e não tem conserto definitivo. Olhe mais de um recorte antes de concluir e escreva qual usou. É a versão geográfica do que vimos na seção [3.5](3-5-relacoes.qmd): o que vale para o grupo pode não valer para quem está dentro dele.
+
 ## O mundo não cabe no papel
 
 A Terra é redonda, e a tela é plana. Para passar de uma à outra, é preciso esticar alguma coisa. Cada maneira de esticar é uma **projeção** (*projection*).
 
-![O mesmo mundo em duas projeções. Contornos: Natural Earth.](figuras/mapa-projecoes.svg){fig-alt="Dois mapas-múndi. Na projeção de Mercator, a Groenlândia, em laranja, parece maior do que o Brasil, em azul. Na projeção Equal Earth, a Groenlândia é bem menor do que o Brasil."}
+![O mesmo mundo em duas projeções. Contornos: Natural Earth.](figuras/mapa-projecoes.svg){fig-alt="Dois mapas-múndi. Na projeção de Mercator, a Groenlândia, em laranja, parece maior do que o Brasil, em azul. Na projeção Equal Earth, a Groenlândia aparece achatada, junto ao polo, e é bem menor do que o Brasil."}
 
 Em qual a Groenlândia é maior do que o Brasil? Só em Mercator. Na vida real, o Brasil é quase **quatro vezes** maior: 8,5 milhões de km² contra 2,2 milhões.
 
 A projeção de **Mercator** é de 1569 e foi feita para navegar: uma reta no mapa é um rumo constante na bússola. Ela preserva os ângulos e exagera o que está longe do equador. É a dos mapas de rua da internet, e ali não atrapalha.
 
-Para colorir regiões, o que importa é a área. Use uma projeção **equivalente** (*equal-area*), que preserva o tamanho, como a Equal Earth, de 2018. No Sul de Minas, que é pequeno, a diferença quase não aparece. Num mapa do mundo, muda tudo.
+Para colorir regiões, o que importa é a área. Use uma projeção **equivalente** (*equal-area*), que preserva o tamanho, como a Equal Earth, de 2018. O preço aparece perto dos polos, onde as formas ficam achatadas. No Sul de Minas, que é pequeno, a diferença quase não aparece. Num mapa do mundo, muda tudo.
 
 ## Faça você mesmo
 
@@ -170,7 +180,7 @@ No Plotly, esses municípios somem do mapa. Numa versão para publicar, desenhe-
 - O mapa gasta a posição com a geografia. Use-o quando a pergunta for sobre lugar.
 - Coroplético para taxas, símbolos proporcionais para totais.
 - O território grande chama a atenção sem merecer. O cartograma corrige isso e deforma o mapa.
-- As faixas mudam o mapa. Mostre os limites.
+- As faixas e o recorte mudam o mapa. Mostre os limites, e olhe mais de um recorte.
 - Toda projeção estica alguma coisa. Para colorir regiões, prefira uma que preserve a área.
 - Una a tabela e a malha pelo código, como texto.
 - Sem dado é cinza, e não zero.

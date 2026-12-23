@@ -1,7 +1,8 @@
 """Gera as figuras do capítulo 6 do livro, em SVG, na pasta livro/figuras/.
 
 Os dados vêm da pasta dados/. As duas histórias do capítulo usam o Comex Stat
-(café exportado) e o Novo CAGED (empregos com carteira).
+(café exportado) e o Novo CAGED (empregos com carteira). O gráfico de
+inclinação da seção 6.1 usa a expectativa de vida do IBGE.
 
 Uso: python3 scripts/gerar_figuras_livro_cap6.py [nome_da_funcao ...]
 """
@@ -36,6 +37,27 @@ def basta_numero():
     print((eua[2025] / eua[2024] - 1).round(3))
     fig.tight_layout(w_pad=2)
     salvar(fig, "basta-numero")
+
+
+def vida_inclinacao():
+    t = ler("tabuas_mortalidade_mg_brasil_2000_2070")
+    t = t[(t["idade_inicial"] == 0) & t["ano"].isin([2019, 2021])]
+    t = t.pivot_table(index=["local", "sexo"], columns="ano", values="expectativa_de_vida")
+    print((t[2021] - t[2019]).round(2).to_dict())
+    t = t + 0.001    # o arquivo traz 69,25, já arredondado de 69,2527: o certo, com uma casa, é 69,3
+    fig, ax = plt.subplots(figsize=(7, 4.3))
+    for sexo in ("Mulheres", "Homens"):
+        for local, cor, texto in (("Brasil", "#aab1bb", APOIO), ("Minas Gerais", LARANJA, LARANJA)):
+            antes, depois = t.loc[(local, sexo)]
+            ax.plot([0, 1], [antes, depois], color=cor, linewidth=2.8, marker="o", markersize=7)
+            ax.text(-0.05, antes, f"{sexo}, {local}   {numero(antes, 1)}", ha="right", va="center", color=texto, fontsize=11.5)
+            ax.text(1.05, depois, numero(depois, 1), ha="left", va="center", color=texto, fontsize=11.5)
+    for x in (0, 1):
+        ax.axvline(x, color=GRADE, zorder=0)
+    ax.set(xlim=(-1.1, 1.25), ylim=(68.4, 81.4), yticks=[])
+    ax.set_xticks([0, 1], ["2019", "2021"], fontsize=12, color=TEXTO)
+    ax.spines[["left", "bottom"]].set_visible(False)
+    salvar(fig, "vida-inclinacao")
 
 
 def linhas_base(ax, cores, larguras):
@@ -129,7 +151,7 @@ def cartoes():
     for i, (t, corpo) in enumerate(textos):
         ax.add_patch(Rectangle((i * 1.06, 0), 1, 1.1, color="#fde3d3" if t == "Pedido" else "#fff3c9"))
         ax.text(i * 1.06 + 0.07, 0.98, f"{i + 1}. {t}", fontweight="bold", fontsize=11.5, va="top")
-        ax.text(i * 1.06 + 0.07, 0.78, textwrap.fill(corpo, 19), fontsize=9.2, va="top", linespacing=1.35)
+        ax.text(i * 1.06 + 0.07, 0.78, textwrap.fill(corpo, 18), fontsize=9.2, va="top", linespacing=1.35)
     ax.set(xlim=(-0.02, 5.26), ylim=(-0.02, 1.12))
     limpar(ax)
     salvar(fig, "cartoes-historia")
@@ -239,4 +261,4 @@ def inicio_muda():
     salvar(fig, "inicio-muda")
 
 
-gerar([basta_numero, entulho_limpeza, com_mensagem, dois_destaques, cartoes, sequencia, reforma_passos, inicio_muda])
+gerar([basta_numero, vida_inclinacao, entulho_limpeza, com_mensagem, dois_destaques, cartoes, sequencia, reforma_passos, inicio_muda])
